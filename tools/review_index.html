@@ -49,19 +49,41 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .dh{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
 .dh .t{flex:1}
 .dh button{font:600 14px Inter,sans-serif;min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+/* COPY FOR CHATGPT */
+.fig{display:flex;flex-direction:column;gap:8px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.acts button,.selbar button,.bar .sel{font:600 13px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.acts button.pri,.selbar button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts .lbl{font-size:12px;color:var(--dim);margin-right:auto}
+.crop{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.crop button{border:0;border-radius:0;min-height:36px}
+.crop button[aria-pressed=true]{background:var(--moon);color:#101114}
+.status{min-height:20px;font-size:13px;color:var(--moon);padding:0 14px 12px}
+.bar .sel[aria-pressed=true]{border-color:var(--moon);color:var(--moon)}
+.tick{position:absolute;right:8px;top:8px;z-index:2;display:none;align-items:center;gap:6px;background:rgba(16,17,20,.82);color:#ece4d0;font:600 12px Inter,sans-serif;padding:4px 10px;border-radius:999px;cursor:pointer}
+.tick input{width:18px;height:18px;accent-color:#d8c9a3;margin:0}
+body.selecting .tick{display:flex}
+.card{position:relative}
+.card.on{outline:2px solid var(--moon)}
+.selbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:none;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:max-content;max-width:94vw}
+body.selecting .selbar{display:flex}
+.selbar .n{font-weight:600;margin-right:4px}
+.selbar .msg{flex-basis:100%;text-align:center;font-size:13px;color:var(--moon);min-height:18px}
+body.selecting main{padding-bottom:150px}
 @media(max-width:600px){.big{grid-template-columns:1fr}main{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
   <h1>Sketch review: originals and new-style redraws</h1>
-  <p class="lede">Every sketch 01–207 beside its redraw in the new hand-drawn line-art style (no sky needed), plus the 12 night designs made earlier (208–219). Originals are unchanged. Notes from the review sit under the cards that need them. Tap a sketch to see it large.</p>
+  <p class="lede">Every sketch 01–207 beside its redraw in the new hand-drawn line-art style (no sky needed), plus the 12 night designs made earlier (208–219). Originals are unchanged. Notes from the review sit under the cards that need them. Tap a sketch to see it large, then <b>Copy picture</b> to paste it into ChatGPT. To send many at once, use <b>Select to copy</b> and copy them as one sheet.</p>
 </header>
 <div class="bar">
   <div class="seg" role="group" aria-label="View">
     <button data-v="pairs" aria-pressed="true">Pairs</button><button data-v="o" aria-pressed="false">Originals</button><button data-v="n" aria-pressed="false">New style</button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Group"></div>
+  <button class="sel" id="selBtn" aria-pressed="false">Select to copy</button>
   <input type="search" id="q" placeholder="Search captions or numbers" aria-label="Search captions or numbers">
 </div>
 <p class="count" id="count"></p>
@@ -69,7 +91,16 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 <dialog id="dlg" aria-label="Sketch">
   <div class="dh"><div class="t" id="dt"></div><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><button id="close" aria-label="Close">✕</button></div>
   <div class="big" id="big"></div>
+  <div class="status" id="dstat" role="status" aria-live="polite"></div>
 </dialog>
+<div class="selbar" id="selbar" role="region" aria-label="Selected sketches">
+  <span class="n" id="selN">0 selected</span>
+  <button id="selAll">Select all shown</button>
+  <button class="pri" id="sheetCopy">Copy as one picture</button>
+  <button id="sheetSave">Save picture</button>
+  <button id="selClear">Clear</button>
+  <span class="msg" id="selMsg" role="status" aria-live="polite"></span>
+</div>
 <script>
 {
   const GROUPS = ["All", "Night designs", "Morgue", "Decay", "Anatomy", "Burial", "Grief", "Reaper", "Cremation", "Gym", "Dread", "Has a note"];
@@ -94,7 +125,8 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
       && (view !== "n" || r.night || r.newstyle));
     const grid = $("#grid");
     grid.className = view === "pairs" ? "" : "single";
-    grid.innerHTML = shown.length ? shown.map(r => `<article class="card">
+    grid.innerHTML = shown.length ? shown.map(r => `<article class="card${picked.has(r.n) ? " on" : ""}" data-n="${r.n}">
+      <label class="tick"><input type="checkbox" data-n="${r.n}" ${picked.has(r.n) ? "checked" : ""} aria-label="Select ${id3(r.n)} to copy"> Pick</label>
       <div class="pics">${view === "pairs" ? pic(r, "o") + (r.newstyle ? "" : pic(r, "n")) : view === "o" ? pic(r, "o") : pic(r, r.newstyle ? "o" : "n")}</div>
       <div class="t"><b>${id3(r.n)}</b>${esc(r.cap)}</div>
       <div class="meta">${esc([PLACE[r.place] || r.place, r.group, RISK[r.risk]].filter(Boolean).join(" · "))}</div>
@@ -106,10 +138,147 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
     const r = shown[cur];
     $("#dt").innerHTML = `<b>${id3(r.n)}</b> ${esc(r.cap)}`;
     $("#big").style.gridTemplateColumns = (r.newstyle || view !== "pairs") ? "1fr" : "";
-    $("#big").innerHTML = (view === "n" && !r.newstyle ? "" : `<img src="o/${id3(r.n)}.svg" alt="${r.newstyle ? "Night design" : "Original"} ${r.n}">`)
-      + ((view !== "o" && r.night) ? `<img src="n/${id3(r.n)}.svg" alt="New-style redraw ${r.n}">` : "");
+    const sides = [];
+    if (!(view === "n" && !r.newstyle)) sides.push("o");
+    if (view !== "o" && r.night) sides.push("n");
+    $("#big").innerHTML = sides.map(sd => `<div class="fig" data-side="${sd}">
+      <img src="${sd}/${id3(r.n)}.svg" alt="${sideName(r, sd)} ${r.n}: ${esc(r.cap)}">
+      <div class="acts"><span class="lbl">${sideName(r, sd)}</span>
+        <div class="crop" role="group" aria-label="Picture area"><button data-crop="art" aria-pressed="${crop === "art"}">Art only</button><button data-crop="full" aria-pressed="${crop === "full"}">Whole hoodie</button></div>
+        <button class="pri" data-act="copy">Copy picture</button><button data-act="save">Save PNG</button><button data-act="text">Copy text</button></div></div>`).join("");
+    $("#dstat").textContent = "";
+    sides.forEach(sd => showPng(r, sd));
     const d = $("#dlg"); if (!d.open) d.showModal();
   }
+
+  /* ---------- pictures for ChatGPT: SVG -> PNG in the browser ---------- */
+  let crop = "art", selecting = false;
+  const picked = new Set();
+  const sideName = (r, sd) => sd === "o" ? (r.newstyle ? "Night design" : "Original") : "New style";
+  const textCache = {}, boxCache = {};
+  const getText = url => textCache[url] || (textCache[url] = fetch(url).then(x => { if (!x.ok) throw new Error("load"); return x.text(); }));
+  async function artBox(url) {
+    if (boxCache[url]) return boxCache[url];
+    const txt = await getText(url), host = document.createElement("div");
+    host.style.cssText = "position:absolute;left:-10000px;top:0;width:600px;height:720px;visibility:hidden";
+    host.innerHTML = txt.replace(/id="([^"]+)"/g, 'id="bb-$1"').replace(/url\(#([^)]+)\)/g, "url(#bb-$1)");
+    document.body.appendChild(host);
+    let box = null;
+    try { const g = host.querySelector('g[filter]'); if (g) { const b = g.getBBox(); if (b.width > 4 && b.height > 4) box = b; } } catch (e) {}
+    host.remove();
+    const p = 18, v = box ? {x: Math.max(0, box.x - p), y: Math.max(0, box.y - p), w: Math.min(600, box.width + 2 * p), h: Math.min(720, box.height + 2 * p)} : {x: 90, y: 90, w: 420, h: 470};
+    return (boxCache[url] = v);
+  }
+  async function pngBlob(url, mode, width = 1200) {
+    const txt = await getText(url);
+    const v = mode === "art" ? await artBox(url) : {x: 0, y: 0, w: 600, h: 720};
+    const H = Math.round(width * v.h / v.w);
+    const svg = txt.replace(/<svg([^>]*)>/, (m, a) => "<svg" + a.replace(/\s(viewBox|width|height)="[^"]*"/g, "") + ` viewBox="${v.x} ${v.y} ${v.w} ${v.h}" width="${width}" height="${H}" preserveAspectRatio="xMidYMid meet">`);
+    const u = URL.createObjectURL(new Blob([svg], {type: "image/svg+xml"}));
+    try {
+      const img = new Image(); img.decoding = "sync";
+      await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = u; });
+      const c = document.createElement("canvas"); c.width = width; c.height = H;
+      const x = c.getContext("2d"); x.fillStyle = "#f3f1ec"; x.fillRect(0, 0, width, H); x.drawImage(img, 0, 0, width, H);
+      return await new Promise(ok => c.toBlob(ok, "image/png"));
+    } finally { URL.revokeObjectURL(u); }
+  }
+  async function copyBlob(blobPromise) {
+    if (!navigator.clipboard || !window.ClipboardItem) throw new Error("no clipboard");
+    await navigator.clipboard.write([new ClipboardItem({"image/png": blobPromise})]);
+  }
+  // In the Claude artifact viewer files go through the downloads capability; opened as a plain file, a normal download link.
+  const dlP = window.claude && window.claude.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null);
+  async function saveBlob(blob, name) {
+    const dl = await dlP;
+    if (dl) {
+      try { await dl.save({filename: name, data: blob}); return true; }
+      catch (e) { if (e && e.code === "declined") return false; throw e; }
+    }
+    const a = document.createElement("a"), u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+    return true;
+  }
+  const fileName = (r, sd, mode) => `sketch-${id3(r.n)}-${sd === "o" ? (r.newstyle ? "night" : "original") : "new"}${mode === "art" ? "" : "-hoodie"}.png`;
+  const BLOCKED = "Copy was blocked here. Use Save PNG, or press and hold the picture and pick Copy.";
+  async function showPng(r, sd) {
+    const fig = document.querySelector(`#big .fig[data-side="${sd}"]`); if (!fig) return;
+    try {
+      const b = await pngBlob(`${sd}/${id3(r.n)}.svg`, crop, 1200);
+      const img = fig.querySelector("img"); if (!img || !fig.isConnected) return;
+      if (img.dataset.u) URL.revokeObjectURL(img.dataset.u);
+      img.dataset.u = img.src = URL.createObjectURL(b);
+    } catch (e) {}
+  }
+  $("#big").addEventListener("click", async e => {
+    const fig = e.target.closest(".fig"); if (!fig || cur < 0) return;
+    const r = shown[cur], sd = fig.dataset.side, url = `${sd}/${id3(r.n)}.svg`, st = $("#dstat");
+    const cb = e.target.closest("[data-crop]");
+    if (cb) { crop = cb.dataset.crop; document.querySelectorAll("#big [data-crop]").forEach(x => x.setAttribute("aria-pressed", x.dataset.crop === crop)); document.querySelectorAll("#big .fig").forEach(f => showPng(r, f.dataset.side)); return; }
+    const act = e.target.closest("[data-act]")?.dataset.act; if (!act) return;
+    if (act === "copy") {
+      st.textContent = "Copying…";
+      try { await copyBlob(pngBlob(url, crop, 1200)); st.textContent = "Copied. Paste it into ChatGPT (Ctrl+V, or press and hold → Paste)."; }
+      catch (err) { st.textContent = BLOCKED; }
+    } else if (act === "save") {
+      try { st.textContent = (await saveBlob(await pngBlob(url, crop, 1200), fileName(r, sd, crop))) ? "Saved. Attach the PNG in ChatGPT with the + or paperclip button." : "Save cancelled."; }
+      catch (err) { st.textContent = "Saving isn't available here. Press and hold the picture and pick Save or Copy."; }
+    } else if (act === "text") {
+      const t = `${id3(r.n)} · ${r.cap} · ${sideName(r, sd)}`;
+      try { await navigator.clipboard.writeText(t); st.textContent = "Caption copied."; } catch (err) { st.textContent = "Copy was blocked here. Caption: " + t; }
+    }
+  });
+
+  /* ---------- many sketches in one picture ---------- */
+  function wrapText(x, t, w) {
+    const out = []; let line = "";
+    for (const word of t.split(" ")) { const tt = line ? line + " " + word : word; if (x.measureText(tt).width > w && line) { out.push(line); line = word; } else line = tt; }
+    return out.concat(line ? [line] : []).slice(0, 2);
+  }
+  async function sheetBlob(list) {
+    const cols = list.length <= 4 ? Math.min(list.length, 2) : list.length <= 9 ? 3 : 4, rows = Math.ceil(list.length / cols);
+    const cw = 420, ph = 400, th = 58, gap = 16, pad = 20;
+    const c = document.createElement("canvas"); c.width = pad * 2 + cols * cw + (cols - 1) * gap; c.height = pad * 2 + rows * (ph + th) + (rows - 1) * gap;
+    const x = c.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, c.width, c.height);
+    for (let i = 0; i < list.length; i++) {
+      const {r, sd} = list[i], col = i % cols, row = Math.floor(i / cols);
+      const X = pad + col * (cw + gap), Y = pad + row * (ph + th + gap);
+      const b = await pngBlob(`${sd}/${id3(r.n)}.svg`, "art", 840), bm = await createImageBitmap(b);
+      const k = Math.min(cw / bm.width, ph / bm.height), w = bm.width * k, h = bm.height * k;
+      x.fillStyle = "#f3f1ec"; x.fillRect(X, Y, cw, ph); x.drawImage(bm, X + (cw - w) / 2, Y + (ph - h) / 2, w, h);
+      x.fillStyle = "#111"; x.font = "600 17px Inter, Arial, sans-serif";
+      wrapText(x, `${id3(r.n)} · ${r.cap}`, cw).forEach((l, j) => x.fillText(l, X, Y + ph + 22 + j * 21));
+    }
+    return await new Promise(ok => c.toBlob(ok, "image/png"));
+  }
+  const pickedList = () => data.filter(r => picked.has(r.n)).map(r => ({r, sd: r.newstyle ? "o" : (view === "o" ? "o" : (r.night ? "n" : "o"))}));
+  function syncSel() {
+    $("#selN").textContent = `${picked.size} selected`;
+    const many = picked.size > 12;
+    $("#sheetCopy").textContent = many ? "Copy first 12 as one picture" : "Copy as one picture";
+    $("#sheetSave").textContent = many ? `Save ${Math.ceil(picked.size / 12)} pictures` : "Save picture";
+    document.querySelectorAll(".card").forEach(cd => { const n = +cd.dataset.n; cd.classList.toggle("on", picked.has(n)); const cb = cd.querySelector(".tick input"); if (cb) cb.checked = picked.has(n); });
+  }
+  $("#selBtn").addEventListener("click", () => { selecting = !selecting; document.body.classList.toggle("selecting", selecting); $("#selBtn").setAttribute("aria-pressed", selecting); $("#selBtn").textContent = selecting ? "Done selecting" : "Select to copy"; syncSel(); });
+  $("#grid").addEventListener("change", e => { const cb = e.target.closest(".tick input"); if (!cb) return; const n = +cb.dataset.n; cb.checked ? picked.add(n) : picked.delete(n); syncSel(); });
+  $("#selAll").addEventListener("click", () => { shown.forEach(r => picked.add(r.n)); syncSel(); });
+  $("#selClear").addEventListener("click", () => { picked.clear(); $("#selMsg").textContent = ""; syncSel(); });
+  $("#sheetCopy").addEventListener("click", async () => {
+    const list = pickedList().slice(0, 12), m = $("#selMsg"); if (!list.length) { m.textContent = "Tick at least one sketch first."; return; }
+    m.textContent = "Making the picture…";
+    try { await copyBlob(sheetBlob(list)); m.textContent = `Copied ${list.length} sketch${list.length > 1 ? "es" : ""} as one picture. Paste it into ChatGPT.`; }
+    catch (err) { m.textContent = "Copy was blocked here. Use Save picture instead."; }
+  });
+  $("#sheetSave").addEventListener("click", async () => {
+    const all = pickedList(), m = $("#selMsg"); if (!all.length) { m.textContent = "Tick at least one sketch first."; return; }
+    const parts = Math.ceil(all.length / 12);
+    for (let i = 0; i < parts; i++) {
+      m.textContent = `Making picture ${i + 1} of ${parts}…`;
+      try { if (!(await saveBlob(await sheetBlob(all.slice(i * 12, i * 12 + 12)), parts > 1 ? `sketches-${i + 1}-of-${parts}.png` : "sketches.png"))) { m.textContent = "Save cancelled."; return; } }
+      catch (err) { m.textContent = "Saving isn't available here. Use Copy as one picture."; return; }
+    }
+    m.textContent = `Saved ${parts} picture${parts > 1 ? "s" : ""}. Attach in ChatGPT with the + or paperclip button.`;
+  });
   const step = k => { if (cur < 0) return; cur = (cur + k + shown.length) % shown.length; open(shown[cur].n); };
 
   document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
