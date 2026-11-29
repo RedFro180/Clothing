@@ -121,13 +121,13 @@ def cboll(cx, cy, s, c, rot=-54):
         "".join(path(f"M{cx + dx*s:.1f} {cy + dy*s:.1f} q{3*s:.1f} {4*s:.1f} {8*s:.1f} {2*s:.1f}", c, W * 0.5 * min(1.3, s)) for dx, dy in ((-8, -4), (2, 2)))
 def bed(x0, x1, top, c, h=22):
     """Cotton mattress: a row of fluffy puffs whose tops sit at `top`, with husk tips peeking out at both ends and between puffs."""
-    n = max(3, round((x1 - x0) / 30)); cs = []
+    n = max(3, round((x1 - x0) / 21)); cs = []
     for i in range(n):
         t = i / (n - 1); r = h * (0.92 + 0.12 * math.sin(i * 2.1))
         cs.append((round(x0 + (x1 - x0) * t, 1), round(top + r - (2 if i % 2 else -1), 1), round(r, 1)))
-    g = star(cs[0][0] - 2, cs[0][1] + 4, h * 1.45, c, 5, 160) + star(cs[-1][0] + 2, cs[-1][1] + 4, h * 1.45, c, 5, 20)
-    return g + blob(cs, c, c["cot"], creases=False) + "".join(
-        path(f"M{x - r*0.45:.1f} {y - r*0.15:.1f} q{r*0.2:.1f} {r*0.3:.1f} {r*0.55:.1f} {r*0.12:.1f}", c, W * 0.5) for x, y, r in cs[1:-1:2])
+    g = tips(cs[0][0], cs[0][1] + 2, h * 1.7, (125, 165), c) + tips(cs[-1][0], cs[-1][1] + 2, h * 1.7, (15, 55), c)
+    g += "".join(tips(x, y + r * 0.6, h * 1.25, (90,), c, 0.55, 14) for x, y, r in cs[2:-2:3])
+    return g + blob(cs, c, c["cot"], creases=False)
 def skull2(cx, cy, r, c):
     """Round cartoon skull, sleeping: small closed-eye arcs set high and apart, tiny nose, two teeth gaps."""
     jaw_y = cy + r * 0.62
@@ -147,16 +147,17 @@ def body(x, y, c, s=1.0, arms=True, legs=True, toes=True):
     k = lambda v: v * s
     yb = y - k(8)                                   # spine height
     g = path(f"M{x + k(44):.1f} {yb:.1f} L{x + k(112):.1f} {yb:.1f}", c, W)
-    cage = f"M{x + k(52):.1f} {yb:.1f} Q{x + k(52):.1f} {yb - k(30):.1f} {x + k(76):.1f} {yb - k(30):.1f} Q{x + k(98):.1f} {yb - k(30):.1f} {x + k(98):.1f} {yb:.1f}"
-    g += path(cage, c, W, c["bone"]) + path(f"M{x + k(64):.1f} {yb:.1f} L{x + k(64):.1f} {yb - k(22):.1f} M{x + k(80):.1f} {yb:.1f} L{x + k(80):.1f} {yb - k(24):.1f}", c, W * 0.6)
+    for i, u in enumerate((54, 68, 82, 96)):           # ribs: curved bones springing up from the spine
+        hh = k(26 - abs(i - 1.5) * 4)
+        g += path(f"M{x + k(u):.1f} {yb:.1f} Q{x + k(u - 2):.1f} {yb - hh:.1f} {x + k(u + 9):.1f} {yb - hh*0.95:.1f}", c, W * 0.75)
     g += path(f"M{x + k(106):.1f} {yb:.1f} Q{x + k(114):.1f} {yb - k(14):.1f} {x + k(124):.1f} {yb:.1f}", c, W * 0.85, c["bone"])
     if legs:
         fx = x + k(176)
         g += path(f"M{x + k(122):.1f} {yb:.1f} L{fx:.1f} {yb:.1f}", c, W)
         if toes: g += feet2(fx, yb, c, s)
     if arms:
-        g += path(f"M{x + k(48):.1f} {yb - k(4):.1f} Q{x + k(58):.1f} {yb - k(42):.1f} {x + k(80):.1f} {yb - k(40):.1f}", c, W * 0.85)
-        g += f'<circle cx="{x + k(82):.1f}" cy="{yb - k(39):.1f}" r="{k(5.5):.1f}" fill="{c["bone"]}" stroke="{c["ink"]}" stroke-width="{W*0.75}"/>'
+        g += path(f"M{x + k(46):.1f} {yb - k(4):.1f} L{x + k(62):.1f} {yb - k(34):.1f} L{x + k(90):.1f} {yb - k(30):.1f}", c, W * 0.85)
+        g += f'<circle cx="{x + k(93):.1f}" cy="{yb - k(30):.1f}" r="{k(5.5):.1f}" fill="{c["bone"]}" stroke="{c["ink"]}" stroke-width="{W*0.75}"/>'
     return g + skull(x + k(22), yb - k(14), k(24), c)
 def feet2(fx, fy, c, s=1.0):
     k = lambda v: v * s
@@ -231,27 +232,31 @@ def open_boll(cx, cy, c, s=1.0, skull_puff=False, stem=True):
     """Open cotton boll, side view (cy = top of the husk cup): 3 fluffy puffs on top, a solid dark husk cup in front
     with sharp sepals rising between the puffs, short straight stem."""
     k = lambda v: v * s
-    puffs = [(cx - k(28), cy - k(14), k(22)), (cx, cy - k(30), k(24)), (cx + k(28), cy - k(14), k(22))]
-    g = ""
+    puffs = [(cx - k(30), cy - k(16), k(25)), (cx, cy - k(36), k(27)), (cx + k(30), cy - k(16), k(25))]
+    g = tips(cx, cy - k(8), k(58), (160, 20), c, 0.5, 10)           # sharp husk points poking out under the side puffs
     if skull_puff: puffs = puffs[:1] + puffs[2:]
     g += blob(puffs, c, c["cot"], creases=False)
-    if skull_puff: g += skull(cx, cy - k(30), k(23), c)
-    cup = [(-46, -10), (-30, 8), (-20, -18), (-8, 6), (0, -6), (8, 6), (20, -18), (30, 8), (46, -10), (34, 18), (0, 30), (-34, 18)]
+    if skull_puff: g += skull(cx, cy - k(36), k(25), c)
+    cup = [(-34, 2), (-20, 6), (-10, -4), (0, 4), (10, -4), (20, 6), (34, 2), (22, 15), (0, 19), (-22, 15)]
     g += f'<path d="M{" L".join(f"{cx + k(x):.1f} {cy + k(y):.1f}" for x, y in cup)} Z" fill="{c["husk"]}" stroke="{c["ink"]}" stroke-width="{W*0.6}" stroke-linejoin="round"/>'
-    if stem: g += path(f"M{cx:.1f} {cy + k(28):.1f} L{cx:.1f} {cy + k(46):.1f}", c, W * 1.1)
+    if stem: g += path(f"M{cx:.1f} {cy + k(19):.1f} L{cx:.1f} {cy + k(36):.1f}", c, W * 1.1)
     return g
-def v7_whos_in_there(c):
+def v7_whos_in_there(c, text="BMS", bold=1.0):
     """'Who's in there?': an open cotton boll with just a toe tag on a string poking out of the fluff."""
     g = open_boll(90, 120, c, 1.6)
-    g += "".join(f'<circle cx="{108 + u}" cy="{70 + abs(u)*0.25}" r="4" fill="{c["ink"]}"/>' for u in (-7, 0, 7))      # toes in the fluff
-    g += path("M116 72 Q140 70 146 96", c, W * 0.5)
-    return g + tag(124, 96, "BMS", c, 62, 30)
+    g = feet2(84, 74, c, 1.3)[:0] + g
+    for fx in (80, 102):                                                              # two bony feet poking up out of the fluff, toes up
+        g += path(f"M{fx} 46 L{fx + 2} 14", c, W * 1.1) + "".join(f'<circle cx="{fx + 2 + u}" cy="{9 - abs(u) * 0.2}" r="4.2" fill="{c["ink"]}"/>' for u in (-6, 0, 6))                                                    # bony feet sticking up out of the top of the fluff
+    g += path("M106 16 Q134 12 140 46", c, W * 0.5 * bold)
+    if text: return g + tag(122, 46, text, c, 64, 30)
+    d = "M122 46 L177 46 L186 61 L177 76 L122 76 Z"          # blank tag for tiny sizes (letters would fill in)
+    return g + path(d, c, W * 0.7 * bold, c["bone"]) + f'<circle cx="176" cy="61" r="4.5" fill="{c["ink"]}"/>'
 def v8_peekaboo(c):
     """'Peekaboo': an open cotton boll where one of the puffs is a tiny sleeping skull."""
     return open_boll(100, 120, c, 1.7, skull_puff=True)
 def v1_on_cloud(c):
     """Seen from above: lying on a cotton pad, hands folded, eyes closed."""
-    return pad_cotton(16, 184, 102, c, 30) + skel_top(-4, 102, c, 1.05)
+    return bed(22, 182, 110, c, 22) + body(4, 112, c)
 def v2_buried(c):
     """Buried in cotton up to the chin: skull at one end, toes poking out the other end of a cotton mound."""
     g = skull(40, 84, 28, c) + feet2(170, 110, c, 1.2)
@@ -260,10 +265,10 @@ def v2_buried(c):
     return g + blob(mound, c, c["cot"], creases=False)
 def v3_toe_tag(c, text="100%\nCOTTON"):
     """Seen from above on the cotton pad; a toe tag on a short string rests on the cotton beside the feet."""
-    g = pad_cotton(16, 172, 102, c, 30) + skel_top(-4, 102, c, 0.95)
-    tx, ty = -4 + 190 * 0.95, 102 + 12 * 0.95
-    g += path(f"M{tx:.1f} {ty:.1f} Q{tx + 10:.1f} {ty + 6:.1f} {tx + 12:.1f} {ty + 18:.1f}", c, W * 0.45)
-    return g + tag(tx - 26, ty + 16, text, c, 70, 34)
+    g = bed(20, 170, 110, c, 20) + body(0, 112, c, 0.92)
+    tx, ty = 0 + 182 * 0.92, 112 - 8 * 0.92 - 21 * 0.92
+    g += path(f"M{tx:.1f} {ty:.1f} Q{tx + 16:.1f} {ty - 8:.1f} {tx + 20:.1f} {ty + 18:.1f}", c, W * 0.45)
+    return g + tag(tx + 4, ty + 18, text, c, 70, 34)
 def v3b_toe_tag(c): return v3_toe_tag(c, "BMS")
 def v4_tucked(c):
     """Tucked in: a cotton blanket pulled up to the chin, skull on a cotton-boll pillow, toes out at the end."""
@@ -304,12 +309,12 @@ def animated():
     """M1, animated: chest rises, cotton drifts, z's float up and fade. SMIL, loops forever."""
     c = TWO
     bx = box_of(v1_on_cloud); bx = (bx[0], bx[1] - 40, bx[2], bx[3] + 40)
-    cot = pad_cotton(14, 186, 102, c, 36); body = skel_top(2, 102, c)
+    cot = bed(22, 182, 110, c, 20); body_ = body(4, 112, c)
     z = lambda dx, sz, beg: (f'<g opacity="0">{L.T("z", "cinzelb", sz, 40 + dx, 60, fill=c["ink"])}'
                              f'<animateTransform attributeName="transform" type="translate" values="0 0; 10 -34" dur="3s" begin="{beg}s" repeatCount="indefinite"/>'
                              f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.7;1" dur="3s" begin="{beg}s" repeatCount="indefinite"/></g>')
     inner = (f'<g>{cot}<animateTransform attributeName="transform" type="translate" values="0 0; 2 -1; 0 0; -2 1; 0 0" dur="8s" repeatCount="indefinite"/></g>'
-             f'<g transform-origin="80 102">{body}<animateTransform attributeName="transform" type="scale" additive="sum" values="1 1; 1 1.025; 1 1" dur="3.2s" repeatCount="indefinite"/></g>'
+             f'<g transform-origin="80 104">{body_}<animateTransform attributeName="transform" type="scale" additive="sum" values="1 1; 1 1.025; 1 1" dur="3.2s" repeatCount="indefinite"/></g>'
              + z(0, 22, 0) + z(10, 16, 1.5))
     return doc(inner, bx, 900, TWO["ground"])
 
@@ -317,7 +322,7 @@ def tags(names):
     L.TAGS.setdefault("square-20x20", (20, 20, 2.5))
     out = []
     for k in names:
-        fn = VARIANTS[k][1]; g = fn(TAGC); b = L.bbox(g)
+        fn = VARIANTS[k][1]; g = v7_whos_in_there(TAGC, "", 1.8) if k == "M7" else fn(TAGC); b = L.bbox(g)
         land, lbox = L.lock_land(lambda g=g, b=b: (g, b))
         s, _ = L.tag_svg("neck-50x20", land, lbox); open(os.path.join(OUT, f"{k}-tag-neck-50x20.svg"), "w").write(s); out.append(f"{k}-tag-neck-50x20.svg")
         s, _ = L.tag_svg("square-20x20", g, b); open(os.path.join(OUT, f"{k}-tag-square-20x20.svg"), "w").write(s); out.append(f"{k}-tag-square-20x20.svg")
