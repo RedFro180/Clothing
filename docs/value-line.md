@@ -61,7 +61,7 @@ Example: 24 hoodies with a 1-color front costs about **$25 + 24 × $6 = $169** (
 - Columbus Custom Tees offers contract pricing only to licensed resellers who supply their own blanks. It sends the price list after you send your vendor's license, and it says capacity is limited.
 - Stephen Gould (Columbus) does small runs and quotes on request.
 - Fresh Rags (Cincinnati) has no minimums and suggests digital printing for about 6 pieces.
-- Get your Ohio vendor's license first ($25 from the county auditor; verify). Then email 3 shops the same request for quote (RFQ): blank supplied, 1 color, 24/48/100, front only and front + back, plastisol and water-based.
+- Get your Ohio vendor's license first ($50 one-time from the county auditor, since Apr 9 2025). Then email 3 shops the same request for quote (RFQ): blank supplied, 1 color, 24/48/100, front only and front + back, plastisol and water-based.
 - Online options: Rush Order Tees (minimum 6), ooShirts (DTG, no minimum), Ninja Transfers (DTF transfers you press yourself).
 
 ## 3. Print-on-demand (POD) vs buying inventory
