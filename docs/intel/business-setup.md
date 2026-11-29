@@ -1,6 +1,6 @@
 # Business setup, taxes and write-offs: Bury Me Softly (checked 2026-11-29)
 
-This is research, not legal or tax advice. Fees and rules change, so confirm each one at the source before you pay or file. "Est." means my estimate. "Verify" means I couldn't confirm it from an official page. The ohiosos.gov site is blocked from this session, so the Ohio Secretary of State figures come from search results of its own pages (fee schedule, forms 610/534A/617) plus the Revised Code.
+This is research, not legal or tax advice. Fees and rules change, so confirm each one at the source before you pay or file. "Est." means my estimate. "Verify" means I couldn't confirm it from an official page. ohiosos.gov was blocked here; Ohio SOS figures come from search results of its own fee schedule/forms plus the Revised Code.
 
 ## TL;DR
 1. **Form one Ohio single-member LLC ($99)** now, under the brand name (or a plain holding name). Ohio has no annual report or fee. Get the EIN free at irs.gov only; the sites that charge for one are not the IRS.
@@ -18,13 +18,13 @@ This is research, not legal or tax advice. Fees and rules change, so confirm eac
 
 ## 1. Structure
 
-**Ohio LLC.** Articles of Organization (Form 610) cost **$99**, and a foreign LLC registration (Form 617) is also $99, per the SOS fee schedule. Expedited filing costs $100–300 extra. Ohio requires **no annual report and no annual fee** for LLCs. All you have to do is keep a statutory agent on file and update it when it changes. No name reservation is required, and the operating agreement is not filed with the state.
+**Ohio LLC.** Articles of Organization (Form 610) cost **$99**, and a foreign LLC registration (Form 617) is also $99, per the SOS fee schedule. Expedited filing costs $100–300 extra. Ohio requires **no annual report and no annual fee** for LLCs. All you have to do is keep a statutory agent on file and update it when it changes.
 
-**Statutory (registered) agent.** Under ORC 1706.09 the agent can be an Ohio-resident individual (you) or a business entity. Being your own agent is free, but your street address goes on the public record, and with dark-humor merch and a TikTok audience that is a privacy cost. A commercial agent service is about $50–150/yr (est.). A cheaper option is fine here as long as the agent forwards mail reliably. Missing a lawsuit served on your agent is far more expensive than the fee.
+**Statutory (registered) agent.** Under ORC 1706.09 the agent can be an Ohio-resident individual (you) or a business entity. Being your own agent is free, but your street address goes on the public record, and with dark-humor merch and a TikTok audience that is a privacy cost. A commercial agent service is about $50–150/yr (est.).
 
-**EIN.** Free and online at irs.gov. A single-member LLC can use your SSN for some things, but you'll want an EIN for the bank, Shopify, TikTok Shop and supplier forms, so you don't hand out your SSN.
+**EIN.** Free and online at irs.gov. Use it on bank, Shopify, TikTok Shop and supplier forms instead of your SSN.
 
-**Operating agreement.** Not filed and not legally required, but write one anyway (a free single-member template is fine). Banks often ask for it, and it supports the separation between you and the LLC.
+**Operating agreement.** Not filed and not legally required, but write one anyway (a free single-member template is fine). Banks ask for it and it supports the liability shield.
 
 **Separate bank account.** Required in practice. Mixing personal and business money is the classic way the LLC's liability shield gets ignored (see owner-guide §8).
 
@@ -41,21 +41,21 @@ Verdict: in Ohio a series LLC saves almost nothing over a separate $99 LLC and a
 - **Option A, keep the Ohio LLC and register it in Florida as a foreign LLC:** $125 ($100 filing + $25 registered agent), plus the **$138.75/yr** annual report, due Jan 1–May 1, with a **$400 late fee that can't be waived**. You'd also still need an Ohio statutory agent. That makes two states' upkeep, but you keep the EIN, accounts and contracts.
 - **Option B, convert or merge into a Florida LLC:** possible, but sources disagree on whether Ohio still allows a statutory conversion or requires a merger (ORC 1706.72 vs 1706.71). The Florida fees cited by secondary sources range from $25 to $150. Pay a lawyer for an hour before you do this.
 - **Option C, dissolve the Ohio LLC and form a new Florida LLC ($125):** simplest on paper, but you'd need a new EIN, bank account and marketplace accounts, and possibly new trademark ownership records. Do it only if the move is permanent and early.
-- Florida now has protected-series LLCs (Ch. 605, effective July 1, 2026; $25 per series), but the same "untested" warning applies.
+- Florida protected-series LLCs exist since July 1, 2026 ($25 per series); same "untested" warning.
 
 **S-corp election.** It saves the 15.3% SE tax on profit above a "reasonable salary." Costs: payroll service ~$500–1,000/yr, a separate 1120-S return ~$800–2,000, and state unemployment tax on your wage (all est.). It also lowers your QBI deduction and future Social Security credit. Rough break-even is ~$40–60k of net profit a year (est.). Electing at low profit is a bad cheap-looking choice. Decide in year 2 with a CPA.
 
 ## 2. Taxes
 
-**Ohio sales tax.** The state rate is 5.75%, and county rates bring the total to 5.75–8.25%. Clothing is taxable in Ohio; the August sales-tax holiday is the exception. The **vendor's license costs $50** (it rose from $25 on April 9, 2025, under HB 366), is one-time and doesn't need renewing, and is issued instantly on the Ohio Business Gateway. Get a regular license (ST-1) for a fixed home business, and a transient one (ST-1T) if you sell at markets or pop-ups. Orders you ship within Ohio are generally taxed at the rate where you received the order (origin), while marketplace sales are taxed at the delivery address. Let Shopify Tax compute it. Your filing frequency is assigned when you register.
+**Ohio sales tax.** The state rate is 5.75%, and county rates bring the total to 5.75–8.25%. Clothing is taxable in Ohio; the August sales-tax holiday is the exception. The **vendor's license costs $50** (it rose from $25 on April 9, 2025, under HB 366), is one-time and doesn't need renewing, and is issued instantly on the Ohio Business Gateway. Get a regular license (ST-1) for a fixed home business, and a transient one (ST-1T) if you sell at markets or pop-ups. Orders you ship within Ohio are generally taxed at the rate where you received the order (origin), while marketplace sales are taxed at the delivery address.
 
 **Who collects**
 - **TikTok Shop** is a marketplace facilitator: it collects and pays the tax on its orders in every state with a sales tax (some sources say 46 + DC).
 - **Your Shopify store:** you collect, file and pay the tax yourself. Shopify Tax calculates it for free on the first $100,000 of sales (lifetime for stores created on or after May 13, 2026), then charges 0.35%, capped at $0.99 per order. The Shop app is treated differently: Shopify's notes say Shop, Facebook and Instagram orders are included in its automated filing reports "where required" (verify per state). Instagram sales that check out on your Shopify site are your own sales.
 
-**Economic nexus in other states.** Most states require you to register at $100,000 in sales or 200 transactions into that state in a year. Alaska, Utah, Illinois (2026) and Kentucky (Aug 1, 2026) dropped the 200-transaction test. Twenty orders a week is about 1,040 orders a year **in total**, so you'd need ~20% of everything shipped to one state to hit 200 there. That's unlikely but possible for California or Texas. Some states count marketplace sales toward the threshold. Check Shopify's US tax liability report every quarter.
+**Economic nexus in other states.** Most states require you to register at $100,000 in sales or 200 transactions into that state in a year. Alaska, Utah, Illinois (2026) and Kentucky (Aug 1, 2026) dropped the 200-transaction test. Twenty orders a week is about 1,040 orders a year **in total**, so you'd need ~20% of everything shipped to one state to hit 200 there. That's unlikely but possible for California or Texas. Check Shopify's US tax liability report every quarter.
 
-**Ohio CAT.** No tax and no filing at or under **$6 million** of Ohio gross receipts (tax periods from 2025; the minimum tax was repealed). The CLAUDE.md fact is correct. If an account was ever opened, close it.
+**Ohio CAT.** No tax and no filing at or under **$6 million** of Ohio gross receipts (tax periods from 2025; the minimum tax was repealed). The CLAUDE.md fact is correct.
 
 **Ohio income tax (2026).** Non-business income: 2.75% flat above $26,050. Business income: the **first $250,000 is deducted**, and the rest is taxed at 3%. LLC profit is business income, so the brand's profit is effectively not taxed by the state at your size.
 
@@ -76,16 +76,16 @@ These assume real profit intent and records. Keep receipts, mileage logs and pho
 - **Samples, giveaways, influencer seeding, photos, marketing.** Deductible as ordinary business expenses at your cost. Paying a creator $2,000+ in a year (the 1099-NEC threshold rose from $600 for 2026 payments, **verify**) means you need a W-9 from them and must file a 1099.
 - **Inventory.** Businesses under the gross-receipts test (**$32M**, 2026) may use the cash method and treat inventory as **non-incidental materials and supplies** or follow their books. Either way, materials are deducted **when the finished goods are sold** (or materials used), not when bought. Buying a pile of fabric in December does **not** cut that year's tax. This is a common mistake.
 - **QBI deduction.** 20% of qualified business income, now permanent (2025 law), with a new minimum $400 deduction if you have ≥$1,000 of QBI. It reduces income tax, not SE tax.
-- **Retirement.** A **Solo 401(k)** lets you defer up to $24,500 (2026) plus an employer contribution of ~20% of net SE earnings, with a $72,000 total cap. A **SEP-IRA** allows only the ~20% part, so at low profit the Solo 401(k) lets you save far more. Fidelity, Schwab and others have $0-fee versions; a Form 5500-EZ is needed above $250k of assets.
+- **Retirement.** A **Solo 401(k)** lets you defer up to $24,500 (2026) plus an employer contribution of ~20% of net SE earnings, with a $72,000 total cap. A **SEP-IRA** allows only the ~20% part, so at low profit the Solo 401(k) lets you save far more. $0-fee versions exist (Fidelity, Schwab).
 - **Hobby-loss risk.** A business is presumed to be for profit if it shows a profit in **3 of 5 years** (IRC §183). Hobby expenses aren't deductible at all now. The risk is real for a first business with years of losses, so act like a business: keep separate books, have a business plan, change course on losses, and keep records of your time.
-- **Resale certificate (STEC B).** Give your fabric, rib, thread, label, dye and blank suppliers a blanket STEC B (resale / incorporated into goods for sale) with your vendor's license number. Don't use it for equipment, office supplies or personal items; misuse is a tax violation. Packaging and manufacturing-equipment exemptions may apply too (ORC 5739.02, verify with Ohio Taxation or a CPA before claiming).
+- **Resale certificate (STEC B).** Give your fabric, rib, thread, label, dye and blank suppliers a blanket STEC B (resale / incorporated into goods for sale) with your vendor's license number. Don't use it for equipment, office supplies or personal items; misuse is a tax violation. Packaging/equipment exemptions may also apply (ORC 5739.02; verify before claiming).
 
 ## 4. Cheapest compliant setup without lowering quality
 
 - **Bookkeeping:** Wave Starter is $0 but, since June 1, 2026, has **no bank feeds** (manual entry or statement import). Wave Pro is ~$19/mo or $190/yr (verify). At 20 orders a week, Shopify + TikTok payout reports plus a spreadsheet, or Wave Starter with monthly statement imports, is enough. A CPA for the first tax return (~$300–800 est.) is a good cost, not a skimp.
 - **Bank:** Relay, Novo, Found and Mercury all have $0-monthly-fee plans with no minimums (Novo charges a $27 NSF fee). They are fintechs on partner banks: Relay uses Thread Bank, Novo uses Middlesex Federal, Found uses Lead Bank, and a Mercury partner (Choice) was reported to be under a consent order. Keep a backup account at a local credit union, because fintech account freezes do happen.
 - **Insurance:** general liability **with products** coverage, ~$350–750/yr (est., earlier research). Get 2–3 quotes. Homeowner's/renter's insurance usually excludes business inventory and equipment, so ask about a home-business rider.
-- **Trademark:** USPTO base application is **$350 per class** (since Jan 18, 2025). File **class 25 only** at first, and pick wording from the ID Manual to avoid the **$200/class** free-text surcharge (a missing-info surcharge of $100 also exists). An intent-to-use filing needs a later statement of use (~$150/class, verify). Run a knockout search yourself first. Ignore the "official-looking" solicitation letters that follow every filing. A lawyer's clearance search (~$500–1,500 est.) is worth it before a big label order.
+- **Trademark:** USPTO base application is **$350 per class** (since Jan 18, 2025). File **class 25 only** at first, and pick wording from the ID Manual to avoid the **$200/class** free-text surcharge (a missing-info surcharge of $100 also exists). An intent-to-use filing needs a later statement of use (~$150/class, verify). Run a knockout search yourself first. A lawyer's clearance search (~$500–1,500 est.) is worth it before a big label order.
 - **Domain:** ~$10–25/yr (est.). Cloudflare Registrar sells at cost.
 - **FTC RN:** free at rn.ftc.gov (online only; processed in ~3 business days). Optional, but it lets the label show an RN instead of your name.
 - **Flammability:** the brushed-fleece hoodie and sweatpants need a 16 CFR 1610 test + GCC (owner-guide §8). Estimated $50–200 per fabric (one consultancy's range; get quotes from QIMA, Intertek or a local lab). Ask the mill for an existing 1610 report first. Retest only when the fabric changes.
@@ -96,8 +96,8 @@ These assume real profit intent and records. Keep receipts, mileage logs and pho
 - Self-filing a trademark without a search, or buying labels before the name is cleared.
 - Using your home address as statutory agent and return address on a public, provocative brand.
 - Electing S-corp early, using a series LLC to "save" money, or forming LLCs for brands that don't exist yet.
-- Skipping quarterly estimates. The penalty is small, but an April bill for a whole year's tax plus SE tax can sink a first business.
-- Paid "EIN/LLC filing" services. Everything here is self-fileable with official forms.
+- Skipping quarterly estimates: a year's income + SE tax due in one April bill can sink a first business.
+- Paid "EIN/LLC filing" services: everything here is self-fileable.
 
 ## 5. Setup checklist (in order)
 
