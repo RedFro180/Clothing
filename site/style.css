@@ -1252,3 +1252,5 @@ dialog:not([open]) { display: none !important; }
 .pd-line .link { font-size: 13px; }
 .lt-sub a { color: #e6c9a8; }
 .pd-line { margin-bottom: 8px; }
+/* line chips + color dots: wrap instead of widening the page on mid-size windows */
+@media (min-width: 601px) { .fb-row { flex-wrap: wrap; row-gap: 8px; } }
