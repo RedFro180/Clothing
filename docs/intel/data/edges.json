@@ -1,0 +1,202 @@
+[
+  {
+    "rank": "1",
+    "tactic": "Human-made proof content (process, hands, dye, label close-ups)",
+    "why": "Competitors can generate designs and AI models cheaply; buyers distrust AI-made marketing",
+    "cost": "$0",
+    "time_per_week": "5-7 h",
+    "when": "ongoing",
+    "evidence": "Gallup/Bentley 2026: 49% view AI-made ads negatively vs 19% positive; Rival (vendor): 74% of Gen Z react negatively",
+    "link": "https://news.gallup.com/poll/713222/americans-aren-sold-businesses-using-ai-advertising.aspx"
+  },
+  {
+    "rank": "2",
+    "tactic": "Waitlist with referral reward ladder (3/5/10 referrals)",
+    "why": "Turns each signup into a recruiter before any ad spend; target 750 by the January drop",
+    "cost": "$0-50",
+    "time_per_week": "1 h",
+    "when": "pre-launch",
+    "evidence": "Harry's: ~100k emails in a week, 77% via referrals (funded, big network; expect far less)",
+    "link": "https://tim.blog/2014/07/21/harrys-prelaunchr-email/"
+  },
+  {
+    "rank": "3",
+    "tactic": "Seed 25 micro creators + affiliate codes",
+    "why": "Real faces sell better than AI content; pay only on results after seeding",
+    "cost": "~$1,350",
+    "time_per_week": "3 h",
+    "when": "pre-launch",
+    "evidence": "20-40% post rate (vendor benchmark, see growth-playbook 1.4); TikTok Shop apparel commission 10-20%",
+    "link": "https://www.marketingdive.com/press-release/20260812-the-ai-backlash-nearly-three-in-four-gen-z-have-punished-a-brand-over-ai-m-1/"
+  },
+  {
+    "rank": "4",
+    "tactic": "Three email flows: welcome, abandoned checkout, post-delivery fit + review ask",
+    "why": "Highest revenue per recipient of any email; free on Shopify Email",
+    "cost": "$0",
+    "time_per_week": "3 h once, then 15 min",
+    "when": "launch",
+    "evidence": "Klaviyo Oct 2026: abandoned cart $6.77/recipient, welcome $3.33; native single email recovers ~3-8% (vendor)",
+    "link": "https://www.klaviyo.com/blog/abandoned-cart-benchmarks"
+  },
+  {
+    "rank": "5",
+    "tactic": "Honest numbered drops + preorders",
+    "why": "Real scarcity builds demand and funds production; fake urgency is an FTC dark pattern",
+    "cost": "$0",
+    "time_per_week": "1 h",
+    "when": "launch",
+    "evidence": "FTC 2022 dark patterns report lists fake countdowns and false low-stock claims as deceptive",
+    "link": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/ftc-releases-report-on-dark-patterns"
+  },
+  {
+    "rank": "6",
+    "tactic": "In-person Ohio: Arnold (Mar 4-7 2027) as a person, Oddities Expo Columbus (April), tattoo shop/gym consignment",
+    "why": "Gym and dark-art crowds in one city; email capture by QR; meet seeded creators",
+    "cost": "$30-150 per event (booth extra, price not public)",
+    "time_per_week": "4-8 h per event",
+    "when": "launch",
+    "evidence": "Arnold Expo returns Mar 4-7 2027 in Columbus; Oddities Expo is curated to dark themes",
+    "link": "https://www.arnoldsports.com/arnold-expo/expo-information"
+  },
+  {
+    "rank": "7",
+    "tactic": "Photo reviews via Judge.me with 2-3 reminders",
+    "why": "Fit proof for a final-sale store; never tie rewards to positive ratings",
+    "cost": "$0",
+    "time_per_week": "30 min",
+    "when": "month 2+",
+    "evidence": "Stamped (vendor): response 2.2% with 1 email vs 4.1% with 4; FTC review rule fines up to $53,088 per violation",
+    "link": "https://www.arnoldporter.com/en/perspectives/blogs/consumer-products-and-retail-navigator/2026/01/ftc-warning-letters-over-consumer-review-rule"
+  },
+  {
+    "rank": "8",
+    "tactic": "AI-agent-ready product data (fiber %, GSM, fit, origin, care, return/shipping policy)",
+    "why": "Shopify lists products in ChatGPT/Copilot/Gemini by default; attribute-rich data gets chosen for 'no polyester hoodie' queries",
+    "cost": "$0",
+    "time_per_week": "3 h once",
+    "when": "launch",
+    "evidence": "Adobe: AI retail referrals +71% YoY Sep 2026, converting 90% better (an Adobe Q3 PDF conflicts)",
+    "link": "https://business.adobe.com/blog/ai-traffic-higher-revenue-per-visit-retail-holiday"
+  },
+  {
+    "rank": "9",
+    "tactic": "Hoodie + sweatpants sets",
+    "why": "Raises order value with no extra traffic",
+    "cost": "$0",
+    "time_per_week": "0",
+    "when": "launch",
+    "evidence": "Vendor claims of 20-40% higher AOV; no controlled study",
+    "link": "https://branvas.com/blogs/news/shopify-bundles-app-lookbook-strategy"
+  },
+  {
+    "rank": "10",
+    "tactic": "Two gift drops: anti-Valentine (order by ~Feb 7) and Halloween (Sep-Oct)",
+    "why": "Seasons where the core audience already spends",
+    "cost": "Part of normal runs",
+    "time_per_week": "-",
+    "when": "ongoing",
+    "evidence": "NRF: Valentine's 2026 $29.1B (clothing $3.5B); Halloween 2026 $13.5B (costumes $4.4B)",
+    "link": "https://nrf.com/media-center/press-releases/valentine-s-day-spending-expected-to-reach-new-records"
+  },
+  {
+    "rank": "11",
+    "tactic": "Small-artist collabs (tattoo artists, goth illustrators)",
+    "why": "Borrows a second audience at $0 media cost; human art is a differentiator",
+    "cost": "$0 upfront; flat fee + 8-10% of net",
+    "time_per_week": "2 h",
+    "when": "month 2+",
+    "evidence": "Apparel art royalties ~2-10% typical; some artists ask 20%",
+    "link": "https://www.nolo.com/legal-encyclopedia/licensing-artwork-negotiating-monitoring-royalty-payments-30093.html"
+  },
+  {
+    "rank": "12",
+    "tactic": "Owned community: Instagram broadcast channel at launch, Discord after ~300 buyers",
+    "why": "Survives algorithm and platform changes; use for drop codes and design votes",
+    "cost": "$0",
+    "time_per_week": "1 h",
+    "when": "launch",
+    "evidence": "Broadcast channels open to all professional accounts (Dash Social); most brand channels go quiet by week 2 (SocialPilot)",
+    "link": "https://www.dashsocial.com/blog/instagram-broadcast-channels"
+  },
+  {
+    "rank": "13",
+    "tactic": "Long-tail search on site and in TikTok captions",
+    "why": "Niche queries (plastic-free, hemp cotton, goth gym hoodie) have little competition",
+    "cost": "$0",
+    "time_per_week": "1 h",
+    "when": "ongoing",
+    "evidence": "Adobe 2026 survey: 49% have used TikTok as a search engine, only 4% of Gen Z prefer it to Google",
+    "link": "https://www.adobe.com/express/learn/blog/using-tiktok-as-a-search-engine"
+  },
+  {
+    "rank": "14",
+    "tactic": "Rapid event/meme drops on Basics line only (DTF), own words only",
+    "why": "Speed to market on moments; premium no-plastic rule bars DTF",
+    "cost": "$1.50-3.50 per transfer + pressing",
+    "time_per_week": "2 h per drop",
+    "when": "month 2+",
+    "evidence": "Local DTF shops quote same/next-day to 5-7 days; publicity claims over memes proceed (FJerry v. Oasis, 2025)",
+    "link": "https://blog.ericgoldman.org/?p=28237"
+  },
+  {
+    "rank": "15",
+    "tactic": "Free AI for back office only (drafts, alt text, captions, SEO); never designs, models or fake customers",
+    "why": "Saves hours without triggering the AI backlash",
+    "cost": "$0",
+    "time_per_week": "saves 2-4 h",
+    "when": "ongoing",
+    "evidence": "Gallup: 75% accept AI for brainstorming/drafts when disclosed; 62% reject AI people/voices in ads",
+    "link": "https://news.gallup.com/poll/713222/americans-aren-sold-businesses-using-ai-advertising.aspx"
+  },
+  {
+    "rank": "16",
+    "tactic": "Register copyright on the 10-20 best designs before Jan 5 2027",
+    "why": "Human-made art is protectable; AI-only art is not; gives takedown leverage against copycats",
+    "cost": "$65 each before fee rise to $85 (verify)",
+    "time_per_week": "2 h",
+    "when": "pre-launch",
+    "evidence": "Thaler v. Perlmutter cert denied Mar 2 2026; one creator removed ~2,500 fake listings in under a year",
+    "link": "https://ipwatchdog.com/2026/03/02/supreme-court-denies-thalers-latest-attempt-register-copyright-ai-generated-image/"
+  },
+  {
+    "rank": "17",
+    "tactic": "Weekly 20-minute numbers habit (signups, conversion, top creator code, reviews) + one UTM/code per creator",
+    "why": "Tells you which tactics to keep or kill",
+    "cost": "$0",
+    "time_per_week": "20 min",
+    "when": "ongoing",
+    "evidence": "Estimate; no rigorous study found. PostHog + Shopify reports already set up",
+    "link": "https://uschamber.com/co/start/strategy/why-small-businesses-fail"
+  },
+  {
+    "rank": "18",
+    "tactic": "SMS for drop day and restock only, with written consent",
+    "why": "Fast channel for drops; per-message cost is low",
+    "cost": "~$0.008-0.009 per SMS",
+    "time_per_week": "15 min",
+    "when": "launch",
+    "evidence": "Postscript per-message pricing; Klaviyo moved to per-message pricing Jul 2026; Florida mini-TCPA hour limits (verify)",
+    "link": "https://costbench.com/compare/klaviyo-sms-vs-postscript/"
+  },
+  {
+    "rank": "19",
+    "tactic": "Skip llms.txt and paid 'AI SEO' audits",
+    "why": "No measurable effect; time is better spent on product data and reviews",
+    "cost": "$0",
+    "time_per_week": "0",
+    "when": "ongoing",
+    "evidence": "Ahrefs (137k domains): 97% of llms.txt files got zero requests in May 2026; Google says Search does not use them",
+    "link": "https://ahrefs.com/blog/llmstxt-study/"
+  },
+  {
+    "rank": "20",
+    "tactic": "Post nothing synthetic, so no AI labels on TikTok",
+    "why": "AI labels signal low effort to this audience",
+    "cost": "$0",
+    "time_per_week": "0",
+    "when": "ongoing",
+    "evidence": "TikTok requires labels on realistic AI content and auto-labels via C2PA; 3B+ items labeled",
+    "link": "https://www.tubefilter.com/2026/07/14/tiktok-ai-transparency-tools-content-labels/"
+  }
+]
