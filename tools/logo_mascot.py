@@ -298,6 +298,66 @@ VARIANTS = {"M1": ("On a cotton cloud", v1_on_cloud), "M2": ("Buried in cotton",
             "M6": ("Peeking out of a boll (icon)", v6_icon), "M7": ("Who's in there? (toe tag in a boll)", v7_whos_in_there),
             "M8": ("Peekaboo (one puff is a skull)", v8_peekaboo)}
 
+
+# ---------- v3 lying poses (coordinator review): one soft mound, bigger cute skeleton, ~2:1 ----------
+def mound(puffs, c):
+    """One soft cotton mound: a few big round puffs of varied size, no spikes; two soft inner dimples."""
+    return blob(puffs, c, c["cot"], creases=False)
+def mini_boll(x, y, c, s=0.5):
+    """Small separate cotton boll (puffs + solid husk points, no stem so it doesn't read as a mushroom) tucked at the mound's edge."""
+    return open_boll(x, y, c, s, stem=False)
+def cute_body(x, y, c, s=1.0, legs=True, arms=True, skull_on=True, ribs=True):
+    """Big, simple lying skeleton (side view), head left. y = the surface it lies on."""
+    k = lambda v: v * s
+    yb = y - k(6)
+    g = path(f"M{x + k(50):.1f} {yb:.1f} L{x + k(118):.1f} {yb:.1f}", c, W)                       # spine
+    if ribs:                                                                                      # chest: two nested rib arches
+        g += path(f"M{x + k(58):.1f} {yb:.1f} Q{x + k(60):.1f} {yb - k(30):.1f} {x + k(80):.1f} {yb - k(30):.1f} Q{x + k(100):.1f} {yb - k(30):.1f} {x + k(102):.1f} {yb:.1f}", c, W, c["bone"])
+        g += path(f"M{x + k(68):.1f} {yb - k(2):.1f} Q{x + k(70):.1f} {yb - k(18):.1f} {x + k(80):.1f} {yb - k(18):.1f} Q{x + k(90):.1f} {yb - k(18):.1f} {x + k(92):.1f} {yb - k(2):.1f}", c, W * 0.7)
+    g += path(f"M{x + k(114):.1f} {yb:.1f} Q{x + k(120):.1f} {yb - k(14):.1f} {x + k(130):.1f} {yb:.1f}", c, W * 0.9, c["bone"])     # pelvis
+    if legs:
+        g += path(f"M{x + k(128):.1f} {yb:.1f} L{x + k(172):.1f} {yb:.1f}", c, W)
+        g += big_feet(x + k(172), yb, c, s)
+    if arms:                                                                                      # forearm folded across the chest
+        g += path(f"M{x + k(52):.1f} {yb - k(6):.1f} Q{x + k(62):.1f} {yb - k(24):.1f} {x + k(84):.1f} {yb - k(22):.1f}", c, W * 0.85)
+        g += f'<circle cx="{x + k(87):.1f}" cy="{yb - k(22):.1f}" r="{k(5):.1f}" fill="{c["bone"]}" stroke="{c["ink"]}" stroke-width="{W*0.75}"/>'
+    if skull_on: g += skull(x + k(28), yb - k(16), k(26), c)
+    return g
+def big_feet(fx, fy, c, s=1.0):
+    """Two bony feet sticking straight up at the end of the legs, three toe knobs each."""
+    k = lambda v: v * s
+    g = ""
+    for dx in (0, k(12)):
+        g += path(f"M{fx + dx:.1f} {fy:.1f} L{fx + dx + k(3):.1f} {fy - k(22):.1f}", c, W)
+        g += "".join(f'<circle cx="{fx + dx + k(3) + u:.1f}" cy="{fy - k(26):.1f}" r="{k(3.4):.1f}" fill="{c["ink"]}"/>' for u in (k(-4.5), 0, k(4.5)))
+    return g
+BED = [(30, 90 + 20, 20), (52, 85 + 24, 24), (80, 82 + 27, 27), (110, 82 + 27, 27), (138, 84 + 25, 25), (162, 87 + 22, 22), (182, 92 + 17, 17)]
+def v1_on_cloud(c):
+    """Big cute skeleton asleep on a soft cotton mound, little cotton bolls tucked at both ends."""
+    return mound(BED, c) + mini_boll(16, 120, c) + mini_boll(194, 122, c) + cute_body(0, 86, c)
+def v2_buried(c):
+    """Buried under a drift of cotton: only the skull at one end and two bony feet at the other."""
+    g = skull(34, 64, 28, c) + big_feet(166, 84, c, 1.1)
+    drift = [(30, 104, 22), (54, 94, 26), (82, 86, 29), (112, 86, 29), (140, 92, 26), (164, 100, 22), (184, 108, 16)]
+    return g + mound(drift, c) + mini_boll(14, 118, c) + mini_boll(196, 120, c)
+def v3_toe_tag(c, text="100%\nCOTTON"):
+    """v1 plus a big toe tag on a string from the big toe, resting on the cotton beside the feet."""
+    g = v1_on_cloud(c)
+    toe = (175 + 4.5, 80 - 26)
+    g += path(f"M{toe[0]:.1f} {toe[1]:.1f} Q{toe[0] + 18:.1f} {toe[1] - 8:.1f} {toe[0] + 24:.1f} {toe[1] + 20:.1f}", c, W * 0.55)
+    return g + tag(toe[0] + 8, toe[1] + 20, text, c, 84, 40)
+def v3b_toe_tag(c): return v3_toe_tag(c, "BMS")
+def v4_tucked(c):
+    """Tucked in: cotton blanket pulled up over the chest (fold line), skull on a little cotton-boll pillow, toes poking out."""
+    g = open_boll(32, 92, c, 0.62, stem=False) + skull(42, 52, 26, c)
+    g += big_feet(170, 82, c, 1.0)
+    blanket = [(74, 98, 21), (96, 92, 25), (122, 90, 26), (146, 94, 24), (168, 100, 20), (184, 106, 14)]
+    g += mound(blanket, c)
+    g += path("M64 84 Q100 74 136 76 Q160 78 172 86", c, W * 0.7)                       # turned-down fold across the chest
+    return g + mini_boll(194, 116, c)
+VARIANTS.update({"M1": ("On a cotton cloud", v1_on_cloud), "M2": ("Buried in cotton", v2_buried), "M3": ("Toe tag: 100% cotton", v3_toe_tag),
+                 "M3b": ("Toe tag: BMS", v3b_toe_tag), "M4": ("Tucked in", v4_tucked)})
+
 def doc(inner, box, w_px=900, bg=None):
     x, y, w, h = box
     back = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{bg}"/>' if bg else ""
@@ -314,7 +374,7 @@ def animated():
                              f'<animateTransform attributeName="transform" type="translate" values="0 0; 10 -34" dur="3s" begin="{beg}s" repeatCount="indefinite"/>'
                              f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.7;1" dur="3s" begin="{beg}s" repeatCount="indefinite"/></g>')
     inner = (f'<g>{cot}<animateTransform attributeName="transform" type="translate" values="0 0; 2 -1; 0 0; -2 1; 0 0" dur="8s" repeatCount="indefinite"/></g>'
-             f'<g transform-origin="80 104">{body_}<animateTransform attributeName="transform" type="scale" additive="sum" values="1 1; 1 1.025; 1 1" dur="3.2s" repeatCount="indefinite"/></g>'
+             f'<g transform-origin="80 80">{body_}<animateTransform attributeName="transform" type="scale" additive="sum" values="1 1; 1 1.025; 1 1" dur="3.2s" repeatCount="indefinite"/></g>'
              + z(0, 22, 0) + z(10, 16, 1.5))
     return doc(inner, bx, 900, TWO["ground"])
 
