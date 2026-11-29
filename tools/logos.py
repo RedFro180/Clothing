@@ -279,6 +279,8 @@ h1{{font:700 clamp(30px,5vw,46px)/1.1 Georgia,serif;letter-spacing:.06em;margin:
 <li>Note that sketch 208 already uses "Bury me softly" as a caption; fine to keep as the brand's signature design.</li></ul>
 <p class="real">Sources: <a href="https://www.teepublic.com/t-shirt/2632542-bury-me-softly">TeePublic</a> · <a href="https://open.spotify.com/track/6a0AOeXT9XKoZERdt7RxYv">The Bankrobber</a> · <a href="https://www.goodreads.com/en/book/show/242705523-bury-me-softly">Goodreads</a> · <a href="https://www.deviantart.com/bury-me-softly">DeviantArt</a></p></section>
 <section><h2>The eight directions</h2><div class="grid">{"".join(card(k) for k in K)}</div></section>
+<section><h2>Logo images (the witty marks)</h2><p class="lede">Small one-color pictures that carry the joke on their own: for the chest or sleeve hit, the hood, stickers, the neck label and social avatars. Each comes plain, reversed, with the name underneath, and on a 50×20 mm neck label and a 20×20 mm square label (also checked for woven limits).</p>
+<div class="grid">{{ICON_CARDS}}</div></section>
 <section class="box"><h2>On the hoodie</h2><div class="row">
 <div class="mock"><svg viewBox="0 0 440 300" width="100%" role="img" aria-label="Inside back neck of a hoodie with the A label sewn in">
 <path d="M20 300 L20 120 Q120 40 220 40 Q320 40 420 120 L420 300 Z" fill="#2b2a28"/><path d="M60 300 L60 140 Q140 80 220 80 Q300 80 380 140 L380 300 Z" fill="#3a3835"/>
@@ -299,7 +301,205 @@ h1{{font:700 clamp(30px,5vw,46px)/1.1 Georgia,serif;letter-spacing:.06em;margin:
 <p class="real">Sources: <a href="https://superlabelstore.com/blog/woven-label-design-and-best-practices/">Super Label Store</a> · <a href="https://wunderlabel.com/frequently-asked-questions/">Wunderlabel</a> · <a href="https://weavabel.com/labels">Weavabel</a> · <a href="https://www.dutchlabelshop.com/en_us/cotton-labels/">Dutch Label Shop</a> · <a href="https://za.labelpartners.com/design_rules_woven_label.html">Label Partners</a></p></section>
 <section class="real">Fonts: Cinzel, UnifrakturCook, Pirata One, Caveat (SIL Open Font License; free for logos). All text is converted to shapes in the files.</section>
 </body></html>'''
-    open(os.path.join(OUT, "index.html"), "w").write(html)
+    ic = "" if "ICONS" not in globals() else "".join(f'''<article class="opt"><h3><b>{k}</b> {n}</h3><div class="pair"><img src="icons/{k}.svg" alt="{n}"><img class="rev" src="icons/{k}-lockup-reversed.svg" alt="{n} with the name"></div><p>{note}</p>
+<div class="tags"><figure><img class="t50" src="icons/{k}-tag-neck-50x20.svg" alt="Neck label"><figcaption>Neck 50×20 mm</figcaption></figure><figure><img style="width:92px" src="icons/{k}-tag-square-20x20.svg" alt="Square label"><figcaption>Square 20×20 mm</figcaption></figure></div>
+<p class="real">Actual size: <img src="icons/{k}-tag-square-20x20.svg" alt="" style="width:20mm;height:20mm"> <img src="icons/{k}.svg" alt="" style="height:10mm;background:#f1ece2"> 1 cm</p></article>''' for k, (n, _, note) in ICONS.items())
+    open(os.path.join(OUT, "index.html"), "w").write(html.replace("{ICON_CARDS}", ic))
 
 if __name__ == "__main__":
     build_page()
+
+# ---------- witty icon marks (one color, 200x200 box) ----------
+def dots(pts, r=6):
+    return "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{INK}"/>' for x, y in pts)
+def tufted_headstone():
+    """A headstone upholstered like a Chesterfield sofa: button tufting and a soft rolled edge."""
+    g = P(headstone_shape(100, 12, 150, 176), 12)
+    g += P(headstone_shape(100, 30, 118, 150).replace(f" L{100+59} {30+150} Z", f" L{100+59} {30+150}").replace(f"M{100-59} {30+150} ", f"M{100-59} {30+150} "), 6)
+    # diamond tufting: buttons on a staggered grid, creases between them
+    btn = [(100, 70), (72, 104), (128, 104), (100, 138), (72, 172), (128, 172)]
+    cre = [((100, 70), (72, 104)), ((100, 70), (128, 104)), ((72, 104), (100, 138)), ((128, 104), (100, 138)), ((100, 138), (72, 172)), ((100, 138), (128, 172))]
+    g += "".join(P(f"M{a[0]} {a[1]} Q{(a[0]+b[0])/2 + (4 if a[0] < b[0] else -4)} {(a[1]+b[1])/2} {b[0]} {b[1]}", 6) for a, b in cre)
+    g += dots(btn, 7)
+    return g + P("M14 188 L186 188", 12)
+def grave_bed():
+    """The grave made up like a bed: headstone headboard, pillow, blanket turned down over the mound."""
+    g = P(headstone_shape(42, 40, 56, 140), 11) + P("M42 70 L42 110 M28 84 L56 84", 8)
+    g += pillow(92, 150, 54, 30, 9)
+    g += P("M70 180 Q70 128 128 124 Q176 122 188 180", 11)            # blanket over the mound
+    g += P("M104 152 Q118 124 136 128 Q132 148 120 156 Z", 8)           # turned-down corner
+    g += P("M150 140 Q160 158 160 178", 6)                              # fold
+    return g + P("M6 184 L196 184", 12)
+def sleeping_skull():
+    """Skull asleep on a pillow: closed-eye curves instead of sockets, and a small z."""
+    g = pillow(100, 186, 176, 54, 10)
+    sx, sy = 96, 104
+    g += (f'<path d="M{sx-46} {sy+6} C{sx-52} {sy-62} {sx+52} {sy-62} {sx+46} {sy+6} L{sx+32} {sy+18} L{sx+30} {sy+40} '
+          f'L{sx-30} {sy+40} L{sx-32} {sy+18} Z" fill="none" stroke="{INK}" stroke-width="11" stroke-linejoin="round"/>')
+    g += P(f"M{sx-30} {sy-4} Q{sx-18} {sy+8} {sx-6} {sy-4} M{sx+6} {sy-4} Q{sx+18} {sy+8} {sx+30} {sy-4}", 9)   # closed eyes
+    g += P(f"M{sx-5} {sy+20} L{sx} {sy+12} L{sx+5} {sy+20}", 7) + "".join(P(f"M{sx+u} {sy+32} L{sx+u} {sy+40}", 6) for u in (-14, 0, 14))
+    g += T("z", "cinzelb", 34, 158, 52) + T("z", "cinzelb", 24, 178, 28)
+    return g
+def tufted_coffin():
+    """Classic six-sided coffin, lid quilted like a mattress."""
+    pts = [(100, 8), (146, 26), (160, 66), (132, 192), (68, 192), (40, 66), (54, 26)]
+    g = P("M" + " L".join(f"{x} {y}" for x, y in pts) + " Z", 12)
+    btn = [(100, 56), (76, 92), (124, 92), (100, 128), (82, 162), (118, 162)]
+    cre = [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5)]
+    g += "".join(P(f"M{btn[a][0]} {btn[a][1]} L{btn[b][0]} {btn[b][1]}", 6) for a, b in cre)
+    return g + dots(btn, 7)
+def pillow_dumbbell():
+    """A dumbbell whose weights are pillows: lift softly."""
+    g = P("M62 100 L138 100", 14)
+    for cx in (40, 160):
+        l, r, t, b = cx - 26, cx + 26, 48, 152
+        d = f"M{l} {t} Q{cx} {t+12} {r} {t} Q{r-8} {100} {r} {b} Q{cx} {b-12} {l} {b} Q{l+8} 100 {l} {t} Z"
+        g += P(d, 11) + P(f"M{cx-10} {92} Q{cx} {104} {cx+10} {92}", 6)
+    return g
+def soft_shovel():
+    """A grave shovel with a pillow on the blade."""
+    g = P("M60 18 L140 18", 12) + P("M100 18 L100 112", 12)
+    g += P("M64 112 L136 112 L136 150 Q100 196 64 150 Z", 12)
+    return g + pillow(100, 104, 92, 34, 9)
+
+ICONS = {"I1": ("Tufted headstone", tufted_headstone, "A headstone upholstered like a Chesterfield sofa. The whole name in one picture: a grave, made soft."),
+         "I2": ("Grave made like a bed", grave_bed, "The headstone is the headboard, the mound is tucked in with a turned-down blanket and a pillow. Reads as 'rest in peace' literally."),
+         "I3": ("Sleeping skull", sleeping_skull, "A skull asleep on a pillow, closed eyes and a little z. The friendliest of the set; works great as a sleeve or chest hit."),
+         "I4": ("Tufted coffin", tufted_coffin, "A coffin with a quilted mattress lid. Instantly readable even very small."),
+         "I5": ("Pillow dumbbell", pillow_dumbbell, "A dumbbell with pillows for weights. The gym side of the brand: lift heavy, rest soft."),
+         "I6": ("Soft shovel", soft_shovel, "A grave shovel with a pillow on the blade: someone's digging gently.")}
+
+def build_icons():
+    d = os.path.join(OUT, "icons"); os.makedirs(d, exist_ok=True)
+    rep = []
+    for k, (name, fn, _) in ICONS.items():
+        g = fn(); bx = pad(bbox(g), 14)
+        open(os.path.join(d, f"{k}.svg"), "w").write(svg_doc(g, bx, 600))
+        open(os.path.join(d, f"{k}-reversed.svg"), "w").write(svg_doc(g, bx, 600, bg="#141414", ink="#ece4d0"))
+        # lockup: icon above the name
+        x, y, w, h = bbox(g); k2 = 150 / max(w, h)
+        nb, nw = name_block(100, 0, 1)            # placeholder to keep REC sane
+        REC.clear()
+        lock = f'<g transform="translate({100 - (x + w / 2) * k2:.2f} {-y * k2:.2f}) scale({k2:.4f})">{g}</g>'
+        nb, nw = name_block(100, h * k2 + 20, 64, anchor="middle", font="cinzelb")
+        lb = (min(0, 100 - nw / 2) - 16, -16, max(200, nw) + 32, h * k2 + 20 + 64 + 32)
+        open(os.path.join(d, f"{k}-lockup.svg"), "w").write(svg_doc(lock + nb, lb, 600))
+        open(os.path.join(d, f"{k}-lockup-reversed.svg"), "w").write(svg_doc(lock + nb, lb, 600, bg="#141414", ink="#ece4d0"))
+        # tags: icon beside the name on the neck label; icon alone on a 20x20 mm square label
+        land = lambda g=g: lock_land(lambda: (g, bbox(g)))
+        s, kk = tag_svg("neck-50x20", *land()); open(os.path.join(d, f"{k}-tag-neck-50x20.svg"), "w").write(s)
+        TAGS["square-20x20"] = (20, 20, 2.5)
+        s, kk = tag_svg("square-20x20", g, bbox(g)); open(os.path.join(d, f"{k}-tag-square-20x20.svg"), "w").write(s)
+        rep.append((k, round(kk * 6, 2)))     # width in mm of a 6-unit detail on the square label
+    return rep
+
+if __name__ == "__main__":
+    print(build_icons())
+
+# ---------- v2 icon fixes ----------
+def tuft(cx, cy, cols, rows, dx, dy, clip_w=None):
+    """Chesterfield diamond tufting: offset rows of buttons joined by diagonal creases."""
+    pts = []
+    for r in range(rows):
+        n = cols if r % 2 == 0 else cols - 1
+        x0 = cx - (n - 1) * dx / 2
+        pts += [(x0 + i * dx, cy + r * dy, r) for i in range(n)]
+    g = ""
+    for (x1, y1, r1) in pts:
+        for (x2, y2, r2) in pts:
+            if r2 == r1 + 1 and abs(x2 - x1) - dx / 2 < 0.1 and abs(abs(x2 - x1) - dx / 2) < 0.1:
+                g += P(f"M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}", 6.5)
+    return g + dots([(x, y) for x, y, _ in pts], 7.5)
+def tufted_headstone():
+    g = P(headstone_shape(100, 10, 156, 178), 12)
+    g += tuft(100, 66, 3, 4, 46, 34)
+    return g + P("M10 188 L190 188", 12)
+def tufted_coffin():
+    pts = [(100, 6), (148, 24), (164, 66), (134, 194), (66, 194), (36, 66), (52, 24)]
+    g = P("M" + " L".join(f"{x} {y}" for x, y in pts) + " Z", 12)
+    return g + tuft(100, 50, 3, 5, 40, 32)
+def grave_bed():
+    """Headstone headboard, pillow, smooth blanket over the mound with a folded-back hem."""
+    g = P(headstone_shape(44, 30, 60, 150), 11) + P("M44 64 L44 110 M28 80 L60 80", 9)
+    g += pillow(98, 152, 50, 28, 9)
+    g += P("M76 180 L76 160 Q76 150 88 148 L120 140 Q176 132 186 180", 11)   # blanket top edge, over the mound
+    g += P("M80 160 L124 150", 8)                                              # folded-back hem line
+    return g + P("M6 184 L196 184", 12)
+def cushion(cx, cy, w, h, sw=11):
+    """Puffy cushion seen edge-on: bulging sides, pinched corners, centre button."""
+    l, r, t, b = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+    d = (f"M{l} {t} Q{cx} {t-10} {r} {t} Q{r+12} {cy} {r} {b} Q{cx} {b+10} {l} {b} Q{l-12} {cy} {l} {t} Z")
+    return P(d, sw) + dots([(cx, cy)], 7)
+def pillow_dumbbell():
+    g = P("M70 100 L130 100", 14)
+    return g + cushion(44, 100, 44, 104) + cushion(156, 100, 44, 104)
+def sleep_mask_stone():
+    """A headstone wearing a sleep mask (strap behind it), a small z."""
+    g = P(headstone_shape(92, 30, 136, 160), 12) + P("M10 190 L176 190", 12)
+    g += P("M24 92 L160 92", 7)                                                   # strap
+    mask = "M46 80 Q70 70 92 84 Q114 70 138 80 Q146 98 132 112 Q112 120 92 106 Q72 120 52 112 Q38 98 46 80 Z"
+    g += f'<path d="{mask}" fill="{INK}"/>'
+    g += T("z", "cinzelb", 36, 166, 50) + T("z", "cinzelb", 24, 186, 24)
+    return g
+ICONS["I1"] = ("Tufted headstone", tufted_headstone, ICONS["I1"][2])
+ICONS["I2"] = ("Grave made like a bed", grave_bed, "The headstone is the headboard, with a pillow and a made bed in front of it. 'Rest in peace', taken literally.")
+ICONS["I4"] = ("Tufted coffin", tufted_coffin, ICONS["I4"][2])
+ICONS["I5"] = ("Cushion dumbbell", pillow_dumbbell, "A dumbbell with puffy cushions for weights. The gym side of the brand: lift heavy, rest soft.")
+ICONS["I6"] = ("Headstone in a sleep mask", sleep_mask_stone, "A headstone wearing a sleep mask, dozing. Dead tired, literally. Simple enough to read at 1 cm.")
+def tuft(cx, cy, cols, rows, dx, dy, clip_w=None):
+    """Buttons in an offset diamond grid, each with four short pinch creases (reads as upholstery, not a net)."""
+    g = ""
+    for r in range(rows):
+        n = cols if r % 2 == 0 else cols - 1
+        x0 = cx - (n - 1) * dx / 2
+        for i in range(n):
+            x, y = x0 + i * dx, cy + r * dy
+            g += P(f"M{x-13} {y-10} L{x-5} {y-4} M{x+13} {y-10} L{x+5} {y-4} M{x-13} {y+10} L{x-5} {y+4} M{x+13} {y+10} L{x+5} {y+4}", 6)
+            g += dots([(x, y)], 7)
+    return g
+def tufted_headstone():
+    g = P(headstone_shape(100, 10, 156, 178), 12) + P(headstone_shape(100, 30, 118, 158), 6)
+    g += tuft(100, 74, 3, 3, 40, 34)
+    return g + P("M10 188 L190 188", 12)
+def tufted_coffin():
+    pts = [(100, 6), (148, 24), (164, 66), (134, 194), (66, 194), (36, 66), (52, 24)]
+    g = P("M" + " L".join(f"{x} {y}" for x, y in pts) + " Z", 12)
+    return g + tuft(100, 56, 2, 4, 40, 36)
+def grave_bed():
+    """Headstone headboard; a flat pillow; blanket pulled over the mound with a turned-down hem."""
+    g = P(headstone_shape(40, 40, 56, 144), 11) + P("M40 70 L40 112 M26 86 L54 86", 9)
+    g += pillow(102, 150, 60, 22, 9)
+    g += P("M80 184 L80 166 L190 166 L190 184", 11)          # blanket (box-like bedding over the mound)
+    g += P("M80 174 L190 174", 7)                             # turned-down hem
+    return g + P("M6 186 L196 186", 12)
+def tufted_headstone():
+    """Upholstered headstone: padded vertical channels like a headboard, a button at the top of each seam."""
+    g = P(headstone_shape(100, 10, 156, 178), 12)
+    for x in (61, 100, 139):
+        top = 10 + 78 - (78**2 - (x - 100)**2) ** 0.5 + 16
+        g += P(f"M{x} {top+10:.1f} Q{x-6} 120 {x} 176", 6) if x != 100 else P(f"M{x} {top+10:.1f} L{x} 176", 6)
+        g += dots([(x, top + 4)], 7.5)
+    g += "".join(P(f"M{x-10} {y} Q{x} {y+8} {x+10} {y}", 5) for x, y in ((80, 128), (120, 128)))   # puffs
+    return g + P("M10 188 L190 188", 12)
+def tufted_coffin():
+    """Coffin lid padded in channels like a mattress."""
+    pts = [(100, 6), (148, 24), (164, 66), (134, 194), (66, 194), (36, 66), (52, 24)]
+    g = P("M" + " L".join(f"{x} {y}" for x, y in pts) + " Z", 12)
+    for x0, x1 in ((80, 85), (120, 115)):
+        g += P(f"M{x0} 34 L{x1} 182", 6) + dots([(x0, 40), (x1 - (x1-x0)*0.02, 110)], 7)
+    return g + "".join(P(f"M{x-9} {y} Q{x} {y+7} {x+9} {y}", 5) for x, y in ((62, 80), (100, 80), (138, 80), (100, 150)))
+ICONS["I1"] = ("Upholstered headstone", tufted_headstone, "A headstone padded like a headboard. The whole name in one picture: a grave, made soft.")
+ICONS["I2"] = ("Grave made like a bed", grave_bed, "The headstone is the headboard, with a pillow and a made bed in front of it. 'Rest in peace', taken literally.")
+ICONS["I4"] = ("Padded coffin", tufted_coffin, "A coffin with a padded mattress lid. Readable even very small.")
+def coffin_pillow():
+    """Open coffin seen from above: lined inside, a big soft pillow at the head end."""
+    pts = [(100, 6), (148, 24), (164, 66), (134, 194), (66, 194), (36, 66), (52, 24)]
+    inner = [(100, 22), (136, 36), (148, 68), (124, 180), (76, 180), (52, 68), (64, 36)]
+    g = P("M" + " L".join(f"{x} {y}" for x, y in pts) + " Z", 12) + P("M" + " L".join(f"{x} {y}" for x, y in inner) + " Z", 6)
+    return g + pillow(100, 82, 76, 40, 10)
+ICONS.pop("I4", None)
+ICONS["I1"] = ("Coffin with a pillow", coffin_pillow, "An open coffin seen from above with a big soft pillow inside. 'Softly' in one look; clear even at 1 cm.")
+if __name__ == "__main__":
+    import glob
+    for f in glob.glob(os.path.join(OUT, "icons", "*")): os.remove(f)
+    print(build_icons()); build_page()
