@@ -27,6 +27,7 @@ TYPES = [
     ("underwear", "Underwear", "pair of boxers", "boxers", 38, True),
     ("socks", "Socks", "pair of socks", "socks", 24, True),
     ("sweatpants", "Sweatpants", "pair of sweatpants", "sweatpants", 140, True),
+    ("jacket", "Jackets", "jacket", "jackets", 70, True),          # Basics line only (coach jacket)
 ]
 TPRICE = {t[0]: t[4] for t in TYPES}
 NATURAL_DYE = "Natural dyes fade gradually with sun and washing"
@@ -59,6 +60,37 @@ ITEMS = [
      ["No spandex: may slip a little in low shoes and wears faster at heel and toe", "Final sale (hygiene)"], 16),
 ]
 SINGULAR = {t[0]: t[2] for t in TYPES}
+
+# Exact fiber content for the "Fabric" line shown first in every product's Details (FTC Textile Rule style:
+# generic fiber names, percent by weight, largest first). Natural-line blends are targets until the fabric is bought.
+TARGET = " (target blend; final % on the sewn-in label)"
+FABRIC = {"hoodie": "Fabric: 70% Cotton, 30% Hemp" + TARGET, "tee": "Fabric: 70% Cotton, 30% Hemp" + TARGET,
+          "sweatpants": "Fabric: 70% Cotton, 30% Hemp" + TARGET,
+          "hats-beanie": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)", "hats-cap": "Fabric: 100% Cotton",
+          "underwear": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+          "socks": "Fabric: Cotton or Merino Wool (exact % on the label)", "socks-ankle": "Fabric: Cotton or Merino Wool (exact % on the label)"}
+
+# ---------- Basics line (docs/value-line.md, docs/value-line-manufacturing.md) ----------
+# Lower-price line on ready-made blanks with a 1-color plastisol print. Polyester and plastisol are allowed here, so
+# NOTHING on these products may say natural, eco, sustainable or plastic-free (FTC Green Guides).
+# Designs: type-only / mild, ad risk L (designs/concepts.md), none from the 12-design STARTER set.
+BASICS_HOODIES = [12, 22, 24, 29, 37, 86]
+BASICS_TEES = [12, 24]          # tee pictures reuse the starter tees' plain side + fabric (same color), so only 2 new files each
+BASICS_JACKET = 86              # one coach jacket, black (docs/value-line-manufacturing.md §4b, §7)
+BASICS_PRICE = {"hoodie": 55, "tee": 30, "jacket": 70}
+BASICS_SIZES = ["S", "M", "L", "XL", "2XL", "3XL"]
+PLASTISOL = "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)"
+BASICS_HOODIE_DETAILS = ["Brushed fleece, midweight (~300–330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)", PLASTISOL,
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print."]
+BASICS_TEE_DETAILS = ["Ringspun cotton jersey, ~200–220 GSM", PLASTISOL,
+    "Cotton fabric, but the ink is plastic-based, so this tee is not part of the no-plastic line",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print."]
+BASICS_JACKET_DETAILS = ["Water-resistant, not waterproof: a PFAS-free water-repellent finish sheds light rain. Seams are not taped, and the finish wears down with washing.",
+    "Snap front, turn-down collar, side pockets, drawcord hem", "Print: plastisol screen print on the back (PVC-based ink, made to bond to nylon)",
+    "Care: wash cold, hang dry. No dryer, no iron, no fabric softener (it stops the water-repellent finish working)."]
+BASICS_TAGS = "basics budget cheap value lower price"
 
 THEMES = {
     "morgue": "Morgue & autopsy", "rot": "Rot & decay", "anatomy": "Anatomy",
@@ -178,7 +210,8 @@ def main():
             "colorNote": cname, "tags": search_tags(d, theme_for(d), cname.split(" (")[0]) + " " + HOODIE_TAGS, "hex": fab, "light": lum(fab) > 450,
             "placement": PLACE[d["place"]], "price": PRICE, "sizes": SIZES, "img": "img/" + f, "imgs": imgs,
             "featured": FEATURED.index(i) + 1 if i in FEATURED else None,
-            "details": [f"Color: {cname}"] + HOODIE_DETAILS + [f"{PLACE[d['place']]}, natural-dye or embroidered", NATURAL_DYE, PREORDER, "All sales final: check the size guide"],
+            "tier": "natural", "chart": "hoodie", "fabric": FABRIC["hoodie"],
+            "details": [FABRIC["hoodie"], f"Color: {cname}"] + HOODIE_DETAILS + [f"{PLACE[d['place']]}, natural-dye or embroidered", NATURAL_DYE, PREORDER, "All sales final: check the size guide"],
             "notes": [],
         })
     designs = S.all_designs()
@@ -203,9 +236,57 @@ def main():
                 "tags": search_tags(d, theme, color) + " " + TYPE_TAGS[kind], "hex": fab_of(num), "light": lum(fab_of(num)) > 450,
                 "placement": placement or PLACE[d["place"]], "price": price, "sizes": sizes, "img": "img/" + main, "imgs": imgs,
                 "featured": None,
-                "details": [f"Color: {cname}"] + details + ([f"{placement or PLACE[d['place']]}, natural dye"] if typ in ("tee", "sweatpants") else []) + [NATURAL_DYE, PREORDER],
+                "tier": "natural", "chart": typ, "fabric": FABRIC[kind],
+                "details": [FABRIC[kind], f"Color: {cname}"] + details + ([f"{placement or PLACE[d['place']]}, natural dye"] if typ in ("tee", "sweatpants") else []) + [NATURAL_DYE, PREORDER],
                 "notes": notes,
             })
+    # ---------- Basics line ----------
+    def plain(n): return S.color_for(n)[0].split(" (")[0].replace("Undyed ", "").capitalize()
+    by_num = {p["id"]: p for p in products if p["type"] == "hoodie"}
+    for num in BASICS_HOODIES:        # same pictures as the Natural hoodie of this design (no new files)
+        d, h = designs[num - 1], by_num[num]
+        color = plain(num)
+        imgs = [dict(im) for im in h["imgs"] if not im["src"].startswith("photos/")]
+        imgs[-1]["alt"] = f"Fabric color: {color}"
+        products.append({
+            "id": 8000 + num, "design": num, "slug": d["slug"] + "-basics", "name": h["name"], "sub": h["sub"],
+            "type": "hoodie", "typeLabel": "Hoodie", "word": "hoodie", "theme": h["theme"], "color": color, "colorNote": color,
+            "tags": search_tags(d, h["theme"], color) + " hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece " + BASICS_TAGS,
+            "hex": h["hex"], "light": h["light"], "placement": h["placement"], "price": BASICS_PRICE["hoodie"], "sizes": BASICS_SIZES,
+            "img": h["img"], "imgs": imgs, "featured": None, "tier": "basics", "chart": "hoodie-basics",
+            "fabric": "Fabric: 80% Cotton, 20% Polyester",
+            "details": ["Fabric: 80% Cotton, 20% Polyester", f"Color: {color}"] + BASICS_HOODIE_DETAILS + [PREORDER, "All sales final: check the size guide"],
+            "notes": ["All sales final: check the size guide"],
+        })
+    for num in BASICS_TEES:           # tee pictures: new front + close-up; plain side and fabric match the starter tees of the same color
+        d = designs[num - 1]
+        main, extra, sides, cname = I.render_item("tee", num, d, IMG)
+        color, theme = plain(num), theme_for(d)
+        imgs = [{"src": "img/" + main, "alt": f"{sides[0]}, with print"}, {"src": "img/" + extra[0], "alt": f"{sides[1]}, plain"},
+                {"src": "img/" + extra[1], "alt": "Print close-up"}, {"src": "img/" + extra[2], "alt": f"Fabric color: {color}"}]
+        products.append({
+            "id": 9000 + num, "design": num, "slug": d["slug"] + "-basics-tee", "name": title_case(d["lines"]), "sub": d["sub"],
+            "type": "tee", "typeLabel": "Tee", "word": "tee", "theme": theme, "color": color, "colorNote": color,
+            "tags": search_tags(d, theme, color) + " tee tees t-shirt tshirt shirt cotton jersey " + BASICS_TAGS,
+            "hex": fab_of(num), "light": lum(fab_of(num)) > 450, "placement": PLACE[d["place"]], "price": BASICS_PRICE["tee"], "sizes": BASICS_SIZES,
+            "img": "img/" + main, "imgs": imgs, "featured": None, "tier": "basics", "chart": "tee-basics", "fabric": "Fabric: 100% Cotton",
+            "details": ["Fabric: 100% Cotton", f"Color: {color}"] + BASICS_TEE_DETAILS + [PREORDER, "All sales final: check the size guide"],
+            "notes": ["Cotton fabric, plastic-based ink", "All sales final: check the size guide"],
+        })
+    num = BASICS_JACKET; d = designs[num - 1]
+    main, extra, sides, cname = I.render_jacket(num, d, IMG)
+    imgs = [{"src": "img/" + main, "alt": "Back, with print"}, {"src": "img/" + extra[0], "alt": "Front, snap closure"},
+            {"src": "img/" + extra[1], "alt": "Print close-up"}, {"src": "img/" + extra[2], "alt": f"Fabric: {cname} nylon"}]
+    products.append({
+        "id": 10000 + num, "design": num, "slug": d["slug"] + "-coach-jacket", "name": title_case(d["lines"]), "sub": d["sub"],
+        "type": "jacket", "typeLabel": "Coach jacket", "word": "jacket", "theme": theme_for(d), "color": cname, "colorNote": cname,
+        "tags": search_tags(d, theme_for(d), cname) + " jacket jackets coach windbreaker nylon rain water-resistant outerwear " + BASICS_TAGS,
+        "hex": I.JACKET_COLOR[1], "light": False, "placement": "Back print", "price": BASICS_PRICE["jacket"], "sizes": BASICS_SIZES,
+        "img": "img/" + main, "imgs": imgs, "featured": None, "tier": "basics", "chart": "jacket",
+        "fabric": "Fabric: Shell 100% Nylon. Lining: see label (cotton/polyester)",
+        "details": ["Fabric: Shell 100% Nylon. Lining: see label (cotton/polyester)", f"Color: {cname}"] + BASICS_JACKET_DETAILS + [PREORDER, "All sales final: check the size guide"],
+        "notes": ["Water-resistant, not waterproof", "All sales final: check the size guide"],
+    })
     dedupe(products)
     fonts = os.path.join(SITE, "fonts")
     os.makedirs(fonts, exist_ok=True)
@@ -219,7 +300,7 @@ def main():
         json.dump(data, fh, indent=1)
         fh.write(";\n")
     counts = {t: sum(p["theme"] == t for p in products) for t in THEMES}
-    print(len(products), "products;", counts, {t[0]: sum(p["type"] == t[0] for p in products) for t in TYPES if t[5]})
+    print(len(products), "products;", {t: sum(p["tier"] == t for p in products) for t in ("natural", "basics")}, counts, {t[0]: sum(p["type"] == t[0] for p in products) for t in TYPES if t[5]})
 
 if __name__ == "__main__":
     main()

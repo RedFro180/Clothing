@@ -216,6 +216,71 @@ def pants_art(num, d, word):
         g += f'<g transform="rotate(90 366 360)">' + S.tpath(word, "osw", fs, 366, 360 + fs * .35, fill=S.INK) + '</g>'
     return g
 
+# ---------------- coach jacket (Basics line: nylon taslan shell, water-repellent finish, snap front, plastisol back print) ----------------
+JACKET = ("M245 112 Q300 124 355 112 L450 138 Q478 150 488 192 L548 494 L494 516 L452 262 L458 562 L142 562 L148 262 "
+          "L106 516 L52 494 L112 192 Q122 150 150 138 Z")
+def jacket(view):
+    FAB = S.FAB; line, seam = S.shade(FAB, .62) if _lum(FAB) > 300 else S.shade(FAB, 1.28), S.shade(FAB, 1.45)
+    k = "jf" if view == "front" else "jb"
+    defs, over = _shade_layers(k, JACKET)
+    # nylon sheen: a soft diagonal highlight (cotton pictures don't get this)
+    defs = defs.replace("</defs>", f'<linearGradient id="{k}s" x1="0" y1="0" x2="1" y2="1"><stop offset=".18" stop-color="#fff" stop-opacity="0"/>'
+                        '<stop offset=".34" stop-color="#fff" stop-opacity=".10"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/>'
+                        '<stop offset=".7" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>')
+    g = defs + f'<path d="{JACKET}" fill="{FAB}"/>' + over
+    g += f'<rect x="20" y="36" width="560" height="570" fill="url(#{k}s)"/>'
+    g += _fold("M150 142 L148 262", .3, 5) + _fold("M450 142 L452 262", .3, 5)
+    g += _fold("M118 250 Q104 330 92 420", .25, 4) + _fold("M482 250 Q496 330 508 420", .25, 4)
+    g += _fold("M190 300 Q206 420 186 540", .2, 6) + _fold("M410 300 Q394 420 414 540", .2, 6)
+    g += '</g>' + f'<path d="{JACKET}" fill="none" stroke="{line}" stroke-width="2" stroke-linejoin="round"/>'
+    # hem drawcord channel + cuffs
+    g += _stitch("M144 538 L456 538", seam) + _stitch("M60 478 L108 496", seam) + _stitch("M540 478 L492 496", seam)
+    cord = S.shade(FAB, 1.7) if _lum(FAB) < 300 else S.shade(FAB, .5)
+    if view == "front":
+        g += f'<path d="M300 132 L300 562" stroke="{line}" stroke-width="2"/>' + _stitch("M314 140 L314 556", seam)
+        for y in (176, 248, 320, 392, 464, 530):   # snaps
+            g += f'<circle cx="300" cy="{y}" r="7" fill="{S.shade(FAB, 1.5)}" stroke="{line}" stroke-width="1.5"/><circle cx="300" cy="{y}" r="2.5" fill="{line}"/>'
+        g += f'<path d="M186 372 L206 470" stroke="{line}" stroke-width="3" stroke-linecap="round"/>'   # slash pockets
+        g += f'<path d="M414 372 L394 470" stroke="{line}" stroke-width="3" stroke-linecap="round"/>'
+        col = S.shade(FAB, 1.25)   # turn-down collar
+        g += f'<path d="M245 110 L300 140 L272 186 L226 126 Z" fill="{col}" stroke="{line}" stroke-width="2" stroke-linejoin="round"/>'
+        g += f'<path d="M355 110 L300 140 L328 186 L374 126 Z" fill="{col}" stroke="{line}" stroke-width="2" stroke-linejoin="round"/>'
+        g += f'<path d="M150 548 Q140 572 146 590" fill="none" stroke="{cord}" stroke-width="3"/><rect x="138" y="584" width="14" height="12" rx="3" fill="{cord}"/>'
+        g += f'<path d="M450 548 Q460 572 454 590" fill="none" stroke="{cord}" stroke-width="3"/><rect x="448" y="584" width="14" height="12" rx="3" fill="{cord}"/>'
+    else:
+        g += f'<path d="M240 112 Q300 130 360 112 L358 92 Q300 108 242 92 Z" fill="{S.shade(FAB, 1.25)}" stroke="{line}" stroke-width="2"/>'
+        g += _stitch("M152 140 Q300 168 448 140", seam)   # yoke seam
+    return g
+
+def nylon(cname):
+    FAB = S.FAB
+    weave = S.shade(FAB, 1.35) if _lum(FAB) < 300 else S.shade(FAB, .85)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 570" width="560" height="570"><title>{E(cname)} nylon taslan</title>'
+            f'<defs><pattern id="k" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5 H5" stroke="{weave}" stroke-width="1" opacity=".45"/>'
+            f'<path d="M2.5 0 V5" stroke="{weave}" stroke-width=".7" opacity=".3"/></pattern>'
+            f'<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".14"/>'
+            f'<stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<radialGradient id="v" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/>'
+            f'<stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>'
+            f'<rect width="560" height="570" fill="{FAB}"/><rect width="560" height="570" fill="url(#k)"/><rect width="560" height="570" fill="url(#s)"/>'
+            f'<rect width="560" height="570" fill="url(#v)"/></svg>')
+
+JACKET_COLOR = ("Black", "#151515", "#ece4d0")
+def render_jacket(num, d, out):
+    """Coach jacket: back print (main), front plain, print close-up, nylon swatch. Returns like render_item."""
+    cname, S.FAB, S.INK = JACKET_COLOR
+    view, art = S.layout(num, d)
+    base = f"jacket-{num:02d}-{d['slug']}"
+    main = jacket("back") + f'<g transform="translate(300 300) scale(.92) translate(-300 -290)"><g filter="url(#grunge)">{art}</g></g>'
+    files = {"": _svg("Coach jacket, back print", main, defs=S.DEFS), "-b": _svg(f"{cname} coach jacket, front", jacket("front")),
+             "-c": _svg("Print close-up", main, vb="125 100 350 420", defs=S.DEFS), "-d": nylon(cname)}
+    names = {}
+    for suf, svg in files.items():
+        n = base + suf + ".svg"
+        open(os.path.join(out, n), "w").write(svg)
+        names[suf] = n
+    return names[""], [names["-b"], names["-c"], names["-d"]], ("Back", "Front"), cname
+
 # ---------------- items table ----------------
 # fit: transform that fills the 560x570 frame like the hoodie does; crop: close-up window (after the transform)
 ITEMS = {

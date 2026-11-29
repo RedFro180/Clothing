@@ -25,12 +25,27 @@ if (C) {
   if (blank("BUSINESS_NAME") || blank("BUSINESS_ADDRESS")) warn("config.js: BUSINESS_NAME / BUSINESS_ADDRESS are empty (policies page, footer, CAN-SPAM).");
   if (blank("SHIP_WINDOW")) warn("config.js: SHIP_WINDOW is empty: with no stated ship time the FTC Mail Order Rule expects shipping within 30 days.");
   const fit = C.FIT || {};
-  if (!["hoodie", "tee", "sweatpants"].every(t => typeof fit[t] === "string" && fit[t].trim())) warn("config.js: FIT is empty for some items. All sales are final, so tell buyers how each item fits (tools/admin.html → Fit).");
+  if (!["hoodie", "tee", "sweatpants", "hoodie-basics", "tee-basics", "jacket"].every(t => typeof fit[t] === "string" && fit[t].trim())) warn("config.js: FIT is empty for some items. All sales are final, so tell buyers how each item fits (tools/admin.html → Fit).");
   if (C.SET_DISCOUNT !== undefined && !(Number(C.SET_DISCOUNT) >= 0 && Number(C.SET_DISCOUNT) < 140)) err("config.js: SET_DISCOUNT must be a number of dollars from 0 to less than the sweatpants price.");
   const ab = C.ABOUT || {};
   if (ab.photo && !(/^[\w\-./]+\.(jpe?g|png|webp|svg)$/i.test(ab.photo) && !ab.photo.startsWith("/") && !ab.photo.includes(".."))) err("config.js: ABOUT.photo must be a file inside the site folder, e.g. photos/about.jpg.");
   if (ab.text && ab.text.length > 1500) warn("config.js: ABOUT.text is long; keep it under ~150 words.");
   if (blank("ORIGIN")) warn("config.js: ORIGIN is empty: online listings should say Made in USA or Imported (FTC Textile Rule).");
+  // two lines (Natural / Basics)
+  const TN = C.TIER_NAMES;
+  if (TN !== undefined && !(TN && typeof TN === "object" && typeof TN.natural === "string" && TN.natural.trim() && typeof TN.basics === "string" && TN.basics.trim()))
+    err('config.js: TIER_NAMES must look like { natural: "Natural", basics: "Basics" } (both filled in).');
+  else if (TN && TN.natural.trim().toLowerCase() === TN.basics.trim().toLowerCase()) err("config.js: the two TIER_NAMES must be different.");
+  if (TN && /natural|eco|sustainab|plastic/i.test(TN.basics || "")) err("config.js: TIER_NAMES.basics must not say natural, eco, sustainable or plastic (that line has polyester, nylon and plastisol).");
+  if (!str("ORIGIN_BASICS") || !C.ORIGIN_BASICS.trim() || /\[|\]/.test(C.ORIGIN_BASICS)) warn("config.js: ORIGIN_BASICS is still a placeholder: copy the country from the blank's label, e.g. \"Made in Honduras, printed in USA\" (FTC Textile Rule). Until then no origin shows on Basics products.");
+  if (C.PROP65_SHOW === true && !(typeof C.PROP65_WARNING === "string" && C.PROP65_WARNING.trim())) warn("config.js: PROP65_SHOW is on but PROP65_WARNING is empty, so nothing shows.");
+  if (typeof C.PROP65_WARNING === "string" && C.PROP65_WARNING.trim() && !/P65Warnings\.ca\.gov/i.test(C.PROP65_WARNING)) warn("config.js: PROP65_WARNING should use the official wording, ending with www.P65Warnings.ca.gov.");
+  // whole-shop claims: with a Basics line, "no plastic" / "natural fiber" must name the Natural line (FTC Green Guides)
+  for (const k of ["TAGLINE", "KICKER"]) {
+    const v = str(k) ? C[k] : "";
+    if (/plastic|natural fib|eco|sustainab/i.test(v) && !/\{natural\}|\bnatural\b.*\(|\(no plastic\)/i.test(v.replace(/natural fib/i, "")))
+      err(`config.js: ${k} makes a no-plastic / natural claim for the whole shop, but the Basics line has polyester, nylon and plastisol. Tie the claim to the Natural line.`);
+  }
   if (C.FEATURED_LABEL && /best ?sell/i.test(C.FEATURED_LABEL)) warn("config.js: FEATURED_LABEL says best seller. Only use that once real sales back it up.");
   if (C.FREE_SHIP_OVER !== undefined && !(typeof C.FREE_SHIP_OVER === "number" && C.FREE_SHIP_OVER >= 0)) err("config.js: FREE_SHIP_OVER must be a number of 0 or more (no quotes).");
   for (const k of ["SHIPPING_FLAT", "FREE_SHIP_QTY", "MAX_QTY_PER_ITEM", "MAX_ITEMS_PER_ORDER", "LARGE_ORDER_ITEMS", "HERO_SPEED"])
@@ -71,8 +86,19 @@ if (CAT) {
     if (!pr.length) warn(`${t.label} is marked live but has no products.`);
   }
   // one price per item kind (e.g. Crew socks $24, Ankle socks $16 is fine); a kind with several prices shows prices on every card
-  const kinds = {}; (CAT.products || []).forEach(p => (kinds[p.typeLabel] = kinds[p.typeLabel] || new Set()).add(p.price));
+  const kinds = {}; (CAT.products || []).forEach(p => { const k = (p.tier === "basics" ? "Basics " : "") + p.typeLabel; (kinds[k] = kinds[k] || new Set()).add(p.price); });
   for (const [k, pr] of Object.entries(kinds)) if (pr.size > 1) warn(`${k} have different prices (${[...pr].join(", ")}), so prices show under each item instead of once.`);
+  // Basics products: no natural / eco / plastic-free claims, and every product shows exact fiber content first
+  for (const p of CAT.products) {
+    if (!p.tier) err(`products.js: #${p.id} has no tier (natural or basics).`);
+    if (!(p.details || [])[0] || !/^Fabric:/.test(p.details[0])) err(`products.js: #${p.id} Details must start with the "Fabric:" line (fiber %).`);
+    if (p.tier === "basics") {
+      const t = [p.name, p.sub, p.colorNote, p.tags, ...(p.details || []), ...(p.notes || []), ...(p.imgs || []).map(i => i.alt)].join(" ");
+      const bad = t.match(/\bnatural\b|\beco\b|sustainab|plastic[- ]free|organic/i);
+      if (bad) err(`products.js: Basics #${p.id} says "${bad[0]}". Basics may not claim natural, eco, sustainable, organic or plastic-free.`);
+      if (/waterproof/i.test(t.replace(/not waterproof/ig, ""))) err(`products.js: Basics #${p.id} says waterproof. The jacket is water-resistant only.`);
+    }
+  }
   if ((CAT.products || []).some(p => !p.imgs || p.imgs.length < 4)) err("products.js: some products have fewer than 4 pictures.");
   if (!CAT.products.some(p => p.featured)) warn("No featured hoodies: the spinning ring will be empty.");
   if (C && C.SOLD_OUT) {

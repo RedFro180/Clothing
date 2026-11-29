@@ -1,7 +1,14 @@
 // Site settings. Change these, no code knowledge needed.
 window.SITE_CONFIG = {
   BRAND: "Brand Name",                 // placeholder until you pick a name
-  TAGLINE: "Dark humor. Natural fiber. No plastic.",
+  // Headline. Don't claim "no plastic" or "natural" for the whole shop: the Basics line has polyester, nylon and plastisol
+  // (FTC Green Guides). Keep those claims on the Natural line only.
+  TAGLINE: "Dark humor. Natural or Basics.",
+  // Small line above the headline. {natural} and {basics} are replaced with the line names below.
+  KICKER: "Two lines: {natural} (no plastic) and {basics}",
+  // The two lines (quality tiers). Rename here; the whole site and the policies page follow.
+  //   natural = hemp/cotton/merino, natural dyes, no plastic.   basics = lower price, ready-made blanks, plastisol print.
+  TIER_NAMES: { natural: "Natural", basics: "Basics" },
   // Label for the top row. Keep "Featured" until you have real sales; calling unsold
   // items "best sellers" is a false claim (FTC Act Section 5).
   FEATURED_LABEL: "Featured",
@@ -14,7 +21,16 @@ window.SITE_CONFIG = {
   BUSINESS_ADDRESS: "",                // mailing address or registered PO box (also required in marketing emails: CAN-SPAM)
   // Ship time stated to buyers (FTC Mail Order Rule: if none is stated you must be able to ship within 30 days).
   SHIP_WINDOW: "",                     // e.g. "Ships 4–6 weeks after payment"
-  ORIGIN: "",                          // country of origin shown on every product, e.g. "Made in USA" or "Imported"
+  ORIGIN: "",                          // country of origin shown on every Natural product, e.g. "Made in USA" or "Imported"
+  // Basics are printed on imported blanks: copy the country from the blank's label (FTC Textile Rule), e.g.
+  // "Made in Honduras, printed in USA". Text with [brackets] is a placeholder and is NOT shown to shoppers.
+  ORIGIN_BASICS: "Made in [country on blank label], printed in USA",
+  // California Prop 65 warning for Basics (plastisol ink, polyester, nylon). Only shown when PROP65_SHOW is true and the text is filled.
+  // Ask the printer for a phthalate-free plastisol statement first; if a warning is needed, use the official wording, e.g.
+  // "WARNING: This product can expose you to chemicals including [chemical], which is known to the State of California to cause
+  //  [cancer / birth defects or other reproductive harm]. For more information go to www.P65Warnings.ca.gov."
+  PROP65_SHOW: false,
+  PROP65_WARNING: "",
   POLICY_UPDATED: "",                  // date the policies were last updated, e.g. "2026-12-01"
   CURRENCY: "USD",
   // Shipping shown on products and in the preorder list. PLACEHOLDERS: set your real numbers.
@@ -37,8 +53,8 @@ window.SITE_CONFIG = {
   // Social links for the footer. Leave "" to hide.
   INSTAGRAM: "",
   TIKTOK: "",
-  // Size guide shown on every product. Fill in the numbers (garment measured flat). Blank = "Measurements coming soon".
-  // Size guides for the other items (same idea: blank = "Measurements coming soon"). Hats are one size.
+  // Size guides (garment measured flat). Blank = "Measurements coming soon". Natural hoodies use SIZE_CHART below;
+  // everything else is here. Basics line: "hoodie-basics", "tee-basics", "jacket" (different blanks, so measure them separately). Hats are one size.
   SIZE_CHARTS: {
     tee: [
       { size: "S", chest: "", length: "", sleeve: "" }, { size: "M", chest: "", length: "", sleeve: "" },
@@ -52,6 +68,21 @@ window.SITE_CONFIG = {
     ],
     socks: [
       { size: "S/M", us_men: "", us_women: "" }, { size: "L/XL", us_men: "", us_women: "" },
+    ],
+    "hoodie-basics": [
+      { size: "S", chest: "", length: "", sleeve: "" }, { size: "M", chest: "", length: "", sleeve: "" },
+      { size: "L", chest: "", length: "", sleeve: "" }, { size: "XL", chest: "", length: "", sleeve: "" },
+      { size: "2XL", chest: "", length: "", sleeve: "" }, { size: "3XL", chest: "", length: "", sleeve: "" },
+    ],
+    "tee-basics": [
+      { size: "S", chest: "", length: "", sleeve: "" }, { size: "M", chest: "", length: "", sleeve: "" },
+      { size: "L", chest: "", length: "", sleeve: "" }, { size: "XL", chest: "", length: "", sleeve: "" },
+      { size: "2XL", chest: "", length: "", sleeve: "" }, { size: "3XL", chest: "", length: "", sleeve: "" },
+    ],
+    jacket: [
+      { size: "S", chest: "", length: "", sleeve: "" }, { size: "M", chest: "", length: "", sleeve: "" },
+      { size: "L", chest: "", length: "", sleeve: "" }, { size: "XL", chest: "", length: "", sleeve: "" },
+      { size: "2XL", chest: "", length: "", sleeve: "" }, { size: "3XL", chest: "", length: "", sleeve: "" },
     ],
     sweatpants: [
       { size: "S", waist: "", hip: "", inseam: "" }, { size: "M", waist: "", hip: "", inseam: "" },
@@ -72,15 +103,16 @@ window.SITE_CONFIG = {
   ],
   // How each item fits and fabric weight, shown on every product and in the size guide. Blank = hidden.
   // All sales are final, so fill these in: e.g. FIT hoodie "Relaxed, boxy fit. True to size; size down for a closer fit." WEIGHT hoodie "400 GSM".
-  FIT: { hoodie: "", tee: "", sweatpants: "", underwear: "", socks: "", hats: "" },
-  WEIGHT: { hoodie: "", tee: "", sweatpants: "" },
+  // hoodie-basics / tee-basics / jacket = the Basics line (different blanks, different fit).
+  FIT: { hoodie: "", tee: "", sweatpants: "", underwear: "", socks: "", hats: "", "hoodie-basics": "", "tee-basics": "", jacket: "" },
+  WEIGHT: { hoodie: "", tee: "", sweatpants: "", "hoodie-basics": "", "tee-basics": "" },
   // "Get the set" (hoodie + sweatpants in the same design). Dollars off when both are in one order; 0 = no discount.
   SET_DISCOUNT: 0,
   // Small "get first access to new drops" card: shows once after 30 seconds or the 2nd product opened, then not again for 30 days.
   DROP_PROMPT: true,
   // About section. Leave text "" to hide it. Template (replace with your own words):
   //   title: "Who makes this"
-  //   text: "I'm [name], a lifter from Ohio. I make every piece in small batches from hemp, cotton and wool, with no plastic,
+  //   text: "I'm [name], a lifter from Ohio. I make the Natural line in small batches from hemp, cotton and wool, with no plastic,
   //          because what touches your skin all day should be real. The jokes are dark because life can be. They're for
   //          getting through it, not giving up. If it's more than a joke tonight, call or text 988."
   //   photo: "photos/about.jpg" (optional; put the file in site/photos)

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Policies | Brand Name</title>
-<meta name="description" content="Terms of sale, shipping, returns, privacy, accessibility and contact.">
+<meta name="description" content="Terms of sale, the two product lines, shipping, returns, product safety and care, privacy, accessibility and contact.">
 <meta name="theme-color" content="#0f0d0c">
 <meta name="robots" content="index, follow, noai, noimageai">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <!--
   Policies template. Blanks are filled from config.js (BUSINESS_NAME, BUSINESS_ADDRESS, CONTACT_EMAIL, SHIP_WINDOW,
-  SHIPPING_FLAT, FREE_SHIP_OVER, POLICY_UPDATED). NOT LEGAL ADVICE: have an Ohio lawyer review this page before you take real
+  SHIPPING_FLAT, FREE_SHIP_OVER, POLICY_UPDATED, TIER_NAMES, ORIGIN, ORIGIN_BASICS, PROP65_SHOW, PROP65_WARNING). NOT LEGAL ADVICE: have an Ohio lawyer review this page before you take real
   orders, and update it if you add services (payments, email tools, SMS, analytics) or move states.
   Deliberately NOT included (2026-11-26 decision): an arbitration clause / class-action waiver (AAA registration + per-case fees);
   revisit with a lawyer once sales grow.
@@ -26,7 +26,7 @@
   <h1 class="sec-title">Policies</h1>
   <p class="pol-meta">Last updated <span data-c="POLICY_UPDATED" data-fallback="(date to be set)"></span></p>
   <nav class="pol-toc" aria-label="On this page">
-    <a href="#terms">Terms of sale</a><a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#care">Product safety</a><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility</a><a href="#contact">Contact</a>
+    <a href="#terms">Terms of sale</a><a href="#lines">Two lines</a><a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#care">Product safety</a><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility</a><a href="#contact">Contact</a>
   </nav>
 
   <section id="terms"><h2>Terms of sale</h2>
@@ -36,7 +36,8 @@
       <li><strong>Preorders and payment.</strong> Sending a preorder request does not charge you and is not a contract yet. We reply by email with a payment link and a ship date. The order is accepted, and a contract is formed, only when you pay. We may decline or cancel any order before it ships, for example if an item can't be made, a price or description was wrong, or the order looks fraudulent. If we cancel after you paid, we refund you in full.</li>
       <li><strong>Prices and errors.</strong> Prices are in US dollars. Sales tax is added at payment where the law requires it. If a price, picture or description is clearly wrong, we'll tell you before charging and you can cancel; we won't charge a price that was obviously a mistake.</li>
       <li><strong>When it ships.</strong> <span data-c="SHIP_WINDOW" data-fallback="We ship within 30 days of payment"></span>. If we can't ship on time, we'll email you before the date passes with a new date, and you can choose to wait or cancel for a full refund. If you don't answer, we'll cancel and refund you.</li>
-      <li><strong>Pictures and color.</strong> Pictures are mockups until real photos are added. Natural dyes vary from batch to batch, so colors and prints can differ a little from what you see. Measurements can vary by about half an inch.</li>
+      <li><strong>Two lines.</strong> We sell two product lines, <span data-tier="natural">Natural</span> and <span data-tier="basics">Basics</span>, made from different materials (see <a href="#lines">Two lines</a>). Each product page names its line and lists its fiber content. You're buying the line and materials shown on the product you order.</li>
+      <li><strong>Pictures and color.</strong> Pictures are mockups until real photos are added. <span data-tier="natural">Natural</span> line colors come from natural dyes, which vary from batch to batch, so colors and prints can differ a little from what you see. Measurements can vary by about half an inch.</li>
       <li><strong>Final sale.</strong> All sales are final, as explained under <a href="#returns">Returns</a>. This does not limit any right the law gives you that can't be waived.</li>
       <li class="pol-caps"><strong>No other warranties.</strong> Except for what we promise on this page (to send what you ordered and fix shipping mistakes, losses and damage in transit), our products are sold "as is". To the fullest extent the law allows, we disclaim all other warranties, express or implied, including the implied warranties of merchantability and fitness for a particular purpose. Some states don't allow these warranties to be disclaimed, so this may not apply to you.</li>
       <li class="pol-caps"><strong>Limit of liability.</strong> To the fullest extent the law allows, our total liability for any claim about an order is limited to the amount you paid for that order, and we are not liable for indirect, incidental, special or consequential damages. This does not limit liability that can't be limited by law, such as for death or personal injury caused by our negligence, or for fraud.</li>
@@ -47,6 +48,13 @@
       <li><strong>The rest.</strong> If any part of these terms is found unenforceable, the rest still applies. Not enforcing a term isn't a waiver of it. These terms, the order details and our email confirming your order are the whole agreement. We may update these terms; changes apply only to orders placed after the new date.</li>
     </ol></section>
 
+  <section id="lines"><h2>Two lines: what each is made of</h2>
+    <ul>
+      <li><strong data-tier="natural">Natural</strong>: hemp, cotton and merino wool (exact fiber % on each product and label), natural dyes, natural-dye prints or cotton embroidery. No plastic in the fabric, rib, thread, drawcords, labels or print. Origin: <span data-c="ORIGIN" data-fallback="shown on each product and label"></span>.</li>
+      <li><strong data-tier="basics">Basics</strong>: lower-price clothing printed on ready-made blanks. Hoodie: 80% cotton, 20% polyester fleece. Tee: 100% cotton (the print is plastic-based). Coach jacket: 100% nylon shell; lining fiber on the label. All Basics prints are plastisol, a PVC-based ink. Basics are not part of the no-plastic line. Origin: <span data-origin-basics>shown on each product and label</span>.</li>
+      <li><strong>Water-resistant is not waterproof.</strong> The <span data-tier="basics">Basics</span> coach jacket has a PFAS-free water-repellent finish. "Water-resistant" here means it sheds light rain for a short time. It is not waterproof: the seams aren't taped, water gets through in steady or heavy rain, and the finish wears down with washing and wear.</li>
+    </ul></section>
+
   <section id="shipping"><h2>Shipping</h2>
     <ul>
       <li><strong>Cost:</strong> <span data-ship-line>shown on each product and in your preorder list</span>.</li>
@@ -54,7 +62,7 @@
       <li><strong>Where:</strong> United States only for now.</li>
       <li><strong>Lost or damaged:</strong> email us within 7 days of the delivery date (or the expected date, if it never arrived) and we'll replace it or refund you. We may ask for a photo of the damage and the packaging.</li>
       <li><strong>Address:</strong> please check it. If a package is returned to us because the address was wrong or it wasn't picked up, we'll reship it once you pay the new shipping, or refund the item minus the shipping costs.</li>
-      <li><strong>Packaging:</strong> paper packaging.</li>
+      <li><strong>Packaging:</strong> <span data-tier="natural">Natural</span> line orders ship in paper packaging.</li>
     </ul></section>
 
   <section id="returns"><h2>Returns</h2>
@@ -67,11 +75,14 @@
 
   <section id="care"><h2>Product safety and care</h2>
     <ul>
-      <li><strong>Latex:</strong> boxers and sweatpants have natural rubber in the waistband. Don't buy them if you have a latex allergy. Stop wearing anything that irritates your skin.</li>
-      <li><strong>Natural dyes</strong> can release some color in the first washes. Wash dark colors separately and cold before wearing them against light furniture or clothes. Colors fade with sun and washing.</li>
-      <li><strong>Fire:</strong> cotton, hemp and wool can burn. Keep clothing away from open flames and heat sources.</li>
+      <li><strong>Latex:</strong> <span data-tier="natural">Natural</span> line boxers and sweatpants have natural rubber in the waistband. Don't buy them if you have a latex allergy. Other items don't list latex. Stop wearing anything that irritates your skin.</li>
+      <li><strong>Natural dyes</strong> (<span data-tier="natural">Natural</span> line) can release some color in the first washes. Wash dark colors separately and cold before wearing them against light furniture or clothes. Colors fade with sun and washing.</li>
+      <li><strong>Fire:</strong> all clothing can burn. Cotton, hemp and wool burn; polyester and nylon (<span data-tier="basics">Basics</span>) can melt and drip when they burn, and brushed fleece catches faster than smooth fabric. Keep clothing away from open flames and heat sources. Our fleece is tested to, or covered by the maker's certificate for, the US flammability standard for clothing (16 CFR 1610) before it's sold.</li>
+      <li><strong>Prints:</strong> <span data-tier="basics">Basics</span> prints are plastisol ink. High heat (hot dryer, iron, radiator) can soften, crack or stick the print.</li>
       <li><strong>Drawcords:</strong> adult sizes only. Not for children.</li>
-      <li><strong>Care:</strong> follow the care label. Natural rubber wears out faster with heat; caps are spot clean only.</li>
+      <li><strong>Care, <span data-tier="natural">Natural</span>:</strong> follow the care label. Wash cold; line dry or tumble low. Natural rubber wears out faster with heat; caps are spot clean only.</li>
+      <li><strong>Care, <span data-tier="basics">Basics</span>:</strong> hoodies and tees: wash cold, inside out; tumble low or hang dry; no high heat on the print and don't iron it. Coach jacket: wash cold, hang dry, no dryer, no fabric softener (it stops the water-repellent finish working).</li>
+      <li data-prop65 hidden><strong>California Proposition 65:</strong> <span data-prop65-text></span></li>
     </ul></section>
 
   <section id="privacy"><h2>Privacy</h2>

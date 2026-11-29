@@ -1,6 +1,17 @@
 (() => {
   "use strict";
   const C = window.SITE_CONFIG, CAT = window.CATALOG, P = CAT.products;
+  // ---------- two lines (tiers): names come from config.js so the owner can rename them ----------
+  const TN0 = (C.TIER_NAMES || {});
+  const TIER = { natural: (typeof TN0.natural === "string" && TN0.natural.trim()) || "Natural", basics: (typeof TN0.basics === "string" && TN0.basics.trim()) || "Basics" };
+  const TIERS = ["natural", "basics"].filter(t => P.some(p => (p.tier || "natural") === t));
+  P.forEach(p => { p.tier = p.tier || "natural"; p.baseLabel = p.baseLabel || p.typeLabel; });
+  const bothTiers = type => TIERS.every(t => P.some(p => p.type === type && p.tier === t));
+  // a Basics item whose type also exists in the Natural line gets the line name in its label ("Basics hoodie"), so the two never look alike
+  P.forEach(p => { if (p.tier === "basics" && bothTiers(p.type)) p.typeLabel = `${TIER.basics} ${p.baseLabel.toLowerCase()}`; });
+  const tierName = p => TIER[p.tier] || TIER.natural;
+  // label with the line name where both lines have the item (for the design picker): "Natural hoodie" / "Basics hoodie"
+  const lineLabel = q => q.tier === "natural" && bothTiers(q.type) ? `${TIER.natural} ${q.baseLabel.toLowerCase()}` : q.typeLabel;
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -33,8 +44,15 @@
   };
   const cfg = k => (typeof C[k] === "string" ? C[k].trim() : "");
   const SHIP_WINDOW = cfg("SHIP_WINDOW"), ORIGIN = cfg("ORIGIN");
+  const filled = v => !!v && !/\[|\]/.test(v);          // placeholders like "[country on blank label]" are not shown to shoppers
+  const ORIGIN_B = filled(cfg("ORIGIN_BASICS")) ? cfg("ORIGIN_BASICS") : "";
+  const PROP65 = C.PROP65_SHOW === true && cfg("PROP65_WARNING") ? cfg("PROP65_WARNING") : "";
+  const originOf = p => p.tier === "basics" ? ORIGIN_B : ORIGIN;
+  const tierRange = t => { const pr = P.filter(p => p.tier === t).map(p => p.price); return pr.length ? [Math.min(...pr), Math.max(...pr)] : null; };
+  const rangeText = t => { const r = tierRange(t); return !r ? "" : r[0] === r[1] ? money(r[0]) : `${money(r[0])}–${money(r[1])}`; };
   const FIT = C.FIT || {}, WEIGHT = C.WEIGHT || {}, SET_OFF = Math.max(0, Number(C.SET_DISCOUNT) || 0);
-  const fitText = t => [typeof FIT[t] === "string" && FIT[t].trim() ? "Fit: " + FIT[t].trim() : "", typeof WEIGHT[t] === "string" && WEIGHT[t].trim() ? "Fabric weight: " + WEIGHT[t].trim() : ""].filter(Boolean).join(" · ");
+  // fit + weight are per size-chart key: hoodie, tee, sweatpants... and hoodie-basics, tee-basics, jacket
+  const fitText = p => { const t = p.chart || p.type; return [typeof FIT[t] === "string" && FIT[t].trim() ? "Fit: " + FIT[t].trim() : "", typeof WEIGHT[t] === "string" && WEIGHT[t].trim() ? "Fabric weight: " + WEIGHT[t].trim() : ""].filter(Boolean).join(" · "); };
   // saved items (on this device only)
   const savedIds = () => { try { const v = JSON.parse(localStorage.getItem("saved")); return Array.isArray(v) ? v.filter(id => byId[id]).slice(0, 50) : []; } catch { return []; } };
   const isSaved = id => savedIds().includes(id);
@@ -50,10 +68,14 @@
   const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
 
   // ---------- branding ----------
-  document.title = `${C.BRAND} | Dark-humor clothing, no plastic`;
+  document.title = TIERS.length > 1 ? `${C.BRAND} | Dark-humor clothing in two lines: ${TIER.natural} and ${TIER.basics}` : `${C.BRAND} | Dark-humor clothing`;
+  document.querySelectorAll("[data-tier]").forEach(n => { if (TIER[n.dataset.tier]) n.textContent = TIER[n.dataset.tier]; });
+  document.querySelectorAll("[data-tier-range]").forEach(n => { n.textContent = rangeText(n.dataset.tierRange) || "–"; });
+  document.querySelectorAll("[data-origin]").forEach(n => { const v = n.dataset.origin === "basics" ? ORIGIN_B : ORIGIN; n.textContent = v || "Shown on the label (to be confirmed)"; });
   document.querySelectorAll("[data-brand]").forEach(n => n.textContent = C.BRAND);
   document.querySelectorAll("[data-contact]").forEach(a => { a.href = "mailto:" + C.CONTACT_EMAIL; a.textContent = C.CONTACT_EMAIL; });
-  $("[data-tagline]").textContent = C.TAGLINE;
+  document.querySelectorAll("[data-tagline]").forEach(n => { n.textContent = C.TAGLINE; });
+  const kick = $("[data-kicker]"); if (kick && cfg("KICKER")) kick.textContent = cfg("KICKER").replace(/\{natural\}/g, TIER.natural).replace(/\{basics\}/g, TIER.basics);
   $("[data-featured-label]").textContent = C.FEATURED_LABEL;
   $("#year").textContent = new Date().getFullYear();
 
@@ -70,10 +92,11 @@
     // accessible name = the visible text (WCAG 2.5.3); price stays for screen readers even when it's hidden on the card
     const c = el("button", { class: "card", type: "button", "aria-describedby": "spinHint", onclick: () => openProduct(p) },
       stage,
-      ONE_BY[p.type] != null ? el("span", { class: "sr", text: money(p.price) + "," }) : el("p", { class: "price", text: money(p.price) }),
+      ONE_BY[p.type] != null && p.tier === "natural" ? el("span", { class: "sr", text: money(p.price) + "," }) : el("p", { class: "price", text: money(p.price) }),
+      TIERS.length > 1 ? el("span", { class: "tier-badge tier-" + p.tier, text: tierName(p) }) : null,
       el("h3", { text: p.name }),
       el("div", { class: "row" },
-        el("span", {}, el("span", { class: "swatch", style: `background:${p.hex}` }), `${p.color} · ${p.typeLabel}`)));
+        el("span", {}, el("span", { class: "swatch", style: `background:${p.hex}` }), `${p.color} · ${p.baseLabel}`)));
     spinnable(stage, c);
     const heart = el("button", { type: "button", class: "save-heart", "data-id": p.id, "aria-pressed": String(isSaved(p.id)), "aria-label": `Save ${p.name}, ${p.typeLabel}`,
       onclick: e => { e.stopPropagation(); toggleSave(p); } }, heartIcon());
@@ -131,7 +154,7 @@
     const items = list.map(p => el("button", { class: "ring-card", type: "button", "aria-label": `${p.name}, ${p.color}, ${money(p.price)}. View`, onclick: () => openProduct(p) },
       el("div", { class: "tile" }, el("img", { src: p.img, alt: `${p.color} ${p.typeLabel.toLowerCase()}: ${p.name}`, width: 560, height: 570, draggable: "false" })),
       el("span", { class: "shadow", "aria-hidden": "true" }),
-      ONE_BY[p.type] != null ? null : el("p", { class: "price", text: money(p.price) })));
+      onePrice(p) ? null : el("p", { class: "price", text: money(p.price) })));
     box.append(...items);
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     const speed = (Math.PI * 2) / ((Number(C.HERO_SPEED) || 40) * 1000);   // radians per ms
@@ -187,12 +210,14 @@
   })();
 
   // ---------- filters ----------
-  const fCat = $("#fCat"), fTheme = $("#fTheme"), fColor = $("#fColor"), fSort = $("#fSort"), fSearch = $("#fSearch");
+  const fCat = $("#fCat"), fTheme = $("#fTheme"), fColor = $("#fColor"), fSort = $("#fSort"), fSearch = $("#fSearch"), fTier = $("#fTier");
   const countType = id => P.filter(p => p.type === id).length;
   fCat.append(el("option", { value: "", text: `All products (${P.length})` }),
     ...CAT.types.map(t => el("option", { value: t.id, text: t.live ? `${t.label} (${countType(t.id)})` : `${t.label} (coming soon)` })));
   fTheme.append(el("option", { value: "", text: "All themes" }),
     ...Object.entries(CAT.themes).map(([k, v]) => el("option", { value: k, text: `${v} (${P.filter(p => p.theme === k).length})` })));
+  fTier.append(el("option", { value: "", text: "Both lines" }), ...TIERS.map(t => el("option", { value: t, text: TIER[t] })));
+  if (TIERS.length < 2) fTier.closest(".frow").hidden = true;
   const colors = [...new Set(P.map(p => p.color))].sort();
   fColor.append(el("option", { value: "", text: "All colors" }), ...colors.map(c => el("option", { value: c, text: c })));
 
@@ -202,7 +227,7 @@
   function chips(sel) {
     const box = document.querySelector(`.chips[data-for="${sel.id}"]`);
     box.setAttribute("role", "radiogroup"); box.setAttribute("aria-labelledby", sel.id + "Lbl");
-    const toggle = sel.id === "fCat" || sel.id === "fColor";   // no "All" button: nothing selected = everything; tap the selected one again to clear
+    const toggle = sel.id === "fCat" || sel.id === "fColor" || sel.id === "fTier";   // no "All" button: nothing selected = everything; tap the selected one again to clear
     const items = [...sel.options].filter(o => !(toggle && o.value === "")).map(o => {
       const soon = /\(coming soon\)/.test(o.text);
       const m = o.text.replace(/\s*\(coming soon\)/, "").match(/^(.*?)(?:\s*\((\d+)\))?$/);
@@ -212,9 +237,9 @@
       if (sel.id === "fTheme" && o.value) label = label.split(" & ")[0];          // short theme names on the buttons ("Morgue", "Rot"...)
       const dot = sel.id === "fColor";                                              // colors are swatch dots ("All" = a mixed dot); names stay for screen readers
       if (dot && !o.value) label = "All colors";
-      const tabPrice = sel.id !== "fCat" || !o.value ? "" : ONE_BY[o.value] != null ? money(ONE_BY[o.value]) : MIN_BY[o.value] != null ? `from ${money(MIN_BY[o.value])}` : "";
+      const tabPrice = sel.id === "fTier" && o.value ? rangeText(o.value) : sel.id !== "fCat" || !o.value ? "" : tabPriceFor(o.value);
       const b = el("button", { type: "button", class: "chip" + (soon ? " is-soon" : "") + (dot ? " dot" : ""), role: "radio", "data-v": o.value,
-          "aria-label": tabPrice ? `${full}, ${tabPrice} each` : dot ? label : o.text, title: dot ? label : label !== full ? full : null },
+          "aria-label": sel.id === "fTier" && tabPrice ? `${full} line, ${tabPrice}` : tabPrice ? `${full}, ${tabPrice} each` : dot ? label : o.text, title: dot ? label : label !== full ? full : null },
         dot ? el("span", { class: "sw" + (o.value ? "" : " sw-all"), style: o.value ? `background:${colorHex[o.value]}` : null }) : null,
         el("span", { class: dot ? "sr" : "cl", text: label }),
         tabPrice ? el("span", { class: "tp", text: tabPrice }) : null,
@@ -226,14 +251,21 @@
     });
     box.append(...items);
     box.addEventListener("keydown", e => {   // arrow keys move between chips in the same row
-      const i = items.indexOf(document.activeElement); if (i < 0) return;
-      const k = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : null;
+      const vis = items.filter(b => !b.hidden), i = vis.indexOf(document.activeElement); if (i < 0) return;
+      const k = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? vis.length - 1 : null;
       if (k === null) return; e.preventDefault();
-      const t = items[Math.max(0, Math.min(items.length - 1, k))]; t.focus(); t.dispatchEvent(new MouseEvent("click", { detail: -1, bubbles: true }));
+      const t = vis[Math.max(0, Math.min(vis.length - 1, k))]; t.focus(); t.dispatchEvent(new MouseEvent("click", { detail: -1, bubbles: true }));
     });
     function sync() {
+      // with a line picked, item buttons show that line's price and items/colors the line doesn't have are hidden (unless selected)
+      if (sel.id === "fCat") items.forEach(b => {
+        const tp = b.querySelector(".tp"), v = tabPriceFor(b.dataset.v); if (!tp) return;
+        b.hidden = /only/.test(v) && sel.value !== b.dataset.v;
+        tp.textContent = v; b.setAttribute("aria-label", `${b.querySelector(".cl").textContent}, ${/only/.test(v) ? v : v + " each"}`); });
+      if (sel.id === "fColor") items.forEach(b => { b.hidden = !!fTier.value && sel.value !== b.dataset.v && !P.some(p => p.tier === fTier.value && p.color === b.dataset.v); });
       items.forEach(b => { const on = b.dataset.v === sel.value; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
-      if (!items.some(b => b.dataset.v === sel.value) && items[0]) items[0].tabIndex = 0;   // nothing picked: first button is the way in
+      const first = items.find(b => !b.hidden);
+      if (!items.some(b => b.dataset.v === sel.value) && first) first.tabIndex = 0;   // nothing picked: first button is the way in
       const on = items.find(b => b.dataset.v === sel.value);
       if (on && box.scrollWidth > box.clientWidth) {   // keep the selected chip in view in its row
         const l = on.offsetLeft - box.offsetLeft, r = l + on.offsetWidth;
@@ -243,17 +275,23 @@
     const api = { sync, close() {}, wrap: box };
     menus.push(api); return api;
   }
-  [fCat, fColor, fSort].forEach(chips);   // themes: no buttons (user removed them); the hidden select still honors ?theme= links
+  function tabPriceFor(type) {
+    const tier = fTier.value, list = P.filter(p => p.type === type && (!tier || p.tier === tier));
+    if (!list.length) { const other = TIERS.find(t => t !== tier && P.some(p => p.type === type && p.tier === t)); return other ? `${TIER[other]} only` : ""; }
+    const pr = list.map(p => p.price), lo = Math.min(...pr), hi = Math.max(...pr);
+    return lo === hi ? money(lo) : `from ${money(lo)}`;
+  }
+  [fCat, fTier, fColor, fSort].forEach(chips);   // themes: no buttons (user removed them); the hidden select still honors ?theme= links
 
   // read filters from the URL so filtered views can be shared
   const q = new URLSearchParams(location.search);
   const setIf = (sel, v) => { if (v && [...sel.options].some(o => o.value === v)) sel.value = v; };
-  setIf(fCat, q.get("cat")); setIf(fTheme, q.get("theme")); setIf(fColor, q.get("color")); setIf(fSort, q.get("sort"));
+  setIf(fCat, q.get("cat")); setIf(fTheme, q.get("theme")); setIf(fTier, q.get("tier")); setIf(fColor, q.get("color")); setIf(fSort, q.get("sort"));
   fSearch.value = q.get("q") || "";
 
   function writeURL() {
     const u = new URLSearchParams();
-    if (fCat.value) u.set("cat", fCat.value); if (fTheme.value) u.set("theme", fTheme.value);
+    if (fCat.value) u.set("cat", fCat.value); if (fTheme.value) u.set("theme", fTheme.value); if (fTier.value) u.set("tier", fTier.value);
     if (fColor.value) u.set("color", fColor.value); if (fSort.value !== "featured") u.set("sort", fSort.value);
     if (fSearch.value.trim()) u.set("q", fSearch.value.trim());
     const s = u.toString();
@@ -280,7 +318,7 @@
     menus.forEach(m => m.sync());
     const grid = $("#grid"); grid.replaceChildren();
     const type = CAT.types.find(t => t.id === fCat.value);
-    const any = fCat.value || fTheme.value || fColor.value || fSearch.value.trim();
+    const any = fCat.value || fTheme.value || fColor.value || fTier.value || fSearch.value.trim();
     $("#clearBtn").hidden = !any;
     if (type && !type.live) {
       $("#resultCount").textContent = `${type.label}: coming soon`;
@@ -290,21 +328,27 @@
     const words = searchWords(fSearch.value);
     let list = P.filter(p =>
       (!fCat.value || p.type === fCat.value) && (!fTheme.value || p.theme === fTheme.value) &&
-      (!fColor.value || p.color === fColor.value) &&
+      (!fColor.value || p.color === fColor.value) && (!fTier.value || p.tier === fTier.value) &&
       words.every(w => haystack(p).includes(w)));
     if (fSort.value === "az") list.sort((a, b) => a.name.localeCompare(b.name));
     else if (fSort.value === "new") list.sort((a, b) => b.id - a.id);
     else list = mixTypes(list.sort((a, b) => (a.featured || 999) - (b.featured || 999) || a.id - b.id));
     const tt = type || (LIVE.length === 1 ? LIVE[0] : null);
     $("#resultCount").textContent = `${list.length} ${tt ? (list.length === 1 ? tt.one : tt.many) : (list.length === 1 ? "item" : "items")}`
-      + (tt && ONE_BY[tt.id] != null ? ` · ${money(ONE_BY[tt.id])} each` : tt && MIN_BY[tt.id] != null ? ` · ${money(MIN_BY[tt.id])}–${money(MAX_BY[tt.id])}` : "") + (fColor.value ? ` · ${fColor.value}` : "") + (fTheme.value && CAT.themes[fTheme.value] ? ` · ${CAT.themes[fTheme.value]}` : "");
+      + (() => { if (!tt) return ""; const pr = list.map(p => p.price); if (!pr.length) return ""; const lo = Math.min(...pr), hi = Math.max(...pr); return lo === hi ? ` · ${money(lo)} each` : ` · ${money(lo)}–${money(hi)}`; })() + (fTier.value ? ` · ${TIER[fTier.value]}` : "") + (fColor.value ? ` · ${fColor.value}` : "") + (fTheme.value && CAT.themes[fTheme.value] ? ` · ${CAT.themes[fTheme.value]}` : "");
     priceTag(type);
-    if (!list.length) {
+    const elsewhere = !list.length && fTier.value ? TIERS.find(t => t !== fTier.value && P.some(p => (!fCat.value || p.type === fCat.value) && p.tier === t)) : null;
+    if (elsewhere && fCat.value) {   // e.g. Basics + Socks: say socks are only in the other line and offer to show them
+      grid.append(el("div", { class: "empty" },
+        el("p", { text: `No ${TIER[fTier.value]} ${(type || { many: "items" }).many}. ${type ? type.label : "These"} come in the ${TIER[elsewhere]} line only.` }),
+        el("p", { class: "tips" }, el("button", { type: "button", class: "chip", text: `Show ${TIER[elsewhere]} ${(type || { many: "items" }).many}`,
+          onclick: () => { fTier.value = elsewhere; render(); } }))));
+    } else if (!list.length) {
       const tips = ["skull", "coffin", "grief", "gym", "rot", "black"];
       grid.append(el("div", { class: "empty" },
         el("p", { text: words.length ? `Nothing matches "${fSearch.value.trim()}".` : "Nothing matches these filters." }),
         el("p", { class: "tips" }, "Try: ", ...tips.map(w => el("button", { type: "button", class: "chip", text: w,
-          onclick: () => { fCat.value = fTheme.value = fColor.value = ""; fSearch.value = w; render(); } })))));
+          onclick: () => { fCat.value = fTheme.value = fColor.value = fTier.value = ""; fSearch.value = w; render(); } })))));
       track("search_no_results", { q: fSearch.value.trim() });
     }
     else grid.append(...list.map(card));
@@ -344,16 +388,16 @@
     const email = el("input", { type: "email", required: true, placeholder: "you@email.com", "aria-label": "Email" });
     return el("div", { class: "soon" },
       el("h3", { text: `${t.label} are coming` }),
-      el("p", { text: `Same rules as everything else here: natural fiber, no plastic. Planned price around ${money(t.price)}. Leave your email and you'll hear first.` }),
+      el("p", { text: `Planned price around ${money(t.price)}. Leave your email and you'll hear first.` }),
       el("form", { onsubmit: e => { e.preventDefault(); send({ type: "notify", product: t.label, email: email.value }, msg); } },
         email, el("button", { class: "btn", type: "submit", text: "Notify me" })), msg);
   }
 
   $("#filters").addEventListener("submit", e => e.preventDefault());
-  [fCat, fTheme, fColor, fSort].forEach(s => s.addEventListener("change", render));
+  [fCat, fTheme, fColor, fSort, fTier].forEach(s => s.addEventListener("change", render));
   let t, ts; fSearch.addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 150);
     clearTimeout(ts); ts = setTimeout(() => fSearch.value.trim() && track("search", { q: fSearch.value.trim(), results: $("#grid").querySelectorAll(".card").length }), 1200); });
-  $("#clearBtn").addEventListener("click", () => { fCat.value = fTheme.value = fColor.value = ""; fSearch.value = ""; render(); });
+  $("#clearBtn").addEventListener("click", () => { fCat.value = fTheme.value = fColor.value = fTier.value = ""; fSearch.value = ""; render(); });
 
   // ---------- product dialog ----------
   const pd = $("#pd"); let cur = null, size = null;
@@ -361,15 +405,21 @@
     cur = p; size = null;
     gallery(p);
     $("#sizeGuide").hidden = true; $("#sgBtn").setAttribute("aria-expanded", "false");
-    $("#pdMeta").textContent = [p.featured ? C.FEATURED_LABEL : "", CAT.themes[p.theme], p.placement].filter(Boolean).join(" · ");
+    $("#pdMeta").textContent = [TIERS.length > 1 ? `${tierName(p)} line` : "", p.featured ? C.FEATURED_LABEL : "", CAT.themes[p.theme], p.placement].filter(Boolean).join(" · ");
     $("#pdName").textContent = p.name; $("#pdSub").textContent = p.sub || "";
     const tp = typeOf(p.type);
     const kindWord = ONE_BY[p.type] != null ? (p.type === "hats" ? "hat" : p.type === "underwear" ? "pair of boxers" : p.type === "socks" ? "pair of socks" : tp.one)
-      : (p.type === "socks" ? `pair of ${p.typeLabel.toLowerCase()}` : p.typeLabel.toLowerCase());
+      : (p.type === "socks" ? `pair of ${p.typeLabel.toLowerCase()}` : bothTiers(p.type) ? `${tierName(p)} ${p.baseLabel.toLowerCase()}` : p.typeLabel.toLowerCase());
     $("#pdPrice").replaceChildren(money(p.price), onePrice(p) ? el("span", { class: "same-price", text: `Same price for every ${kindWord}` }) : "");
     $("#pdShip").textContent = shipLine() + (SHIP_WINDOW ? ` · ${SHIP_WINDOW}` : "");
-    $("#pdShare").textContent = `Copy link to this ${p.typeLabel.toLowerCase()}`;
-    const ft = fitText(p.type); $("#pdFit").textContent = ft; $("#pdFit").hidden = !ft;
+    $("#pdShare").textContent = `Copy link to this ${p.tier === "basics" && bothTiers(p.type) ? `${TIER.basics} ${p.baseLabel.toLowerCase()}` : p.typeLabel.toLowerCase()}`;
+    // which line + exact fabric, right under the price (full fiber line is first in Details)
+    const fab = (p.fabric || "").replace(/^Fabric:\s*/, "").replace(/\s*\(.*?\)\s*/g, " ").trim();
+    $("#pdLine").hidden = TIERS.length < 2;
+    $("#pdLine").replaceChildren(el("span", { class: "tier-badge tier-" + p.tier, text: `${tierName(p)} line` }),
+      el("span", { class: "pd-line-fab", text: fab + (p.tier === "natural" ? " · no plastic" : " · plastisol print") }),
+      el("button", { type: "button", class: "link", text: "Compare lines", onclick: () => { pd.close(); setTimeout(() => $("#lines").scrollIntoView(), 60); } }));
+    const ft = fitText(p); $("#pdFit").textContent = ft; $("#pdFit").hidden = !ft;
     syncSave();
     drawAlso(p);
     $("#pdQty").value = 1; $("#pdMsg").textContent = "";
@@ -378,7 +428,7 @@
       class: out.includes(s) ? "is-out" : "", "aria-label": out.includes(s) ? `${s}, sold out` : s, text: s,
       onclick: () => pickSize(s, false) })));
     $("#sizeNote").textContent = "";
-    track("product_viewed", { id: p.id, name: p.name, theme: p.theme, color: p.color });
+    track("product_viewed", { id: p.id, name: p.name, theme: p.theme, color: p.color, tier: p.tier });
     const single = p.sizes.length === 1;
     pd.classList.toggle("one-size", single);
     sizeGuideFor(p);
@@ -390,7 +440,12 @@
     // short screens: keep the Add button in view by putting the notes right under it (they're still on screen next to it)
     if (innerHeight < 700) $("#pdAdd").after($("#pdNotes")); else $("#sizeNote").after($("#pdNotes"));
     $("#pdBody").scrollTop = 0; pd.scrollTop = 0;
-    $("#pdDetails").replaceChildren(...[...(p.details || []), ...(ORIGIN ? [ORIGIN] : [])].map(s => el("li", { text: s })));
+    // Fabric (exact fiber %) is always the first line; origin per line; Prop 65 only when the owner turns it on (Basics)
+    const det = [...(p.details || [])], fi = det.findIndex(s => /^Fabric:/.test(s));
+    if (fi > 0) det.unshift(det.splice(fi, 1)[0]);
+    const og = originOf(p);
+    $("#pdDetails").replaceChildren(...[...det, ...(og ? [og] : []), ...(PROP65 && p.tier === "basics" ? [PROP65] : [])]
+      .map((s, i) => el("li", { class: i === 0 && /^Fabric:/.test(s) ? "pd-fabric" : null, text: s })));
     remember(p.id);
     if (!pd.open) { pd.showModal(); noteOpen(); }   // adds the Back step first, so the link below goes on that step, not the page underneath
     if (push) history.replaceState(history.state, "", location.pathname + location.search + "#" + p.slug);
@@ -429,7 +484,7 @@
   }
   const soldOut = (p, s) => ((C.SOLD_OUT && C.SOLD_OUT[p.id]) || []).includes(s);
   function similar(p, n, s, sameType = true) {   // same type, same theme first, then same color, never the same item; only ones in size s if given
-    const ok = q => q.id !== p.id && (!sameType || q.type === p.type) && (!s || !soldOut(q, s));
+    const ok = q => q.id !== p.id && (!sameType || (q.type === p.type && q.tier === p.tier)) && (!s || !soldOut(q, s));
     const a = P.filter(q => ok(q) && q.theme === p.theme), b = P.filter(q => ok(q) && q.theme !== p.theme && q.color === p.color);
     return [...a, ...b].slice(0, n);
   }
@@ -453,15 +508,15 @@
   const designOf = q => q.design != null ? q.design : q.id % 1000;
   function drawAlso(p) {
     const list = P.filter(q => designOf(q) === designOf(p))
-      .sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || b.price - a.price || a.typeLabel.localeCompare(b.typeLabel));
+      .sort((a, b) => (a.tier === b.tier ? 0 : a.tier === "natural" ? -1 : 1) || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || b.price - a.price || a.typeLabel.localeCompare(b.typeLabel));
     $("#pdAlso").hidden = list.length < 2;
     if (list.length < 2) { $("#pdAlsoList").replaceChildren(); return; }
     $("#pdAlsoK").textContent = `Also in this design · ${p.color}`;
     const btns = list.map(q => el("button", { type: "button", role: "radio", class: "also", "aria-checked": String(q.id === p.id),
-      tabindex: q.id === p.id ? "0" : "-1", "aria-label": `${q.typeLabel}, ${money(q.price)}`,
+      tabindex: q.id === p.id ? "0" : "-1", "aria-label": `${lineLabel(q)}, ${money(q.price)}`,
       onclick: () => { if (q.id === p.id) return; track("variant_switched", { from: p.id, to: q.id, type: q.type }); openProduct(q); } },
       el("span", { class: "also-pic" }, el("img", { src: q.img, alt: "", loading: "lazy" })),
-      el("span", { class: "also-l", text: q.typeLabel }), el("span", { class: "also-p", text: money(q.price) })));
+      el("span", { class: "also-l", text: lineLabel(q) }), el("span", { class: "also-p", text: money(q.price) })));
     btns.forEach((b, i) => b.addEventListener("keydown", e => {   // radio-group arrow keys
       const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return;
       e.preventDefault(); const n = btns[(i + k + btns.length) % btns.length]; n.focus(); n.click();
@@ -578,15 +633,18 @@
     sweatpants: { cols: [["waist", "Waist (relaxed)"], ["hip", "Hip"], ["inseam", "Inseam"]], how: ["Use sweatpants you own that fit the way you like. Lay them flat.",
       "Waist: edge to edge across the waistband, relaxed, then double it.", "Hip: edge to edge at the widest point, then double it.", "Inseam: crotch seam to the bottom of the cuff."] },
   };
+  GUIDE["hoodie-basics"] = GUIDE.hoodie; GUIDE["tee-basics"] = GUIDE.tee;
+  GUIDE.jacket = { cols: [["chest", "Chest"], ["length", "Length"], ["sleeve", "Sleeve"]], how: ["Use a jacket you own that fits the way you like. Snap it closed and lay it flat.",
+    "Chest: armpit to armpit, then double it.", "Length: top of the shoulder next to the collar, straight down to the hem.", "Sleeve: center back of the collar to the end of the cuff."] };
   function sizeGuideFor(p) {
     const box = $("#sizeGuide"); box.replaceChildren();
-    const g = GUIDE[p.type], u = C.SIZE_UNITS || "in";
+    const key = p.chart || p.type, g = GUIDE[key], u = C.SIZE_UNITS || "in";
     $("#sgBtn").hidden = !g;
     if (!g) return;
-    const rows = (p.type === "hoodie" ? C.SIZE_CHART : ((C.SIZE_CHARTS || {})[p.type])) || [];
+    const rows = (key === "hoodie" ? C.SIZE_CHART : ((C.SIZE_CHARTS || {})[key])) || [];
     const filled = rows.some(r => g.cols.some(([k]) => r[k]));
     const unit = p.type === "socks" ? "" : ` (${u})`;
-    const ftx = fitText(p.type); if (ftx) box.append(el("p", { class: "sg-fit", text: ftx }));
+    const ftx = fitText(p); if (ftx) box.append(el("p", { class: "sg-fit", text: ftx }));
     box.append(
       el("p", { class: "sg-title", text: "How to measure" }),
       el("ol", {}, ...g.how.map(t => el("li", { text: t }))),
@@ -664,7 +722,7 @@
     const hit0 = bag.find(i => i.id === id && i.size === sz);
     n = Math.min(n, room, MAXQ - (hit0 ? hit0.qty : 0));
     if (n <= 0) { limitMsg(hit0 && hit0.qty >= MAXQ ? `Limit is ${MAXQ} of the same item and size.` : `Limit is ${MAXN} items per order. Email us for bigger orders.`); return false; }
-    track("added_to_list", { id, name: byId[id].name, size: sz, qty: n, from: from || "product" });
+    track("added_to_list", { id, name: byId[id].name, size: sz, qty: n, from: from || "product", tier: byId[id].tier });
     const hit = bag.find(i => i.id === id && i.size === sz);
     if (hit) hit.qty = Math.min(MAXQ, hit.qty + n); else bag.push({ id, size: sz, qty: n });
     save(); return true;
@@ -683,7 +741,7 @@
       const p = byId[i.id];
       box.append(el("div", { class: "bag-item" },
         el("div", { class: "tile" + (p.light ? " dark" : "") }, el("img", { src: p.img, alt: "" })),
-        el("div", {}, el("h3", { text: p.name }), el("p", { text: `${p.typeLabel} · ${p.color} · ${p.sizes.length === 1 ? i.size : "Size " + i.size} · ${money(p.price)}` }),
+        el("div", {}, el("h3", { text: p.name }), el("p", { text: `${lineLabel(p)} · ${p.color} · ${p.sizes.length === 1 ? i.size : "Size " + i.size} · ${money(p.price)}` }),
           (p.notes || []).some(n => /latex/i.test(n)) ? el("p", { class: "bag-warn", text: "Contains natural rubber latex" }) : null,
           el("button", { class: "link", type: "button", text: "Remove", onclick: () => { bag.splice(idx, 1); save(); drawBag(); } })),
         el("input", { type: "number", min: 1, max: MAXQ, value: i.qty, "aria-label": `Quantity for ${p.name}`,
@@ -749,7 +807,7 @@
     if (!rateOk()) { msg.textContent = `Too many requests from this device. Try again in a few minutes or email ${C.CONTACT_EMAIL}.`; return; }
     const qty = bagQty(), sub0 = bag.reduce((s, i) => s + byId[i.id].price * i.qty, 0), disc = setDiscount(bag), sub = sub0 - disc, ship = shipping(qty, sub);
     const id = orderId(), large = qty >= LARGE;
-    const items = bag.map(i => `${i.qty} x #${i.id} ${byId[i.id].typeLabel.toUpperCase()}: ${byId[i.id].name} (${byId[i.id].color}, ${i.size}) @ ${money(byId[i.id].price)}`);
+    const items = bag.map(i => `${i.qty} x #${i.id} ${lineLabel(byId[i.id]).toUpperCase()}: ${byId[i.id].name} (${byId[i.id].color}, ${i.size}) @ ${money(byId[i.id].price)}`);
     const latex = bag.some(i => (byId[i.id].notes || []).some(n => /latex/i.test(n)));
     trackPurchase(bag.map(i => ({ id: i.id, name: byId[i.id].name, size: i.size, qty: i.qty })), sub, ship);
     btn.disabled = true;
@@ -823,7 +881,7 @@
   const setPick = {};
   function drawSet() {
     const box = $("#pdSet"), p = cur;
-    const other = p && SET_PAIR[p.type] ? P.find(q => q.type === SET_PAIR[p.type] && designOf(q) === designOf(p)) : null;
+    const other = p && SET_PAIR[p.type] ? P.find(q => q.type === SET_PAIR[p.type] && q.tier === p.tier && designOf(q) === designOf(p)) : null;
     box.hidden = !other || !$("#notifyForm").hidden;
     if (box.hidden) return;
     const pair = p.type === "hoodie" ? [p, other] : [other, p];
@@ -857,7 +915,7 @@
   function setDiscount(items) {
     if (!SET_OFF) return 0;
     const by = {};
-    items.forEach(i => { const q = byId[i.id]; if (!q || !SET_PAIR[q.type]) return; const d = by[designOf(q)] = by[designOf(q)] || { hoodie: 0, sweatpants: 0 }; d[q.type] += i.qty; });
+    items.forEach(i => { const q = byId[i.id]; if (!q || !SET_PAIR[q.type] || q.tier !== "natural") return; const d = by[designOf(q)] = by[designOf(q)] || { hoodie: 0, sweatpants: 0 }; d[q.type] += i.qty; });
     return Object.values(by).reduce((s, d) => s + Math.min(d.hoodie, d.sweatpants), 0) * SET_OFF;
   }
 
@@ -903,7 +961,8 @@
   const soc = [["Instagram", safeUrl(C.INSTAGRAM)], ["TikTok", safeUrl(C.TIKTOK)]].filter(([, u]) => u);
   $("#social").append(...soc.map(([n, u]) => el("a", { href: u, rel: "noopener", text: n })));
 
-  $("#heroShip").replaceChildren(...(ONE ? [el("strong", { text: `Every ${LIVE[0].one} ${money(ONE)}` }), " · "] : EACH ? [el("strong", { text: "One price per item" }), " · "] : []), shipLine());
+  $("#heroShip").replaceChildren(...(TIERS.length > 1 ? [...TIERS.flatMap(t => [el("strong", { text: `${TIER[t]} from ${money(tierRange(t)[0])}` }), " · "])]
+    : ONE ? [el("strong", { text: `Every ${LIVE[0].one} ${money(ONE)}` }), " · "] : EACH ? [el("strong", { text: "One price per item" }), " · "] : []), shipLine());
   const sf = document.querySelector("[data-ship-faq]");
   if (sf) sf.textContent = `${shipLine()}. ${SHIP_WINDOW ? SHIP_WINDOW + ". " : ""}Shipping is shown on each product and in your preorder list before you send anything. US only for now.`;
   // footer legal line: business name + address once set

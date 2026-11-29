@@ -13,5 +13,12 @@
   });
   const f = Number(C.SHIPPING_FLAT) || 0, o = Number(C.FREE_SHIP_OVER) || 0, q = Number(C.FREE_SHIP_QTY) || 0;
   const line = !f ? "free" : o ? `${money(f)} per order, free on orders of ${money(o)} or more` : q ? `${money(f)} per order, free on ${q}+ items` : `${money(f)} per order`;
+  // the two lines: names from TIER_NAMES, Basics origin only when filled (placeholders in [brackets] are not shown), Prop 65 only when turned on
+  const T = C.TIER_NAMES || {};
+  document.querySelectorAll("[data-tier]").forEach(e => { const v = T[e.dataset.tier]; if (typeof v === "string" && v.trim()) e.textContent = v.trim(); });
+  const ob = val("ORIGIN_BASICS");
+  if (ob && !/\[|\]/.test(ob)) document.querySelectorAll("[data-origin-basics]").forEach(e => { e.textContent = ob; });
+  const p65 = val("PROP65_WARNING");
+  if (C.PROP65_SHOW === true && p65) document.querySelectorAll("[data-prop65]").forEach(e => { e.hidden = false; e.querySelector("[data-prop65-text]").textContent = p65; });
   document.querySelectorAll("[data-ship-line]").forEach(e => { e.textContent = line; });
 })();

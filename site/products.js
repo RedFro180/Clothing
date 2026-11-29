@@ -47,7 +47,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -104,7 +108,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -161,7 +169,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -218,7 +230,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -275,7 +291,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -332,7 +352,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -389,7 +413,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -446,7 +474,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -503,7 +535,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -560,7 +596,11 @@ window.CATALOG = {
     }
    ],
    "featured": 2,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -617,7 +657,11 @@ window.CATALOG = {
     }
    ],
    "featured": 1,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -674,7 +718,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -731,7 +779,11 @@ window.CATALOG = {
     }
    ],
    "featured": 7,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -788,7 +840,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -845,7 +901,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -902,7 +962,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -959,7 +1023,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1016,7 +1084,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1073,7 +1145,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1130,7 +1206,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1187,7 +1267,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1244,7 +1328,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1301,7 +1389,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1358,7 +1450,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1415,7 +1511,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1472,7 +1572,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1529,7 +1633,11 @@ window.CATALOG = {
     }
    ],
    "featured": 3,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1586,7 +1694,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1643,7 +1755,11 @@ window.CATALOG = {
     }
    ],
    "featured": 5,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1700,7 +1816,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1757,7 +1877,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1814,7 +1938,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1871,7 +1999,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1928,7 +2060,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -1985,7 +2121,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2042,7 +2182,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2099,7 +2243,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2156,7 +2304,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2213,7 +2365,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2270,7 +2426,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2327,7 +2487,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2384,7 +2548,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2441,7 +2609,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2498,7 +2670,11 @@ window.CATALOG = {
     }
    ],
    "featured": 4,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2555,7 +2731,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2612,7 +2792,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2669,7 +2853,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2726,7 +2914,11 @@ window.CATALOG = {
     }
    ],
    "featured": 8,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2783,7 +2975,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2840,7 +3036,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2897,7 +3097,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -2954,7 +3158,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3011,7 +3219,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3068,7 +3280,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3125,7 +3341,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3182,7 +3402,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3239,7 +3463,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3296,7 +3524,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3353,7 +3585,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3410,7 +3646,11 @@ window.CATALOG = {
     }
    ],
    "featured": 6,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3467,7 +3707,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3524,7 +3768,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3581,7 +3829,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3638,7 +3890,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3695,7 +3951,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3752,7 +4012,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3809,7 +4073,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3866,7 +4134,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3923,7 +4195,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -3980,7 +4256,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4037,7 +4317,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4094,7 +4378,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4151,7 +4439,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4208,7 +4500,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4265,7 +4561,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4322,7 +4622,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4379,7 +4683,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4436,7 +4744,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4493,7 +4805,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4550,7 +4866,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4607,7 +4927,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4664,7 +4988,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4721,7 +5049,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4778,7 +5110,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4835,7 +5171,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4892,7 +5232,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -4949,7 +5293,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5006,7 +5354,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5063,7 +5415,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5120,7 +5476,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5177,7 +5537,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5234,7 +5598,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5291,7 +5659,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5348,7 +5720,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5405,7 +5781,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5462,7 +5842,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5519,7 +5903,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5576,7 +5964,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5633,7 +6025,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Plum (logwood)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5690,7 +6086,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5747,7 +6147,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5804,7 +6208,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5861,7 +6269,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5918,7 +6330,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -5975,7 +6391,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -6032,7 +6452,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -6089,7 +6513,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Sand (undyed hemp)",
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
@@ -6146,7 +6574,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6205,7 +6637,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6251,7 +6687,7 @@ window.CATALOG = {
      "alt": "Front, with design"
     },
     {
-     "src": "img/tee-14-225-it-helps-b.svg",
+     "src": "img/s-0d97b70f22.svg",
      "alt": "Back, plain"
     },
     {
@@ -6264,7 +6700,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6323,7 +6763,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6382,7 +6826,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6441,7 +6889,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6500,7 +6952,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6559,7 +7015,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6605,7 +7065,7 @@ window.CATALOG = {
      "alt": "Back, with design"
     },
     {
-     "src": "img/tee-72-here-for-a-short-time-b.svg",
+     "src": "img/s-db9b65b158.svg",
      "alt": "Front, plain"
     },
     {
@@ -6618,7 +7078,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6677,7 +7141,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6736,7 +7204,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6795,7 +7267,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "30% hemp / 70% cotton jersey, heavyweight",
     "Cotton rib collar, cotton thread and labels. No plastic.",
@@ -6848,7 +7324,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Black (logwood + iron)",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -6900,7 +7380,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Dusty rose (light madder)",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -6952,7 +7436,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Charcoal",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7004,7 +7492,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Indigo",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7056,7 +7548,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Charcoal",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7108,7 +7604,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Olive (weld + iron)",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7160,7 +7660,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Black (logwood + iron)",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7212,7 +7716,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Oxblood (madder + iron)",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7264,7 +7772,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Heather grey",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7316,7 +7828,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Undyed oatmeal",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7368,7 +7884,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Black (logwood + iron)",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7420,7 +7940,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
    "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
     "Color: Indigo",
     "100% cotton or merino rib knit, cuffed",
     "Cotton patch, cotton thread and label. No plastic.",
@@ -7472,7 +7996,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Black (logwood + iron)",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7524,7 +8052,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Dusty rose (light madder)",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7576,7 +8108,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Charcoal",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7628,7 +8164,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Indigo",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7680,7 +8220,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Charcoal",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7732,7 +8276,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Olive (weld + iron)",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7784,7 +8332,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Black (logwood + iron)",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7836,7 +8388,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Oxblood (madder + iron)",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7888,7 +8444,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Heather grey",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7940,7 +8500,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Undyed oatmeal",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -7992,7 +8556,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Black (logwood + iron)",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -8044,7 +8612,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
    "details": [
+    "Fabric: 100% Cotton",
     "Color: Indigo",
     "100% cotton twill, unstructured",
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
@@ -8100,7 +8672,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Black (logwood + iron)",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8157,7 +8733,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Dusty rose (light madder)",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8214,7 +8794,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Charcoal",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8271,7 +8855,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Indigo",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8328,7 +8916,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Charcoal",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8385,7 +8977,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Olive (weld + iron)",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8442,7 +9038,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Black (logwood + iron)",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8499,7 +9099,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Oxblood (madder + iron)",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8556,7 +9160,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Heather grey",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8613,7 +9221,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Undyed oatmeal",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8670,7 +9282,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Black (logwood + iron)",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8727,7 +9343,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
    "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
     "Color: Indigo",
     "100% woven cotton boxers, loose fit",
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
@@ -8781,7 +9401,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Black (logwood + iron)",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -8834,7 +9458,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Dusty rose (light madder)",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -8887,7 +9515,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Charcoal",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -8940,7 +9572,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Indigo",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -8993,7 +9629,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Charcoal",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -9046,7 +9686,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Olive (weld + iron)",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -9099,7 +9743,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Black (logwood + iron)",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -9152,7 +9800,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Oxblood (madder + iron)",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -9205,7 +9857,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Heather grey",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -9258,7 +9914,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Undyed oatmeal",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -9311,7 +9971,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Black (logwood + iron)",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -9364,7 +10028,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Indigo",
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
@@ -9422,7 +10090,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -9483,7 +10155,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Dusty rose (light madder)",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -9544,7 +10220,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -9605,7 +10285,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -9666,7 +10350,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Charcoal",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -9727,7 +10415,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Olive (weld + iron)",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -9788,7 +10480,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -9849,7 +10545,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Oxblood (madder + iron)",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -9910,7 +10610,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Heather grey",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -9971,7 +10675,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Undyed oatmeal",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -10032,7 +10740,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Black (logwood + iron)",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -10093,7 +10805,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
    "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
     "Color: Indigo",
     "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
     "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
@@ -10149,7 +10865,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Black (logwood + iron)",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10203,7 +10923,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Dusty rose (light madder)",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10257,7 +10981,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Charcoal",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10311,7 +11039,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Indigo",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10365,7 +11097,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Charcoal",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10419,7 +11155,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Olive (weld + iron)",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10473,7 +11213,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Black (logwood + iron)",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10527,7 +11271,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Oxblood (madder + iron)",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10581,7 +11329,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Heather grey",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10635,7 +11387,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Undyed oatmeal",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10689,7 +11445,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Black (logwood + iron)",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10743,7 +11503,11 @@ window.CATALOG = {
     }
    ],
    "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
    "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
     "Color: Indigo",
     "Quarter height: just above the ankle bone",
     "Cotton or merino, knitted with the design in it",
@@ -10754,6 +11518,573 @@ window.CATALOG = {
    "notes": [
     "No spandex: may slip a little in low shoes and wears faster at heel and toe",
     "Final sale (hygiene)"
+   ]
+  },
+  {
+   "id": 8012,
+   "design": 12,
+   "slug": "lift-heavy-carry-heavy-basics",
+   "name": "Lift heavy things. Carry heavy thoughts. Put both down sometimes.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "iron",
+   "color": "Heather grey",
+   "colorNote": "Heather grey",
+   "tags": "gym lift lifting workout fitness weights training gray grey hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#b8b5ae",
+   "light": true,
+   "placement": "Back print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/12-lift-heavy-carry-heavy.svg",
+   "imgs": [
+    {
+     "src": "img/12-lift-heavy-carry-heavy.svg",
+     "alt": "Back, with print"
+    },
+    {
+     "src": "img/s-77f3db555f.svg",
+     "alt": "Front, plain"
+    },
+    {
+     "src": "img/12-lift-heavy-carry-heavy-c.svg",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/s-46c55c1e1c.svg",
+     "alt": "Fabric color: Heather grey"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Heather grey",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 8022,
+   "design": 22,
+   "slug": "sweat-tears-dread-repeat-basics",
+   "name": "Sweat. Tears. Dread. Repeat.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "iron",
+   "color": "Heather grey",
+   "colorNote": "Heather grey",
+   "tags": "gym lift lifting workout fitness weights training gray grey hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#b8b5ae",
+   "light": true,
+   "placement": "Back print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/22-sweat-tears-dread-repeat.svg",
+   "imgs": [
+    {
+     "src": "img/22-sweat-tears-dread-repeat.svg",
+     "alt": "Back, with print"
+    },
+    {
+     "src": "img/s-77f3db555f.svg",
+     "alt": "Front, plain"
+    },
+    {
+     "src": "img/22-sweat-tears-dread-repeat-c.svg",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/s-46c55c1e1c.svg",
+     "alt": "Fabric color: Heather grey"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Heather grey",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 8024,
+   "design": 24,
+   "slug": "ask-me-how-im-doing-basics",
+   "name": "Ask me how I'm really doing.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "anatomy",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "tags": "heart anatomy organ anatomy body organs blood gray grey dark hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#2d2d2d",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/24-ask-me-how-im-doing.svg",
+   "imgs": [
+    {
+     "src": "img/24-ask-me-how-im-doing.svg",
+     "alt": "Front, with print"
+    },
+    {
+     "src": "img/s-d8ae908951.svg",
+     "alt": "Back, plain"
+    },
+    {
+     "src": "img/24-ask-me-how-im-doing-c.svg",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/s-95e8e9bb21.svg",
+     "alt": "Fabric color: Charcoal"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Charcoal",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 8029,
+   "design": 29,
+   "slug": "everything-hurts-basics",
+   "name": "Everything hurts and I'm still here",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grief",
+   "color": "Plum",
+   "colorNote": "Plum",
+   "tags": "grief sad depression mental health anxiety loss lonely tired purple hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#3c2742",
+   "light": false,
+   "placement": "Back print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/29-everything-hurts.svg",
+   "imgs": [
+    {
+     "src": "img/29-everything-hurts.svg",
+     "alt": "Back, with print"
+    },
+    {
+     "src": "img/s-e18c0d995b.svg",
+     "alt": "Front, plain"
+    },
+    {
+     "src": "img/29-everything-hurts-c.svg",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/s-333cf1bd58.svg",
+     "alt": "Fabric color: Plum"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Plum",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 8037,
+   "design": 37,
+   "slug": "pain-is-real-so-are-we-basics",
+   "name": "The pain is real. So are we.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grief",
+   "color": "Sand",
+   "colorNote": "Sand",
+   "tags": "grief sad depression mental health anxiety loss lonely tired beige tan khaki hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#cdbf9e",
+   "light": true,
+   "placement": "Back print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/37-pain-is-real-so-are-we.svg",
+   "imgs": [
+    {
+     "src": "img/37-pain-is-real-so-are-we.svg",
+     "alt": "Back, with print"
+    },
+    {
+     "src": "img/s-cf4dbc0c37.svg",
+     "alt": "Front, plain"
+    },
+    {
+     "src": "img/37-pain-is-real-so-are-we-c.svg",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/s-1150cf0bcd.svg",
+     "alt": "Fabric color: Sand"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Sand",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 8086,
+   "design": 86,
+   "slug": "3am-thoughts-5am-workouts-basics",
+   "name": "3 a.m. thoughts. 5 a.m. workouts.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grief",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "tags": "clock time 3am night grief sad depression mental health anxiety loss lonely tired red maroon burgundy wine hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#5e1a1c",
+   "light": false,
+   "placement": "Back print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/86-3am-thoughts-5am-workouts.svg",
+   "imgs": [
+    {
+     "src": "img/86-3am-thoughts-5am-workouts.svg",
+     "alt": "Back, with print"
+    },
+    {
+     "src": "img/s-e66ed6c8d5.svg",
+     "alt": "Front, plain"
+    },
+    {
+     "src": "img/86-3am-thoughts-5am-workouts-c.svg",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/s-9d2107e4c9.svg",
+     "alt": "Fabric color: Oxblood"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Oxblood",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 9012,
+   "design": 12,
+   "slug": "lift-heavy-carry-heavy-basics-tee",
+   "name": "Lift heavy things. Carry heavy thoughts. Put both down sometimes.",
+   "sub": "",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "theme": "iron",
+   "color": "Heather grey",
+   "colorNote": "Heather grey",
+   "tags": "gym lift lifting workout fitness weights training gray grey tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "hex": "#b8b5ae",
+   "light": true,
+   "placement": "Back print",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/tee-12-lift-heavy-carry-heavy.svg",
+   "imgs": [
+    {
+     "src": "img/tee-12-lift-heavy-carry-heavy.svg",
+     "alt": "Back, with print"
+    },
+    {
+     "src": "img/s-db9b65b158.svg",
+     "alt": "Front, plain"
+    },
+    {
+     "src": "img/tee-12-lift-heavy-carry-heavy-c.svg",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/s-9cc1fb9640.svg",
+     "alt": "Fabric color: Heather grey"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Heather grey",
+    "Ringspun cotton jersey, ~200\u2013220 GSM",
+    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
+    "Cotton fabric, but the ink is plastic-based, so this tee is not part of the no-plastic line",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "Cotton fabric, plastic-based ink",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 9024,
+   "design": 24,
+   "slug": "ask-me-how-im-doing-basics-tee",
+   "name": "Ask me how I'm really doing.",
+   "sub": "",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "theme": "anatomy",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "tags": "heart anatomy organ anatomy body organs blood gray grey dark tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "hex": "#2d2d2d",
+   "light": false,
+   "placement": "Front print",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/tee-24-ask-me-how-im-doing.svg",
+   "imgs": [
+    {
+     "src": "img/tee-24-ask-me-how-im-doing.svg",
+     "alt": "Front, with print"
+    },
+    {
+     "src": "img/s-0d97b70f22.svg",
+     "alt": "Back, plain"
+    },
+    {
+     "src": "img/tee-24-ask-me-how-im-doing-c.svg",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/s-b32b8766da.svg",
+     "alt": "Fabric color: Charcoal"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Charcoal",
+    "Ringspun cotton jersey, ~200\u2013220 GSM",
+    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
+    "Cotton fabric, but the ink is plastic-based, so this tee is not part of the no-plastic line",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "Cotton fabric, plastic-based ink",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 10086,
+   "design": 86,
+   "slug": "3am-thoughts-5am-workouts-coach-jacket",
+   "name": "3 a.m. thoughts. 5 a.m. workouts.",
+   "sub": "",
+   "type": "jacket",
+   "typeLabel": "Coach jacket",
+   "word": "jacket",
+   "theme": "grief",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "clock time 3am night grief sad depression mental health anxiety loss lonely tired black jacket jackets coach windbreaker nylon rain water-resistant outerwear basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Back print",
+   "price": 70,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/jacket-86-3am-thoughts-5am-workouts.svg",
+   "imgs": [
+    {
+     "src": "img/jacket-86-3am-thoughts-5am-workouts.svg",
+     "alt": "Back, with print"
+    },
+    {
+     "src": "img/jacket-86-3am-thoughts-5am-workouts-b.svg",
+     "alt": "Front, snap closure"
+    },
+    {
+     "src": "img/jacket-86-3am-thoughts-5am-workouts-c.svg",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/jacket-86-3am-thoughts-5am-workouts-d.svg",
+     "alt": "Fabric: Black nylon"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "jacket",
+   "fabric": "Fabric: Shell 100% Nylon. Lining: see label (cotton/polyester)",
+   "details": [
+    "Fabric: Shell 100% Nylon. Lining: see label (cotton/polyester)",
+    "Color: Black",
+    "Water-resistant, not waterproof: a PFAS-free water-repellent finish sheds light rain. Seams are not taped, and the finish wears down with washing.",
+    "Snap front, turn-down collar, side pockets, drawcord hem",
+    "Print: plastisol screen print on the back (PVC-based ink, made to bond to nylon)",
+    "Care: wash cold, hang dry. No dryer, no iron, no fabric softener (it stops the water-repellent finish working).",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "Water-resistant, not waterproof",
+    "All sales final: check the size guide"
    ]
   }
  ],
@@ -10813,6 +12144,14 @@ window.CATALOG = {
    "many": "sweatpants",
    "live": true,
    "price": 140
+  },
+  {
+   "id": "jacket",
+   "label": "Jackets",
+   "one": "jacket",
+   "many": "jackets",
+   "live": true,
+   "price": 70
   }
  ]
 };

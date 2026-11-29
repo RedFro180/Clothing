@@ -56,7 +56,10 @@
   <section><h2>Brand &amp; contact</h2><p class="hint">Shown in the header, footer, share preview text and emails.</p>
     <div class="grid">
       <label>Brand name <input type="text" data-k="BRAND" maxlength="40"></label>
-      <label>Tagline <input type="text" data-k="TAGLINE" maxlength="80"></label>
+      <label>Tagline <small>Don't claim "no plastic" for the whole shop (Basics has polyester + plastisol)</small><input type="text" data-k="TAGLINE" maxlength="80"></label>
+      <label>Line above the tagline <small>{natural} / {basics} = the line names</small><input type="text" data-k="KICKER" maxlength="80"></label>
+      <label>Main line name <small>hemp/cotton, no plastic (default Natural)</small><input type="text" data-obj="TIER_NAMES" data-sub="natural" maxlength="24"></label>
+      <label>Lower-price line name <small>default Basics; never "natural", "eco" or "plastic-free"</small><input type="text" data-obj="TIER_NAMES" data-sub="basics" maxlength="24"></label>
       <label>Contact email <input type="email" data-k="CONTACT_EMAIL"></label>
       <label>Top-row label <small>Keep "Featured" until real sales</small><input type="text" data-k="FEATURED_LABEL" maxlength="24"></label>
       <label>Instagram link <small>https://instagram.com/…</small><input type="url" data-k="INSTAGRAM"></label>
@@ -64,7 +67,10 @@
       <label>Business legal name <small>e.g. Your Name LLC</small><input type="text" data-k="BUSINESS_NAME" maxlength="80"></label>
       <label>Mailing address <small>Street or registered PO box</small><input type="text" data-k="BUSINESS_ADDRESS" maxlength="160"></label>
       <label>Ship time <small>e.g. Ships 4–6 weeks after payment</small><input type="text" data-k="SHIP_WINDOW" maxlength="80"></label>
-      <label>Made in <small>e.g. Made in USA / Imported</small><input type="text" data-k="ORIGIN" maxlength="60"></label>
+      <label>Made in (Natural line) <small>e.g. Made in USA / Imported</small><input type="text" data-k="ORIGIN" maxlength="60"></label>
+      <label>Made in (Basics line) <small>Country on the blank's label, e.g. Made in Honduras, printed in USA. [brackets] = not shown</small><input type="text" data-k="ORIGIN_BASICS" maxlength="80"></label>
+      <label>Prop 65 warning (Basics) <small>Official wording only; blank = none</small><input type="text" data-k="PROP65_WARNING" maxlength="300"></label>
+      <label class="check"><input type="checkbox" data-k="PROP65_SHOW" data-bool> Show the Prop 65 warning</label>
       <label>Policies last updated <small>e.g. 2026-12-01</small><input type="text" data-k="POLICY_UPDATED" maxlength="20"></label>
     </div></section>
 
@@ -86,6 +92,11 @@
       <label>Tee fit <input type="text" data-obj="FIT" data-sub="tee" maxlength="140"></label>
       <label>Tee fabric weight <input type="text" data-obj="WEIGHT" data-sub="tee" maxlength="40"></label>
       <label>Sweatpants fit <input type="text" data-obj="FIT" data-sub="sweatpants" maxlength="140"></label>
+      <label>Basics hoodie fit <input type="text" data-obj="FIT" data-sub="hoodie-basics" maxlength="140"></label>
+      <label>Basics hoodie fabric weight <small>e.g. 310 GSM</small><input type="text" data-obj="WEIGHT" data-sub="hoodie-basics" maxlength="40"></label>
+      <label>Basics tee fit <input type="text" data-obj="FIT" data-sub="tee-basics" maxlength="140"></label>
+      <label>Basics tee fabric weight <input type="text" data-obj="WEIGHT" data-sub="tee-basics" maxlength="40"></label>
+      <label>Coach jacket fit <input type="text" data-obj="FIT" data-sub="jacket" maxlength="140"></label>
       <label>Sweatpants fabric weight <input type="text" data-obj="WEIGHT" data-sub="sweatpants" maxlength="40"></label>
       <label>Boxers fit <input type="text" data-obj="FIT" data-sub="underwear" maxlength="140"></label>
       <label>Socks fit <input type="text" data-obj="FIT" data-sub="socks" maxlength="140"></label>
@@ -153,6 +164,9 @@
     underwear: { title: "Boxers (inches)", sizes: ["S", "M", "L", "XL", "2XL"], cols: [["waist", "Waist"], ["inseam", "Inseam"]] },
     socks: { title: "Socks (US shoe sizes, e.g. 6-9)", sizes: ["S/M", "L/XL"], cols: [["us_men", "Men's"], ["us_women", "Women's"]], text: true },
     sweatpants: { title: "Sweatpants (inches, flat)", sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL"], cols: [["waist", "Waist"], ["hip", "Hip"], ["inseam", "Inseam"]] },
+    "hoodie-basics": { title: "Basics hoodie (inches, flat)", sizes: ["S", "M", "L", "XL", "2XL", "3XL"], cols: [["chest", "Chest"], ["length", "Length"], ["sleeve", "Sleeve"]] },
+    "tee-basics": { title: "Basics tee (inches, flat)", sizes: ["S", "M", "L", "XL", "2XL", "3XL"], cols: [["chest", "Chest"], ["length", "Length"], ["sleeve", "Sleeve"]] },
+    jacket: { title: "Basics coach jacket (inches, flat, snapped)", sizes: ["S", "M", "L", "XL", "2XL", "3XL"], cols: [["chest", "Chest"], ["length", "Length"], ["sleeve", "Sleeve"]] },
   };
   C.SIZE_CHARTS = C.SIZE_CHARTS || {};
   for (const [t, g] of Object.entries(OTHER)) {
@@ -195,6 +209,10 @@
 window.SITE_CONFIG = {
   BRAND: ${q(C.BRAND)},
   TAGLINE: ${q(C.TAGLINE)},
+  // Line above the tagline; {natural} and {basics} become the line names.
+  KICKER: ${q(C.KICKER || "")},
+  // The two lines. natural = hemp/cotton, no plastic. basics = lower price, ready-made blanks, plastisol print.
+  TIER_NAMES: ${JSON.stringify({ natural: (C.TIER_NAMES || {}).natural || "Natural", basics: (C.TIER_NAMES || {}).basics || "Basics" })},
   // Keep "Featured" until you have real sales; calling unsold items "best sellers" is a false claim (FTC Act Section 5).
   FEATURED_LABEL: ${q(C.FEATURED_LABEL)},
   // Where preorder / notify-me requests go. "" = the shopper's email app opens instead.
@@ -205,6 +223,11 @@ window.SITE_CONFIG = {
   BUSINESS_ADDRESS: ${q(C.BUSINESS_ADDRESS || "")},
   SHIP_WINDOW: ${q(C.SHIP_WINDOW || "")},
   ORIGIN: ${q(C.ORIGIN || "")},
+  // Basics origin: country on the blank's label (text in [brackets] is not shown).
+  ORIGIN_BASICS: ${q(C.ORIGIN_BASICS || "")},
+  // California Prop 65 warning for Basics: only shown when PROP65_SHOW is true and the text is filled.
+  PROP65_SHOW: ${C.PROP65_SHOW ? "true" : "false"},
+  PROP65_WARNING: ${q(C.PROP65_WARNING || "")},
   POLICY_UPDATED: ${q(C.POLICY_UPDATED || "")},
   CURRENCY: ${q(C.CURRENCY || "USD")},
   // Social links for the footer. "" hides them.
@@ -232,7 +255,7 @@ ${chart}
   ],
   // Size guides for the other items. Hats are one size.
   SIZE_CHARTS: {
-${Object.entries(C.SIZE_CHARTS).map(([t, rows]) => `    ${t}: [\n${rows.map(r => "      { " + Object.entries(r).map(([k, v]) => `${k}: ${q(String(v || ""))}`).join(", ") + " },").join("\n")}\n    ],`).join("\n")}
+${Object.entries(C.SIZE_CHARTS).map(([t, rows]) => `    ${/^[A-Za-z_]\w*$/.test(t) ? t : q(t)}: [\n${rows.map(r => "      { " + Object.entries(r).map(([k, v]) => `${k}: ${q(String(v || ""))}`).join(", ") + " },").join("\n")}\n    ],`).join("\n")}
   },
   // Fit and fabric weight per item (shown on products and in the size guide; blank = hidden).
   FIT: ${JSON.stringify(C.FIT || {})},
@@ -257,6 +280,12 @@ ${Object.entries(C.SIZE_CHARTS).map(([t, rows]) => `    ${t}: [\n${rows.map(r =>
       if (C[k] === "" || !(Number(C[k]) >= 0)) E.push(`${k} needs a number.`);
     if (Number(C.MAX_QTY_PER_ITEM) < 1 || Number(C.MAX_ITEMS_PER_ORDER) < 1) E.push("Order limits must be at least 1.");
     if (C.POSTHOG_KEY && !/^phc_[A-Za-z0-9]+$/.test(C.POSTHOG_KEY)) E.push("PostHog key should start with phc_.");
+    if (!C.ORIGIN_BASICS || /\[|\]/.test(C.ORIGIN_BASICS)) W.push("Basics origin is still a placeholder: copy the country from the blank's label.");
+    const tn = C.TIER_NAMES || {};
+    if (!tn.natural || !tn.basics) E.push("Both line names are needed."); else if (tn.natural.toLowerCase() === tn.basics.toLowerCase()) E.push("The two line names must be different.");
+    if (/natural|eco|sustainab|plastic/i.test(tn.basics || "")) E.push("The lower-price line name can't say natural, eco, sustainable or plastic.");
+    if (/plastic|natural fib/i.test(C.TAGLINE || "")) W.push("Tagline makes a no-plastic / natural claim: the Basics line has polyester and plastisol, so tie it to the main line.");
+    if (C.PROP65_SHOW && !C.PROP65_WARNING) W.push("Prop 65 is switched on but the warning text is empty.");
     if (C.FORM_ENDPOINT && !/formspree\.io/.test(C.FORM_ENDPOINT)) W.push("Not a Formspree address: also add its domain to site/_headers (connect-src and form-action).");
     if (!C.FORM_ENDPOINT) W.push("No order form address: orders open the shopper's email app.");
     if (/best ?sell/i.test(C.FEATURED_LABEL || "")) W.push("Only say best seller once real sales back it up.");

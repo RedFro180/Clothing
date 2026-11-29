@@ -1196,3 +1196,59 @@ dialog:not([open]) { display: none !important; }
   #pdSizes { display: flex; flex-wrap: nowrap; gap: 4px; }
   #pdSizes button { flex: 1 1 0; min-width: 0; padding-left: 0; padding-right: 0; font-size: 14px; }
 }
+
+/* ===== TWO LINES (2026-11-29): Natural + Basics tiers: badge on cards, line filter, compare table, Fabric line first ===== */
+.card .row { align-items: baseline; }
+.tier-badge { display: block; margin: 8px 2px 0; font: 600 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #a89e8f; text-align: left; }
+.card .price + .tier-badge { margin-top: 4px; }
+.tier-badge.tier-basics { color: #c9bfae; }
+.tierrow .chips { display: flex; gap: 6px; }
+#filters .fb-row .chips.tiers .chip { gap: 7px; padding: 0 13px; }
+#filters .fb-row .chips.tiers .tp { font-weight: 400; font-size: 12.5px; color: #8f8578; }
+#filters .fb-row .chips.tiers .chip[aria-checked="true"] .tp { color: #4f473f; }
+.pd-info details li.pd-fabric { font-weight: 600; color: #1a1714; }
+/* 7 item buttons (Jackets added): one row on wide screens, 4 + 3 on narrow ones */
+@media (min-width: 761px) and (max-width: 1100px) { #filters .chips.tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (min-width: 601px) and (max-width: 760px) { #filters .chips.tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  #filters .chips.tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  #filters .chips.tabs .chip { padding: 0 2px; font-size: 13px; }
+  #filters .chips.tabs .tp { font-size: 11px; }
+  .fb-row .fdiv { display: none; }
+  #filters .fb-row .frow.tierrow { margin-bottom: 10px; }
+  #filters .fb-row .chips.tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  #filters .fb-row .chips.tiers .chip { justify-content: center; height: 44px; }
+}
+@media (max-width: 360px) { #filters .chips.tabs .chip { font-size: 12px; } #filters .chips.tabs .tp { font-size: 11px; } }
+/* compare table */
+.lines { padding-top: 64px; padding-left: max(20px, calc((100% - var(--wrap)) / 2)); padding-right: max(20px, calc((100% - var(--wrap)) / 2)); }
+.lines-head p { margin: -6px 0 22px; color: #a89e8f; font-size: 15px; max-width: 62ch; }
+.lines-wrap { overflow-x: auto; }
+.lines-table { width: 100%; border-collapse: collapse; font: 400 14.5px/1.5 var(--sans); color: #d9d1c3; table-layout: fixed; }
+.lines-table th, .lines-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1px solid rgba(236,229,216,.12); }
+.lines-table thead th, .lines-table thead td { border-top: 0; padding-bottom: 14px; }
+.lines-table thead td, .lines-table tbody th { width: 120px; }
+.lines-table tbody th { font: 600 12px/1.6 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #8f8578; }
+.lt-name { display: block; font-family: "Pirata One", serif; font-weight: 400; font-size: 28px; line-height: 1.1; color: #ece5d8; }
+.lt-sub { display: block; font: 500 12.5px/1.4 var(--sans); color: #a89e8f; margin-top: 2px; }
+.lines-table td:nth-child(2) { background: rgba(236,229,216,.035); }
+.lines-table thead th:nth-child(2) { background: rgba(236,229,216,.035); border-radius: 14px 14px 0 0; }
+.lines-table strong { color: #ece5d8; }
+.lines-table tbody tr:first-child td { font-weight: 600; color: #ece5d8; font-size: 16px; }
+@media (max-width: 600px) {
+  .lines { padding-top: 44px; }
+  .lines-table { font-size: 13px; }
+  .lines-table th, .lines-table td { padding: 10px 8px; }
+  .lines-table thead td, .lines-table tbody th { width: 70px; }
+  .lines-table tbody th { font-size: 10.5px; letter-spacing: .04em; }
+  .lt-name { font-size: 22px; }
+}
+.pillar-note { margin: 22px 0 0; color: #8f8578; font-size: 13.5px; }
+.pillar-note a { color: #c9bfae; }
+#filters .chip[hidden] { display: none !important; }
+.pd-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 6px 0 4px; font: 500 13.5px/1.4 var(--sans); color: #3d362e; }
+.pd-line[hidden] { display: none; }
+.pd-line .tier-badge { display: inline; margin: 0; color: #1a1714; }
+.pd-line .link { font-size: 13px; }
+.lt-sub a { color: #e6c9a8; }
+.pd-line { margin-bottom: 8px; }

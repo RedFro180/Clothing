@@ -20,6 +20,7 @@ const PERSONAS = [
   ['returning', 'Comes back later, uses recently viewed'],
   ['saver', 'Hearts two products, opens Saved, buys one of them'],
   ['set-buyer', 'Wants the matching hoodie + sweatpants, uses "Get the set"'],
+  ['budget', 'On a budget: taps the Basics line, checks the fabric line, buys a Basics hoodie or tee'],
 ];
 const SOLD = { 10: ['L'], 27: ['M', 'L'], 44: ['XL'], 11: ['S'] };
 (async () => {
@@ -68,6 +69,19 @@ const SOLD = { 10: ['L'], 27: ['M', 'L'], 44: ['XL'], 11: ['S'] };
       const tag = (await p.textContent('[data-for="fCat"] .chip[aria-checked="true"]')) + ' ' + (await p.textContent('#resultCount')); if (!/\$\d+/.test(tag)) friction.push(`${t}: price not shown`);
       await act('open a result', () => openCard('#grid .card >> nth=' + Math.floor(rnd() * 3))); }
     if (persona === 'addon') { await act('open hoodie', () => openCard('#grid .card >> nth=0')); }
+    if (persona === 'budget') {
+      await gridToView();
+      await act('tap Basics line', () => p.locator('[data-for="fTier"] .chip', { hasText: 'Basics' }).click()); await p.waitForTimeout(250);
+      const n = await p.locator('#grid .card').count(); log.push(`Basics: ${n} items`); if (!n) friction.push('Basics filter: no items');
+      const badges = await p.$$eval('#grid .card .tier-badge', e => e.map(x => x.textContent));
+      if (!badges.length || badges.some(t => t !== 'Basics')) friction.push('Basics filter shows a non-Basics item or no line badge');
+      if (!/Basics/.test(await p.textContent('#resultCount'))) friction.push('result line does not say Basics');
+      await act('open a Basics item', () => openCard('#grid .card >> nth=' + Math.floor(rnd() * Math.min(n, 4))));
+      const fab = await p.textContent('#pdDetails li').catch(() => '');
+      if (!/^Fabric: .*\d+% /.test(fab)) friction.push('Basics product: Fabric line with fiber % is not first in Details (' + fab.slice(0, 40) + ')');
+      if (/natural|eco|sustainab|plastic-free/i.test(await p.textContent('#pdDetails'))) friction.push('Basics product uses a natural/eco/plastic-free claim');
+      const price = await p.textContent('#pdPrice'); if (!/\$(30|55|70)\b/.test(price)) friction.push('Basics price looks wrong: ' + price);
+    }
     if (persona === 'saver') {
       await gridToView();
       for (const k of [2, 5]) await act('heart product ' + (k + 1), async () => { await p.locator('#grid .save-heart').nth(k).scrollIntoViewIfNeeded(); await p.locator('#grid .save-heart').nth(k).click(); });
