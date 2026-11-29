@@ -1,27 +1,704 @@
 [
  {
-  "week": "2026-11-29",
-  "topic": "Hoodie demand (season)",
-  "score": 5
+  "week": "2026-09-06",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "reported"
  },
  {
-  "week": "2026-11-29",
-  "topic": "Oversized fit",
-  "score": 3
- },
- {
-  "week": "2026-11-29",
-  "topic": "Gym memes",
-  "score": 4
- },
- {
-  "week": "2026-11-29",
+  "week": "2026-09-06",
   "topic": "Goth mainstream",
-  "score": 4
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-06",
+  "topic": "Gym memes",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-06",
+  "topic": "Halloween / spooky season",
+  "score": 1.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-06",
+  "topic": "Holiday gifting",
+  "score": 0.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-06",
+  "topic": "Hoodie demand (season)",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-06",
+  "topic": "Natural fiber interest",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-06",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-06",
+  "topic": "TikTok Shop changes",
+  "score": 1.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-13",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-13",
+  "topic": "Goth mainstream",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-13",
+  "topic": "Gym memes",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-13",
+  "topic": "Halloween / spooky season",
+  "score": 1.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-13",
+  "topic": "Holiday gifting",
+  "score": 0.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-13",
+  "topic": "Hoodie demand (season)",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-13",
+  "topic": "Natural fiber interest",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-13",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-13",
+  "topic": "TikTok Shop changes",
+  "score": 1.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-20",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-20",
+  "topic": "Goth mainstream",
+  "score": 3.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-20",
+  "topic": "Gym memes",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-20",
+  "topic": "Halloween / spooky season",
+  "score": 2.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-09-20",
+  "topic": "Holiday gifting",
+  "score": 1.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-20",
+  "topic": "Hoodie demand (season)",
+  "score": 2.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-20",
+  "topic": "Natural fiber interest",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-20",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-20",
+  "topic": "TikTok Shop changes",
+  "score": 1.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-27",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-27",
+  "topic": "Goth mainstream",
+  "score": 3.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-27",
+  "topic": "Gym memes",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-27",
+  "topic": "Halloween / spooky season",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-27",
+  "topic": "Holiday gifting",
+  "score": 1.5,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-09-27",
+  "topic": "Hoodie demand (season)",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-27",
+  "topic": "Natural fiber interest",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-27",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-09-27",
+  "topic": "TikTok Shop changes",
+  "score": 1.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-04",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-04",
+  "topic": "Goth mainstream",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-04",
+  "topic": "Gym memes",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-04",
+  "topic": "Halloween / spooky season",
+  "score": 3.5,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-04",
+  "topic": "Holiday gifting",
+  "score": 1.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-04",
+  "topic": "Hoodie demand (season)",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-04",
+  "topic": "Natural fiber interest",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-04",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-04",
+  "topic": "TikTok Shop changes",
+  "score": 1.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-11",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-11",
+  "topic": "Goth mainstream",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-11",
+  "topic": "Gym memes",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-11",
+  "topic": "Halloween / spooky season",
+  "score": 4.0,
+  "basis": "data"
+ },
+ {
+  "week": "2026-10-11",
+  "topic": "Holiday gifting",
+  "score": 2.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-11",
+  "topic": "Hoodie demand (season)",
+  "score": 3.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-11",
+  "topic": "Natural fiber interest",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-11",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-11",
+  "topic": "TikTok Shop changes",
+  "score": 1.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-18",
+  "topic": "Dark humor memes",
+  "score": 3.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-18",
+  "topic": "Goth mainstream",
+  "score": 4.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-18",
+  "topic": "Gym memes",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-18",
+  "topic": "Halloween / spooky season",
+  "score": 4.5,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-18",
+  "topic": "Holiday gifting",
+  "score": 2.5,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-18",
+  "topic": "Hoodie demand (season)",
+  "score": 3.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-18",
+  "topic": "Natural fiber interest",
+  "score": 4.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-18",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-18",
+  "topic": "TikTok Shop changes",
+  "score": 3.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-25",
+  "topic": "Dark humor memes",
+  "score": 3.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-25",
+  "topic": "Goth mainstream",
+  "score": 4.5,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-25",
+  "topic": "Gym memes",
+  "score": 3.5,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-25",
+  "topic": "Halloween / spooky season",
+  "score": 5.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-25",
+  "topic": "Holiday gifting",
+  "score": 2.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-25",
+  "topic": "Hoodie demand (season)",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-25",
+  "topic": "Natural fiber interest",
+  "score": 4.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-10-25",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-10-25",
+  "topic": "TikTok Shop changes",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-01",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-01",
+  "topic": "Goth mainstream",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-01",
+  "topic": "Gym memes",
+  "score": 4.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-11-01",
+  "topic": "Halloween / spooky season",
+  "score": 1.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-01",
+  "topic": "Holiday gifting",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-01",
+  "topic": "Hoodie demand (season)",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-01",
+  "topic": "Natural fiber interest",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-01",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-01",
+  "topic": "TikTok Shop changes",
+  "score": 2.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-08",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-08",
+  "topic": "Goth mainstream",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-08",
+  "topic": "Gym memes",
+  "score": 4.5,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-11-08",
+  "topic": "Halloween / spooky season",
+  "score": 0.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-08",
+  "topic": "Holiday gifting",
+  "score": 4.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-11-08",
+  "topic": "Hoodie demand (season)",
+  "score": 4.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-08",
+  "topic": "Natural fiber interest",
+  "score": 2.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-08",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-08",
+  "topic": "TikTok Shop changes",
+  "score": 4.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-11-15",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-11-15",
+  "topic": "Goth mainstream",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-15",
+  "topic": "Gym memes",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-15",
+  "topic": "Halloween / spooky season",
+  "score": 0.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-15",
+  "topic": "Holiday gifting",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-15",
+  "topic": "Hoodie demand (season)",
+  "score": 4.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-15",
+  "topic": "Natural fiber interest",
+  "score": 2.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-15",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-11-15",
+  "topic": "TikTok Shop changes",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-22",
+  "topic": "Dark humor memes",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-22",
+  "topic": "Goth mainstream",
+  "score": 4.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-22",
+  "topic": "Gym memes",
+  "score": 3.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-22",
+  "topic": "Halloween / spooky season",
+  "score": 0.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-22",
+  "topic": "Holiday gifting",
+  "score": 5.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-11-22",
+  "topic": "Hoodie demand (season)",
+  "score": 5.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-22",
+  "topic": "Natural fiber interest",
+  "score": 2.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-22",
+  "topic": "Oversized fit",
+  "score": 3.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-22",
+  "topic": "TikTok Shop changes",
+  "score": 3.5,
+  "basis": "estimate"
  },
  {
   "week": "2026-11-29",
   "topic": "Dark humor memes",
-  "score": 3
+  "score": 3,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-29",
+  "topic": "Goth mainstream",
+  "score": 4,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-29",
+  "topic": "Gym memes",
+  "score": 4,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-29",
+  "topic": "Halloween / spooky season",
+  "score": 0.0,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-29",
+  "topic": "Holiday gifting",
+  "score": 5.0,
+  "basis": "reported"
+ },
+ {
+  "week": "2026-11-29",
+  "topic": "Hoodie demand (season)",
+  "score": 5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-29",
+  "topic": "Natural fiber interest",
+  "score": 2.5,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-29",
+  "topic": "Oversized fit",
+  "score": 3,
+  "basis": "estimate"
+ },
+ {
+  "week": "2026-11-29",
+  "topic": "TikTok Shop changes",
+  "score": 3.5,
+  "basis": "reported"
  }
 ]
