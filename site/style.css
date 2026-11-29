@@ -1254,3 +1254,4 @@ dialog:not([open]) { display: none !important; }
 .pd-line { margin-bottom: 8px; }
 /* line chips + color dots: wrap instead of widening the page on mid-size windows */
 @media (min-width: 601px) { .fb-row { flex-wrap: wrap; row-gap: 8px; } }
+@media (max-width: 360px) { #filters .chips.tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
