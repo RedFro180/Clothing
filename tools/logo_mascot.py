@@ -312,15 +312,16 @@ def cute_body(x, y, c, s=1.0, legs=True, arms=True, skull_on=True, ribs=True):
     yb = y - k(6)
     g = path(f"M{x + k(50):.1f} {yb:.1f} L{x + k(118):.1f} {yb:.1f}", c, W)                       # spine
     if ribs:                                                                                      # chest: two nested rib arches
-        g += path(f"M{x + k(58):.1f} {yb:.1f} Q{x + k(60):.1f} {yb - k(30):.1f} {x + k(80):.1f} {yb - k(30):.1f} Q{x + k(100):.1f} {yb - k(30):.1f} {x + k(102):.1f} {yb:.1f}", c, W, c["bone"])
-        g += path(f"M{x + k(68):.1f} {yb - k(2):.1f} Q{x + k(70):.1f} {yb - k(18):.1f} {x + k(80):.1f} {yb - k(18):.1f} Q{x + k(90):.1f} {yb - k(18):.1f} {x + k(92):.1f} {yb - k(2):.1f}", c, W * 0.7)
+        g += path(f"M{x + k(58):.1f} {yb:.1f} Q{x + k(58):.1f} {yb - k(30):.1f} {x + k(80):.1f} {yb - k(30):.1f} Q{x + k(104):.1f} {yb - k(30):.1f} {x + k(104):.1f} {yb:.1f}", c, W, c["bone"])   # ribcage outline
+        for v, half in ((10, 20), (20, 14)):                                                      # rib bands: horizontal curves inside the cage
+            g += path(f"M{x + k(81 - half):.1f} {yb - k(v) + k(3):.1f} Q{x + k(81):.1f} {yb - k(v) - k(3):.1f} {x + k(81 + half):.1f} {yb - k(v) + k(3):.1f}", c, W * 0.65)
     g += path(f"M{x + k(114):.1f} {yb:.1f} Q{x + k(120):.1f} {yb - k(14):.1f} {x + k(130):.1f} {yb:.1f}", c, W * 0.9, c["bone"])     # pelvis
     if legs:
         g += path(f"M{x + k(128):.1f} {yb:.1f} L{x + k(172):.1f} {yb:.1f}", c, W)
         g += big_feet(x + k(172), yb, c, s)
     if arms:                                                                                      # forearm folded across the chest
-        g += path(f"M{x + k(52):.1f} {yb - k(6):.1f} Q{x + k(62):.1f} {yb - k(24):.1f} {x + k(84):.1f} {yb - k(22):.1f}", c, W * 0.85)
-        g += f'<circle cx="{x + k(87):.1f}" cy="{yb - k(22):.1f}" r="{k(5):.1f}" fill="{c["bone"]}" stroke="{c["ink"]}" stroke-width="{W*0.75}"/>'
+        g += path(f"M{x + k(52):.1f} {yb - k(2):.1f} L{x + k(70):.1f} {yb - k(20):.1f} L{x + k(96):.1f} {yb - k(26):.1f}", c, W * 0.85)        # forearm folded across the chest
+        g += "".join(f'<circle cx="{x + k(99 + u):.1f}" cy="{yb - k(26) + abs(u)*0.2:.1f}" r="{k(2.8):.1f}" fill="{c["ink"]}"/>' for u in (0, 5))
     if skull_on: g += skull(x + k(28), yb - k(16), k(26), c)
     return g
 def big_feet(fx, fy, c, s=1.0):
@@ -369,7 +370,7 @@ def animated():
     """M1, animated: chest rises, cotton drifts, z's float up and fade. SMIL, loops forever."""
     c = TWO
     bx = box_of(v1_on_cloud); bx = (bx[0], bx[1] - 40, bx[2], bx[3] + 40)
-    cot = bed(22, 182, 110, c, 20); body_ = body(4, 112, c)
+    cot = mound(BED, c) + mini_boll(16, 120, c) + mini_boll(194, 122, c); body_ = cute_body(0, 86, c)
     z = lambda dx, sz, beg: (f'<g opacity="0">{L.T("z", "cinzelb", sz, 40 + dx, 60, fill=c["ink"])}'
                              f'<animateTransform attributeName="transform" type="translate" values="0 0; 10 -34" dur="3s" begin="{beg}s" repeatCount="indefinite"/>'
                              f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.7;1" dur="3s" begin="{beg}s" repeatCount="indefinite"/></g>')
