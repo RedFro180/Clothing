@@ -11,6 +11,8 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
   let W = 0, H = 0, dpr = 1, last = 0, scrollY = window.scrollY || 0, grainT = 0, gi = 0;
   let plumes = [], sprites = [], grains = [], buf, bx;
+  // night shift (set by app.js from the visitor's local time): "night" = darker, thinner smoke; "dawn" = a faint warm tint
+  let mode = "day";
 
   function offscreen(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
 
@@ -61,7 +63,7 @@
   function frame(dt) {
     const out = ctx; let ctx2 = bx;
     const base = ctx2.createLinearGradient(0, 0, 0, H);
-    base.addColorStop(0, "#171412"); base.addColorStop(1, "#0d0b0a");
+    base.addColorStop(0, mode === "night" ? "#0f0d0c" : "#171412"); base.addColorStop(1, mode === "night" ? "#080706" : "#0d0b0a");
     ctx2.globalCompositeOperation = "source-over"; ctx2.globalAlpha = 1;
     ctx2.fillStyle = base; ctx2.fillRect(0, 0, W, H);
 
@@ -73,7 +75,7 @@
       if (p.x - half > W) p.x = -half; if (p.x + half < 0) p.x = W + half;
       if (p.y + half < 0) { p.y = H + half; p.x = rnd(0, W); }
       const py = p.y - scrollY * p.par;
-      ctx2.save(); ctx2.globalAlpha = p.alpha;
+      ctx2.save(); ctx2.globalAlpha = p.alpha * (mode === "night" ? 0.55 : 1);
       ctx2.translate(p.x, ((py % (H + p.size)) + H + p.size) % (H + p.size) - half / 2);
       ctx2.rotate(p.rot); ctx2.drawImage(p.sp, -half, -half, p.size, p.size); ctx2.restore();
     }
@@ -83,6 +85,7 @@
     const vg = ctx2.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.2, W / 2, H * 0.45, Math.max(W, H) * 0.8);
     vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.55)");
     ctx2.fillStyle = vg; ctx2.fillRect(0, 0, W, H);
+    if (mode === "dawn") { ctx2.fillStyle = "rgba(196,120,70,.07)"; ctx2.fillRect(0, 0, W, H); }
     out.drawImage(buf, 0, 0, W, H);
 
     // film grain, flickering a few times a second
@@ -120,6 +123,7 @@
   const mo = new MutationObserver(wake);
   const watch = () => document.querySelectorAll("dialog").forEach(d => mo.observe(d, { attributes: true, attributeFilter: ["open"] }));
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
+  window.fogMode = m => { m = m === "night" || m === "dawn" ? m : "day"; if (m === mode) return; mode = m; if (still || frozen || !raf) frame(0); };
   setup();
   if (!still) wake();
 })();

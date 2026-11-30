@@ -138,4 +138,16 @@ window.SITE_CONFIG = {
   // Use a real date you will keep (FTC: no fake or resetting countdowns). Format: "2027-01-15T18:00:00-05:00". "" = hidden.
   NEXT_DROP: "",
   NEXT_DROP_LABEL: "Next drop",
+  // ---------- stand-out extras (true = on, false = off). All work by keyboard and screen reader and follow "reduce motion". ----------
+  EASTER_EGGS: true,                   // a skeleton strolls along the bottom (type ↑↑↓↓←→←→BA, or hold the logo 1 s); grave drawing when a search finds nothing
+  MASCOT: true,                        // sleeping cotton skeleton, bottom-left: wakes on hover/tap with "Need a size?", "Dig one up", "Hush" (hides 7 days)
+  COFFIN_ICON: true,                   // the preorder list button's coffin fills up as items are added (dirt puff on add)
+  NIGHT_SHIFT: true,                   // visitor's local time: 00:00–05:00 darker smoke, thin moon, line below; 05:00–07:00 a faint warm tint
+  NIGHT_SHIFT_LINE: "Still up? Same.",  // replaces the small line above the headline at night
+  EPITAPH_MAKER: true,                 // "Write your epitaph": makes a headstone picture (story or post size). Nothing typed is saved or sent.
+  TOE_TAG: true,                       // after a preorder request: the order summary as a toe tag (Save tag / Print)
+  FIELD_STORY: true,                   // "Field to grave": 4 steps of how a Natural-line piece is made (Natural line claims only)
+  // Real photos for the 4 story steps (cotton, dye, print, you), e.g. "photos/story-1.jpg". "" = use the drawing.
+  STORY_PHOTOS: ["", "", "", ""],
+  FIT_SILHOUETTE: true,                // body outline + hoodie/tee at a chosen size, in the size guide. Hidden until the chart has chest + length numbers.
 };

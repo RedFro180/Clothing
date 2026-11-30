@@ -378,7 +378,8 @@
     } else if (!list.length) {
       const tips = ["skeleton", "heart", "flies", "rot", "socks", "pink"].filter(w => P.some(p => haystack(p).includes(w)));
       const qq = fSearch.value.trim();
-      grid.append(el("div", { class: "empty" },
+      grid.append(el("div", { class: "empty" }, EGGS ? graveArt() : null,
+        EGGS && VOICE ? el("p", { class: "empty-grave", text: "Nothing buried here." }) : null,
         el("p", { text: words.length ? (VOICE ? `Nothing buried under "${qq}". Dig somewhere else.` : `Nothing matches "${qq}".`) : (VOICE ? "Nothing here. Even the flies moved on." : "Nothing matches these filters.") }),
         el("p", { class: "tips" }, "Try: ", ...tips.map(w => el("button", { type: "button", class: "chip", text: w,
           onclick: () => { fCat.value = fTheme.value = fColor.value = fTier.value = ""; fSearch.value = w; render(); } })))));
@@ -696,6 +697,7 @@
     const unit = p.type === "socks" ? "" : ` (${u})`;
     const ftx = fitText(p); if (ftx) box.append(el("p", { class: "sg-fit", text: ftx }));
     if (C.FIT_FINDER === true && filled && g.cols.some(([k]) => k === "chest") && rows.some(r => parseFloat(r.chest) > 0)) box.append(fitFinder(p, rows, u));
+    if (on("FIT_SILHOUETTE") && filled) { const fs = fitSilhouette(p, rows, u); if (fs) box.append(fs); }
     box.append(
       el("p", { class: "sg-title", text: "How to measure" }),
       el("ol", {}, ...g.how.map(t => el("li", { text: t }))),
@@ -767,7 +769,7 @@
   while (bag.reduce((s, i) => s + i.qty, 0) > MAXN) { const last = bag[bag.length - 1]; if (last.qty > 1) last.qty--; else bag.pop(); }
   function limitMsg(t) { const m = $("#pd").open ? $("#pdMsg") : $("#reqMsg"); m.textContent = t; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch {} updateCount(); };
-  const updateCount = () => { $("#bagCount").textContent = bag.reduce((s, i) => s + i.qty, 0); };
+  const updateCount = () => { $("#bagCount").textContent = bag.reduce((s, i) => s + i.qty, 0); coffinSync(); };
   const bagQty = () => bag.reduce((s, i) => s + i.qty, 0);
   function addToBag(id, sz, n, from) {
     const room = MAXN - bagQty();
@@ -777,7 +779,7 @@
     track("added_to_list", { id, name: byId[id].name, size: sz, qty: n, from: from || "product", tier: byId[id].tier });
     const hit = bag.find(i => i.id === id && i.size === sz);
     if (hit) hit.qty = Math.min(MAXQ, hit.qty + n); else bag.push({ id, size: sz, qty: n });
-    save(); return n;   // how many were added (for Undo)
+    save(); coffinPuff(); return n;   // how many were added (for Undo)
   }
   const bagEl = $("#bag");
   function shipping(qty, subtotal) {
@@ -859,6 +861,7 @@
     if (!rateOk()) { msg.textContent = `Too many requests from this device. Try again in a few minutes or email ${C.CONTACT_EMAIL}.`; return; }
     const qty = bagQty(), sub0 = bag.reduce((s, i) => s + byId[i.id].price * i.qty, 0), disc = setDiscount(bag), sub = sub0 - disc, ship = shipping(qty, sub);
     const id = orderId(), large = qty >= LARGE;
+    const tag = { id, email, lines: bag.map(i => ({ q: i.qty, p: byId[i.id], size: i.size })), sub0, disc, ship, total: sub + ship, at: new Date() };
     const items = bag.map(i => `${i.qty} x #${i.id} ${lineLabel(byId[i.id]).toUpperCase()}: ${byId[i.id].name} (${byId[i.id].color}, ${i.size}) @ ${money(byId[i.id].price)}`);
     const latex = bag.some(i => (byId[i.id].notes || []).some(n => /latex/i.test(n)));
     trackPurchase(bag.map(i => ({ id: i.id, name: byId[i.id].name, size: i.size, qty: i.qty })), sub, ship);
@@ -868,7 +871,8 @@
       subtotal: money(sub0), set_discount: disc ? "-" + money(disc) : "none", shipping: money(ship), total: money(sub + ship), price_check: catalogStamp(),
       agreed_to: POLICY + (latex ? " I understand this order contains natural rubber latex (waistband elastic)." : ""), agreed_at: new Date().toISOString(), page: location.href.split("#")[0],
       _subject: `${large ? "[LARGE] " : ""}Preorder ${id} from ${name}` }, msg,
-      () => { bag = []; save(); drawBag(); msg.textContent = `Sent. Your order number is ${id}. We'll email ${email} with a ship date and payment link.`; });
+      () => { bag = []; save(); drawBag(); msg.textContent = `Sent. Your order number is ${id}. We'll email ${email} with a ship date and payment link.`; showToe(tag, false); });
+    if (!safeUrl(C.FORM_ENDPOINT)) showToe(tag, true);   // email-app route: the request is handed to the email app now
     setTimeout(() => { btn.disabled = false; }, 4000);
   });
 
@@ -1244,6 +1248,489 @@
 
   // footer voice line
   if (VOICE) { $("#footVoice").textContent = "Everything ends. The stitching shouldn't."; $("#footVoice").hidden = false; }
+
+
+  // =====================================================================================================
+  // STANDOUT (2026-11-30): easter eggs, mascot, coffin list icon, night shift, epitaph maker, toe-tag receipt,
+  // field-to-grave story, fit silhouette. Each can be switched off in config.js (missing = on).
+  // =====================================================================================================
+  const EGGS = on("EASTER_EGGS"), COFFIN = on("COFFIN_ICON");
+  const say = t => { const n = $("#eggSay"); if (!n) return; n.textContent = ""; setTimeout(() => { n.textContent = t; }, 60); setTimeout(() => { if (n.textContent === t) n.textContent = ""; }, 6000); };
+  const SVG = (tag, attrs = {}) => { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+  const dlP = window.claude && window.claude.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null);
+  async function saveBlob(blob, name) {   // artifact viewer: its downloads capability; a normal website: a plain download link
+    const dl = await dlP;
+    if (dl) { try { await dl.save({ filename: name, data: blob }); return true; } catch (e) { if (e && e.code === "declined") return false; throw e; } }
+    const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return true;
+  }
+  const canvasBlob = c => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("png")), "image/png"));
+
+  // ---------- 1. easter eggs: ↑↑↓↓←→←→BA or a 1-second hold on the logo → a skeleton strolls along the bottom ----------
+  function graveArt() {
+    const s = SVG("svg", { viewBox: "0 0 120 70", class: "grave-art", "aria-hidden": "true", focusable: "false" });
+    s.innerHTML = '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 62h108"/><path d="M42 62V26a18 18 0 0 1 36 0v36"/><path d="M52 32h16M60 25v18" opacity=".7"/><path d="M28 62c6-9 16-12 32-12s26 3 32 12" opacity=".55"/><path d="M18 62c0-4 1-7 3-8M100 62c0-3 2-6 4-7M86 62c0-3-1-5-3-6" opacity=".6"/></g>';
+    return s;
+  }
+  (function eggs() {
+    const egg = $("#egg"); if (!EGGS || !egg) return;
+    let walking = false;
+    function stroll(how) {
+      if (walking || document.querySelector("dialog[open]")) return;
+      walking = true; egg.hidden = false; track("easter_egg", { how });
+      say("A skeleton strolls along the bottom of the page.");
+      const done = () => { egg.hidden = true; egg.classList.remove("walking"); walking = false; };
+      if (STILL || !egg.animate) {   // reduced motion: it just appears for a moment and fades
+        egg.classList.add("still"); setTimeout(() => { egg.classList.remove("still"); done(); }, 2600); return;
+      }
+      egg.classList.add("walking");
+      const ltr = Math.random() < 0.5, w = innerWidth + 140;
+      egg.style.transform = ltr ? "" : "scaleX(-1)";
+      const an = egg.animate([{ translate: `${ltr ? -90 : w}px 0` }, { translate: `${ltr ? w : -90}px 0` }], { duration: 4200, easing: "linear" });
+      an.onfinish = an.oncancel = done;
+    }
+    const CODE = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+    let k = 0;
+    document.addEventListener("keydown", e => {
+      const t = e.target; if (t && (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable)) { k = 0; return; }
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      k = key === CODE[k] ? k + 1 : key === CODE[0] ? 1 : 0;
+      if (k === CODE.length) { k = 0; stroll("code"); }
+    });
+    document.querySelectorAll(".brand").forEach(b => {
+      let tm = 0, fired = false;
+      const stop = () => clearTimeout(tm);
+      b.addEventListener("pointerdown", e => { if (e.button > 0) return; fired = false; stop(); tm = setTimeout(() => { fired = true; stroll("logo"); }, 1000); });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
+      b.addEventListener("click", e => { if (fired) { e.preventDefault(); fired = false; } });
+      b.addEventListener("contextmenu", e => { if (fired) e.preventDefault(); });
+    });
+  })();
+
+  // ---------- 2. mascot: a cotton skeleton asleep in the bottom-left corner; wakes on hover, tap or focus ----------
+  (function mascot() {
+    const M = $("#mascot"), btn = $("#mBtn"), bub = $("#mBubble"); if (!M || !on("MASCOT")) return;
+    if ((store.get("mascot-hush") || 0) > Date.now()) return;
+    M.hidden = false;
+    if (!VOICE) $("#mHi").textContent = "Need help?";
+    let awake = false, wokeAt = 0, leaveT = 0, gone = false;
+    function wake(v) {
+      awake = v; if (v) wokeAt = Date.now();
+      M.classList.toggle("awake", v); bub.hidden = !v; btn.setAttribute("aria-expanded", String(v));
+      btn.setAttribute("aria-label", v ? "Shop helper (awake). Close help" : "Shop helper (asleep). Open for help");
+    }
+    btn.addEventListener("click", () => { if (awake && Date.now() - wokeAt < 450) return; wake(!awake); });   // just woken by hover/focus: a click keeps it open
+    M.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse") return; clearTimeout(leaveT); if (!awake) wake(true); });
+    M.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return; leaveT = setTimeout(() => { if (!M.contains(document.activeElement)) wake(false); }, 700); });
+    btn.addEventListener("focus", () => { if (btn.matches(":focus-visible") && !awake) wake(true); });
+    M.addEventListener("focusout", e => { if (!M.contains(e.relatedTarget)) setTimeout(() => { if (!M.contains(document.activeElement) && !M.matches(":hover")) wake(false); }, 0); });
+    M.addEventListener("keydown", e => { if (e.key === "Escape" && awake) { e.stopPropagation(); wake(false); btn.focus(); } });
+    bub.addEventListener("click", e => {
+      const b = e.target.closest("[data-m]"); if (!b) return;
+      const act = b.dataset.m; track("mascot_action", { action: act }); wake(false);
+      if (act === "size") sizeHelp();
+      else if (act === "dig") { const d = $("#digBtn"); if (d && !d.hidden) d.click(); else openProduct(pickOne(P)); }
+      else if (act === "hush") { store.set("mascot-hush", Date.now() + 7 * DAY); M.hidden = true; say("The helper is hidden for 7 days."); $("#bagBtn").focus(); }
+    });
+    // "Need a size?": the last thing you looked at (or the first featured item) with its size guide open
+    function sizeHelp() {
+      const hasGuide = q => q && q.sizes.length > 1;
+      const recent = (store.get("recent") || []).map(id => byId[id]).find(hasGuide);
+      const p = recent || P.filter(q => q.featured).sort((a, b) => a.featured - b.featured).find(hasGuide) || P.find(hasGuide);
+      if (!p) return;
+      openProduct(p);
+      const sg = $("#sgBtn"); if (sg.hidden) return;
+      if ($("#sizeGuide").hidden) sg.click();
+      sg.focus({ preventScroll: true });
+      requestAnimationFrame(() => (($("#sizeGuide .fsil") || $("#sizeGuide"))).scrollIntoView({ block: "nearest" }));
+    }
+    // out of the way: never under or over a pop-up, the drop-alert card, the "added" message or the footer (988 line)
+    let footIn = false, epiIn = false, typing = false, over = false;
+    const sync = () => {
+      const off = footIn || epiIn || typing || over || !!document.querySelector("dialog[open]") || !$("#dropCard").hidden || toastEl.classList.contains("show");
+      if (off === gone) return; gone = off; M.classList.toggle("m-off", off); if (off && awake) wake(false);
+      M.inert = off;
+    };
+    const mo = new MutationObserver(sync);
+    document.querySelectorAll("dialog").forEach(d => mo.observe(d, { attributes: true, attributeFilter: ["open"] }));
+    mo.observe($("#dropCard"), { attributes: true, attributeFilter: ["hidden"] });
+    mo.observe(toastEl, { attributes: true, attributeFilter: ["class"] });
+    if ("IntersectionObserver" in window) {
+      const seen = new Map(), io = new IntersectionObserver(es => { es.forEach(x => seen.set(x.target, x.isIntersecting));
+        footIn = !!seen.get($(".foot")); epiIn = !!seen.get($("#epitaph")); sync(); });
+      io.observe($(".foot")); io.observe($("#epitaph"));   // the epitaph form has fields at the left edge
+    }
+    // never sit on top of a control (filter buttons, links, fields): checked while scrolling; big product cards don't count
+    const CTRL = "a[href], button, input, select, textarea, summary, [role=radio], [role=tab]", BIG = ".card, .ring-card, .card-cell";
+    let chkT = 0;
+    const underCheck = () => {
+      chkT = 0; const r = btn.getBoundingClientRect(); if (!r.width && !gone) return;
+      const pts = [[r.left + 8, r.top + r.height / 2], [r.left + r.width / 2, r.top + 6], [r.right - 8, r.top + r.height / 2], [r.left + r.width / 2, r.bottom - 6]];
+      const hit = pts.some(([px, py]) => document.elementsFromPoint(px, py).some(n => !M.contains(n) && n.closest(CTRL) && !n.closest(BIG) && !n.closest("#toTop")));
+      if (hit !== over) { over = hit; sync(); }
+    };
+    window.addEventListener("scroll", () => { if (!chkT) chkT = setTimeout(underCheck, 120); }, { passive: true });
+    window.addEventListener("resize", () => { if (!chkT) chkT = setTimeout(underCheck, 120); });
+    // typing anywhere (search, forms): the phone keyboard is up, get out of the way
+    document.addEventListener("focusin", e => { typing = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !/radio|checkbox|range/.test(e.target.type || ""); sync(); });
+    document.addEventListener("focusout", () => { setTimeout(() => { const a = document.activeElement; typing = !!a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && !/radio|checkbox|range/.test(a.type || ""); sync(); }, 0); });
+    sync(); [400, 1500].forEach(t => setTimeout(underCheck, t)); window.addEventListener("load", () => setTimeout(underCheck, 50));
+  })();
+
+  // ---------- 3. coffin list icon: fills up to the order maximum; dirt puff on add ----------
+  function coffinSync() {
+    const q = bagQty(), b = $("#bagBtn"); if (!b) return;
+    b.setAttribute("aria-label", `Preorder list, ${q} item${q === 1 ? "" : "s"}`);
+    const c = $("#coffin"); if (!c) return;
+    c.toggleAttribute("hidden", !COFFIN); if (!COFFIN) return;   // an <svg>: .hidden is not a property here
+    c.style.setProperty("--f", Math.min(1, q / MAXN).toFixed(3)); c.classList.toggle("full", q >= MAXN);
+  }
+  let puffT = 0;
+  function coffinPuff() {
+    if (!COFFIN || STILL) return;
+    const pf = $("#puff"); if (!pf) return;
+    clearTimeout(puffT);
+    puffT = setTimeout(() => { pf.classList.remove("go"); void pf.offsetWidth; pf.classList.add("go"); setTimeout(() => pf.classList.remove("go"), 700); }, on("ADD_FEEDBACK") ? 520 : 0);   // lands with the flying picture
+  }
+
+  // ---------- 4. night shift: visitor's local time. 00–05 darker smoke + thin moon + kicker line; 05–07 faint warm tint ----------
+  (function nightShift() {
+    if (!on("NIGHT_SHIFT")) return;
+    const k = $("[data-kicker]"), dayText = k ? k.textContent : "", line = cfg("NIGHT_SHIFT_LINE") || "Still up? Same.";
+    let cur = "";
+    function apply() {
+      const h = new Date().getHours(), m = h < 5 ? "night" : h < 7 ? "dawn" : "day";
+      if (m === cur) return; cur = m;
+      document.documentElement.classList.toggle("night", m === "night"); document.documentElement.classList.toggle("dawn", m === "dawn");
+      if (window.fogMode) window.fogMode(m);
+      $("#nightMoon").toggleAttribute("hidden", m !== "night");
+      if (k) k.textContent = m === "night" ? line : dayText;
+    }
+    apply(); setInterval(apply, 5 * 60 * 1000);
+  })();
+
+  // ---------- 5. epitaph maker: a headstone picture made on the device. Nothing typed is stored or sent ----------
+  // Lines that stay off the stone: suicide and self-harm, method words, a wish to die, violence, slurs (slurs kept ROT13 so the file stays clean)
+  const BLOCK = ["suicide", "suicidal", "sewer slide", "self harm", "selfharm", "harm myself", "hurt myself", "cut myself", "cutting myself", "slit", "cut my wrist", "cut my wrists", "slit my wrists",
+    "overdose", "overdosed", "pills", "noose", "rope", "hang myself", "hanged myself", "hanging myself", "jump off", "jumped off", "jump in front", "shoot myself", "shot myself",
+    "gun to my head", "blow my brains", "kill myself", "killed myself", "killing myself", "kms", "kys", "kill yourself", "end myself", "end it all", "end my life", "ended my life",
+    "take my life", "take my own life", "took my own life", "unalive", "die by", "want to die", "wanna die", "wish i was dead", "wish i were dead", "wish i was never born",
+    "want to be dead", "rather be dead", "better off dead", "ready to die", "let me die", "dont want to live", "do not want to live", "dont wanna live", "no reason to live",
+    "nothing to live for", "tired of living", "tired of being alive", "done with life", "cant go on", "want it to end", "want out", "kill me", "end me",
+    "kill you", "kill them", "kill him", "kill her", "murder", "shoot up", "school shooting", "bomb"];
+  const SLURS = "avttre avttn snttbg snt qlxr genaal ergneq fcvp puvax xvxr jrgonpx tbbx pbba enturnq gbjryurnq ornare cnxv furznyr".split(" ")
+    .map(w => w.replace(/[a-z]/g, c => String.fromCharCode((c.charCodeAt(0) - 84) % 26 + 97)));
+  const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", 8: "b", "@": "a", "$": "s", "!": "i", "|": "l" };
+  const norm = t => String(t).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/['’`]/g, "")
+    .replace(/[0134578@$!|]/g, c => LEET[c]).replace(/[^a-z]+/g, " ").trim();
+  const squash = t => t.replace(/([a-z])\1+/g, "$1");
+  const PATS = [...BLOCK, ...SLURS].map(w => squash(norm(w)));
+  function blocked(...parts) {
+    const t = squash(norm(parts.join(" "))), spaced = ` ${t} `, compact = t.replace(/ /g, "");
+    return PATS.some(w => spaced.includes(` ${w} `) || (w.replace(/ /g, "").length >= 6 && compact.includes(w.replace(/ /g, ""))));
+  }
+  function wrapLines(x, text, maxW, maxLines, noBal) {
+    const out = []; let line = "";
+    for (const w of text.split(/\s+/).filter(Boolean)) { const t = line ? line + " " + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
+    if (line) out.push(line);
+    if (out.length > maxLines) return null;
+    if (out.length > 1 && !noBal) {   // balance: the narrowest width that keeps the same number of lines (no lonely last word)
+      let w = maxW, best = out;
+      while (w > maxW * 0.5) { w -= 12; const t = wrapLines(x, text, w, out.length, true); if (!t) break; best = t; }
+      return best;
+    }
+    return out;
+  }
+  function fitFont(x, font, size, text, maxW, min) { let s = size; do { x.font = font.replace("{s}", s); if (x.measureText(text).width <= maxW) break; s -= 4; } while (s > min); return s; }
+  function stonePath(x, style, cx, top, w, h) {
+    const l = cx - w / 2, r = cx + w / 2, b = top + h;
+    x.beginPath();
+    if (style === "gothic") { x.moveTo(l, b); x.lineTo(l, top + w * 0.42); x.quadraticCurveTo(l, top + w * 0.12, cx, top); x.quadraticCurveTo(r, top + w * 0.12, r, top + w * 0.42); x.lineTo(r, b); }
+    else if (style === "slab") { const c = w * 0.07; x.moveTo(l, b); x.lineTo(l, top + c); x.lineTo(l + c, top); x.lineTo(r - c, top); x.lineTo(r, top + c); x.lineTo(r, b); }
+    else { x.moveTo(l, b); x.lineTo(l, top + w / 2); x.arc(cx, top + w / 2, w / 2, Math.PI, 0); x.lineTo(r, b); }
+  }
+  function pine(x, cx, base, h) {
+    x.beginPath(); x.moveTo(cx, base); x.lineTo(cx, base - h);
+    for (let i = 0; i < 5; i++) { const y = base - h + h * (0.12 + i * 0.17), sp = h * (0.08 + i * 0.055); x.moveTo(cx - sp, y + h * 0.08); x.lineTo(cx, y - h * 0.06); x.lineTo(cx + sp, y + h * 0.08); }
+    x.stroke();
+  }
+  function drawEpitaph(c, o) {
+    const W = c.width, H = c.height, x = c.getContext("2d"), k = W / 1080, post = H === W;
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1c1815"); g.addColorStop(1, "#0b0a09");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const v = x.createRadialGradient(W / 2, H * 0.45, W * 0.2, W / 2, H * 0.45, H * 0.75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.55)");
+    x.fillStyle = v; x.fillRect(0, 0, W, H);
+    const bone = "#ece4d0"; x.strokeStyle = bone; x.fillStyle = bone; x.lineCap = "round"; x.lineJoin = "round";
+    // thin moon + a few stars
+    x.globalAlpha = 0.75; x.lineWidth = 4 * k;
+    const mx = W * 0.8, my = post ? H * 0.14 : H * 0.12, mr = 56 * k;
+    x.beginPath(); x.arc(mx, my, mr, 0.35 * Math.PI, 1.65 * Math.PI); x.quadraticCurveTo(mx - mr * 0.15, my, mx + mr * Math.cos(0.35 * Math.PI), my + mr * Math.sin(0.35 * Math.PI)); x.stroke();
+    [[0.14, 0.08], [0.27, 0.16], [0.62, 0.06], [0.9, 0.24], [0.08, 0.27]].forEach(([a, b2]) => { x.beginPath(); x.arc(W * a, H * b2 * (post ? 1.3 : 1), 3.2 * k, 0, 7); x.fill(); });
+    // ground: horizon, distant pines, hatching that fades
+    const gy = post ? H * 0.83 : H * 0.76;
+    x.globalAlpha = 0.45; x.lineWidth = 3 * k;
+    pine(x, W * 0.1, gy, 220 * k); pine(x, W * 0.18, gy, 150 * k); pine(x, W * 0.88, gy, 250 * k); pine(x, W * 0.8, gy, 140 * k);
+    x.globalAlpha = 0.9; x.lineWidth = 5 * k;
+    x.beginPath(); x.moveTo(W * 0.03, gy); for (let i = 1; i <= 12; i++) x.lineTo(W * (0.03 + i * 0.078), gy + Math.sin(i * 1.7) * 4 * k); x.stroke();
+    x.lineWidth = 2.5 * k;
+    for (let r = 1; r <= 6; r++) { x.globalAlpha = 0.4 - r * 0.055; const y = gy + r * 26 * k; x.beginPath();
+      for (let i = 0; i < 9; i++) { const sx = W * (0.08 + i * 0.105 + (r % 2) * 0.04); x.moveTo(sx, y); x.lineTo(sx + 50 * k, y + 3 * k); } x.stroke(); }
+    // headstone
+    const sw = (post ? 600 : 740) * k, sh = (post ? 660 : 1010) * k, top = gy + 14 * k - sh, cx = W / 2;
+    x.globalAlpha = 1; stonePath(x, o.style, cx, top, sw, sh); x.closePath(); x.fillStyle = "#2a2521"; x.fill(); x.lineWidth = 7 * k; x.stroke();
+    x.save(); x.globalAlpha = 0.3; x.lineWidth = 2.5 * k; stonePath(x, o.style, cx, top + 26 * k, sw - 52 * k, sh - 40 * k); x.stroke(); x.restore();
+    if (o.style === "slab") { x.lineWidth = 3.5 * k; x.globalAlpha = 0.6; x.beginPath(); x.moveTo(cx + sw * 0.22, top); x.lineTo(cx + sw * 0.17, top + 60 * k); x.lineTo(cx + sw * 0.24, top + 110 * k); x.lineTo(cx + sw * 0.2, top + 150 * k); x.stroke(); x.globalAlpha = 1; }
+    // grass at the foot of the stone
+    x.lineWidth = 3.5 * k; x.globalAlpha = 0.85;
+    for (let i = 0; i < 11; i++) {   // little grass tufts along the foot of the stone: 3 blades each
+      const bx = cx - sw / 2 - 40 * k + i * (sw + 80 * k) / 10, hh = (20 + (i * 37 % 18)) * k, b0 = gy + 14 * k; x.beginPath();
+      const lean = (i % 3 - 1) * 5 * k;
+      x.moveTo(bx, b0); x.quadraticCurveTo(bx - 2 * k, b0 - hh * 0.5, bx - 7 * k + lean, b0 - hh);
+      x.moveTo(bx + 5 * k, b0); x.quadraticCurveTo(bx + 7 * k, b0 - hh * 0.4, bx + 12 * k + lean, b0 - hh * 0.62); x.stroke(); }
+    x.globalAlpha = 1;
+    // inscription
+    x.fillStyle = bone; x.textAlign = "center"; x.textBaseline = "alphabetic";
+    const inner = sw - 130 * k, archTop = o.style === "slab" ? top + 90 * k : top + (o.style === "gothic" ? sw * 0.36 : sw * 0.3);
+    let y = archTop + (post ? 30 : 70) * k;
+    if (!o.blocked) {   // centre the whole inscription in the stone's face (measured first, then drawn)
+      let hgt = 0; x.font = `400 10px "Pirata One"`;
+      const nameS = o.name ? fitFont(x, `400 {s}px "Pirata One", Georgia, serif`, (post ? 104 : 120) * k, o.name, inner, 48 * k) : 0;
+      let es = (post ? 56 : 66) * k, el2 = null; while (es > 30 * k) { x.font = `italic 400 ${es}px Georgia, "Times New Roman", serif`; el2 = wrapLines(x, o.text || "Never skipped leg day", inner, post ? 3 : 4); if (el2) break; es -= 4 * k; }
+      hgt = 30 * k + (o.name ? nameS * 1.05 : 0) + 34 * k + (el2 ? el2.length : 1) * es * 1.25 + (o.dates ? 90 * k : 0);
+      const faceTop = archTop - (post ? 20 : 40) * k, faceBot = top + sh - 50 * k;
+      y = Math.max(faceTop + 30 * k, faceTop + (faceBot - faceTop - hgt) / 2 + 30 * k);
+    }
+    if (o.blocked) { x.globalAlpha = 0.5; x.font = `700 ${40 * k}px Oswald, "Arial Narrow", sans-serif`; x.fillText("R.I.P.", cx, y + 80 * k); x.globalAlpha = 1; }
+    else {
+      x.globalAlpha = 0.7; x.font = `700 ${30 * k}px Oswald, "Arial Narrow", sans-serif`;
+      const kick = o.name ? "HERE LIES" : "R.I.P."; x.fillText(kick.split("").join(" "), cx, y); x.globalAlpha = 1;
+      if (o.name) { const s = fitFont(x, `400 {s}px "Pirata One", Georgia, serif`, (post ? 104 : 120) * k, o.name, inner, 48 * k); y += s * 1.05; x.fillText(o.name, cx, y); }
+      y += 34 * k; x.globalAlpha = 0.6; x.lineWidth = 3 * k; x.beginPath(); x.moveTo(cx - 70 * k, y); x.lineTo(cx + 70 * k, y); x.stroke(); x.globalAlpha = 1;
+      const text = o.text || "Never skipped leg day";
+      let size = (post ? 56 : 66) * k, lines = null;
+      while (size > 30 * k) { x.font = `italic 400 ${size}px Georgia, "Times New Roman", serif`; lines = wrapLines(x, text, inner, post ? 3 : 4); if (lines) break; size -= 4 * k; }
+      lines = lines || [text]; x.globalAlpha = o.text ? 1 : 0.45;
+      lines.forEach(l => { y += size * 1.25; x.fillText(l, cx, y); }); x.globalAlpha = 1;
+      if (o.dates) { y += 90 * k; fitFont(x, `700 {s}px Oswald, "Arial Narrow", sans-serif`, 38 * k, o.dates, inner, 22 * k); x.globalAlpha = 0.85; x.fillText(o.dates, cx, y); x.globalAlpha = 1; }
+    }
+    // brand mark + site name
+    const site = (() => { try { const u = cfg("SITE_URL"); if (u) return new URL(u).host.replace(/^www\./, ""); } catch {} return /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.host.replace(/^www\./, "") : ""; })();
+    const by = H - (post ? 70 : 120) * k;
+    x.font = `400 ${46 * k}px "Pirata One", Georgia, serif`; x.globalAlpha = 0.9; x.fillText(C.BRAND, cx, by);
+    if (site) { x.font = `700 ${24 * k}px Oswald, "Arial Narrow", sans-serif`; x.globalAlpha = 0.55; x.fillText(site.toUpperCase().split("").join(" "), cx, by + 40 * k); }
+    x.globalAlpha = 1;
+  }
+  (function epitaph() {
+    const sec = $("#epitaph"); if (!sec || !on("EPITAPH_MAKER")) return;
+    sec.hidden = false; document.querySelectorAll("[data-epitaph-link]").forEach(a => { a.hidden = false; });
+    if (!VOICE) $("#epiTitle").textContent = "Headstone maker";
+    const cv = $("#epiCanvas"), name = $("#epiName"), text = $("#epiText"), dates = $("#epiDates"), msg = $("#epiMsg"), saveB = $("#epiSave"), shareB = $("#epiShare");
+    const REFUSE = "That one stays off the stone. If it's more than a joke tonight, call or text 988 (Suicide & Crisis Lifeline), or text HOME to 741741.";
+    const val = n => n.value.replace(/\s+/g, " ").trim();
+    const opts = () => ({ name: val(name), text: val(text), dates: val(dates), style: (sec.querySelector("input[name=epiStyle]:checked") || {}).value || "arch",
+      size: (sec.querySelector("input[name=epiSize]:checked") || {}).value || "story" });
+    let raf = 0, fontsReady = false, isBlocked = false;
+    function draw() {
+      raf = 0; const o = opts();
+      isBlocked = blocked(o.name, o.text, o.dates);
+      $("#epiCount").textContent = `${text.value.length} / 60`;
+      msg.textContent = isBlocked ? REFUSE : ""; msg.classList.toggle("refuse", isBlocked);
+      [saveB, shareB].forEach(b => { b.disabled = isBlocked; });
+      text.setAttribute("aria-invalid", String(isBlocked));
+      const h = o.size === "post" ? 1080 : 1920; if (cv.height !== h) { cv.height = h; cv.classList.toggle("post", h === 1080); }
+      drawEpitaph(cv, { ...o, blocked: isBlocked });
+      cv.setAttribute("aria-label", isBlocked ? "Preview: a blank headstone" : `Preview: a headstone${o.name ? " for " + o.name : ""} reading "${o.text || "Never skipped leg day"}"${o.dates ? ", " + o.dates : ""}`);
+    }
+    const later = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    sec.addEventListener("input", later); sec.addEventListener("change", later);
+    // draw once fonts are in (Pirata One, Oswald), only when the section gets near the screen
+    const first = () => { if (fontsReady) return; fontsReady = true; Promise.all([document.fonts.load('400 40px "Pirata One"'), document.fonts.load('700 40px Oswald')]).catch(() => {}).then(draw); };
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); first(); } }, { rootMargin: "400px" }); io.observe(sec); } else first();
+    sec.addEventListener("focusin", first);
+    async function png() {
+      first(); draw();
+      const o = opts();
+      if (isBlocked) return null;
+      if (!o.text) { msg.textContent = "Write an epitaph first."; text.focus(); return null; }
+      track("epitaph_made", { style: o.style, size: o.size });   // never the words
+      return canvasBlob(cv);
+    }
+    const fname = () => `epitaph-${opts().size}.png`;
+    saveB.addEventListener("click", async () => {
+      try { const b = await png(); if (!b) return; msg.textContent = (await saveBlob(b, fname())) ? "Saved. Post it wherever you like." : "Save cancelled."; }
+      catch { msg.textContent = "Saving isn't available here. Press and hold the picture to save it."; }
+    });
+    // Share: only where the browser can share picture files
+    let canFiles = false;
+    try { canFiles = !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(["x"], { type: "image/png" })], "t.png", { type: "image/png" })] })); } catch {}
+    shareB.hidden = !canFiles;
+    shareB.addEventListener("click", async () => {
+      try { const b = await png(); if (!b) return;
+        await navigator.share({ files: [new File([b], fname(), { type: "image/png" })], title: C.BRAND });
+        track("epitaph_shared", { size: opts().size }); msg.textContent = "Shared.";
+      } catch (e) { if (!(e && e.name === "AbortError")) msg.textContent = "Sharing didn't work here. Use Download PNG."; }
+    });
+  })();
+
+  // ---------- 6. toe-tag receipt: the request just sent, drawn as a toe tag (Save tag / Print). Only data already in the request ----------
+  function toeSvg(t, email) {
+    const items = t.lines.slice(0, 8), more = t.lines.length - items.length;
+    const W = 340, rowH = 22, H = 270 + items.length * rowH + (more ? rowH : 0) + (SHIP_WINDOW ? 22 : 0);
+    const s = SVG("svg", { viewBox: `0 0 ${W + 70} ${H + 20}`, width: W + 70, height: H + 20, role: "img", "aria-labelledby": "toeSvgT" });
+    const add = (tag, a, txt) => { const n = SVG(tag, a); if (txt != null) n.textContent = txt; s.append(n); return n; };
+    const date = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric" }).format(t.at);
+    add("title", { id: "toeSvgT" }, `Toe tag for order ${t.id}, ${date}: ${t.lines.map(l => `${l.q} × ${l.p.name}, ${lineLabel(l.p)}, ${l.p.sizes.length === 1 ? "one size" : "size " + l.size}`).join("; ")}. Total ${money(t.total)}.`);
+    // string loop through the hole
+    add("path", { d: `M ${W + 62} 18 C ${W + 40} -6, ${W + 4} 22, ${W - 22} 44 C ${W - 4} 66, ${W + 36} 64, ${W + 66} 40`, fill: "none", stroke: "#8a7656", "stroke-width": 2.4, "stroke-linecap": "round" });
+    // tag body: square end left, clipped corners right with the hole
+    add("path", { d: `M 10 10 H ${W - 46} L ${W} 50 V ${H - 30} L ${W - 46} ${H + 10} H 10 Z`, fill: "#efe7d8", stroke: "#6b5d45", "stroke-width": 2, "stroke-linejoin": "round" });
+    add("circle", { cx: W - 22, cy: 44, r: 11, fill: "none", stroke: "#8a7656", "stroke-width": 5 });
+    add("circle", { cx: W - 22, cy: 44, r: 6, fill: "#1a1714" });
+    const mono = "ui-monospace, Menlo, Consolas, 'Courier New', monospace";
+    add("text", { x: 30, y: 50, "font-family": "Georgia, serif", "font-size": 26, "font-weight": 700, fill: "#1a1714" }, VOICE ? "TOE TAG" : "ORDER TAG");
+    add("text", { x: 30, y: 72, "font-family": mono, "font-size": 12, fill: "#5e554b" }, (C.BRAND || "").toUpperCase());
+    add("line", { x1: 30, y1: 86, x2: W - 60, y2: 86, stroke: "#b8a989", "stroke-width": 1.5, "stroke-dasharray": "4 4" });
+    const row = (y, a, b, bold) => { add("text", { x: 30, y, "font-family": mono, "font-size": 13, "font-weight": bold ? 700 : 400, fill: "#1a1714" }, a); if (b != null) add("text", { x: W - 30, y, "text-anchor": "end", "font-family": mono, "font-size": 13, "font-weight": bold ? 700 : 400, fill: "#1a1714" }, b); };
+    row(108, "NO.", t.id, true); row(128, "DATE", date);
+    let y = 158;
+    const cut = (str, n) => str.length > n ? str.slice(0, n - 1) + "…" : str;
+    items.forEach(l => { row(y, cut(`${l.q}× ${l.p.name}`, 30), l.p.sizes.length === 1 ? "1 SIZE" : l.size); add("text", { x: 44, y: y + 13, "font-family": mono, "font-size": 10.5, fill: "#6b6258" }, cut(`${lineLabel(l.p)} · ${l.p.color} · ${money(l.p.price)}`, 44)); y += rowH + 6; });
+    if (more) { row(y, `+ ${more} more`); y += rowH; }
+    add("line", { x1: 30, y1: y - 4, x2: W - 60, y2: y - 4, stroke: "#b8a989", "stroke-width": 1.5, "stroke-dasharray": "4 4" });
+    y += 16; row(y, "SUBTOTAL", money(t.sub0)); if (t.disc) { y += 20; row(y, "SET", "−" + money(t.disc)); }
+    y += 20; row(y, "SHIPPING", t.ship ? money(t.ship) : "FREE"); y += 22; row(y, "EST. TOTAL", money(t.total), true);
+    if (SHIP_WINDOW) { y += 24; add("text", { x: 30, y, "font-family": mono, "font-size": 11.5, fill: "#5e554b" }, cut(SHIP_WINDOW, 44)); }
+    y += 26; add("text", { x: 30, y, "font-family": "Georgia, serif", "font-style": "italic", "font-size": 13, fill: "#5e554b" }, VOICE ? "Tagged. Waiting on a ship date." : "No payment yet. A ship date comes by email.");
+    s.setAttribute("viewBox", `0 0 ${W + 70} ${Math.max(H, y + 30) + 20}`); s.setAttribute("height", Math.max(H, y + 30) + 20);
+    s.querySelector("path:nth-of-type(2)").setAttribute("d", `M 10 10 H ${W - 46} L ${W} 50 V ${Math.max(H, y + 30) - 30} L ${W - 46} ${Math.max(H, y + 30) + 10} H 10 Z`);
+    return s;
+  }
+  let toeCur = null;
+  function showToe(t, viaMail) {
+    const box = $("#toeTag"); if (!box || !on("TOE_TAG") || !t.lines.length) return;
+    toeCur = t;
+    $("#toeTitle").textContent = VOICE ? "Tagged" : "Your order";
+    $("#toeSub").textContent = viaMail ? `Order ${t.id} is ready in your email app. It isn't sent until you press Send there.` : `Sent. Order ${t.id}. We'll email ${t.email} with a ship date and payment link.`;
+    $("#toeArt").replaceChildren(toeSvg(t)); $("#toeMsg").textContent = "";
+    box.hidden = false;
+    requestAnimationFrame(() => bagEl.scrollTo({ top: box.offsetTop - 12, left: 0, behavior: STILL ? "auto" : "smooth" }));
+  }
+  async function toePng() {
+    const svg = $("#toeArt svg"); if (!svg) throw new Error("no tag");
+    const w = +svg.getAttribute("width"), h = +svg.getAttribute("height"), sc = 3;
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+    try {
+      const img = new Image(); img.src = url; await img.decode();
+      const c = el("canvas", { width: w * sc, height: h * sc }), x = c.getContext("2d");
+      x.fillStyle = "#1a1714"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      return await canvasBlob(c);
+    } finally { URL.revokeObjectURL(url); }
+  }
+  $("#toeSave").addEventListener("click", async () => {
+    const m = $("#toeMsg");
+    try { m.textContent = (await saveBlob(await toePng(), `toe-tag-${toeCur ? toeCur.id : "order"}.png`)) ? "Tag saved." : "Save cancelled."; track("toe_tag_saved", {}); }
+    catch { m.textContent = "Saving isn't available here. Take a screenshot instead."; }
+  });
+  $("#toePrint").addEventListener("click", () => {
+    const svg = $("#toeArt svg"); if (!svg) return;
+    $("#printTag").replaceChildren(svg.cloneNode(true)); document.body.classList.add("print-tag");
+    const off = () => { document.body.classList.remove("print-tag"); $("#printTag").replaceChildren(); };
+    window.addEventListener("afterprint", off, { once: true });
+    try { window.print(); } catch { off(); $("#toeMsg").textContent = "Printing isn't available here. Use Save tag."; }
+    setTimeout(() => { if (!matchMedia("print").matches) off(); }, 1500);
+    track("toe_tag_printed", {});
+  });
+  bagEl.addEventListener("close", () => { $("#toeTag").hidden = true; });
+
+  // ---------- 7. field to grave: how a Natural-line piece is made (real photos replace drawings when set) ----------
+  (function field() {
+    const sec = $("#field"); if (!sec || !on("FIELD_STORY")) return;
+    sec.hidden = false;
+    const ph = Array.isArray(C.STORY_PHOTOS) ? C.STORY_PHOTOS : [];
+    sec.querySelectorAll(".fs-pic").forEach((box, i) => {
+      const f = typeof ph[i] === "string" ? ph[i].trim() : "";
+      if (/^[\w\-./]+\.(jpe?g|png|webp)$/i.test(f) && !f.startsWith("/") && !f.includes("..")) box.replaceChildren(el("img", { src: f, alt: "", loading: "lazy" }));
+    });
+    // scroll-driven reveal in CSS; older browsers get the same rise from an observer; reduced motion = no motion
+    if (!STILL && !(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) && "IntersectionObserver" in window) {
+      sec.classList.add("fs-io");
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+      sec.querySelectorAll(".fs-step").forEach(s => io.observe(s));
+    }
+  })();
+
+  // ---------- 8. fit silhouette: body outline at your height + the item at a chosen size (needs chest + length in the chart) ----------
+  function fitSilhouette(p, rows, unit) {
+    if (!/^(hoodie|tee)/.test(p.chart || p.type)) return null;
+    const cm = unit === "cm", toIn = n => cm ? n / 2.54 : n;
+    const around = r => { const c = toIn(parseFloat(r.chest)); return c > 0 && c < 32 ? c * 2 : c; };
+    const ok = rows.filter(r => parseFloat(r.chest) > 0 && parseFloat(r.length) > 0 && p.sizes.includes(r.size));
+    if (!ok.length) return null;
+    const hood = /^hoodie/.test(p.chart || p.type), word = hood ? "hoodie" : "tee";
+    let sz = (size && ok.some(r => r.size === size) ? size : (ok.find(r => r.size === "M") || ok[Math.floor(ok.length / 2)]).size);
+    let H = 69, build = "average";
+    const wrap = el("div", { class: "fsil" });
+    const range = el("input", { type: "range", id: "fsH", min: 58, max: 80, step: 1, value: H });
+    const hOut = el("output", { for: "fsH", class: "fs-hv" });
+    const builds = [["slim", "Slim"], ["average", "Average"], ["broad", "Broad"]];
+    const sizesBox = el("div", { class: "fs-sizes", role: "radiogroup", "aria-labelledby": "fsSzL" });
+    const art = el("div", { class: "fs-art" }), out = el("p", { class: "fs-out", "aria-live": "polite" });
+    wrap.append(el("p", { class: "sg-title", text: "See the fit" }),
+      el("div", { class: "fs-ctl" },
+        el("label", { for: "fsH", class: "fs-hl" }, "Your height ", hOut), range,
+        el("fieldset", { class: "fs-build" }, el("legend", { text: "Build" }), ...builds.map(([v, l]) => el("label", {}, el("input", { type: "radio", name: "fsBuild", value: v, checked: v === build ? "" : null }), " " + l))),
+        el("p", { class: "fs-szl", id: "fsSzL", text: "Size" }), sizesBox),
+      art, out);
+    const ftIn = n => `${Math.floor(n / 12)}′${Math.round(n % 12)}″`;
+    function sizeBtns() {
+      sizesBox.replaceChildren(...ok.map(r => el("button", { type: "button", role: "radio", "aria-checked": String(r.size === sz), tabindex: r.size === sz ? "0" : "-1", text: r.size,
+        onclick: () => { sz = r.size; sizeBtns(); draw(); },
+        onkeydown: e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault();
+          const i = (ok.findIndex(q => q.size === sz) + d + ok.length) % ok.length; sz = ok[i].size; sizeBtns(); draw(); sizesBox.querySelector('[aria-checked="true"]').focus(); } })));
+    }
+    function draw() {
+      const r = ok.find(q => q.size === sz), gC = around(r), gL = toIn(parseFloat(r.length)), gS = parseFloat(r.sleeve) > 0 ? toIn(parseFloat(r.sleeve)) : null;
+      hOut.textContent = cm ? `${Math.round(H * 2.54)} cm` : ftIn(H);
+      range.setAttribute("aria-valuetext", cm ? `${Math.round(H * 2.54)} centimeters` : `${Math.floor(H / 12)} feet ${Math.round(H % 12)} inches`);
+      const bC = H * { slim: 0.52, average: 0.57, broad: 0.63 }[build];      // rough chest around (inches) for this height + build
+      const F = 84, top = F - H, hr = H * 0.064, hcy = top + hr, hps = top + 0.165 * H, sh = top + 0.185 * H, chest = top + 0.27 * H, waist = top + 0.38 * H, hip = top + 0.48 * H, crotch = top + 0.53 * H;
+      const bw = bC / 6, shw = bw * 1.32, ww = bw * 0.86, hw = bw * 0.98;
+      const svg = SVG("svg", { viewBox: "-17 -1 34 87", class: "fs-svg", role: "img", "aria-labelledby": "fsDesc" });
+      const P2 = (d, cls) => svg.append(SVG("path", { d, class: cls }));
+      // body (dashed outline), arms hanging
+      const limb = (x1, y1, x2, y2, w1, w2) => { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+        return `M${x1 + nx * w1} ${y1 + ny * w1}L${x2 + nx * w2} ${y2 + ny * w2}L${x2 - nx * w2} ${y2 - ny * w2}L${x1 - nx * w1} ${y1 - ny * w1}Z`; };
+      const wristY = top + 0.485 * H, armX = shw + 0.6, wristX = hw + 3.6;
+      [-1, 1].forEach(sg => P2(limb(sg * armX, sh + 1.2, sg * wristX, wristY, 1.9, 1.2), "fs-body"));
+      [-1, 1].forEach(sg => P2(limb(sg * hw * 0.5, crotch - 1, sg * hw * 0.42, F - 1, hw * 0.48, 1.5), "fs-body"));
+      P2(`M${-1.9} ${hps}L${-shw} ${sh + 0.8}Q${-bw - 0.6} ${chest - 2} ${-bw} ${chest}Q${-ww} ${waist} ${-ww} ${waist}Q${-hw - 0.4} ${hip - 2} ${-hw} ${hip}L${-hw * 0.9} ${crotch}L${hw * 0.9} ${crotch}L${hw} ${hip}Q${hw + 0.4} ${hip - 2} ${ww} ${waist}Q${bw} ${chest} ${bw} ${chest}Q${bw + 0.6} ${chest - 2} ${shw} ${sh + 0.8}L1.9 ${hps}Z`, "fs-body");
+      svg.append(SVG("circle", { cx: 0, cy: hcy, r: hr, class: "fs-body" }));
+      // the item at the chosen size
+      const gw = Math.max(gC / 6, bw * 0.98), hem = hps + gL, gsh = Math.max(shw, gw * 0.98);
+      const dirX = wristX - armX, dirY = wristY - sh, dL = Math.hypot(dirX, dirY);
+      const reach = Math.min(hood ? (gS ? gS - gsh : dL) : (gS || 8), dL + 2.5), cx2 = gsh + dirX / dL * reach, cy2 = sh + 0.6 + dirY / dL * reach;
+      // sleeves first (centred on the arm), then the body of the item over their tops
+      [-1, 1].forEach(sg => { const sl = SVG("path", { class: "fs-item", d: limb(sg * (gsh - 1.4), sh + 2.2, sg * cx2, cy2, 3.3, hood ? 1.9 : 2.9) }); sl.style.fill = p.hex; svg.append(sl);
+        if (hood) P2(limb(sg * (cx2 - dirX / dL * 1.6), cy2 - dirY / dL * 1.6, sg * cx2, cy2, 1.95, 1.9), "fs-seam"); });
+      const g = SVG("path", { class: "fs-item", d: `M-2.6 ${hps - 0.3}L${-gsh} ${sh + 0.4}L${-gw} ${chest + 1}L${-gw * 0.98} ${hem}L${gw * 0.98} ${hem}L${gw} ${chest + 1}L${gsh} ${sh + 0.4}L2.6 ${hps - 0.3}Q0 ${hps + 1.8} -2.6 ${hps - 0.3}Z` });
+      g.style.fill = p.hex; svg.append(g);
+      if (hood) { P2(`M${-gw * 0.98} ${hem - 2.2}L${gw * 0.98} ${hem - 2.2}`, "fs-seam"); P2(`M${-gw * 0.55} ${hem - 2.4}L${-gw * 0.45} ${hem - 9}L${gw * 0.45} ${hem - 9}L${gw * 0.55} ${hem - 2.4}`, "fs-seam");
+        P2(`M-4.6 ${hps}C-6 ${hps - 3.4} 6 ${hps - 3.4} 4.6 ${hps}Q0 ${hps + 4.6} -4.6 ${hps}Z`, "fs-hood"); }
+      // height scale on the left
+      P2(`M-16.5 ${top}H-14M-16.5 ${F}H-14M-15.25 ${top}V${F}`, "fs-scale");
+      // where it lands
+      const ease = gC - bC;
+      const lands = hem < waist + 1 ? "above the waist" : hem < hip - 1.5 ? "around the waist" : hem < crotch - 0.8 ? "around the hip" : hem < crotch + 3.5 ? "at the top of the thigh" : "below the seat";
+      const f = n => cm ? `${Math.round(Math.abs(n) * 2.54)} cm` : `${Math.round(Math.abs(n))} in`;
+      const t = `${sz} ${word} on ${cm ? Math.round(H * 2.54) + " cm" : ftIn(H)}, ${build} build: ${ease >= 1 ? `about ${f(ease)} of room at the chest` : ease > -1 ? "close to the body at the chest" : `about ${f(ease)} tighter than an average chest`}; the hem lands ${lands}.`;
+      svg.prepend(SVG("desc", { id: "fsDesc" })); svg.querySelector("desc").textContent = t;
+      art.replaceChildren(svg); out.textContent = t + " Body shapes are rough estimates: compare with something you own.";
+    }
+    range.addEventListener("input", () => { H = +range.value; draw(); });
+    wrap.addEventListener("change", e => { if (e.target.name === "fsBuild") { build = e.target.value; draw(); } });
+    sizeBtns(); draw();
+    return wrap;
+  }
 
   syncSave(); updateCount(); render(); fromHash();
   // someone shared their saved list: show it (their saves stay apart from this visitor's own)

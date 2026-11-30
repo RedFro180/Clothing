@@ -56,6 +56,19 @@ if (C) {
   // shop features (2026-11-30): on/off switches, honest news strip, real drop date only
   for (const k of ["VOICE", "ADD_FEEDBACK", "TICKER_ON", "SEARCH_SUGGEST", "DIG_BUTTON", "MOTION_REVEAL", "SHARE_SAVED", "FIT_FINDER"])
     if (C[k] !== undefined && typeof C[k] !== "boolean") err(`config.js: ${k} must be true or false (no quotes).`);
+  // stand-out extras (2026-11-30): on/off switches, story photos inside the site, night line on the right side of the design line
+  for (const k of ["EASTER_EGGS", "MASCOT", "COFFIN_ICON", "NIGHT_SHIFT", "EPITAPH_MAKER", "TOE_TAG", "FIELD_STORY", "FIT_SILHOUETTE"])
+    if (C[k] !== undefined && typeof C[k] !== "boolean") err(`config.js: ${k} must be true or false (no quotes).`);
+  if (C.NIGHT_SHIFT_LINE !== undefined && typeof C.NIGHT_SHIFT_LINE !== "string") err("config.js: NIGHT_SHIFT_LINE must be text in quotes.");
+  else if (/\b(die|dying|dead|kill|suicid|end it)/i.test(C.NIGHT_SHIFT_LINE || "")) err("config.js: NIGHT_SHIFT_LINE mentions dying or killing. Keep it about being awake (design line: no wish to die).");
+  if (C.STORY_PHOTOS !== undefined) {
+    if (!Array.isArray(C.STORY_PHOTOS) || C.STORY_PHOTOS.some(f => typeof f !== "string")) err('config.js: STORY_PHOTOS must be a list like ["photos/story-1.jpg", "", "", ""].');
+    else C.STORY_PHOTOS.forEach((f, i) => {
+      if (!f) return;
+      if (!(/^[\w\-./]+\.(jpe?g|png|webp)$/i.test(f) && !f.startsWith("/") && !f.includes(".."))) err(`config.js: STORY_PHOTOS ${i + 1} must be a picture inside the site folder, e.g. photos/story-${i + 1}.jpg.`);
+      else if (!fs.existsSync(path.join(SITE, f))) err(`config.js: STORY_PHOTOS ${i + 1}: site/${f} doesn't exist.`);
+    });
+  }
   if (C.TICKER !== undefined) {
     if (!Array.isArray(C.TICKER) || C.TICKER.some(t => typeof t !== "string")) err("config.js: TICKER must be a list of lines in quotes.");
     else for (const t of C.TICKER) {
@@ -135,6 +148,21 @@ const html = fs.existsSync(path.join(SITE, "index.html")) ? fs.readFileSync(path
 if (/\son[a-z]+="/i.test(html)) err("index.html has an inline on...= handler; the security policy will block it. Move it into app.js.");
 if (/<script>(?!\s*<\/script>)/.test(html)) err("index.html has an inline <script>; the security policy will block it.");
 
+
+// ---------- epitaph maker block list (app.js): must keep refusing suicide/self-harm, a wish to die, violence and slurs ----------
+{
+  const app = fs.existsSync(path.join(SITE, "app.js")) ? fs.readFileSync(path.join(SITE, "app.js"), "utf8") : "";
+  const m = app.match(/const BLOCK = (\[[\s\S]*?\]);/), sl = app.match(/const SLURS = "([a-z ]+)"/);
+  let list = [];
+  try { list = m ? vm.runInNewContext(m[1]) : []; } catch (e) { err("app.js: the epitaph BLOCK list has a typo: " + e.message); }
+  const must = ["suicide", "self harm", "kill myself", "kms", "kys", "noose", "overdose", "want to die", "wish i was dead", "better off dead", "end my life", "unalive", "kill you", "murder"];
+  const miss = must.filter(w => !list.includes(w));
+  if (!m) err("app.js: the epitaph maker's BLOCK list is missing (it must refuse suicide/self-harm words, a wish to die and slurs).");
+  else if (miss.length) err(`app.js: the epitaph BLOCK list lost: ${miss.join(", ")}.`);
+  if (!sl || sl[1].split(" ").length < 10) err("app.js: the epitaph SLURS list (ROT13) is missing or too short.");
+  if (!/988/.test(app.slice(app.indexOf("const REFUSE")))) err("app.js: the epitaph refusal must point to 988.");
+  if (/localStorage[^;]*epi|store\.set\([^)]*epi|track\([^)]*(epiText|epiName|o\.text|o\.name)/.test(app)) err("app.js: the epitaph maker must never store or send what people type.");
+}
 
 // ---------- search / AI shopping data (tools/seo.py; docs/intel/ai-shopping.md §2) ----------
 // JSON-LD in index.html must parse, use schema.org names, and say exactly what the shop shows: same products, prices,

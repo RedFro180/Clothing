@@ -132,6 +132,22 @@
       <label>Next drop date <small>Real date only, e.g. 2027-01-15T18:00:00-05:00. Blank = hidden. Disappears after it passes.</small><input type="text" data-k="NEXT_DROP" maxlength="40"></label>
       <label>Next drop label <small>e.g. Next drop</small><input type="text" data-k="NEXT_DROP_LABEL" maxlength="30"></label>
     </div>
+    <h3>Stand-out extras</h3>
+    <div class="grid">
+      <label class="check"><input type="checkbox" data-k="EASTER_EGGS" data-bool> Easter eggs <small>(a skeleton strolls by: ↑↑↓↓←→←→BA or hold the logo 1 s; grave drawing when a search finds nothing)</small></label>
+      <label class="check"><input type="checkbox" data-k="MASCOT" data-bool> Sleeping cotton skeleton, bottom-left <small>(wakes with "Need a size?", "Dig one up", "Hush")</small></label>
+      <label class="check"><input type="checkbox" data-k="COFFIN_ICON" data-bool> Coffin icon on the preorder list button fills as items are added</label>
+      <label class="check"><input type="checkbox" data-k="NIGHT_SHIFT" data-bool> Night shift <small>(midnight–5 am: darker smoke, moon, line below; 5–7 am: warm tint)</small></label>
+      <label>Night line <small>replaces the small line above the headline at night</small><input type="text" data-k="NIGHT_SHIFT_LINE" maxlength="60"></label>
+      <label class="check"><input type="checkbox" data-k="EPITAPH_MAKER" data-bool> "Write your epitaph" picture maker <small>(nothing typed is saved or sent)</small></label>
+      <label class="check"><input type="checkbox" data-k="TOE_TAG" data-bool> Toe-tag order summary after a preorder request</label>
+      <label class="check"><input type="checkbox" data-k="FIELD_STORY" data-bool> "Field to grave" section <small>(Natural line only)</small></label>
+      <label class="check"><input type="checkbox" data-k="FIT_SILHOUETTE" data-bool> Fit picture in the size guide <small>(shows once the chart has chest + length numbers)</small></label>
+      <label>Story photo 1: cotton <small>e.g. photos/story-1.jpg; blank = drawing</small><input type="text" data-photo="0" maxlength="80"></label>
+      <label>Story photo 2: dye<input type="text" data-photo="1" maxlength="80"></label>
+      <label>Story photo 3: print<input type="text" data-photo="2" maxlength="80"></label>
+      <label>Story photo 4: you<input type="text" data-photo="3" maxlength="80"></label>
+    </div>
     <label style="display:block;margin-top:8px">News strip lines <small>One per line. {ship_window} and {free_ship_over} fill in from the settings above; a line whose value is empty is skipped. Real facts only: no "only 3 left", fake timers or "people viewing".</small><textarea id="tickerText" rows="5" style="width:100%;height:auto"></textarea></label>
   </section>
 
@@ -164,6 +180,11 @@
     i.value = C[o][k] ?? "";
     i.addEventListener("input", () => { C[o][k] = i.value.trim(); build(); });
   });
+  // field-to-grave photos (4 slots)
+  C.STORY_PHOTOS = Array.isArray(C.STORY_PHOTOS) ? C.STORY_PHOTOS.slice(0, 4) : [];
+  while (C.STORY_PHOTOS.length < 4) C.STORY_PHOTOS.push("");
+  document.querySelectorAll("[data-photo]").forEach(i => { const n = +i.dataset.photo; i.value = C.STORY_PHOTOS[n] || "";
+    i.addEventListener("input", () => { C.STORY_PHOTOS[n] = i.value.trim(); build(); }); });
   // news strip lines (one per line)
   C.TICKER = Array.isArray(C.TICKER) ? C.TICKER : [];
   $("#tickerText").value = C.TICKER.join("\n");
@@ -305,6 +326,17 @@ ${(C.TICKER || []).map(t => "    " + q(t) + ",").join("\n")}
   // Next drop: a real future date ("" = hidden). It disappears once the date passes and never resets.
   NEXT_DROP: ${q(C.NEXT_DROP || "")},
   NEXT_DROP_LABEL: ${q(C.NEXT_DROP_LABEL || "Next drop")},
+  // Stand-out extras (true = on). All work by keyboard and screen reader and follow "reduce motion".
+  EASTER_EGGS: ${C.EASTER_EGGS === false ? "false" : "true"},
+  MASCOT: ${C.MASCOT === false ? "false" : "true"},
+  COFFIN_ICON: ${C.COFFIN_ICON === false ? "false" : "true"},
+  NIGHT_SHIFT: ${C.NIGHT_SHIFT === false ? "false" : "true"},
+  NIGHT_SHIFT_LINE: ${q(C.NIGHT_SHIFT_LINE || "Still up? Same.")},
+  EPITAPH_MAKER: ${C.EPITAPH_MAKER === false ? "false" : "true"},
+  TOE_TAG: ${C.TOE_TAG === false ? "false" : "true"},
+  FIELD_STORY: ${C.FIELD_STORY === false ? "false" : "true"},
+  STORY_PHOTOS: ${JSON.stringify(C.STORY_PHOTOS)},
+  FIT_SILHOUETTE: ${C.FIT_SILHOUETTE === false ? "false" : "true"},
 };
 `;
   }
@@ -334,6 +366,8 @@ ${(C.TICKER || []).map(t => "    " + q(t) + ",").join("\n")}
       if (/only \d+ left|selling fast|almost gone|\d+ (people|others) (are )?(viewing|looking|watching)|ends (soon|tonight)|hurry|last chance/i.test(t)) E.push(`News line "${t}" reads as fake urgency. Only real facts.`);
       const bad = (t.match(/\{(\w+)\}/g) || []).filter(x => !["{ship_window}", "{free_ship_over}", "{shipping}"].includes(x)); if (bad.length) E.push(`News line uses unknown ${bad.join(", ")}.`);
     }
+    C.STORY_PHOTOS.forEach((f, n) => { if (f && !(/^[\w\-./]+\.(jpe?g|png|webp)$/i.test(f) && !f.startsWith("/") && !f.includes(".."))) E.push(`Story photo ${n + 1} must be a picture inside the site folder, e.g. photos/story-${n + 1}.jpg`); });
+    if (/die|dead|kill|suicid/i.test(C.NIGHT_SHIFT_LINE || "")) W.push("Night line mentions dying or killing: keep it about being awake, not wanting to die.");
     if (C.NEXT_DROP && !(Date.parse(C.NEXT_DROP) > 0)) E.push("Next drop date isn't a date (e.g. 2027-01-15T18:00:00-05:00).");
     else if (C.NEXT_DROP && Date.parse(C.NEXT_DROP) < Date.now()) W.push("Next drop date is in the past, so it's hidden.");
     return { E, W };

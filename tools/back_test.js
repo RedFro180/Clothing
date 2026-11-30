@@ -7,7 +7,7 @@ const OTHER = "file://" + path.join(__dirname, "..", "site", "policies.html");
 (async () => {
   const b = await chromium.launch(); let fails = 0; const errs = [];
   for (const dev of ["Pixel 7", "iPhone 13"]) {
-    const c = await b.newContext({ ...devices[dev] }); await c.addInitScript(() => { try { localStorage.setItem("drop-prompt", JSON.stringify({ until: 9e15 })); } catch (e) {} }); const p = await c.newPage(); p.on("pageerror", e => errs.push(e.message));
+    const c = await b.newContext({ ...devices[dev] }); await c.addInitScript(() => { try { localStorage.setItem("drop-prompt", JSON.stringify({ until: 9e15 })); localStorage.setItem("mascot-hush", "9e15"); } catch (e) {} }); const p = await c.newPage(); p.on("pageerror", e => errs.push(e.message));
     const open = () => p.evaluate(() => [...document.querySelectorAll("dialog[open]")].map(d => d.id).join(",") || "-");
     const ok = (name, cond, extra = "") => { if (!cond) { fails++; console.log(`  FAIL ${dev}: ${name} ${extra}`); } };
     const back = async () => { await p.goBack(); await p.waitForTimeout(350); };

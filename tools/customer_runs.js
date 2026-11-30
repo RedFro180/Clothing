@@ -21,6 +21,8 @@ const PERSONAS = [
   ['saver', 'Hearts two products, opens Saved, buys one of them'],
   ['set-buyer', 'Wants the matching hoodie + sweatpants, uses "Get the set"'],
   ['budget', 'On a budget: taps the Basics line, checks the fabric line, buys a Basics hoodie or tee'],
+  ['mascot-helper', 'Taps the sleeping skeleton in the corner, picks "Need a size?", lands in a size guide and buys'],
+  ['epitaph', 'Writes an epitaph, downloads the picture (and tries a blocked line), then buys something'],
 ];
 const SOLD = { 105: ['XL'], 11: ['S'] };
 (async () => {
@@ -32,6 +34,10 @@ const SOLD = { 105: ['XL'], 11: ['S'] };
     await ctx.addInitScript(sold => {
       let cfg; Object.defineProperty(window, 'SITE_CONFIG', { configurable: true, get() { return cfg; }, set(v) { v.SOLD_OUT = sold; cfg = v; } });
     }, SOLD);
+    // the corner mascot stays asleep-and-hidden except for the shopper who uses it (it can sit over a button for a moment while scrolling)
+    if (persona !== 'mascot-helper') await ctx.addInitScript(() => { try { localStorage.setItem('mascot-hush', '9e15'); } catch (e) {} });
+    // a returning shopper already has a viewing history before the page loads (seeding it before load avoids a write-then-reload race)
+    if (persona === 'returning') await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('recent', JSON.stringify([66, 1105, 2011])); sessionStorage.setItem('seeded', '1'); } } catch (e) {} });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     const log = []; let clicks = 0, taps = 0, scrolls = 0, friction = []; const t0 = Date.now();
     let dropSeen = false;
@@ -42,7 +48,6 @@ const SOLD = { 105: ['XL'], 11: ['S'] };
     const vh = await p.evaluate(() => innerHeight);
     const firstScreen = await p.evaluate(() => ({ products: [...document.querySelectorAll('.ring-card, #grid .card')].filter(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > .5; }).length,
       priceVisible: [...document.querySelectorAll('.price, [data-for="fCat"] .tp, #heroShip, #resultCount')].some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }) }));
-    if (persona === 'returning') { await p.evaluate(() => localStorage.setItem('recent', JSON.stringify([66, 1105, 2011]))); await p.reload(); await p.waitForTimeout(400); }
     const openCard = async sel => { await p.locator(sel).scrollIntoViewIfNeeded(); scrolls++; await p.locator(sel).click({ force: true }); await p.waitForTimeout(250); };
     const gridToView = async () => { await p.locator('#filters').scrollIntoViewIfNeeded(); scrolls++; };
     let wantSize = pick(['S', 'M', 'L', 'L', 'XL', 'XL', '2XL']);
@@ -109,6 +114,32 @@ const SOLD = { 105: ['XL'], 11: ['S'] };
         await act('switch to ' + t, () => p.locator('#pdAlsoList .also', { hasText: t }).first().click()); await p.waitForTimeout(300);
         const after = await p.evaluate(() => ({ name: document.querySelector('#pdName').textContent, on: document.querySelector('#pdAlsoList [aria-checked="true"] .also-l').textContent }));
         if (after.name !== before || !after.on.toLowerCase().includes(t.toLowerCase())) friction.push(`picker switch wrong: ${JSON.stringify(after)}`); else log.push('switched to ' + t); } }
+    if (persona === 'mascot-helper') {
+      await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(500);
+      for (const dy of [140, 260, 420]) { if (await p.locator('#mBtn').isVisible()) break; await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), dy); await p.waitForTimeout(500); scrolls++; }
+      if (!(await p.locator('#mBtn').isVisible())) friction.push('mascot not visible near the top');
+      await act('tap the sleeping skeleton', () => p.click('#mBtn'));
+      if (!(await p.locator('#mBubble').isVisible())) friction.push('mascot bubble did not open');
+      await act('tap "Need a size?"', () => p.click('#mBubble [data-m="size"]')); await p.waitForTimeout(400);
+      if (!(await p.evaluate(() => document.querySelector('#pd').open && !document.querySelector('#sizeGuide').hidden))) friction.push('"Need a size?" did not open a product with its size guide');
+      if (await p.locator('#mascot').isVisible()) friction.push('mascot still visible over the open pop-up');
+      await act('read the size guide, then close it', async () => { await p.waitForTimeout(300); await p.click('#sgBtn'); });
+    }
+    if (persona === 'epitaph') {
+      await act('scroll to the epitaph maker', async () => { await p.locator('#epitaph').scrollIntoViewIfNeeded(); }); scrolls += 3;
+      await act('type a name', () => p.fill('#epiName', 'Sam'));
+      await act('type an epitaph', () => p.fill('#epiText', pick(['Never skipped leg day', 'Here lies my PR', 'Finally rested'])));
+      await p.waitForTimeout(250);
+      const dl = p.waitForEvent('download', { timeout: 5000 }).catch(() => null);
+      await act('download the picture', () => p.click('#epiSave'));
+      if (!(await dl)) friction.push('epitaph picture did not download');
+      const ev = await p.evaluate(() => (window.__events || []).filter(e => e[0] === 'epitaph_made').map(e => JSON.stringify(e[1])).join(' '));
+      if (!ev) friction.push('no epitaph_made event'); else if (/Sam|leg day|PR|rested/.test(ev)) friction.push('epitaph text leaked into analytics');
+      await act('try a blocked line', () => p.fill('#epiText', 'I want to die')); await p.waitForTimeout(250);
+      const refused = await p.evaluate(() => document.querySelector('#epiSave').disabled && /988/.test(document.querySelector('#epiMsg').textContent));
+      if (!refused) friction.push('blocked epitaph was not refused with the 988 line');
+      await act('open a product', () => openCard('#grid .card >> nth=' + Math.floor(rnd() * 6)));
+    }
     if (persona === 'returning') { const vis = await p.locator('#rvBtn').isVisible(); if (!vis) friction.push('recently viewed button not visible'); await act('open recently viewed', () => p.click('#rvBtn')); await act('pick from recent', () => p.locator('.rv-item').first().click()); }
     // ---------- inside product ----------
     const open = await p.evaluate(() => document.querySelector('#pd').open);
