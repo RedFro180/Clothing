@@ -33,7 +33,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.9"
  },
  {
   "i": 2,
@@ -71,7 +71,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.0"
+  "secs": "6.1"
  },
  {
   "i": 3,
@@ -108,7 +108,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "4.8"
  },
  {
   "i": 4,
@@ -145,7 +145,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "5.2"
  },
  {
   "i": 5,
@@ -181,7 +181,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.6"
+  "secs": "6.4"
  },
  {
   "i": 6,
@@ -262,7 +262,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "5.1"
  },
  {
   "i": 8,
@@ -299,7 +299,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "5.1"
  },
  {
   "i": 9,
@@ -337,7 +337,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.5"
+  "secs": "6.2"
  },
  {
   "i": 10,
@@ -368,7 +368,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.8"
+  "secs": "2.0"
  },
  {
   "i": 11,
@@ -440,7 +440,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.4"
  },
  {
   "i": 13,
@@ -516,7 +516,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.8"
+  "secs": "5.9"
  },
  {
   "i": 15,
@@ -528,14 +528,15 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 11,
+  "clicks": 7,
   "scrolls": 0,
-  "items": 3,
-  "submitted": true,
-  "mailto": true,
+  "items": 0,
+  "submitted": false,
+  "mailto": false,
   "dropSeen": false,
   "friction": [
-   "preorder request opens email app; buyer must press send there"
+   "set added 0 lines, expected 2",
+   "restock request opens email app (no form service)"
   ],
   "errs": [],
   "log": [
@@ -543,20 +544,14 @@
    "pick hoodie size in set",
    "pick sweatpants size in set",
    "add both",
-   "set added",
-   "viewing: The box will be heavy.",
+   "viewing: Everyone gets a toe tag.",
    "pick size L",
-   "add to preorder list",
-   "msg: Added 1 × L. View list",
-   "tap \"View list\"",
-   "You've got free shipping.Subtotal$440ShippingFreeEstimated total$440Plus tax where it applies.",
-   "type name",
-   "type email",
-   "tick final-sale checkbox",
-   "send preorder request",
-   "form fields: 5"
+   "size sold out",
+   "enter email for restock",
+   "submit notify",
+   "6 other sizes available"
   ],
-  "secs": "5.2"
+  "secs": "1.9"
  },
  {
   "i": 16,
@@ -582,10 +577,10 @@
    "tap Basics line",
    "Basics: 9 items",
    "open a Basics item",
-   "viewing: Ask me how I'm really doing.",
-   "pick size L",
+   "viewing: Sweat. Tears. Dread. Repeat.",
+   "pick size 2XL",
    "add to preorder list",
-   "msg: Added 1 × L. View list",
+   "msg: Added 1 × 2XL. View list",
    "tap \"View list\"",
    "Add $145 more for free shipping.Subtotal$55Shipping$9Estimated total$64Plus tax where it applies.",
    "type name",
@@ -630,14 +625,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.5"
  },
  {
   "i": 18,
   "persona": "search",
   "desc": "Knows a vibe, types a search",
-  "device": "desktop",
-  "vh": 760,
+  "device": "phone",
+  "vh": 839,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -653,49 +648,11 @@
   ],
   "errs": [],
   "log": [
-   "search \"skeleton\"",
-   "results: 22",
+   "search \"black\"",
+   "results: 32",
    "open first result",
-   "viewing: You are a skeleton wearing meat.",
-   "pick size XL",
-   "add to preorder list",
-   "msg: Added 1 × XL. View list",
-   "tap \"View list\"",
-   "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
-   "type name",
-   "type email",
-   "tick final-sale checkbox",
-   "send preorder request",
-   "form fields: 5"
-  ],
-  "secs": "6.6"
- },
- {
-  "i": 19,
-  "persona": "theme",
-  "desc": "Looks for a theme by typing it in search (theme buttons were removed)",
-  "device": "phone",
-  "vh": 664,
-  "firstScreen": {
-   "products": 4,
-   "priceVisible": true
-  },
-  "clicks": 10,
-  "scrolls": 2,
-  "items": 1,
-  "submitted": true,
-  "mailto": true,
-  "dropSeen": false,
-  "friction": [
-   "preorder request opens email app; buyer must press send there"
-  ],
-  "errs": [],
-  "log": [
-   "search theme \"rot\"",
-   "open a result",
-   "viewing: Mortality is undefeated.",
+   "viewing: Everyone gets a toe tag.",
    "pick size 2XL",
-   "tap Add without size (mistake)",
    "add to preorder list",
    "msg: Added 1 × 2XL. View list",
    "tap \"View list\"",
@@ -709,9 +666,9 @@
   "secs": "5.2"
  },
  {
-  "i": 20,
-  "persona": "color",
-  "desc": "Wants a specific color",
+  "i": 19,
+  "persona": "theme",
+  "desc": "Looks for a theme by typing it in search (theme buttons were removed)",
   "device": "phone",
   "vh": 568,
   "firstScreen": {
@@ -729,12 +686,12 @@
   ],
   "errs": [],
   "log": [
-   "color chip Charcoal",
+   "search theme \"morgue\"",
    "open a result",
-   "viewing: The reaper is patient.",
-   "pick size S",
+   "viewing: The coroner will know everything.",
+   "pick size M",
    "add to preorder list",
-   "msg: Added 1 × S. View list",
+   "msg: Added 1 × M. View list",
    "tap \"View list\"",
    "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
@@ -743,7 +700,45 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.8"
+  "secs": "4.9"
+ },
+ {
+  "i": 20,
+  "persona": "color",
+  "desc": "Wants a specific color",
+  "device": "phone",
+  "vh": 664,
+  "firstScreen": {
+   "products": 4,
+   "priceVisible": true
+  },
+  "clicks": 10,
+  "scrolls": 2,
+  "items": 1,
+  "submitted": true,
+  "mailto": true,
+  "dropSeen": false,
+  "friction": [
+   "preorder request opens email app; buyer must press send there"
+  ],
+  "errs": [],
+  "log": [
+   "color chip Plum",
+   "open a result",
+   "viewing: Everything hurts and I'm still here",
+   "pick size L",
+   "tap Add without size (mistake)",
+   "add to preorder list",
+   "msg: Added 1 × L. View list",
+   "tap \"View list\"",
+   "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
+   "type name",
+   "type email",
+   "tick final-sale checkbox",
+   "send preorder request",
+   "form fields: 5"
+  ],
+  "secs": "5.1"
  },
  {
   "i": 21,
@@ -755,8 +750,8 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 9,
-  "scrolls": 5,
+  "clicks": 7,
+  "scrolls": 10,
   "items": 1,
   "submitted": true,
   "mailto": true,
@@ -766,33 +761,32 @@
   ],
   "errs": [],
   "log": [
-   "scroll to product #17",
-   "viewing: I carry the dead with me",
-   "pick size XL",
-   "tap Add without size (mistake)",
+   "scroll to product #36",
+   "viewing: You are a skeleton wearing meat.",
+   "one size: nothing to pick",
    "add to preorder list",
-   "msg: Added 1 × XL. View list",
+   "msg: Added 1 × One size. View list",
    "tap \"View list\"",
-   "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
+   "Add $160 more for free shipping.Subtotal$40Shipping$9Estimated total$49Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "8.2"
+  "secs": "6.8"
  },
  {
   "i": 22,
   "persona": "multi",
   "desc": "Adds 2–3 items",
-  "device": "phone",
-  "vh": 664,
+  "device": "desktop",
+  "vh": 760,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 15,
+  "clicks": 16,
   "scrolls": 3,
   "items": 3,
   "submitted": true,
@@ -805,9 +799,10 @@
   "log": [
    "open product",
    "viewing: Everyone gets a toe tag.",
-   "pick size S",
+   "pick size M",
+   "tap Add without size (mistake)",
    "add to preorder list",
-   "msg: Added 1 × S. View list",
+   "msg: Added 1 × M. View list",
    "close",
    "open another",
    "add",
@@ -823,14 +818,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.9"
+  "secs": "8.2"
  },
  {
   "i": 23,
   "persona": "category",
   "desc": "Taps a type chip (tees, hats, underwear, socks, sweatpants) and buys one",
   "device": "phone",
-  "vh": 839,
+  "vh": 568,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -849,7 +844,7 @@
    "type chip Socks",
    "Socks: 24 items",
    "open a result",
-   "viewing: Everyone gets a toe tag.",
+   "viewing: You are a skeleton wearing meat.",
    "pick size L/XL",
    "add to preorder list",
    "msg: Added 1 × L/XL. View list",
@@ -861,19 +856,19 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.1"
+  "secs": "4.7"
  },
  {
   "i": 24,
   "persona": "addon",
   "desc": "Buys a hoodie, adds a one-size add-on from \"Buy it with\"",
   "device": "phone",
-  "vh": 568,
+  "vh": 839,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 10,
+  "clicks": 9,
   "scrolls": 1,
   "items": 2,
   "submitted": true,
@@ -886,10 +881,9 @@
   "log": [
    "open hoodie",
    "viewing: You are a skeleton wearing meat.",
-   "pick size 2XL",
-   "tap Add without size (mistake)",
+   "pick size M",
    "add to preorder list",
-   "msg: Added 1 × 2XL. View list",
+   "msg: Added 1 × M. View list",
    "add a hat from \"Buy it with\"",
    "tap \"View list\"",
    "Add $10 more for free shipping.Subtotal$190Shipping$9Estimated total$199Plus tax where it applies.",
@@ -899,14 +893,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "5.1"
  },
  {
   "i": 25,
   "persona": "variant",
   "desc": "Likes a hoodie design, switches to the same design on another item (\"Also in this design\") and buys that",
-  "device": "phone",
-  "vh": 664,
+  "device": "desktop",
+  "vh": 860,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -923,28 +917,28 @@
   "errs": [],
   "log": [
    "open hoodie",
-   "switch to Boxers",
-   "switched to Boxers",
+   "switch to Sweatpants",
+   "switched to Sweatpants",
    "viewing: You are a skeleton wearing meat.",
-   "pick size 2XL",
+   "pick size S",
    "add to preorder list",
-   "msg: Added 1 × 2XL. View list",
+   "msg: Added 1 × S. View list",
    "tap \"View list\"",
-   "Add $162 more for free shipping.Subtotal$38Shipping$9Estimated total$47Plus tax where it applies.",
+   "Add $60 more for free shipping.Subtotal$140Shipping$9Estimated total$149Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "6.4"
  },
  {
   "i": 26,
   "persona": "soldout",
   "desc": "Wants a size that is sold out",
-  "device": "phone",
-  "vh": 839,
+  "device": "desktop",
+  "vh": 1000,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -968,7 +962,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.7"
+  "secs": "2.0"
  },
  {
   "i": 27,
@@ -1001,7 +995,7 @@
    "submit notify",
    "5 other sizes available"
   ],
-  "secs": "2.8"
+  "secs": "2.9"
  },
  {
   "i": 28,
@@ -1073,7 +1067,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.9"
+  "secs": "7.1"
  },
  {
   "i": 30,
@@ -1113,7 +1107,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.0"
+  "secs": "6.1"
  },
  {
   "i": 31,
@@ -1141,7 +1135,7 @@
    "pick sweatpants size in set",
    "add both",
    "set added",
-   "viewing: Grief has weight.",
+   "viewing: The box will be heavy.",
    "pick size 2XL",
    "add to preorder list",
    "msg: Added 1 × 2XL. View list",
@@ -1153,7 +1147,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "7.6"
+  "secs": "7.1"
  },
  {
   "i": 32,
@@ -1191,7 +1185,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "5.0"
  },
  {
   "i": 33,
@@ -1265,7 +1259,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "4.8"
  },
  {
   "i": 35,
@@ -1302,7 +1296,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.3"
  },
  {
   "i": 36,
@@ -1339,7 +1333,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.4"
+  "secs": "6.7"
  },
  {
   "i": 37,
@@ -1375,7 +1369,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "5.2"
  },
  {
   "i": 38,
@@ -1418,7 +1412,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.7"
+  "secs": "7.0"
  },
  {
   "i": 39,
@@ -1456,7 +1450,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.6"
  },
  {
   "i": 40,
@@ -1493,7 +1487,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.1"
  },
  {
   "i": 41,
@@ -1531,7 +1525,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.1"
+  "secs": "6.0"
  },
  {
   "i": 42,
@@ -1562,7 +1556,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.9"
+  "secs": "1.7"
  },
  {
   "i": 43,
@@ -1674,7 +1668,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.5"
+  "secs": "6.1"
  },
  {
   "i": 46,
@@ -1714,7 +1708,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.4"
+  "secs": "6.2"
  },
  {
   "i": 47,
@@ -1742,7 +1736,7 @@
    "pick sweatpants size in set",
    "add both",
    "set added",
-   "viewing: Grief has weight.",
+   "viewing: The box will be heavy.",
    "pick size M",
    "add to preorder list",
    "msg: Added 1 × M. View list",
@@ -1754,7 +1748,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "5.1"
  },
  {
   "i": 48,
@@ -1792,7 +1786,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.4"
+  "secs": "6.2"
  },
  {
   "i": 49,
@@ -1861,6 +1855,6 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.4"
+  "secs": "2.1"
  }
 ]
