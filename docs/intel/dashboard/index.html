@@ -53,6 +53,9 @@
     <button class="bms-tab" role="tab" aria-selected="false" data-tab="dots">Connected dots</button>
     <button class="bms-tab" role="tab" aria-selected="false" data-tab="niches">Niches</button>
     <button class="bms-tab" role="tab" aria-selected="false" data-tab="edge">Edge</button>
+    <button class="bms-tab" role="tab" aria-selected="false" data-tab="calendar">Calendar</button>
+    <button class="bms-tab" role="tab" aria-selected="false" data-tab="numbers">Key numbers</button>
+    <button class="bms-tab" role="tab" aria-selected="false" data-tab="rivals">Competitors</button>
     <button class="bms-tab" role="tab" aria-selected="false" data-tab="regions">Regions</button>
     <button class="bms-tab" role="tab" aria-selected="false" data-tab="history">All saved</button>
   </div>
@@ -62,6 +65,7 @@
       <div class="bms-card" id="cardEvents"><h3>Big events this week</h3><div class="bms-big" data-draw="nEvents">—</div><p class="bms-muted">Size 4–5 only: global, multi-week.</p></div>
       <div class="bms-card" id="cardMoves"><h3>Biggest moves vs 4 weeks ago</h3><ul class="bms-list" data-draw="moves" data-source="moves"></ul></div>
       <div class="bms-card" id="cardDot"><h3>Top connected dot</h3><div data-draw="topDot" data-source="insights">—</div></div>
+      <div class="bms-card" id="cardSoon"><h3>Coming up (next 30 days)</h3><ul class="bms-list" data-draw="soon" data-source="calendar"></ul></div>
     </div>
     <h2>Do this week</h2>
     <ol class="bms-list" data-draw="do" data-source="items"></ol>
@@ -116,6 +120,21 @@
   <section id="edge" hidden>
     <p class="bms-muted">Cheap ways to get ahead, ranked by impact vs cost, grouped by when to do them.</p>
     <div class="bms-grid3" data-draw="edges" data-source="edges"></div>
+  </section>
+
+  <section id="calendar" hidden>
+    <p class="bms-muted">Dates worth selling or posting around, from today to the end of 2027. "Date not confirmed" means it is estimated from past years; check it before planning around it.</p>
+    <div data-draw="calendar" data-source="calendar"></div>
+  </section>
+
+  <section id="numbers" hidden>
+    <p class="bms-muted">The numbers behind decisions, with sources. Fact-check corrections are already applied.</p>
+    <div class="bms-grid3" data-draw="numbers" data-source="facts"></div>
+  </section>
+
+  <section id="rivals" hidden>
+    <p class="bms-muted">Similar brands: price, materials, where they sell, what reviews complain about, and the opening each one leaves you.</p>
+    <div class="bms-grid" data-draw="rivals" data-source="competitors"></div>
   </section>
 
   <section id="regions" hidden>
@@ -361,6 +380,69 @@ dash.draw('table', (tb) => {
     const tr = document.createElement('tr');
     ['week', 'section', 'rank', 'title', 'detail', 'scale', 'idea'].forEach((f) => { const td = document.createElement('td'); td.textContent = r[f] == null ? '' : String(r[f]); tr.append(td); });
     tb.append(tr);
+  });
+});
+
+window.bmsToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+window.bmsUpcoming = () => { const t = window.bmsToday(); return window.bmsRows('calendar').filter((r) => (r.end || r.date) >= t).sort((a, b) => a.date.localeCompare(b.date)); };
+window.bmsDate = (s) => { const p = String(s).split('-').map(Number); return new Date(Date.UTC(p[0], p[1] - 1, p[2])).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+dash.draw('soon', (el) => {
+  if (!window.bmsOk('calendar')) { el.textContent = '—'; return; }
+  const lim = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+  const rows = window.bmsUpcoming().filter((r) => r.date <= lim).slice(0, 6);
+  el.replaceChildren();
+  if (!rows.length) { el.append(window.bmsEl('li', 'bms-muted', 'Nothing in the next 30 days.')); return; }
+  rows.forEach((r) => { const li = window.bmsEl('li'), w = window.bmsEnc({ date: r.date, title: r.title }); li.append(window.bmsEl('b', '', window.bmsDate(r.date) + ' '), window.bmsEl('span', '', r.title, 'calendar', 'title', w)); el.append(li); });
+});
+dash.draw('calendar', (el) => {
+  if (!window.bmsOk('calendar')) { el.textContent = '—'; return; }
+  const months = {};
+  window.bmsUpcoming().forEach((r) => { const k = r.date.slice(0, 7); (months[k] = months[k] || []).push(r); });
+  el.replaceChildren();
+  Object.keys(months).sort().forEach((k) => {
+    const p = k.split('-').map(Number);
+    el.append(window.bmsEl('h2', '', new Date(Date.UTC(p[0], p[1] - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })));
+    const g = window.bmsEl('div', 'bms-grid');
+    months[k].forEach((r) => {
+      const c = window.bmsEl('div', 'bms-card'), w = window.bmsEnc({ date: r.date, title: r.title });
+      c.append(window.bmsEl('h3', '', window.bmsDate(r.date) + (r.end && r.end !== r.date ? ' – ' + window.bmsDate(r.end) : '') + ' · ' + r.title));
+      const t = window.bmsEl('div');
+      t.append(window.bmsEl('span', 'bms-tag', r.type), window.bmsEl('span', 'bms-tag ' + (r.verified === 'yes' ? 'yes' : ''), r.verified === 'yes' ? 'date confirmed' : 'date not confirmed'));
+      c.append(t, window.bmsEl('p', '', r.why, 'calendar', 'why', w), window.bmsEl('p', 'bms-act', '→ ' + r.action));
+      const l = window.bmsLink(r.link); if (l) { const q = window.bmsEl('p', 'bms-muted'); q.append(l); c.append(q); }
+      g.append(c);
+    });
+    el.append(g);
+  });
+});
+dash.draw('numbers', (el) => {
+  if (!window.bmsOk('facts')) { el.textContent = '—'; return; }
+  const rows = window.bmsRows('facts');
+  el.replaceChildren();
+  Array.from(new Set(rows.map((r) => r.group))).forEach((gname) => {
+    const c = window.bmsEl('div', 'bms-card'); c.append(window.bmsEl('h3', '', gname));
+    const ul = window.bmsEl('ul', 'bms-list');
+    rows.filter((r) => r.group === gname).forEach((r) => {
+      const li = window.bmsEl('li'), w = window.bmsEnc({ fact: r.fact });
+      li.append(window.bmsEl('span', '', r.fact + ': '), window.bmsEl('b', '', r.value, 'facts', 'value', w));
+      if (r.note) li.append(window.bmsEl('div', 'bms-muted', r.note));
+      const l = window.bmsLink(r.link); if (l) { li.append(document.createTextNode(' ')); li.append(l); }
+      ul.append(li);
+    });
+    c.append(ul); el.append(c);
+  });
+});
+dash.draw('rivals', (el) => {
+  if (!window.bmsOk('competitors')) { el.textContent = '—'; return; }
+  el.replaceChildren();
+  window.bmsRows('competitors').forEach((r) => {
+    const c = window.bmsEl('div', 'bms-card'), w = window.bmsEnc({ brand: r.brand });
+    c.append(window.bmsEl('h3', '', r.brand, 'competitors', 'brand', w));
+    const t = window.bmsEl('div');
+    t.append(window.bmsEl('span', 'bms-tag', r.category), window.bmsEl('span', 'bms-tag ' + (r.plastic === 'yes' ? 'no' : ''), 'plastic: ' + r.plastic));
+    c.append(t, window.bmsEl('p', '', 'Hoodie: ' + r.price_hoodie), window.bmsEl('p', 'bms-muted', r.materials + ' · ' + r.channels), window.bmsEl('p', 'bms-muted', 'Strong: ' + r.strengths), window.bmsEl('p', 'bms-muted', 'Weak: ' + r.weaknesses), window.bmsEl('p', 'bms-act', 'Your gap → ' + r.gap_for_us));
+    const l = window.bmsLink(r.link); if (l) { const q = window.bmsEl('p', 'bms-muted'); q.append(l); c.append(q); }
+    el.append(c);
   });
 });
 

@@ -1,0 +1,352 @@
+[
+ {
+  "group": "Pricing & margin",
+  "fact": "Natural hoodie price",
+  "value": "$150",
+  "note": "One price for all Natural hoodies on the site",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/CLAUDE.md"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "Natural hoodie cost, US sewer",
+  "value": "~$72 -> 52% margin",
+  "note": "Incl. dye/print, 45 min own time, packaging (est.)",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/margin-model.xlsx"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "Natural hoodie cost, Portugal / Pakistan",
+  "value": "~$58 / ~$47",
+  "note": "52% / 61% at $120; at $150: 61% / 69% (est.)",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/value-line-manufacturing.md"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "Shopify channel margin, Natural hoodie",
+  "value": "~49%",
+  "note": "$150 - 2.9% - 30c = $145.35; minus $72 cost; buyer pays shipping",
+  "link": "https://www.shopify.com/pricing"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "TikTok Shop channel margin, Natural hoodie",
+  "value": "23% (US) / 32% (PT) / 39% (PK)",
+  "note": "$150 - 8% referral - 15% affiliate - $9 free-ship = ~$106 left (corrected figure)",
+  "link": "https://www.weareuncapped.com/blog/tiktok-shop-fees"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "Break-even, Natural hoodie (US sewer)",
+  "value": "221 units at $150; 89 at $180",
+  "note": "Mid inputs incl. $20 own time + $10 marketing per unit",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/margin-model.xlsx"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "Basics hoodie (80/20, plastisol)",
+  "value": "$55; cost ~$20-22 -> ~60% margin",
+  "note": "US blank IND4000-class + US print $21.75; custom Pakistan $20 (est.)",
+  "link": "https://www.bluecotton.com/blog/garment/ss4500-vs-ind4000/"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "Basics hoodie on TikTok Shop with creator",
+  "value": "~21% (est.)",
+  "note": "$55 - 8% - 15% - $9 ship = $33.35 left; minus $21.75 cost",
+  "link": "https://www.weareuncapped.com/blog/tiktok-shop-fees"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "Basics tee / coach jacket",
+  "value": "$30 (~64%) / $70 (~55%)",
+  "note": "Tee US blank+print $10.80; jacket Augusta 3100 + nylon print $31.60 (est.)",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/value-line-manufacturing.md"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "Natural other items (price, margin w/ paid US maker)",
+  "value": "Tee $60 31%; sweats $140 47%; socks $24 58%; beanie $40 47%; cap $40 56%; boxers $38 ~40%",
+  "note": "Only socks and caps clear 50% US-made; overseas full package hits 50%+ (est.)",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/other-products.md"
+ },
+ {
+  "group": "Fees",
+  "fact": "Shopify Basic",
+  "value": "$39/mo; $29/mo paid yearly ($348)",
+  "note": "Shopify Payments 2.9% + 30c online",
+  "link": "https://sellfy.com/blog/shopify-pricing/"
+ },
+ {
+  "group": "Fees",
+  "fact": "TikTok Shop referral fee",
+  "value": "6% published; 8% reported since Aug 4, 2026",
+  "note": "Budget 8%; check the first settlement. New sellers ~3% for 30 days (secondary)",
+  "link": "https://feefact.com/tiktok-shop-referral-fee/"
+ },
+ {
+  "group": "Fees",
+  "fact": "TikTok Shop affiliate commission",
+  "value": "10-20% (avg ~13%)",
+  "note": "On top of the referral fee; plan 15-20% to recruit creators",
+  "link": "https://www.hamstergarage.com/article/tiktok-shop-affiliate-statistics-benchmarks-roi"
+ },
+ {
+  "group": "Fees",
+  "fact": "Shopify Tax",
+  "value": "Free first $100k (lifetime, new stores); then 0.35%, max $0.99/order",
+  "note": "Calculates only; filing is on you (~$30/return via a service)",
+  "link": "https://help.shopify.com/en/manual/taxes/shopify-tax/pricing"
+ },
+ {
+  "group": "Fees",
+  "fact": "Business setup costs (Ohio)",
+  "value": "LLC $99; vendor's license $50 one-time; trade name $39 / 5 yrs",
+  "note": "No Ohio annual report; FL foreign LLC $125 + $138.75/yr",
+  "link": "https://content.govdelivery.com/accounts/OHTAX/bulletins/3d99d29"
+ },
+ {
+  "group": "Fees",
+  "fact": "IP fees",
+  "value": "USPTO $350/class; copyright $65 -> $85 (proposed) from Jan 5, 2027",
+  "note": "Free-text ID surcharge $200; register best designs before Jan 5",
+  "link": "https://copyright.gov/newsnet/2026/1100.html"
+ },
+ {
+  "group": "Fees",
+  "fact": "Product-liability insurance",
+  "value": "~$350-750/yr (est.)",
+  "note": "Get quotes; estimate only",
+  "link": "https://www.insureon.com/small-business-insurance/home-business-insurance/cost"
+ },
+ {
+  "group": "Shipping",
+  "fact": "USPS Ground Advantage, 1 lb, zone 5 (commercial)",
+  "value": "$8.74 (Apr 2026 list)",
+  "note": "Heavy hoodie packs to 1.5-1.8 lb = 2 lb tier; $9 flat likely too low",
+  "link": "https://www.ship.com/post/usps-commercial-rates-explained"
+ },
+ {
+  "group": "Shipping",
+  "fact": "USPS 2027 price change",
+  "value": "+5.9% avg from Jan 17, 2027",
+  "note": "Temporary 8% charge becomes a permanent fuel surcharge, reviewed Jul 2027",
+  "link": "https://about.usps.com/newsroom/national-releases/2026/1112-usps-recommends-shipping-price-adjustments-for-2027.htm"
+ },
+ {
+  "group": "Shipping",
+  "fact": "USPS Christmas 2026 send-by",
+  "value": "GA Dec 17; Priority Dec 18; Express Dec 19",
+  "note": "Lower 48; recommendations, not guarantees",
+  "link": "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm"
+ },
+ {
+  "group": "Shipping",
+  "fact": "USPS included insurance",
+  "value": "$100 on Ground Advantage and Priority",
+  "note": "Claims take ~15-60 days; card disputes need proof of delivery",
+  "link": "https://www.usps.com/ship/insurance-extra-services.htm"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "Self-employment tax",
+  "value": "15.3% on 92.35% of net earnings",
+  "note": "SS part stops at $184,500 (2026); bigger than Ohio income tax for you",
+  "link": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/pdf/2025-19763.pdf"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "Ohio business income",
+  "value": "First $250k deducted; rest 3%",
+  "note": "City income tax ~1-2.5% still applies; CAT: none under $6M",
+  "link": "https://codes.ohio.gov/ohio-revised-code/section-5747.02/9-30-2025"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "Ohio sales tax on shipping",
+  "value": "Taxable on taxable goods",
+  "note": "Collect tax on the $9 shipping on Ohio orders",
+  "link": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/sales_and_use/vendors_sales_tax_laws.pdf"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "Ohio sales-tax filing",
+  "value": "Monthly (due 23rd) or semiannual (Jan 23 / Jul 23)",
+  "note": "Semiannual if avg tax < $200/month; zero returns still required",
+  "link": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-13"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "Ohio 2027 sales-tax holiday",
+  "value": "Aug 1-15, 2027; items <= $500",
+  "note": "HB 479; a $150 hoodie is tax-free to Ohio buyers",
+  "link": "https://sovos.com/regulatory-updates/sut/ohio-again-expands-sales-tax-holiday-for-2027-under-house-bill-479/"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "Estimated tax dates",
+  "value": "Apr 15, Jun 15, Sep 15, Jan 15",
+  "note": "Required if you'll owe >= $1,000 federal; Ohio > $500; set aside 25-30%",
+  "link": "https://www.irs.gov/faqs/estimated-tax"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "Import duty, cotton-majority knit hoodie",
+  "value": "16.5% MFN; Pakistan ~26.5%; Vietnam ~29%; China ~36.5%",
+  "note": "Section 301 forced-labor tariff since Jul 24, 2026; poly-majority or 50/50 = 32% MFN",
+  "link": "https://zonos.com/docs/guides/country-guides/united-states/section-301-forced-labor"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "De minimis and entry fees",
+  "value": "Suspended; statutory repeal Jul 1, 2027; informal entry $2.77; MPF min $34.58",
+  "note": "Every import parcel pays duty",
+  "link": "https://www.livingstonintl.com/cbp-to-increase-user-fees-for-fiscal-year-2027-effective-october-1-2026/"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "FTC fake reviews (Consumer Review Rule)",
+  "value": "Up to $53,088 per violation",
+  "note": "2025 figure; may be inflation-adjusted in 2026; no fake or bought reviews",
+  "link": "https://www.beneschlaw.com/insight/five-stars-zero-tolerance-ftc-turns-up-enforcement-under-consumer-review-rule/"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "FTC fake urgency",
+  "value": "Fake countdowns / 'only X left' = dark patterns",
+  "note": "Use real numbered drops only",
+  "link": "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "FTC Mail Order Rule",
+  "value": "Ship in the stated time, or 30 days if none stated",
+  "note": "Delay = notify buyer with option to cancel; refund by the rule's deadline",
+  "link": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "FTC textile labels",
+  "value": "Fiber %, origin, name or RN, permanent care label",
+  "note": "16 CFR 303 + 423; RN free at rn.ftc.gov; Made in USA rule 16 CFR 323",
+  "link": "https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts"
+ },
+ {
+  "group": "Taxes & legal",
+  "fact": "Flammability 16 CFR 1610",
+  "value": "Test + GCC required for brushed fleece",
+  "note": "Cotton fleece is raised-surface and not exempt; lab cost est. $50-400 per fabric",
+  "link": "https://www.cpsc.gov/FAQ/Clothing"
+ },
+ {
+  "group": "Audience",
+  "fact": "Core buyer age",
+  "value": "22-34 (18-21 for reach)",
+  "note": "No ads under 18; TikTok Shop creators must be 18+",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/intel/verification.md"
+ },
+ {
+  "group": "Audience",
+  "fact": "Gender split",
+  "value": "About half or more women (est.)",
+  "note": "Alt/morbid audiences skew female; lifting skews male (YouGov gyms 60/40)",
+  "link": "https://yougov.com/articles/52399-which-brands-and-influencers-do-american-gym-members-prefer"
+ },
+ {
+  "group": "Audience",
+  "fact": "Apparel spend per household (BLS 2024)",
+  "value": "Under 25: $1,541; 25-34: $2,220",
+  "note": "By age of the reference person",
+  "link": "https://fred.stlouisfed.org/series/CXUAPPARELLB0403M"
+ },
+ {
+  "group": "Audience",
+  "fact": "Gen Z discovery",
+  "value": "48% of Gen Z apparel shoppers discover most on TikTok",
+  "note": "Tinuiti, Aug 2025",
+  "link": "https://tinuiti.com/research-insights/research/2025-apparel-marketing-study/"
+ },
+ {
+  "group": "Audience",
+  "fact": "Made-in-USA premium",
+  "value": "53% of Gen Z would pay none",
+  "note": "Trace One, Apr 2025; don't lead with 'made in USA'",
+  "link": "https://www.traceone.com/resources/plm-compliance-blog/most-patriotic-shoppers"
+ },
+ {
+  "group": "Audience",
+  "fact": "Seasonality",
+  "value": "Hoodie searches peak Nov-Dec, low May-Jun; gym sign-ups peak Jan",
+  "note": "Tees peak Jul-Aug",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/intel/social-timing.md"
+ },
+ {
+  "group": "Production",
+  "fact": "Portugal full package (White Cotton)",
+  "value": "EUR 21-29 per hoodie; MOQ 75",
+  "note": "Duty ~16.5% (EU 301 cap); verify",
+  "link": "https://hts.usitc.gov/"
+ },
+ {
+  "group": "Production",
+  "fact": "Pakistan (Sialkot) custom",
+  "value": "$13-16 FOB at 30-100 pcs; MOQ 50-100",
+  "note": "Sample 7-14 days; bulk 15-30 days; sizing drifts, use a spec sheet",
+  "link": "https://seller.alibaba.com/blogs/2026/southeast-asia/apparel/oem-hoodie-supplier-guide-alibaba-b2b"
+ },
+ {
+  "group": "Production",
+  "fact": "US blank + US print (Basics)",
+  "value": "MOQ 12-48; 1-2 weeks",
+  "note": "Lowest risk; plastisol 1-color ~$5.50-7/pc at 24-48",
+  "link": "https://www.bluecotton.com/blog/garment/ss4500-vs-ind4000/"
+ },
+ {
+  "group": "Production",
+  "fact": "Bangladesh / Vietnam",
+  "value": "MOQ 300-500+; 30-45 days",
+  "note": "Too big for launch; sea freight pays off above ~300 units",
+  "link": "https://www.fabrikn.com/blog/how-much-does-custom-hoodie-manufacturing-cost-price-guide/"
+ },
+ {
+  "group": "Production",
+  "fact": "Self-sewn capacity",
+  "value": "~20 hoodies/week full-time; ~$1,050 machines + pattern",
+  "note": "Cash cost ~$43 (64% at $120); ~$103 with own time paid",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/margin-model.xlsx"
+ },
+ {
+  "group": "Production",
+  "fact": "Plastic-free socks",
+  "value": "Factory knit-in only; MOQ ~144 pairs",
+  "note": "No nylon/spandex = faster wear and slide; disclose",
+  "link": "https://closo.co/blogs/inventory-liquidation/alabama-socks-wholesale"
+ },
+ {
+  "group": "Platform rules",
+  "fact": "Meta ads: graphic content",
+  "value": "Shocking, sensational or gruesome imagery barred",
+  "note": "Gore/morgue/body-bag art will be rejected; run type-only or mild designs",
+  "link": "https://transparency.meta.com/policies/ad-standards/objectionable-content/violent-graphic-content/"
+ },
+ {
+  "group": "Platform rules",
+  "fact": "TikTok Shop prohibited content (Aug 4, 2026)",
+  "value": "Bars gore, mutilation and death content in shoppable videos/LIVEs",
+  "note": "Exact death wording not verified; list only mild designs",
+  "link": "https://ppc.land/tiktok-shop-bans-minors-from-selling-in-creator-videos-and-livestreams/"
+ },
+ {
+  "group": "Platform rules",
+  "fact": "TikTok Shop Account Health Rating",
+  "value": "0-1,000; start 200; blocked at 150",
+  "note": "Replaced Violation Points in Jul 2026; ship within 2 business days",
+  "link": "https://commonthreadco.com/blogs/coachs-corner/tiktok-shop-account-health-rating-july-2026-ecommerce"
+ },
+ {
+  "group": "Platform rules",
+  "fact": "Business sounds on TikTok",
+  "value": "Commercial Music Library only",
+  "note": "Trending songs are not cleared for brand accounts",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/intel/social-timing.md"
+ }
+]
