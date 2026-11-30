@@ -118,6 +118,74 @@ const html = fs.existsSync(path.join(SITE, "index.html")) ? fs.readFileSync(path
 if (/\son[a-z]+="/i.test(html)) err("index.html has an inline on...= handler; the security policy will block it. Move it into app.js.");
 if (/<script>(?!\s*<\/script>)/.test(html)) err("index.html has an inline <script>; the security policy will block it.");
 
+
+// ---------- search / AI shopping data (tools/seo.py; docs/intel/ai-shopping.md §2) ----------
+// JSON-LD in index.html must parse, use schema.org names, and say exactly what the shop shows: same products, prices,
+// fiber and policies. No ratings/reviews until real ones exist. Basics may never be called natural / plastic-free.
+if (C) {
+  const su = typeof C.SITE_URL === "string" ? C.SITE_URL.trim() : undefined;
+  if (su === undefined) warn("config.js: SITE_URL is missing (add SITE_URL: \"\" and fill it with the shop's address once it has one).");
+  else if (!su) warn("config.js: SITE_URL is empty: no canonical links, sitemap or product feed until the shop's real address is set (e.g. https://yourbrand.com).");
+  else if (!/^https:\/\/[^/\s]+\.[^/\s]+\/?$/.test(su)) err("config.js: SITE_URL must be just the address, like https://yourbrand.com");
+}
+const MARKS = ["org", "products", "noscript"];
+for (const k of MARKS) if (!html.includes(`<!-- seo:${k}:start`) || !html.includes(`<!-- seo:${k}:end -->`))
+  err(`index.html: the generated "${k}" block markers are missing (search/AI data). Restore them and run: python3 tools/build_site.py --seo`);
+const ld = [];
+for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  try { ld.push(JSON.parse(m[1])); } catch (e) { err(`index.html: a JSON-LD block doesn't parse: ${e.message}`); }
+}
+if (!ld.length) err("index.html has no JSON-LD structured data. Run: python3 tools/build_site.py --seo");
+const SCHEMA_TYPES = new Set(["Organization", "Brand", "MerchantReturnPolicy", "OfferShippingDetails", "PeopleAudience", "WebSite", "ItemList",
+  "ListItem", "ProductGroup", "Product", "Offer", "MonetaryAmount", "DefinedRegion", "ShippingDeliveryTime", "QuantitativeValue"]);
+const nodes = [];
+const walk = v => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") { nodes.push(v); Object.values(v).forEach(walk); } };
+for (const b of ld) {
+  if (b["@context"] !== "https://schema.org") err('index.html: JSON-LD must use "@context": "https://schema.org".');
+  walk(b);
+}
+for (const n of nodes) {
+  if (n["@type"] && !SCHEMA_TYPES.has(n["@type"])) err(`index.html JSON-LD: unexpected type "${n["@type"]}" (check the schema.org name).`);
+  if ("aggregateRating" in n || "review" in n) err("index.html JSON-LD has ratings/reviews. Only add them from real, collected reviews (FTC 16 CFR 465).");
+}
+const byType = t => nodes.filter(n => n["@type"] === t);
+if (ld.length && C && CAT) {
+  const org = byType("Organization")[0], brand = byType("Brand")[0], ret = byType("MerchantReturnPolicy")[0], ship = byType("OfferShippingDetails")[0];
+  if (!org || !byType("WebSite").length) err("index.html JSON-LD: Organization or WebSite is missing. Run: python3 tools/build_site.py --seo");
+  if (brand && brand.name !== C.BRAND) err(`index.html JSON-LD brand is "${brand.name}" but config.js BRAND is "${C.BRAND}". Run: python3 tools/build_site.py --seo`);
+  if (!ret || ret.returnPolicyCategory !== "https://schema.org/MerchantReturnNotPermitted") err("index.html JSON-LD: the return policy must be MerchantReturnNotPermitted (all sales final).");
+  if (!ship || Number(ship.shippingRate && ship.shippingRate.value) !== Number(C.SHIPPING_FLAT || 0)) err("index.html JSON-LD: shipping rate doesn't match SHIPPING_FLAT. Run: python3 tools/build_site.py --seo");
+  const groups = byType("ProductGroup"), gid = Object.fromEntries(groups.map(g => [g.productGroupID, g]));
+  if (groups.length !== CAT.products.length) err(`index.html JSON-LD lists ${groups.length} products but products.js has ${CAT.products.length}. Run: python3 tools/build_site.py --seo`);
+  const BAD_BASICS = /\bnatural\b|\beco\b|sustainab|plastic[- ]free|no plastic|organic/i;
+  let stale = 0;
+  for (const p of CAT.products) {
+    const g = gid["P" + p.id];
+    if (!g) { stale++; continue; }
+    const o = g.offers || {};
+    if (Number(o.price) !== p.price || o.priceCurrency !== (C.CURRENCY || "USD")) err(`index.html JSON-LD: #${p.id} price ${o.price} ${o.priceCurrency} doesn't match products.js ($${p.price}). Run: python3 tools/build_site.py --seo`);
+    if (!/^https:\/\/schema\.org\/(PreOrder|SoldOut)$/.test(o.availability || "")) err(`index.html JSON-LD: #${p.id} availability must be PreOrder (or SoldOut), not ${o.availability}.`);
+    if (g.material !== (p.fabric || "").replace(/^Fabric:\s*/, "")) { stale++; }
+    if (p.tier === "basics") {
+      const t = [g.name, g.material, g.description, g.category].join(" ");
+      if (BAD_BASICS.test(t)) err(`index.html JSON-LD: Basics #${p.id} is described as "${t.match(BAD_BASICS)[0]}". Basics have polyester, nylon or plastisol.`);
+      if (!/polyester|nylon|cotton/i.test(g.material || "")) err(`index.html JSON-LD: Basics #${p.id} must state its real fiber (got "${g.material}").`);
+    }
+  }
+  if (stale) err(`index.html JSON-LD is out of date for ${stale} product(s) (fiber or missing). Run: python3 tools/build_site.py --seo`);
+  const ns = html.slice(html.indexOf("<!-- seo:noscript:start"), html.indexOf("<!-- seo:noscript:end"));
+  const nsLinks = (ns.match(/<li><a href="p\/[^"]+\/">/g) || []).length;
+  if (nsLinks !== CAT.products.length) err(`index.html <noscript> list has ${nsLinks} products, products.js has ${CAT.products.length}. Run: python3 tools/build_site.py --seo`);
+  if (/aggregateRating|ratingValue/.test(html)) err("index.html mentions ratings. Only use real, collected reviews.");
+  // policies.html is pre-filled with the same values policies.js writes (for crawlers without JavaScript)
+  const pol = fs.existsSync(path.join(SITE, "policies.html")) ? fs.readFileSync(path.join(SITE, "policies.html"), "utf8") : "";
+  for (const m of pol.matchAll(/data-c="([A-Z_]+)" data-fallback="([^"]*)">([^<]*)</g)) {
+    const want = (typeof C[m[1]] === "string" && C[m[1]].trim()) || m[2];
+    const unesc = s => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    if (unesc(m[3]) !== unesc(want)) { warn(`policies.html: ${m[1]} text is out of date (crawlers without JavaScript see old text). Run: python3 tools/build_site.py --seo`); break; }
+  }
+}
+
 for (const w of warnings) console.log("  warning: " + w);
 for (const e of errors) console.log("  ERROR:   " + e);
 console.log(errors.length ? `\nNOT SAFE to publish: ${errors.length} error(s).` : `\nSafe to publish. (${warnings.length} warning(s) to look at.)`);

@@ -2,7 +2,7 @@
 name: Site safety check
 on:
   push:
-    paths: ["site/**", "tools/check_site.js", "tools/customer_runs.js", "tools/abuse_tests.js", "tools/scroll_test.js", "tools/fold_test.js", "tools/back_test.js", "tools/screens.js", ".github/workflows/site-check.yml"]
+    paths: ["site/**", "tools/check_site.js", "tools/customer_runs.js", "tools/abuse_tests.js", "tools/scroll_test.js", "tools/fold_test.js", "tools/back_test.js", "tools/screens.js", "tools/seo.py", "tools/build_hosted.py", "tools/make_share_zip.py", "tools/hosted_test.py", ".github/workflows/site-check.yml"]
   pull_request:
     paths: ["site/**"]
 jobs:
@@ -15,6 +15,8 @@ jobs:
         with: { node-version: 20 }
       - name: Settings and files check
         run: node tools/check_site.js
+      - name: Hosted build (product pages, sitemap, feed, noindex friend copy)
+        run: python3 tools/hosted_test.py
       - name: JavaScript syntax check
         run: for f in site/*.js; do node --check "$f" || exit 1; done
       - name: Install browser

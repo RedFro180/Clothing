@@ -34,7 +34,7 @@ const { chromium } = require('playwright');
   await p.fill('#reqForm input[name=email]', 'ok@ok.com'); await p.fill('#reqForm input[name=name]', '<script>alert(1)</script>');
   let mailto = null; p.on('framenavigated', f => { if (f.url().startsWith('mailto')) mailto = f.url(); });
   await p.click('#reqBtn'); await p.waitForTimeout(300); R.scriptNameMsg = (await p.textContent('#reqMsg')).slice(0, 60);
-  R.noScriptRan = await p.evaluate(() => !document.querySelector('script:not([src])') || document.querySelectorAll('script:not([src])').length === 0);
+  R.noScriptRan = await p.evaluate(() => document.querySelectorAll('script:not([src]):not([type="application/ld+json"])').length === 0);   // JSON-LD data blocks never run
   await c.close();
   // 8. rate limit: 4 sends from same browser
   [c, p] = await fresh(); const msgs = [];

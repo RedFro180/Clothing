@@ -61,6 +61,7 @@
       <label>Main line name <small>hemp/cotton, no plastic (default Natural)</small><input type="text" data-obj="TIER_NAMES" data-sub="natural" maxlength="24"></label>
       <label>Lower-price line name <small>default Basics; never "natural", "eco" or "plastic-free"</small><input type="text" data-obj="TIER_NAMES" data-sub="basics" maxlength="24"></label>
       <label>Contact email <input type="email" data-k="CONTACT_EMAIL"></label>
+      <label>Shop web address <small>e.g. https://yourbrand.com, once you have it (search links, sitemap, feed)</small><input type="url" data-k="SITE_URL" maxlength="100"></label>
       <label>Top-row label <small>Keep "Featured" until real sales</small><input type="text" data-k="FEATURED_LABEL" maxlength="24"></label>
       <label>Instagram link <small>https://instagram.com/…</small><input type="url" data-k="INSTAGRAM"></label>
       <label>TikTok link <small>https://tiktok.com/@…</small><input type="url" data-k="TIKTOK"></label>
@@ -218,6 +219,8 @@ window.SITE_CONFIG = {
   // Where preorder / notify-me requests go. "" = the shopper's email app opens instead.
   FORM_ENDPOINT: ${q(C.FORM_ENDPOINT || "")},
   CONTACT_EMAIL: ${q(C.CONTACT_EMAIL)},
+  // The shop's real web address, e.g. "https://yourbrand.com" ("" = not set yet). Used for search links, sitemap and feed.
+  SITE_URL: ${q(C.SITE_URL || "")},
   // Business details (policies page, footer). Ship time: FTC Mail Order Rule. Origin: shown on every product.
   BUSINESS_NAME: ${q(C.BUSINESS_NAME || "")},
   BUSINESS_ADDRESS: ${q(C.BUSINESS_ADDRESS || "")},
@@ -276,6 +279,8 @@ ${Object.entries(C.SIZE_CHARTS).map(([t, rows]) => `    ${/^[A-Za-z_]\w*$/.test(
     if (!C.BRAND) E.push("Brand name is empty."); else if (C.BRAND === "Brand Name") W.push("Brand name is still the placeholder.");
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(C.CONTACT_EMAIL || "")) E.push("Contact email isn't valid.");
     for (const k of ["FORM_ENDPOINT", "INSTAGRAM", "TIKTOK", "POSTHOG_HOST"]) if (C[k] && !/^https:\/\/\S+$/.test(C[k])) E.push(`${k} must start with https://`);
+    if (C.SITE_URL && !/^https:\/\/[^/\s]+\.[^/\s]+\/?$/.test(C.SITE_URL)) E.push("Shop web address must be just the address, like https://yourbrand.com");
+    if (!C.SITE_URL) W.push("Shop web address is empty: no sitemap, product feed or canonical links yet.");
     for (const k of ["SHIPPING_FLAT", "FREE_SHIP_OVER", "FREE_SHIP_QTY", "MAX_QTY_PER_ITEM", "MAX_ITEMS_PER_ORDER", "LARGE_ORDER_ITEMS", "HERO_SPEED"])
       if (C[k] === "" || !(Number(C[k]) >= 0)) E.push(`${k} needs a number.`);
     if (Number(C.MAX_QTY_PER_ITEM) < 1 || Number(C.MAX_ITEMS_PER_ORDER) < 1) E.push("Order limits must be at least 1.");

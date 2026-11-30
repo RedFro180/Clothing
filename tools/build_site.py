@@ -1,6 +1,8 @@
 """Build the storefront data and product images.
 Run: python3 tools/build_site.py
-Writes site/img/*.svg (clean product mockups) and site/products.js (all product data).
+Writes site/img/*.svg (clean product mockups) and site/products.js (all product data), then fills the generated
+search/AI blocks in site/index.html and site/policies.html (tools/seo.py).
+`python3 tools/build_site.py --seo` refreshes only those blocks from the current products.js + config.js (no pictures).
 Edit FEATURED, PRICE and TYPES/ITEMS here; edit brand name, labels and form settings in site/config.js."""
 import os, sys, json, shutil
 
@@ -8,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import svgs_dark as S
 import items as I
+import seo
 
 SITE = os.path.normpath(os.path.join(HERE, "..", "site"))
 IMG = os.path.join(SITE, "img")
@@ -300,7 +303,11 @@ def main():
         json.dump(data, fh, indent=1)
         fh.write(";\n")
     counts = {t: sum(p["theme"] == t for p in products) for t in THEMES}
+    print("index.html:", seo.write_site(SITE) // 1024, "KB with structured data")
     print(len(products), "products;", {t: sum(p["tier"] == t for p in products) for t in ("natural", "basics")}, counts, {t[0]: sum(p["type"] == t[0] for p in products) for t in TYPES if t[5]})
 
 if __name__ == "__main__":
-    main()
+    if "--seo" in sys.argv:
+        print("index.html:", seo.write_site(SITE) // 1024, "KB with structured data (pictures and products.js unchanged)")
+    else:
+        main()

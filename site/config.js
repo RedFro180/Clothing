@@ -16,6 +16,9 @@ window.SITE_CONFIG = {
   // FORM_ENDPOINT: a form service URL (e.g. a Formspree form URL). Leave "" to use email instead.
   FORM_ENDPOINT: "",
   CONTACT_EMAIL: "hello@example.com",  // replace with your shop email
+  // The shop's real web address once it has one, e.g. "https://yourbrand.com". Used for search-engine links
+  // (sitemap, product pages, structured data). Blank = not set yet; the public build (tools/build_hosted.py --public) needs it.
+  SITE_URL: "",
   // Business details for the policies page and footer. Card networks, Shopify, TikTok Shop and ad platforms expect these.
   BUSINESS_NAME: "",                   // legal name, e.g. "Your Name LLC"
   BUSINESS_ADDRESS: "",                // mailing address or registered PO box (also required in marketing emails: CAN-SPAM)
