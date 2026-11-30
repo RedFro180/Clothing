@@ -156,7 +156,7 @@ Post 1–2 videos/day for 30 days before judging (common advice, est.).
 - Shipping: TikTok planned to end seller-arranged shipping on 2026-02-25, then reversed it on 2026-02-18 after backlash. It may come back.
 - Paid or incentivised reviews are banned.
 - **Ownership / regulation**: in January 2026 TikTok USDS Joint Venture LLC closed. It is 80.1% US/global investors (Oracle, Silver Lake and MGX at 15% each), 19.9% ByteDance, and Oracle hosts US data. The ban risk is mostly resolved, but the JV relationship with ByteDance isn't fully disclosed, and e-commerce/ads are reportedly still run by TikTok's global entities. Treat TikTok as rented land: send buyers to an email/SMS list (TikTok limits off-platform contact with Shop buyers; verify).
-- **Margin check**: $150 hoodie − 8% referral ($12) − 15% affiliate ($22.50) − about $9 shipping subsidy (if you offer free ship) ≈ $106 left before cost. That's about 30–45% margin at US-made cost (est.). On TikTok, price the same or offer a smaller set, not a lower price.
+- **Margin check**: $150 hoodie − 8% referral ($12) − 15% affiliate ($22.50) − about $9 shipping subsidy (if you offer free ship) ≈ $106 left before cost. At the $72 US-made cost that leaves $34 = **23% margin**; Portugal ($58) 32%, Pakistan ($47) 39% (corrected 2026-11-30, see verification.md). On TikTok, price the same or offer a smaller set, not a lower price.
 
 ## Part D: Trends to be ahead in 2027+
 

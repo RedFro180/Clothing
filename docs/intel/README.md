@@ -18,8 +18,16 @@ Updated 2026-11-29. Full reports are linked below; read them only if you need th
 - **Who pays:** core buyers are 22–34, with 18–21 for the cheaper line. Expect about half or more of buyers to be women. Don't target ads under 18.
 - **Fit:** one relaxed unisex cut (drop shoulder, normal length). Oversized is past its peak. Put a small front print with big art on the back.
 - **Taxes:** the big tax is 15.3% federal self-employment tax. Ohio doesn't tax the first $250k of business income. Pay quarterly. Hold off on an S-corp until about $40–60k profit.
-- **TikTok Shop** keeps about $106 of a $150 hoodie after fees, creator commission and shipping. Use it for reach, not margin.
+- **TikTok Shop** keeps about $106 of a $150 hoodie after fees, creator commission and shipping. That is a **23% margin** at US-made cost (39% if made in Pakistan). Use it for reach, not margin.
 - **Connectors you can add free now:** Google Drive/Gmail/Calendar, Canva, Notion. **Add at launch:** Shopify, PostHog, Klaviyo. No Claude connector posts to TikTok or Instagram.
+
+## Corrections from the fact-check (verification.md)
+- **Shopify will not file your sales tax** (filing closed to new stores, ends after 2026). You file Ohio returns, or pay ~$30/return.
+- **Ohio taxes shipping charges** on taxable goods.
+- **$9 shipping is probably too low** for a 1.5–1.8 lb hoodie (2 lb label tier). Weigh a packed sample first.
+- **Ohio 2027 sales-tax holiday:** 15 days from August 2027, items ≤ $500, so a $150 hoodie is tax-free for Ohio buyers. Time the fall drop around it.
+- Mileage 76¢ from July 1, 2026. CBP entry fees $2.77 / $34.58 from Oct 1, 2026.
+- Age band settled: core buyers 22–34, 18–21 for reach, no ads under 18.
 
 ## Running on its own
 - **Dashboard app:** https://claude.ai/artifact/9piAf5rBb3kFueYVhUyJXt (tabs: This week, Memes & big events, Design ideas, Regions, Over time, All saved). Data: `data/items.json`, `data/topics.json`; page copy: `dashboard/index.html`.

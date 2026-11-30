@@ -215,7 +215,7 @@ No government home-dyer rule was found.
 |---|---|
 | LLC | $99, no annual report (already in CLAUDE.md) |
 | Vendor's license | **$50 since April 9, 2025** (was $25 before HB 366). Apply via Ohio Business Gateway or the county auditor. Never expires |
-| Sales tax | Collect it on Ohio orders. Marketplaces like TikTok Shop collect it for you. Ask a tax pro whether shipping charges are taxable in Ohio (verify) |
+| Sales tax | Collect it on Ohio orders. Marketplaces like TikTok Shop collect it for you. Ohio taxes delivery charges on taxable goods, so charge tax on the shipping fee too (corrected 2026-11-30, see verification.md) |
 | Home occupation zoning | Set by your city or township. Columbus example: the business must be in your own home; secondary guides say no employees who don't live there, about 25% of floor area at most, and little customer traffic. Check your own code before buying equipment |
 | Insurance | General liability for home or apparel businesses is ~$300–750 a year. It often includes product liability (ask). Homeowner's policies usually exclude business gear and stock, so add a rider or a business policy |
 | Flammability | Raised-surface fleece needs 16 CFR 1610 testing (see owner-guide §8 and value-line.md §7) |
@@ -251,7 +251,7 @@ Add help when:
 - Shopify 2.9% + 30¢, charged on the price plus $9 shipping.
 - The customer pays the $9 flat shipping, which roughly covers the USPS Ground Advantage label (~$8–9 for 1 lb to zone 5, more for 2 lb).
 - 3–5% reject allowance.
-- TikTok Shop costs about 4–5 margin points more.
+- TikTok Shop costs about **20 margin points more** once the affiliate commission and free-shipping subsidy are counted, not just the referral fee (corrected 2026-11-30, see verification.md).
 - Ads and your time are **not** in these per-unit costs.
 
 | Item | Blank | Decoration | Label | Packaging | Rejects | Fees | **Cost** | Price | **Margin** |

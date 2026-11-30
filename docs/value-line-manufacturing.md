@@ -42,7 +42,7 @@ Caveats: (1) secondary sources disagree on whether the 10% tier stacks on top of
 
 ### 1b. De minimis and entry costs
 - The $800 duty-free de minimis is **suspended indefinitely** for all countries and all modes (CBP final rules, June 24, 2026; continued by EO 14388, Feb 20, 2026). Couriers now collect duty plus a fee on every parcel.
-- Shipments ≤ $2,500 can clear as **informal entry**: CBP fee ~$2.69 (FY2026). Above $2,500 = formal entry: 0.3464% fee, min $33.58, plus a customs bond and broker (est. $100–250 per entry with DHL/FedEx brokerage or a broker). Keep first orders under $2,500 per shipment where practical, or budget ~$150–300 per formal entry (est.).
+- Shipments ≤ $2,500 can clear as **informal entry**: CBP fee **$2.77** (FY2027, from Oct 1 2026). Above $2,500 = formal entry: 0.3464% fee, min **$34.58** (corrected 2026-11-30, see verification.md), plus a customs bond and broker (est. $100–250 per entry with DHL/FedEx brokerage or a broker). Keep first orders under $2,500 per shipment where practical, or budget ~$150–300 per formal entry (est.).
 
 ### 1c. Freight
 - Express (DHL/FedEx/UPS): ~$5–10/kg, 1–5 days. Air cargo via forwarder: ~$3.50–7/kg; Freightos China–North America index $6.30/kg (Sept 2026). Sea LCL is cheaper per unit but adds 4–6 weeks and fixed fees; it only pays off above ~300 hoodies (est.).

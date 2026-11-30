@@ -72,7 +72,7 @@ All times are in the **viewer's local time**. Studies differ in method (total in
 - Midweek daytime is good on Instagram.
 - Weekends are weak on Instagram.
 
-For a 16–30 audience, early evening after school or work is a sensible first test (est.).
+For the 18–34 audience (core buyers 22–34; see verification.md), early evening after school or work is a sensible first test (est.).
 
 **Your own analytics beat these averages.**
 - **TikTok Studio → Analytics → Followers → Follower activity** shows hours and days. It needs about 100+ followers, and some accounts under 1,000 see "Most active times" under Viewers instead [T10].
