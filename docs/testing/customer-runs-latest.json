@@ -33,7 +33,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.1"
+  "secs": "4.7"
  },
  {
   "i": 2,
@@ -71,7 +71,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.9"
+  "secs": "6.0"
  },
  {
   "i": 3,
@@ -90,7 +90,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -109,7 +108,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.8"
+  "secs": "4.9"
  },
  {
   "i": 4,
@@ -146,7 +145,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "5.0"
  },
  {
   "i": 5,
@@ -182,7 +181,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.4"
+  "secs": "6.6"
  },
  {
   "i": 6,
@@ -225,7 +224,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.9"
+  "secs": "6.8"
  },
  {
   "i": 7,
@@ -300,7 +299,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.0"
  },
  {
   "i": 9,
@@ -338,7 +337,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.7"
+  "secs": "6.5"
  },
  {
   "i": 10,
@@ -369,7 +368,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.0"
+  "secs": "1.8"
  },
  {
   "i": 11,
@@ -388,7 +387,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -407,7 +405,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.8"
+  "secs": "4.7"
  },
  {
   "i": 12,
@@ -442,7 +440,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.7"
  },
  {
   "i": 13,
@@ -479,7 +477,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.2"
+  "secs": "6.3"
  },
  {
   "i": 14,
@@ -518,7 +516,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.2"
+  "secs": "5.8"
  },
  {
   "i": 15,
@@ -546,7 +544,7 @@
    "pick sweatpants size in set",
    "add both",
    "set added",
-   "viewing: Grief has weight.",
+   "viewing: The box will be heavy.",
    "pick size L",
    "add to preorder list",
    "msg: Added 1 × L. View list",
@@ -558,7 +556,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.2"
  },
  {
   "i": 16,
@@ -577,8 +575,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Basics price looks wrong: $55Same price for every Basics hoodie",
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -598,7 +594,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "5.3"
  },
  {
   "i": 17,
@@ -617,7 +613,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -635,7 +630,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.4"
+  "secs": "4.7"
  },
  {
   "i": 18,
@@ -673,7 +668,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.1"
+  "secs": "6.6"
  },
  {
   "i": 19,
@@ -730,7 +725,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -786,7 +780,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "8.5"
+  "secs": "8.2"
  },
  {
   "i": 22,
@@ -829,7 +823,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "7.0"
+  "secs": "6.9"
  },
  {
   "i": 23,
@@ -848,7 +842,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -868,7 +861,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "5.1"
  },
  {
   "i": 24,
@@ -887,7 +880,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -907,7 +899,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.9"
  },
  {
   "i": 25,
@@ -945,7 +937,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.7"
+  "secs": "5.3"
  },
  {
   "i": 26,
@@ -976,7 +968,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.9"
+  "secs": "1.7"
  },
  {
   "i": 27,
@@ -1009,7 +1001,7 @@
    "submit notify",
    "5 other sizes available"
   ],
-  "secs": "2.5"
+  "secs": "2.8"
  },
  {
   "i": 28,
@@ -1028,7 +1020,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -1045,7 +1036,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.4"
  },
  {
   "i": 29,
@@ -1082,7 +1073,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "7.2"
+  "secs": "6.9"
  },
  {
   "i": 30,
@@ -1122,7 +1113,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.7"
+  "secs": "6.0"
  },
  {
   "i": 31,
@@ -1162,7 +1153,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.7"
+  "secs": "7.6"
  },
  {
   "i": 32,
@@ -1181,7 +1172,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Basics price looks wrong: $30Same price for every Basics tee",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -1201,7 +1191,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "5.2"
  },
  {
   "i": 33,
@@ -1220,7 +1210,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -1257,7 +1246,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -1277,7 +1265,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.8"
+  "secs": "4.9"
  },
  {
   "i": 35,
@@ -1314,7 +1302,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.4"
+  "secs": "5.6"
  },
  {
   "i": 36,
@@ -1351,7 +1339,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.5"
+  "secs": "6.4"
  },
  {
   "i": 37,
@@ -1430,7 +1418,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.6"
+  "secs": "6.7"
  },
  {
   "i": 39,
@@ -1449,7 +1437,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Add button below the screen in pop-up",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -1506,7 +1493,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "5.3"
  },
  {
   "i": 41,
@@ -1544,7 +1531,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.0"
+  "secs": "6.1"
  },
  {
   "i": 42,
@@ -1575,7 +1562,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.7"
+  "secs": "1.9"
  },
  {
   "i": 43,
@@ -1613,7 +1600,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "7.3"
+  "secs": "7.8"
  },
  {
   "i": 44,
@@ -1687,7 +1674,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.9"
+  "secs": "6.5"
  },
  {
   "i": 46,
@@ -1727,7 +1714,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.5"
+  "secs": "6.4"
  },
  {
   "i": 47,
@@ -1755,7 +1742,7 @@
    "pick sweatpants size in set",
    "add both",
    "set added",
-   "viewing: The dirt always wins.",
+   "viewing: Grief has weight.",
    "pick size M",
    "add to preorder list",
    "msg: Added 1 × M. View list",
@@ -1786,7 +1773,6 @@
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "Basics price looks wrong: $55Same price for every Basics hoodie",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -1806,7 +1792,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.0"
+  "secs": "6.4"
  },
  {
   "i": 49,
@@ -1842,7 +1828,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.7"
  },
  {
   "i": 50,
@@ -1875,6 +1861,6 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.0"
+  "secs": "2.4"
  }
 ]
