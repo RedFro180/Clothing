@@ -117,5 +117,5 @@ Read this first. Not legal/tax advice. Prices are web research (Nov 2026); "est.
 
 ## Status / open items
 - **GitHub:** pushed to branch `claude/dark-humor-apparel-brand-mbgd2e` on RedFro180/Clothing (2026-11-24) after the Claude GitHub App was given access to the repo. Push new commits there. Report page last republished as version 1795521705-b615 (sections 13 other products, 14 equipment).
-- Offered, not yet done: no-plastic spec sheet + quote emails for Pakistan/Portugal/US sewers; marketing "team" (Claude role files and optional weekly scheduled task) — user to pick option, platforms, voice references.
+- Quote emails DONE (2026-11-30): docs/quote-emails.md = 3 draft emails (US CMT, Portugal full package, Sialkot both lines) + comparison table + red flags; no-plastic spec = tech pack section 1 (attach PDFs). Not sent. Still offered, not done: marketing "team" (Claude role files and optional weekly scheduled task) — user to pick option, platforms, voice references. Mascot logos already on the logo artifact (version 1796010722-9db4).
 - To do (user): pick brand name; buy swatches and wash-test; buy one 100% cotton heavyweight hoodie to compare with the Happy Clothing hoodie; choose decoration method; get factory samples.
