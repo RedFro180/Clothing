@@ -22,7 +22,7 @@ const PERSONAS = [
   ['set-buyer', 'Wants the matching hoodie + sweatpants, uses "Get the set"'],
   ['budget', 'On a budget: taps the Basics line, checks the fabric line, buys a Basics hoodie or tee'],
 ];
-const SOLD = { 66: ['L'], 105: ['XL'], 11: ['S'] };
+const SOLD = { 105: ['XL'], 11: ['S'] };
 (async () => {
   const b = await chromium.launch(); const runs = [];
   for (let i = 0; i < 50; i++) {
@@ -62,7 +62,7 @@ const SOLD = { 66: ['L'], 105: ['XL'], 11: ['S'] };
       await act('color chip ' + c, () => chip.click()); await act('open a result', () => openCard('#grid .card >> nth=0')); }
     if (persona === 'scroll') { const k = 4 + Math.floor(rnd() * 24); await act(`scroll to product #${k + 1}`, () => openCard(`#grid .card >> nth=${k}`)); scrolls += Math.round(k / (phone ? 2 : 4)); }
     if (persona === 'multi') { await act('open product', () => openCard('#grid .card >> nth=1')); }
-    if (persona === 'soldout') { await act('open heart hoodie (L sold out)', async () => { await p.evaluate(() => location.hash = 'a-heart-is-just-meat'); await p.waitForTimeout(300); }); wantSize = 'L'; }
+    if (persona === 'soldout') { await act('open flies hoodie (XL sold out)', async () => { await p.evaluate(() => location.hash = 'flies-know-something'); await p.waitForTimeout(300); }); wantSize = 'XL'; }
     if (persona === 'sizeunsure') { await act('open product', () => openCard('#grid .card >> nth=' + Math.floor(rnd() * 12))); }
     if (persona === 'category') { await gridToView(); const t = pick(['Tees', 'Hats', 'Underwear', 'Socks', 'Sweatpants']); await act('type chip ' + t, () => p.locator('[data-for="fCat"] .chip', { hasText: t }).first().click());
       const n = await p.locator('#grid .card').count(); log.push(`${t}: ${n} items`); if (!n) friction.push(`${t}: no items`);
