@@ -54,6 +54,20 @@
 .b-table th,.b-table td{text-align:left;border-bottom:1px solid var(--color-border-line);padding:6px;vertical-align:top}
 .b-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:3px 7px;font-size:11px;z-index:2;white-space:nowrap}
 .b a{color:inherit}
+.b-verdict{font-size:1.05rem;border-left:4px solid var(--color-ok);padding:8px 12px;background:var(--color-panel);border-radius:var(--cds-radius);margin:0 0 var(--cds-gap-md)}
+.b-log{margin-top:var(--cds-gap-sm)}
+.b-log summary{cursor:pointer;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.b-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px;align-items:end}
+.b-form label{display:flex;flex-direction:column;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);gap:4px}
+.b-form input{font:inherit;padding:6px 8px;border:1px solid var(--color-border-line);border-radius:8px;background:var(--color-bg);color:var(--color-fg);min-width:0}
+.b-btn{font:inherit;padding:8px 14px;border-radius:999px;border:0;background:var(--color-fg);color:var(--color-bg);cursor:pointer}
+.b-launch{display:flex;gap:var(--cds-gap-lg);align-items:center;flex-wrap:wrap}
+.b-big{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title)}
+.b-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.b-grid2 h3{margin:0;font-size:var(--cds-font-size-body)}
+.b-calc{font-size:1.1rem;font-weight:var(--cds-font-weight-medium);margin:10px 0 4px}
+.b-check{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption)}
+.b-kpi .b-bar{margin-top:6px}
 </style>
 
 <div class="b">
@@ -62,7 +76,34 @@
     <select class="dash-select" id="bWeek" data-draw="week" aria-label="Week" data-source="items"></select>
   </div>
   <p class="b-lede" data-draw="lede">—</p>
+  <p class="b-verdict" id="verdict" data-draw="verdict" data-source="topics memes calendar">—</p>
 
+  <h2 id="hMine">My numbers <small data-draw="mineNote" data-source="mynums">—</small></h2>
+  <div class="b-kpis" data-draw="mine" data-source="mynums"></div>
+  <details class="b-log" id="logForm"><summary>Log this week's numbers (2 minutes)</summary>
+    <form class="b-form" id="bLog">
+      <label>Waitlist emails<input name="waitlist" type="number" min="0" inputmode="numeric"></label>
+      <label>TikTok followers<input name="tiktok" type="number" min="0" inputmode="numeric"></label>
+      <label>Instagram followers<input name="instagram" type="number" min="0" inputmode="numeric"></label>
+      <label>Posts this week<input name="posts" type="number" min="0" inputmode="numeric"></label>
+      <label>Cash on hand ($)<input name="cash" type="number" min="0" inputmode="numeric"></label>
+      <label>Orders this week<input name="orders" type="number" min="0" inputmode="numeric"></label>
+      <label>Revenue this week ($)<input name="revenue" type="number" min="0" inputmode="numeric"></label>
+      <label>Ad spend this week ($)<input name="adspend" type="number" min="0" inputmode="numeric"></label>
+      <button type="submit" class="b-btn">Save this week</button>
+      <span class="b-m" id="bLogOk" hidden>Saved.</span><span class="b-dn" id="bLogErr" hidden>That wasn't saved.</span>
+    </form>
+  </details>
+
+  <h2 id="hLaunch">Launch readiness</h2>
+  <div class="b-card b-launch">
+    <div data-draw="ring" data-source="ready"></div>
+    <div><div class="b-big" data-draw="dropDays" data-source="calendar">—</div><div class="b-m" data-draw="dropName">—</div>
+      <ol class="b-list" data-draw="nextSteps" data-source="checklist launchdone"></ol></div>
+  </div>
+  <details class="b-log" id="checkAll"><summary>Full checklist (tap to tick)</summary><div data-draw="checks" data-source="checklist launchdone"></div><p class="b-dn" id="bChkErr" hidden>That tick wasn't saved.</p></details>
+
+  <h2 id="hMarket">Out there this week</h2>
   <div class="b-kpis" id="kpis">
     <div class="b-card b-kpi" id="kMeme"><div class="l">Biggest meme reach</div><div class="n" data-draw="kMeme" data-source="memes">—</div><div class="s b-m" data-draw="kMemeName">—</div></div>
     <div class="b-card b-kpi" id="kEvents"><div class="l">Big events this week</div><div class="n" data-draw="kEvents" data-source="items">—</div><div class="s b-m">size 4–5 of 5: global, multi-week</div></div>
@@ -76,7 +117,7 @@
   <h2 id="hMemes">Top memes by engagement <small data-draw="memeNote">likes, comments, shares and views; green = fits the brand</small></h2>
   <div class="b-card"><div class="b-memes" data-draw="memes" data-source="memes"></div></div>
 
-  <h2 id="hIdeas">Ideas to print <small>original wording; check trademarks first</small></h2>
+  <h2 id="hIdeas">Make this now <small>reach × brand fit · original wording; check trademarks first</small></h2>
   <div class="b-ideas" data-draw="ideas" data-source="memes items"></div>
 
   <h2 id="hTrends">Trend lines <small>0–5 buzz, last 13 weeks · hollow dots are estimates</small></h2>
@@ -84,6 +125,27 @@
 
   <h2 id="hDates">Coming up <small>swipe</small></h2>
   <div class="b-dates" data-draw="dates" data-source="calendar"></div>
+
+  <h2 id="hCalc">Quick math <small>type to change</small></h2>
+  <div class="b-grid2">
+    <div class="b-card" id="calcMargin"><h3>Profit per item</h3>
+      <div class="b-form">
+        <label>Price ($)<input id="cPrice" type="number" min="0" value="150"></label>
+        <label>Cost to make ($)<input id="cCost" type="number" min="0" value="72"></label>
+        <label>Sold on<select id="cChan" class="dash-select"><option value="site">Your site (Shopify)</option><option value="tiktok">TikTok Shop + creator</option></select></label>
+      </div>
+      <p class="b-calc" data-draw="cOut">—</p>
+      <p class="b-m">Shopify: 2.9% + 30¢. TikTok Shop: 8% fee + 15% creator + $9 shipping you cover.</p>
+    </div>
+    <div class="b-card" id="calcBreak"><h3>Waitlist needed to break even</h3>
+      <div class="b-form">
+        <label>Money to earn back ($)<input id="bFixed" type="number" min="0" value="6000"></label>
+        <label>Profit per sale ($)<input id="bProfit" type="number" min="1" value="74"></label>
+      </div>
+      <p class="b-calc" data-draw="bOut">—</p>
+      <p class="b-m">Assumes 5–20% of waitlist emails buy at launch: a common range, not a promise.</p>
+    </div>
+  </div>
 
   <h2 id="hMore">Go deeper</h2>
   <div class="b-more">
@@ -93,6 +155,7 @@
     <details id="mRivals"><summary>Competitors <small>price, plastic, your opening</small></summary><div class="b-scroll"><table class="b-table" data-source="competitors" data-row-key="brand"><thead><tr><th data-field="brand">Brand</th><th data-field="price_hoodie">Hoodie</th><th data-field="plastic">Plastic</th><th data-field="gap_for_us">Your opening</th></tr></thead><tbody data-draw="rivals"></tbody></table></div></details>
     <details id="mNumbers"><summary>Key numbers <small>prices, fees, taxes, rules</small></summary><div data-draw="numbers" data-source="facts"></div></details>
     <details id="mWeek"><summary>Everything else this week <small>events, trends, regions, watch list</small></summary><ul class="b-list" data-draw="rest" data-source="items"></ul></details>
+    <details id="mStore"><summary>Store numbers <small>appears after launch</small></summary><p class="b-m">Once Shopify, PostHog and Klaviyo are connected, this shows visits, conversion (apparel is usually 1–3%), average order, orders, top designs, sold-out sizes, email revenue and cost per order. Nothing shows until real data exists.</p></details>
     <details id="mAll"><summary>All saved weeks <small>full table</small></summary><div class="b-scroll"><table class="b-table" data-source="items" data-row-key="week,section,rank"><thead><tr><th data-field="week">Week</th><th data-field="section">Type</th><th data-field="rank">#</th><th data-field="title">Title</th><th data-field="scale">Size</th></tr></thead><tbody data-draw="all"></tbody></table></div></details>
   </div>
   <p class="b-m" id="about">Updated every Sunday evening by the weekly scan. Engagement numbers come from articles and trackers that report them, not from the platforms directly, so treat them as approximate.</p>
@@ -180,10 +243,12 @@ dash.draw('memes', (el) => {
 
 dash.draw('ideas', (el) => {
   if (!B.ok('items') && !B.ok('memes')) return B.dash(el);
-  const seen = new Set(), list = [];
-  B.memeRows().concat(B.pick('event'), B.pick('do')).forEach((r) => { if (r.idea && r.in_genre !== 'no' && !seen.has(r.idea)) { seen.add(r.idea); list.push(r); } });
+  const seen = new Set(), list = [], all = B.memeRows().concat(B.pick('event'), B.pick('do'));
+  const max = Math.max(1, ...all.map((r) => B.num(r.engagement)));
+  all.forEach((r) => { if (r.idea && r.in_genre !== 'no' && !seen.has(r.idea)) { seen.add(r.idea); list.push(Object.assign({}, r, { _s: B.score(r, max) })); } });
+  list.sort((a, b) => b._s - a._s);
   el.replaceChildren();
-  list.slice(0, 6).forEach((r) => { const c = B.el('div', 'b-card b-idea', r.idea); c.append(B.el('small', '', 'from: ' + r.title)); el.append(c); });
+  list.slice(0, 6).forEach((r) => { const c = B.el('div', 'b-card b-idea', r.idea); const bar = B.el('div', 'b-bar'), f = document.createElement('i'); f.style.width = Math.max(4, r._s * 100) + '%'; f.style.background = 'var(--color-ok)'; bar.append(f); c.append(bar, B.el('small', '', 'from: ' + r.title + (B.num(r.engagement) ? ' · ' + B.fmt(B.num(r.engagement)) + ' reach' : ''))); el.append(c); });
   if (!list.length) el.append(B.el('p', 'b-m', 'No ideas this week.'));
 });
 
@@ -195,7 +260,8 @@ dash.draw('spark', (el) => {
   el.replaceChildren();
   const boxes = Array.from(new Set(rows.map((r) => r.topic))).map((t, i) => {
     const c = B.el('div', 'b-card'), h = B.el('div', 'h'), m = mv.find((x) => x.topic === t);
-    h.append(B.el('span', '', t));
+    const ptsT = rows.filter((r) => r.topic === t).sort((a, b) => a.week.localeCompare(b.week)), st = B.status(ptsT), lab = B.el('span');
+    lab.append(B.el('span', '', t + ' '), B.el('span', 'b-tag' + (st === 'Rising' ? ' ok' : ''), st)); h.append(lab);
     const last = rows.filter((r) => r.topic === t).sort((a, b) => a.week.localeCompare(b.week)).pop();
     const right = B.el('span'); right.append(B.el('b', '', last ? String(last.score) : '—', 'topics', 'score', last ? B.enc({ week: last.week, topic: t }) : null));
     if (m && m.change != null) right.append(B.el('span', m.change >= 0 ? 'b-up' : 'b-dn', ' ' + (m.change > 0 ? '▲' : m.change < 0 ? '▼' : '●')));
@@ -267,4 +333,99 @@ dash.draw('all', (tb) => {
   tb.replaceChildren();
   B.rows('items').slice().sort((a, b) => String(b.week).localeCompare(String(a.week)) || String(a.section).localeCompare(String(b.section)) || a.rank - b.rank).forEach((r) => { const tr = document.createElement('tr'); ['week', 'section', 'rank', 'title', 'scale'].forEach((f) => { const td = document.createElement('td'); td.textContent = r[f] == null ? '' : String(r[f]); tr.append(td); }); tb.append(tr); });
 });
+B.GOALS = { waitlist: 750, posts: 8 };
+B.sunday = () => { const d = new Date(); d.setDate(d.getDate() - d.getDay()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+B.mine = () => B.rows('mynums').slice().sort((a, b) => String(a.week).localeCompare(String(b.week)));
+B.score = (r, max) => { const n = B.num(r.engagement), fit = r.in_genre === 'yes' ? 1 : r.in_genre === 'maybe' ? 0.5 : 0; return fit * (n ? Math.log10(n + 1) / Math.log10(max + 1) : 0.3); };
+B.status = (pts) => { if (pts.length < 3) return 'New'; const last = pts[pts.length - 1].score, prev = pts.slice(-5, -1).map((p) => p.score), avg = prev.reduce((a, b) => a + b, 0) / prev.length, max = Math.max(...pts.map((p) => p.score)); if (last < max - 1 && last < avg) return 'Peaked'; if (last > avg + 0.4) return 'Rising'; if (last < avg - 0.4) return 'Falling'; return 'Steady'; };
+B.val = (id, d) => { const e = document.getElementById(id); const v = e ? Number(e.value) : NaN; return isFinite(v) && e.value !== '' ? v : d; };
+B.saveDoc = async (path, row) => { const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); await db.doc('data/users/' + (await user.id()) + '/' + path).set(row); };
+
+dash.calc('ready', {
+  inputs: ['checklist', 'launchdone'], title: 'Launch readiness', description: 'Checklist steps ticked out of all steps.',
+  fn: (steps, done) => { const d = new Set(done.filter((r) => r.done).map((r) => String(r.id))); const n = steps.filter((s) => d.has(String(s.id))).length; return [{ done: n, total: steps.length, pct: steps.length ? Math.round((n / steps.length) * 100) : 0 }]; }
+});
+
+dash.draw('verdict', (el) => {
+  if (!B.ok('topics')) return B.dash(el);
+  const mv = dash.data('moves').status === 'ok' ? dash.data('moves').data : [], hood = mv.find((x) => /hoodie/i.test(x.topic));
+  const fit = B.memeRows().filter((r) => r.in_genre === 'yes')[0] || B.memeRows().filter((r) => r.in_genre === 'maybe')[0];
+  const drop = B.rows('calendar').filter((r) => r.type === 'drop' && r.date >= B.today()).sort((a, b) => a.date.localeCompare(b.date))[0];
+  const parts = [];
+  if (hood) parts.push(hood.now >= 4 ? 'Hoodie demand is high: push preorders and gift notices.' : hood.now <= 2 ? 'Hoodie demand is low: push tees and content, hold hoodie spending.' : 'Hoodie demand is middling: keep posting, keep batches small.');
+  if (fit) parts.push('Best meme to use: ' + fit.title + '.');
+  if (drop) parts.push(B.days(drop.date) + ' days to ' + drop.title.replace(/ \(own plan\)/, '') + '.');
+  el.textContent = parts.join(' ') || '—';
+});
+
+dash.draw('mineNote', (el) => { const m = B.mine(); if (!m.length) { el.textContent = 'nothing logged yet: open "Log this week" below'; return; } const last = m[m.length - 1], age = -B.days(last.week); el.textContent = age > 7 ? 'last logged ' + age + ' days ago: time to update' : 'week of ' + B.date(last.week); });
+dash.draw('mine', (el) => {
+  if (dash.data('mynums').status === 'loading') return B.dash(el);
+  const m = B.mine(), last = m[m.length - 1] || {}, prev = m[m.length - 2] || {};
+  el.replaceChildren();
+  [['waitlist', 'Waitlist', B.GOALS.waitlist], ['tiktok', 'TikTok followers', 0], ['instagram', 'Instagram followers', 0], ['posts', 'Posts this week', B.GOALS.posts], ['cash', 'Cash on hand', 0]].forEach(([k, label, goal]) => {
+    const val = (r) => (r[k] != null && r[k] !== '' ? Number(r[k]) : null), v = val(last), p = val(prev);
+    const c = B.el('div', 'b-card b-kpi'); c.append(B.el('div', 'l', label));
+    c.append(v == null ? B.el('div', 'n', '—') : B.el('div', 'n', (k === 'cash' ? '$' : '') + B.fmt(v), 'mynums', k, 'week=' + encodeURIComponent(last.week)));
+    if (v != null && p != null) { const ch = v - p; c.append(B.el('div', 's ' + (ch >= 0 ? 'b-up' : 'b-dn'), (ch >= 0 ? '▲ +' : '▼ −') + B.fmt(Math.abs(ch)) + ' vs last week')); } else c.append(B.el('div', 's b-m', v == null ? 'not logged yet' : 'first week logged'));
+    if (goal) { const bar = B.el('div', 'b-bar'), f = document.createElement('i'); f.style.width = Math.min(100, ((v || 0) / goal) * 100) + '%'; f.style.background = 'var(--color-ok)'; bar.append(f); c.append(bar, B.el('div', 's b-m', 'goal ' + B.fmt(goal) + (k === 'posts' ? ' a week' : ' by launch'))); }
+    el.append(c);
+  });
+});
+
+dash.draw('ring', (el) => {
+  const r = dash.data('ready'); if (r.status !== 'ok' || !r.data || !r.data[0]) return B.dash(el);
+  const v = r.data[0], S = 96, R = 38; el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('width', S).attr('height', S).attr('role', 'img').attr('aria-label', v.pct + '% of launch steps done');
+  svg.append('circle').attr('cx', S / 2).attr('cy', S / 2).attr('r', R).attr('fill', 'none').style('stroke', 'var(--color-border-line)').attr('stroke-width', 10);
+  svg.append('path').attr('transform', 'translate(' + S / 2 + ',' + S / 2 + ')').attr('d', d3.arc()({ innerRadius: R - 5, outerRadius: R + 5, startAngle: 0, endAngle: (2 * Math.PI * v.pct) / 100 })).style('fill', 'var(--color-ok)');
+  svg.append('text').attr('x', S / 2).attr('y', S / 2 + 6).attr('text-anchor', 'middle').style('font-size', '18px').style('fill', 'var(--color-fg)').text(v.pct + '%');
+  const cap = B.el('div', 'b-m'); cap.append(B.el('span', '', String(v.done), 'ready', 'done'), document.createTextNode(' of ' + v.total + ' steps done')); el.append(cap);
+});
+B.drop = () => B.rows('calendar').filter((r) => r.type === 'drop' && r.date >= B.today()).sort((a, b) => a.date.localeCompare(b.date))[0];
+dash.draw('dropDays', (el) => { if (!B.ok('calendar')) return B.dash(el); const d = B.drop(); el.textContent = d ? B.days(d.date) + ' days' : '—'; });
+dash.draw('dropName', (el) => { const d = B.drop(); el.textContent = d ? 'to ' + d.title.replace(/ \(own plan\)/, '') + ' · ' + B.date(d.date) : 'no drop date set'; });
+B.doneSet = () => new Set(B.rows('launchdone').filter((r) => r.done).map((r) => String(r.id)));
+B.steps = () => B.rows('checklist').slice().sort((a, b) => Number(a.order) - Number(b.order));
+dash.draw('nextSteps', (el) => {
+  if (!B.ok('checklist')) return B.dash(el);
+  const done = B.doneSet(), next = B.steps().filter((s) => !done.has(String(s.id))).slice(0, 3);
+  el.replaceChildren();
+  if (!next.length) { el.append(B.el('li', '', 'Every step is done.')); return; }
+  next.forEach((s) => { const li = B.el('li'); li.append(B.el('b', '', s.step, 'checklist', 'step', 'id=' + encodeURIComponent(s.id)), B.el('div', 'b-m', s.group + ' · ' + s.cost)); el.append(li); });
+});
+dash.draw('checks', (el) => {
+  if (!B.ok('checklist')) return B.dash(el);
+  const done = B.doneSet(); el.replaceChildren();
+  B.steps().forEach((s) => {
+    const lab = B.el('label', 'b-check'), box = document.createElement('input');
+    box.type = 'checkbox'; box.checked = done.has(String(s.id));
+    box.addEventListener('change', async () => { const err = document.getElementById('bChkErr'); try { await B.saveDoc('launch/steps/' + s.id, { id: s.id, done: box.checked }); if (err) err.hidden = true; } catch (e) { if (err) err.hidden = false; box.checked = !box.checked; } });
+    const txt = B.el('span'); txt.append(B.el('span', '', s.step), B.el('span', 'b-m', ' · ' + s.group + ' · ' + s.cost));
+    lab.append(box, txt); el.append(lab);
+  });
+});
+
+dash.draw('cOut', (el) => {
+  const p = B.val('cPrice', 150), c = B.val('cCost', 72), chSel = document.getElementById('cChan'), ch = chSel ? chSel.value : 'site';
+  const fees = ch === 'site' ? p * 0.029 + 0.3 : p * 0.08 + p * 0.15 + 9, profit = p - c - fees, pct = p ? Math.round((profit / p) * 100) : 0;
+  el.textContent = (profit < 0 ? '−$' : '$') + Math.abs(profit).toFixed(2) + ' profit per item · ' + pct + '% margin';
+  el.className = 'b-calc ' + (pct >= 50 ? 'b-up' : profit < 0 ? 'b-dn' : '');
+});
+dash.draw('bOut', (el) => {
+  const fixed = B.val('bFixed', 6000), prof = B.val('bProfit', 74);
+  if (prof <= 0) { el.textContent = 'Profit per sale must be above $0.'; return; }
+  const units = Math.ceil(fixed / prof);
+  el.textContent = 'Sell ' + units + ' items → about ' + Math.ceil(units / 0.2).toLocaleString() + '–' + Math.ceil(units / 0.05).toLocaleString() + ' waitlist emails';
+});
+document.querySelectorAll('#cPrice, #cCost, #cChan').forEach((e) => e.addEventListener('input', () => dash.draw('cOut')));
+document.querySelectorAll('#cChan').forEach((e) => e.addEventListener('change', () => dash.draw('cOut')));
+document.querySelectorAll('#bFixed, #bProfit').forEach((e) => e.addEventListener('input', () => dash.draw('bOut')));
+document.querySelectorAll('#bLog').forEach((f) => f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const row = { week: B.sunday() };
+  f.querySelectorAll('input').forEach((i) => { if (i.value !== '') row[i.name] = Number(i.value); });
+  const ok = document.getElementById('bLogOk'), err = document.getElementById('bLogErr');
+  try { await B.saveDoc('mynums/weeks/' + row.week, row); if (ok) ok.hidden = false; if (err) err.hidden = true; } catch (x) { if (ok) ok.hidden = true; if (err) err.hidden = false; }
+}));
 </script>

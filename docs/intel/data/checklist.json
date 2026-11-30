@@ -1,0 +1,128 @@
+[
+ {
+  "id": "name",
+  "group": "Name",
+  "step": "Run USPTO class 25, domain and @handle checks for the brand name",
+  "cost": "$0",
+  "order": "1"
+ },
+ {
+  "id": "tm",
+  "group": "Name",
+  "step": "File the class 25 trademark",
+  "cost": "$350",
+  "order": "2"
+ },
+ {
+  "id": "llc",
+  "group": "Business",
+  "step": "Form the Ohio LLC",
+  "cost": "$99",
+  "order": "3"
+ },
+ {
+  "id": "ein",
+  "group": "Business",
+  "step": "Get an EIN (free, irs.gov only)",
+  "cost": "$0",
+  "order": "4"
+ },
+ {
+  "id": "vendor",
+  "group": "Business",
+  "step": "Get the Ohio vendor's license",
+  "cost": "$50",
+  "order": "5"
+ },
+ {
+  "id": "bank",
+  "group": "Business",
+  "step": "Open a separate business bank account",
+  "cost": "$0",
+  "order": "6"
+ },
+ {
+  "id": "insure",
+  "group": "Business",
+  "step": "Get product-liability insurance quotes",
+  "cost": "~$350–750/yr",
+  "order": "7"
+ },
+ {
+  "id": "samples",
+  "group": "Product",
+  "step": "Order fabric swatches and blank samples; wash-test 10×",
+  "cost": "~$400",
+  "order": "8"
+ },
+ {
+  "id": "sizes",
+  "group": "Product",
+  "step": "Measure finished samples and fill in the size charts",
+  "cost": "$0",
+  "order": "9"
+ },
+ {
+  "id": "flame",
+  "group": "Product",
+  "step": "Flammability test (16 CFR 1610) for the fleece",
+  "cost": "~$50–200",
+  "order": "10"
+ },
+ {
+  "id": "labels",
+  "group": "Product",
+  "step": "Order cotton labels (brand, RN, fiber, origin, care)",
+  "cost": "~$350",
+  "order": "11"
+ },
+ {
+  "id": "photos",
+  "group": "Marketing",
+  "step": "Shoot real photos: flat lay, fabric close-up, on a man and a woman",
+  "cost": "$0",
+  "order": "12"
+ },
+ {
+  "id": "waitlist",
+  "group": "Marketing",
+  "step": "Open the waitlist with referral rewards",
+  "cost": "$0",
+  "order": "13"
+ },
+ {
+  "id": "posts",
+  "group": "Marketing",
+  "step": "Post 5×/week on TikTok and 3–5×/week on Instagram for 4 weeks",
+  "cost": "$0",
+  "order": "14"
+ },
+ {
+  "id": "creators",
+  "group": "Marketing",
+  "step": "Send free pieces to 10–20 small creators",
+  "cost": "~$600",
+  "order": "15"
+ },
+ {
+  "id": "shopify",
+  "group": "Store",
+  "step": "Move the store to Shopify Basic + Horizon; fill settings (brand, origin, ship window)",
+  "cost": "$29/mo",
+  "order": "16"
+ },
+ {
+  "id": "email",
+  "group": "Store",
+  "step": "Turn on welcome, abandoned-checkout and post-delivery emails",
+  "cost": "$0",
+  "order": "17"
+ },
+ {
+  "id": "copyright",
+  "group": "Legal",
+  "step": "Register copyright on your 10–20 best designs (before Jan 5 if possible)",
+  "cost": "$65 each",
+  "order": "18"
+ }
+]

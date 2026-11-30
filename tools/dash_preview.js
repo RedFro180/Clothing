@@ -7,12 +7,15 @@ const root = path.join(__dirname, '..');
 const d3p = process.argv[2], out = process.argv[3] || '/tmp';
 const page = fs.readFileSync(path.join(root, 'docs/intel/dashboard/index.html'), 'utf8');
 const data = {};
-for (const [id, f] of Object.entries({ items: 'items', topics: 'topics', insights: 'insights', niches: 'niches', edges: 'edges', calendar: 'calendar', facts: 'facts', competitors: 'competitors', memes: 'memes-engagement' })) {
+for (const [id, f] of Object.entries({ items: 'items', topics: 'topics', insights: 'insights', niches: 'niches', edges: 'edges', calendar: 'calendar', facts: 'facts', competitors: 'competitors', memes: 'memes-engagement', checklist: 'checklist' })) {
   const p = path.join(root, 'docs/intel/data', f + '.json');
   if (fs.existsSync(p)) data[id] = JSON.parse(fs.readFileSync(p, 'utf8'));
 }
+data.mynums = process.env.DEMO ? [{ week: '2026-11-22', waitlist: 120, tiktok: 300, instagram: 210, posts: 5, cash: 8200 }, { week: '2026-11-29', waitlist: 185, tiktok: 420, instagram: 260, posts: 7, cash: 7900 }] : [];
+data.launchdone = process.env.DEMO ? [{ id: 'name', done: true }, { id: 'llc', done: true }] : [];
 const shim = `
 window.__data = ${JSON.stringify(data)};
+window.claude = { use: async (n) => n === 'user' ? { id: async () => 'u_test' } : { doc: () => ({ set: async () => {} }) } };
 window.dash = { _draws: {}, _calcs: {},
   data(id) { if (this._calcs[id]) { const o = this._calcs[id]; return { status: 'ok', data: o.fn(...o.inputs.map((i) => window.__data[i] || [])) }; }
     const d = window.__data[id]; return d ? { status: 'ok', data: d } : { status: 'missing', data: [] }; },
