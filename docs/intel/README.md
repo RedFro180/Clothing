@@ -31,7 +31,7 @@ Updated 2026-11-29. Full reports are linked below; read them only if you need th
 
 ## Running on its own
 - **Dashboard app:** https://claude.ai/artifact/9piAf5rBb3kFueYVhUyJXt (tabs: This week, Memes & big events, Design ideas, Regions, Over time, All saved). Data: `data/items.json`, `data/topics.json`; page copy: `dashboard/index.html`.
-- **Weekly trend scan:** Sundays at 6:42 pm ET. It writes to `weekly/` and updates the section below. Pause or delete it in your Claude scheduled tasks list.
+- **Weekly trend scan:** Sundays at 6:42 pm ET (steps in SCAN.md). It writes to `weekly/` and updates the section below. Pause or delete it in your Claude scheduled tasks list.
 
 ## Latest weekly scan
 (first run pending)
