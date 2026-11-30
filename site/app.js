@@ -405,7 +405,7 @@
     cur = p; size = null;
     gallery(p);
     $("#sizeGuide").hidden = true; $("#sgBtn").setAttribute("aria-expanded", "false");
-    $("#pdMeta").textContent = [TIERS.length > 1 ? `${tierName(p)} line` : "", p.featured ? C.FEATURED_LABEL : "", CAT.themes[p.theme], p.placement].filter(Boolean).join(" · ");
+    $("#pdMeta").textContent = [p.featured ? C.FEATURED_LABEL : "", CAT.themes[p.theme], p.placement].filter(Boolean).join(" · ");
     $("#pdName").textContent = p.name; $("#pdSub").textContent = p.sub || "";
     const tp = typeOf(p.type);
     const kindWord = ONE_BY[p.type] != null ? (p.type === "hats" ? "hat" : p.type === "underwear" ? "pair of boxers" : p.type === "socks" ? "pair of socks" : tp.one)
@@ -450,10 +450,14 @@
     if (!pd.open) { pd.showModal(); noteOpen(); }   // adds the Back step first, so the link below goes on that step, not the page underneath
     if (push) history.replaceState(history.state, "", location.pathname + location.search + "#" + p.slug);
     // very short screens: if the design picker pushes the Add button off screen, move the picker under the Add button (and its notes)
-    $("#pdShip").after($("#pdAlso"));
+    $("#pdShip").after($("#pdAlso")); $("#pdPrice").after($("#pdLine"));
     const visBottom = Math.min(innerHeight, pd.getBoundingClientRect().bottom);   // the pop-up can end above the screen bottom
+    // short screens: the line + fabric note goes under the Add button (and its notes) so Add stays on screen
+    if (!$("#pdLine").hidden && $("#pdAdd").getBoundingClientRect().bottom > visBottom - 4) {
+      const n = $("#pdNotes"); (n.previousElementSibling === $("#pdAdd") && !n.hidden ? n : $("#pdAdd")).after($("#pdLine"));
+    }
     if (!$("#pdAlso").hidden && $("#pdAdd").getBoundingClientRect().bottom > visBottom - 4) {
-      const n = $("#pdNotes"); (n.previousElementSibling === $("#pdAdd") && !n.hidden ? n : $("#pdAdd")).after($("#pdAlso"));
+      const n = $("#pdNotes"), l = $("#pdLine"); (l.previousElementSibling && (l.previousElementSibling === $("#pdAdd") || l.previousElementSibling === n) ? l : n.previousElementSibling === $("#pdAdd") && !n.hidden ? n : $("#pdAdd")).after($("#pdAlso"));
     }
     $("#pdName").focus({ preventScroll: true }); // start on the product name, not the close button
   }

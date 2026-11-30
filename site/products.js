@@ -11957,7 +11957,6 @@ window.CATALOG = {
     "All sales final: check the size guide"
    ],
    "notes": [
-    "Cotton fabric, plastic-based ink",
     "All sales final: check the size guide"
    ]
   },
@@ -12020,7 +12019,6 @@ window.CATALOG = {
     "All sales final: check the size guide"
    ],
    "notes": [
-    "Cotton fabric, plastic-based ink",
     "All sales final: check the size guide"
    ]
   },

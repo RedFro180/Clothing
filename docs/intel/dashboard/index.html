@@ -5,33 +5,40 @@
 .bms h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
 .bms h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 var(--cds-gap-sm)}
 .bms-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
-.bms-bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;margin:var(--cds-gap-md) 0}
-.bms-tabs{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);margin-bottom:var(--cds-gap-md)}
-.bms-tab{background:none;border:0;border-bottom:2px solid transparent;padding:var(--cds-pad-sm) var(--cds-pad-md);color:var(--color-fg-muted);font:inherit;cursor:pointer}
+.bms-lede{font-size:var(--cds-font-size-body);margin:0 0 var(--cds-gap-sm)}
+.bms-bar{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;margin:var(--cds-gap-sm) 0}
+.bms-tabs{display:flex;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);margin-bottom:var(--cds-gap-md);overflow-x:auto}
+.bms-tab{background:none;border:0;border-bottom:2px solid transparent;padding:var(--cds-pad-sm) var(--cds-pad-md);color:var(--color-fg-muted);font:inherit;cursor:pointer;white-space:nowrap}
 .bms-tab[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
-.bms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.bms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--cds-gap-md)}
+.bms-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cds-gap-md)}
 .bms-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
 .bms-card h3{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
 .bms-card p{margin:var(--cds-gap-xs) 0}
-.bms-tag{display:inline-block;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:999px;padding:0 8px;margin-right:4px;color:var(--color-fg-muted)}
+.bms-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.bms-tag{display:inline-block;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:999px;padding:0 8px;margin:0 4px 4px 0;color:var(--color-fg-muted)}
 .bms-tag.yes{color:var(--color-ok);border-color:var(--color-ok)}
 .bms-tag.no{color:var(--color-bad);border-color:var(--color-bad)}
+.bms-up{color:var(--color-ok)}.bms-down{color:var(--color-bad)}
 .bms-idea{border-left:3px solid var(--color-fg-muted);padding-left:var(--cds-pad-sm)}
+.bms-act{font-weight:var(--cds-font-weight-medium)}
 .bms-list{margin:0;padding-left:1.2em}
 .bms-list li{margin:var(--cds-gap-xs) 0}
-.bms-chart{position:relative;min-height:260px}
-.bms-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:4px 8px;font-size:var(--cds-font-size-caption)}
-.bms-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.bms-chart{position:relative;min-height:150px}
+.bms-tl{position:relative;min-height:240px}
+.bms-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:4px 8px;font-size:var(--cds-font-size-caption);max-width:240px;z-index:2}
+.bms svg text{fill:var(--cds-text-secondary);font-size:11px}
 .bms-scroll{overflow-x:auto}
 .bms-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption)}
 .bms-table th,.bms-table td{text-align:left;border-bottom:1px solid var(--color-border-line);padding:6px;vertical-align:top}
+.bms-table td.n{font-variant-numeric:tabular-nums;text-align:right}
 .bms a{color:inherit}
+.bms details{margin-top:var(--cds-gap-lg)}
 </style>
 
 <div class="bms">
   <h1 id="title">Bury Me Softly: trend dashboard</h1>
-  <p class="bms-muted" id="lede">Updated every Sunday by the weekly trend scan. Every past week stays saved; pick one below.</p>
-
+  <p class="bms-lede" data-draw="lede">—</p>
   <div class="bms-bar">
     <label class="bms-muted" for="bmsWeek">Week</label>
     <select class="dash-select" id="bmsWeek" data-draw="week" aria-label="Week" data-source="items"></select>
@@ -39,15 +46,23 @@
   </div>
 
   <div class="bms-tabs" role="tablist">
-    <button class="bms-tab" role="tab" aria-selected="true" data-tab="now">This week</button>
-    <button class="bms-tab" role="tab" aria-selected="false" data-tab="memes">Memes &amp; big events</button>
+    <button class="bms-tab" role="tab" aria-selected="true" data-tab="now">Summary</button>
+    <button class="bms-tab" role="tab" aria-selected="false" data-tab="over">Trend lines</button>
+    <button class="bms-tab" role="tab" aria-selected="false" data-tab="memes">Memes &amp; events</button>
     <button class="bms-tab" role="tab" aria-selected="false" data-tab="ideas">Design ideas</button>
+    <button class="bms-tab" role="tab" aria-selected="false" data-tab="dots">Connected dots</button>
+    <button class="bms-tab" role="tab" aria-selected="false" data-tab="niches">Niches</button>
+    <button class="bms-tab" role="tab" aria-selected="false" data-tab="edge">Edge</button>
     <button class="bms-tab" role="tab" aria-selected="false" data-tab="regions">Regions</button>
-    <button class="bms-tab" role="tab" aria-selected="false" data-tab="over">Over time</button>
     <button class="bms-tab" role="tab" aria-selected="false" data-tab="history">All saved</button>
   </div>
 
   <section id="now">
+    <div class="bms-grid3">
+      <div class="bms-card" id="cardEvents"><h3>Big events this week</h3><div class="bms-big" data-draw="nEvents">—</div><p class="bms-muted">Size 4–5 only: global, multi-week.</p></div>
+      <div class="bms-card" id="cardMoves"><h3>Biggest moves vs 4 weeks ago</h3><ul class="bms-list" data-draw="moves" data-source="moves"></ul></div>
+      <div class="bms-card" id="cardDot"><h3>Top connected dot</h3><div data-draw="topDot" data-source="insights">—</div></div>
+    </div>
     <h2>Do this week</h2>
     <ol class="bms-list" data-draw="do" data-source="items"></ol>
     <h2>Trends and changes</h2>
@@ -56,8 +71,15 @@
     <ul class="bms-list" data-draw="watch" data-source="items"></ul>
   </section>
 
+  <section id="over" hidden>
+    <p class="bms-muted">One line per topic, 0–5 buzz score by week. ● published data · ◆ dated articles · ○ estimate from the seasonal pattern or judgement. Most early points are estimates: read the shape, not the exact value.</p>
+    <div class="bms-grid" data-draw="multiples" data-source="topics"></div>
+  </section>
+
   <section id="memes" hidden>
-    <p class="bms-muted">Ranked by size (1–5, a judgement: 5 = global, multi-week). Green = fits the brand. Memes are links only: their pictures belong to other people, so print the joke idea, never the image, character or brand name.</p>
+    <p class="bms-muted">Size 1–5 is a judgement (5 = global, multi-week). Green = fits the brand. Memes are links only: print the joke idea, never the image, character or brand name.</p>
+    <h2>Timeline: memes and events by week</h2>
+    <div class="bms-tl" data-draw="timeline" data-source="items"></div>
     <h2>Big events</h2>
     <div class="bms-grid" data-draw="events" data-source="items"></div>
     <h2>Top memes</h2>
@@ -65,19 +87,40 @@
   </section>
 
   <section id="ideas" hidden>
-    <p class="bms-muted">Caption ideas made from this week's memes and events. Original wording only; check trademarks before printing. Fast route: Basics tee or hoodie with a DTF transfer, pressed at home in 1–2 days.</p>
+    <p class="bms-muted">Caption ideas from this week's memes and events. Original wording only; check trademarks before printing. Fast route: Basics tee or hoodie with a DTF transfer, pressed at home in 1–2 days.</p>
     <div class="bms-grid" data-draw="ideas" data-source="items"></div>
   </section>
 
-  <section id="regions" hidden>
-    <p class="bms-muted">Real state-by-state sales numbers aren't public. These are the best signals available; your own Shopify sales by state replace them after launch.</p>
-    <div class="bms-grid" data-draw="regions" data-source="items"></div>
+  <section id="dots" hidden>
+    <p class="bms-muted">Patterns found by linking the weeks together, each with the evidence and one action.</p>
+    <div class="bms-grid" data-draw="dotsAll" data-source="insights"></div>
   </section>
 
-  <section id="over" hidden>
-    <h2>Buzz score by topic, week by week</h2>
-    <p class="bms-muted">1–5 judgement made by each weekly scan from what it found. The lines grow as weeks are added.</p>
-    <div class="bms-chart" data-draw="chart" data-source="topics"></div>
+  <section id="niches" hidden>
+    <p class="bms-muted">Groups scored 1–10 on steady audience, spending and ease of buying, competition (10 = little) and fit with your setup. "Fits brand now" = works under Bury Me Softly; "sub-brand" = needs its own name.</p>
+    <h2>Top 10</h2>
+    <div class="bms-grid" data-draw="nicheTop" data-source="niches"></div>
+    <h2>All candidates</h2>
+    <div class="bms-bar"><label class="bms-muted" for="bmsSort">Sort by</label>
+      <select class="dash-select" id="bmsSort" aria-label="Sort niches by">
+        <option value="score_overall">Overall</option><option value="score_spend">Spending</option><option value="score_steady">Steady audience</option><option value="score_competition">Low competition</option><option value="score_fit">Fit</option>
+      </select></div>
+    <div class="bms-scroll">
+      <table class="bms-table" data-source="niches" data-row-key="niche">
+        <thead><tr><th data-field="niche">Niche</th><th data-field="group">Group</th><th data-field="score_overall">Overall</th><th data-field="score_steady">Steady</th><th data-field="score_spend">Spend</th><th data-field="score_competition">Competition</th><th data-field="score_fit">Fit</th><th data-field="best_channel">Best channel</th></tr></thead>
+        <tbody data-draw="nicheTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="edge" hidden>
+    <p class="bms-muted">Cheap ways to get ahead, ranked by impact vs cost, grouped by when to do them.</p>
+    <div class="bms-grid3" data-draw="edges" data-source="edges"></div>
+  </section>
+
+  <section id="regions" hidden>
+    <p class="bms-muted">Real state-by-state sales numbers aren't public. These are the best signals found; your own Shopify sales by state replace them after launch.</p>
+    <div class="bms-grid" data-draw="regions" data-source="items"></div>
   </section>
 
   <section id="history" hidden>
@@ -88,154 +131,240 @@
       </table>
     </div>
   </section>
+
+  <details id="about"><summary>How this dashboard is made</summary>
+    <p class="bms-muted">A scheduled scan runs every Sunday evening, searches the web for the past week, and adds its findings here. Nothing is deleted, so past weeks stay. Scores are judgements unless marked as data. Weeks before Nov 29, 2026 were filled in afterwards from dated articles and seasonal patterns.</p>
+  </details>
 </div>
 
 <script>
-window.bmsState = { week: null };
-window.bmsRows = function () {
-  const d = dash.data('items');
-  return d.status === 'ok' && Array.isArray(d.data) ? d.data : [];
-};
-window.bmsWeeks = function () {
-  return Array.from(new Set(window.bmsRows().map((r) => String(r.week)))).sort().reverse();
-};
-window.bmsWeekNow = function () {
-  return window.bmsState.week || window.bmsWeeks()[0] || '';
-};
-window.bmsPick = function (section) {
+dash.calc('moves', {
+  inputs: ['topics'],
+  title: 'Topic moves vs 4 weeks ago',
+  description: 'For each topic: latest score, score 4 weeks earlier, and the change.',
+  fn: (topics) => {
+    const weeks = Array.from(new Set(topics.map((r) => String(r.week)))).sort();
+    const last = weeks[weeks.length - 1], prev = weeks[Math.max(0, weeks.length - 5)];
+    const by = (w, t) => topics.find((r) => String(r.week) === w && r.topic === t);
+    return Array.from(new Set(topics.map((r) => r.topic))).map((t) => {
+      const a = by(last, t), b = by(prev, t);
+      const now = a ? Number(a.score) : null, before = b ? Number(b.score) : null;
+      return { topic: t, now, before, change: now != null && before != null ? Math.round((now - before) * 10) / 10 : null };
+    }).filter((r) => r.change != null).sort((x, y) => Math.abs(y.change) - Math.abs(x.change));
+  }
+});
+
+window.bmsState = { week: null, sort: 'score_overall' };
+window.bmsOk = (id) => dash.data(id).status === 'ok' && Array.isArray(dash.data(id).data);
+window.bmsRows = (id) => (window.bmsOk(id || 'items') ? dash.data(id || 'items').data : []);
+window.bmsWeeks = () => Array.from(new Set(window.bmsRows().map((r) => String(r.week)))).sort().reverse();
+window.bmsWeekNow = () => window.bmsState.week || window.bmsWeeks()[0] || '';
+window.bmsPick = (section) => {
   const w = window.bmsWeekNow();
   return window.bmsRows().filter((r) => r.week === w && r.section === section)
     .sort((a, b) => (Number(b.scale) || 0) - (Number(a.scale) || 0) || Number(a.rank) - Number(b.rank));
 };
-window.bmsWhere = function (r) {
-  const e = encodeURIComponent;
-  return 'week=' + e(r.week) + '&section=' + e(r.section) + '&rank=' + e(r.rank);
-};
-window.bmsEl = function (tag, cls, text, r, field) {
+window.bmsEnc = (o) => Object.keys(o).map((k) => k + '=' + encodeURIComponent(o[k])).join('&');
+window.bmsEl = (tag, cls, text, src, field, where) => {
   const el = document.createElement(tag);
   if (cls) el.className = cls;
   if (text != null) el.textContent = text;
-  if (r && field) { el.dataset.source = 'items'; el.dataset.field = field; el.dataset.where = window.bmsWhere(r); }
+  if (src && field) { el.dataset.source = src; el.dataset.field = field; if (where) el.dataset.where = where; }
   return el;
 };
-window.bmsLink = function (url) {
+window.bmsW = (r) => window.bmsEnc({ week: r.week, section: r.section, rank: r.rank });
+window.bmsLink = (url) => {
   const s = String(url || '');
-  if (/^https?:\/\//.test(s)) {
-    const a = document.createElement('a');
-    a.href = s; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Source';
-    return a;
-  }
+  if (/^https?:\/\//.test(s)) { const a = document.createElement('a'); a.href = s; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Source'; return a; }
   return s ? window.bmsEl('span', 'bms-muted', s) : null;
 };
-window.bmsCard = function (r, opts) {
-  const c = window.bmsEl('div', 'bms-card');
-  c.append(window.bmsEl('h3', '', r.title, r, 'title'));
+window.bmsCard = (r, idea) => {
+  const c = window.bmsEl('div', 'bms-card'), w = window.bmsW(r);
+  c.append(window.bmsEl('h3', '', r.title, 'items', 'title', w));
   const tags = window.bmsEl('div');
-  if (r.platform) tags.append(window.bmsEl('span', 'bms-tag', r.platform, r, 'platform'));
+  if (r.platform) tags.append(window.bmsEl('span', 'bms-tag', r.platform));
   if (r.scale) tags.append(window.bmsEl('span', 'bms-tag', 'size ' + r.scale + '/5'));
   if (r.in_genre) tags.append(window.bmsEl('span', 'bms-tag ' + (r.in_genre === 'yes' ? 'yes' : r.in_genre === 'no' ? 'no' : ''), r.in_genre === 'yes' ? 'fits brand' : r.in_genre === 'no' ? 'skip' : 'maybe'));
   if (tags.childNodes.length) c.append(tags);
-  if (r.detail) c.append(window.bmsEl('p', '', r.detail, r, 'detail'));
-  if (r.idea && opts && opts.idea) c.append(window.bmsEl('p', 'bms-idea', 'Idea: ' + r.idea));
-  if (r.note) c.append(window.bmsEl('p', 'bms-muted', r.note, r, 'note'));
-  const l = window.bmsLink(r.link);
-  if (l) { const p = window.bmsEl('p', 'bms-muted'); p.append(l); c.append(p); }
+  if (r.detail) c.append(window.bmsEl('p', '', r.detail, 'items', 'detail', w));
+  if (idea && r.idea) c.append(window.bmsEl('p', 'bms-idea', 'Idea: ' + r.idea));
+  if (r.note) c.append(window.bmsEl('p', 'bms-muted', r.note));
+  const l = window.bmsLink(r.link); if (l) { const p = window.bmsEl('p', 'bms-muted'); p.append(l); c.append(p); }
   return c;
 };
-window.bmsFill = function (el, rows, make) {
-  if (dash.data('items').status !== 'ok') { el.textContent = '—'; return; }
+window.bmsFill = (el, id, rows, make) => {
+  if (!window.bmsOk(id)) { el.textContent = dash.data(id).status === 'error' ? 'Could not load this part.' : '—'; return; }
   el.replaceChildren();
-  if (!rows.length) { el.append(window.bmsEl('p', 'bms-muted', 'Nothing this week.')); return; }
+  if (!rows.length) { el.append(window.bmsEl('p', 'bms-muted', 'Nothing for this week.')); return; }
   rows.forEach((r) => el.append(make(r)));
 };
-window.bmsRedraw = function () {
-  ['count', 'do', 'trends', 'watch', 'events', 'memes', 'ideas', 'regions'].forEach((n) => dash.draw(n));
-};
+window.bmsLi = (r) => { const li = window.bmsEl('li'), w = window.bmsW(r); li.append(window.bmsEl('b', '', r.title, 'items', 'title', w), document.createTextNode(' — '), window.bmsEl('span', '', r.detail, 'items', 'detail', w)); return li; };
+window.bmsRedraw = () => ['lede', 'count', 'nEvents', 'do', 'trends', 'watch', 'events', 'memes', 'ideas', 'regions', 'topDot', 'dotsAll'].forEach((n) => dash.draw(n));
+window.bmsTip = (el) => d3.select(el).append('div').attr('class', 'bms-tip').style('display', 'none');
+window.bmsTipAt = (tip, el, ev, text) => { const b = el.getBoundingClientRect(); tip.style('display', 'block').text(text).style('left', Math.max(0, Math.min(ev.clientX - b.left + 10, b.width - 180)) + 'px').style('top', (ev.clientY - b.top - 34) + 'px'); };
 
 dash.draw('week', (sel) => {
-  const weeks = window.bmsWeeks();
-  sel.replaceChildren(...weeks.map((w) => new Option(w, w)));
+  sel.replaceChildren(...window.bmsWeeks().map((w) => new Option(w, w)));
   sel.value = window.bmsWeekNow();
   sel.onchange = () => { window.bmsState.week = sel.value; window.bmsRedraw(); };
 });
-dash.draw('count', (el) => {
-  const n = window.bmsWeeks().length;
-  el.textContent = n ? n + (n === 1 ? ' week saved' : ' weeks saved') : '—';
+dash.draw('count', (el) => { const n = window.bmsWeeks().length; el.textContent = n ? n + ' weeks saved' : '—'; });
+dash.draw('lede', (el) => {
+  if (!window.bmsOk('items')) { el.textContent = '—'; return; }
+  const ev = window.bmsPick('event').filter((r) => Number(r.scale) >= 4);
+  const top = ev[0], memes = window.bmsPick('meme').filter((r) => r.in_genre === 'yes').length;
+  el.textContent = 'Week of ' + window.bmsWeekNow() + ': ' + (top ? 'biggest event is ' + top.title + '. ' : 'no big event. ') + memes + (memes === 1 ? ' meme fits' : ' memes fit') + ' the brand.';
 });
-dash.draw('do', (el) => window.bmsFill(el, window.bmsPick('do').sort((a, b) => a.rank - b.rank), (r) => {
-  const li = window.bmsEl('li');
-  li.append(window.bmsEl('b', '', r.title, r, 'title'), document.createTextNode(' — '), window.bmsEl('span', '', r.detail, r, 'detail'));
-  return li;
-}));
-dash.draw('trends', (el) => window.bmsFill(el, window.bmsPick('trend'), (r) => window.bmsCard(r, { idea: true })));
-dash.draw('watch', (el) => window.bmsFill(el, window.bmsPick('watch'), (r) => {
-  const li = window.bmsEl('li');
-  li.append(window.bmsEl('b', '', r.title, r, 'title'), document.createTextNode(' — '), window.bmsEl('span', '', r.detail, r, 'detail'));
-  return li;
-}));
-dash.draw('events', (el) => window.bmsFill(el, window.bmsPick('event'), (r) => window.bmsCard(r, { idea: true })));
-dash.draw('memes', (el) => window.bmsFill(el, window.bmsPick('meme'), (r) => window.bmsCard(r, { idea: true })));
-dash.draw('ideas', (el) => {
-  const w = window.bmsWeekNow();
-  const rows = window.bmsRows().filter((r) => r.week === w && r.idea && r.in_genre !== 'no')
-    .sort((a, b) => (Number(b.scale) || 0) - (Number(a.scale) || 0));
-  window.bmsFill(el, rows, (r) => {
-    const c = window.bmsEl('div', 'bms-card');
-    c.append(window.bmsEl('h3', '', r.idea, r, 'idea'));
-    c.append(window.bmsEl('p', 'bms-muted', 'From: ' + r.title));
-    return c;
+dash.draw('nEvents', (el) => { if (!window.bmsOk('items')) { el.textContent = '—'; return; } el.textContent = String(window.bmsPick('event').filter((r) => Number(r.scale) >= 4).length); });
+dash.draw('moves', (el) => {
+  const d = dash.data('moves');
+  if (d.status !== 'ok' || !Array.isArray(d.data)) { el.textContent = '—'; return; }
+  el.replaceChildren();
+  d.data.slice(0, 4).forEach((r) => {
+    const li = window.bmsEl('li'), w = window.bmsEnc({ topic: r.topic });
+    li.append(window.bmsEl('span', '', r.topic + ' '), window.bmsEl('b', r.change > 0 ? 'bms-up' : r.change < 0 ? 'bms-down' : '', (r.change > 0 ? '+' : '') + r.change, 'moves', 'change', w), window.bmsEl('span', 'bms-muted', ' (now ' + r.now + '/5)'));
+    el.append(li);
   });
 });
-dash.draw('regions', (el) => window.bmsFill(el, window.bmsPick('region'), (r) => window.bmsCard(r, {})));
+window.bmsDot = (r) => {
+  const c = window.bmsEl('div', 'bms-card'), w = window.bmsEnc({ week: r.week, rank: r.rank });
+  c.append(window.bmsEl('h3', '', r.insight, 'insights', 'insight', w));
+  c.append(window.bmsEl('p', 'bms-muted', r.evidence, 'insights', 'evidence', w));
+  c.append(window.bmsEl('p', 'bms-act', '→ ' + r.action));
+  const l = window.bmsLink(r.link); if (l) { const p = window.bmsEl('p', 'bms-muted'); p.append(l); c.append(p); }
+  return c;
+};
+window.bmsDots = () => {
+  const all = window.bmsRows('insights'), w = window.bmsWeekNow();
+  const wk = all.filter((r) => r.week === w);
+  const use = wk.length ? wk : all.filter((r) => r.week === Array.from(new Set(all.map((x) => x.week))).sort().pop());
+  return use.sort((a, b) => Number(a.rank) - Number(b.rank));
+};
+dash.draw('topDot', (el) => {
+  if (!window.bmsOk('insights')) { el.textContent = '—'; return; }
+  const r = window.bmsDots()[0]; el.replaceChildren();
+  if (!r) { el.textContent = 'None yet.'; return; }
+  const w = window.bmsEnc({ week: r.week, rank: r.rank });
+  el.append(window.bmsEl('p', '', r.insight, 'insights', 'insight', w), window.bmsEl('p', 'bms-act', '→ ' + r.action));
+});
+dash.draw('dotsAll', (el) => window.bmsFill(el, 'insights', window.bmsDots(), window.bmsDot));
+dash.draw('do', (el) => window.bmsFill(el, 'items', window.bmsPick('do').sort((a, b) => a.rank - b.rank), window.bmsLi));
+dash.draw('watch', (el) => window.bmsFill(el, 'items', window.bmsPick('watch'), window.bmsLi));
+dash.draw('trends', (el) => window.bmsFill(el, 'items', window.bmsPick('trend'), (r) => window.bmsCard(r, true)));
+dash.draw('events', (el) => window.bmsFill(el, 'items', window.bmsPick('event'), (r) => window.bmsCard(r, true)));
+dash.draw('memes', (el) => window.bmsFill(el, 'items', window.bmsPick('meme'), (r) => window.bmsCard(r, true)));
+dash.draw('regions', (el) => window.bmsFill(el, 'items', window.bmsPick('region'), (r) => window.bmsCard(r, false)));
+dash.draw('ideas', (el) => {
+  const w = window.bmsWeekNow();
+  const rows = window.bmsRows().filter((r) => r.week === w && r.idea && r.in_genre !== 'no').sort((a, b) => (Number(b.scale) || 0) - (Number(a.scale) || 0));
+  window.bmsFill(el, 'items', rows, (r) => { const c = window.bmsEl('div', 'bms-card'); c.append(window.bmsEl('h3', '', r.idea, 'items', 'idea', window.bmsW(r)), window.bmsEl('p', 'bms-muted', 'From: ' + r.title)); return c; });
+});
 
+dash.draw('multiples', (el) => {
+  if (!window.bmsOk('topics')) { el.textContent = '—'; return; }
+  const rows = dash.data('topics').data.map((r) => ({ week: String(r.week), topic: String(r.topic), score: Number(r.score), basis: String(r.basis || 'estimate') }));
+  const weeks = Array.from(new Set(rows.map((r) => r.week))).sort();
+  const topics = Array.from(new Set(rows.map((r) => r.topic)));
+  el.replaceChildren();
+  const cards = topics.map((t) => { const c = window.bmsEl('div', 'bms-card'); c.append(window.bmsEl('h3', '', t)); const box = window.bmsEl('div', 'bms-chart'); c.append(box); el.append(c); return [t, box]; });
+  cards.forEach(([t, box], i) => {
+    const pts = rows.filter((r) => r.topic === t).sort((a, b) => a.week.localeCompare(b.week));
+    const W = Math.max(200, box.clientWidth), H = 130, m = { t: 8, r: 8, b: 20, l: 22 };
+    const x = d3.scalePoint().domain(weeks).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, 5]).range([H - m.b, m.t]);
+    const col = dash.colors[i % dash.colors.length];
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', t + ' buzz score by week, latest ' + (pts.length ? pts[pts.length - 1].score : 'none') + ' of 5');
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickValues([weeks[0], weeks[Math.floor(weeks.length / 2)], weeks[weeks.length - 1]]).tickFormat((w) => w.slice(5))).selectAll('line,path').style('stroke', 'var(--cds-chart-axis)');
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(3)).selectAll('line,path').style('stroke', 'var(--cds-chart-axis)');
+    svg.append('path').datum(pts).attr('fill', 'none').style('stroke', col).attr('stroke-width', 2).attr('d', d3.line().x((p) => x(p.week)).y((p) => y(p.score)));
+    const tip = window.bmsTip(box);
+    svg.selectAll(null).data(pts).enter().append('path').attr('transform', (p) => 'translate(' + x(p.week) + ',' + y(p.score) + ')')
+      .attr('d', (p) => d3.symbol(p.basis === 'reported' ? d3.symbolDiamond : d3.symbolCircle, 40)())
+      .style('fill', (p) => (p.basis === 'estimate' ? 'var(--color-panel)' : col)).style('stroke', col).attr('stroke-width', 1.5)
+      .on('pointerenter pointermove', (ev, p) => window.bmsTipAt(tip, box, ev, p.week + ': ' + p.score + '/5 (' + p.basis + ')'))
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+});
+
+dash.draw('timeline', (el) => {
+  if (!window.bmsOk('items')) { el.textContent = '—'; return; }
+  const rows = window.bmsRows().filter((r) => (r.section === 'event' || r.section === 'meme') && r.scale);
+  const weeks = Array.from(new Set(window.bmsRows().map((r) => String(r.week)))).sort();
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), H = 230, m = { t: 10, r: 10, b: 24, l: 10 };
+  const x = d3.scalePoint().domain(weeks).range([m.l + 10, W - m.r - 10]);
+  const stack = {};
+  const pts = rows.map((r) => { stack[r.week] = (stack[r.week] || 0) + 1; return { r, i: stack[r.week] }; });
+  const maxI = Math.max(1, ...Object.values(stack));
+  const y = d3.scaleLinear().domain([0, maxI + 1]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Memes and events per week, bigger circles are bigger events');
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickFormat((w) => w.slice(5))).selectAll('line,path').style('stroke', 'var(--cds-chart-axis)');
+  const tip = window.bmsTip(el);
+  svg.selectAll(null).data(pts).enter().append('circle')
+    .attr('cx', (p) => x(p.r.week)).attr('cy', (p) => y(p.i)).attr('r', (p) => 3 + Number(p.r.scale) * 1.6)
+    .style('fill', (p) => (p.r.section === 'event' ? dash.colors[0] : dash.colors[1])).style('opacity', 0.8)
+    .on('pointerenter pointermove', (ev, p) => window.bmsTipAt(tip, el, ev, p.r.week + ' · ' + (p.r.section === 'event' ? 'Event' : 'Meme') + ' (' + p.r.scale + '/5): ' + p.r.title))
+    .on('pointerleave', () => tip.style('display', 'none'));
+  const leg = d3.select(el).append('div').attr('class', 'bms-muted');
+  [['Big events', 0], ['Memes', 1]].forEach(([t, i]) => { const s = leg.append('span').style('margin-right', '14px'); s.append('span').style('color', dash.colors[i]).text('● '); s.append('span').text(t); });
+});
+
+window.bmsNicheCard = (r) => {
+  const c = window.bmsEl('div', 'bms-card'), w = window.bmsEnc({ niche: r.niche });
+  c.append(window.bmsEl('h3', '', '#' + r.rank + ' ' + r.niche));
+  const t = window.bmsEl('div');
+  t.append(window.bmsEl('span', 'bms-tag', 'overall ' + r.score_overall + '/10'), window.bmsEl('span', 'bms-tag ' + (r.group === 'overlaps-brand' ? 'yes' : ''), r.group === 'overlaps-brand' ? 'fits brand now' : 'sub-brand'));
+  c.append(t);
+  c.append(window.bmsEl('p', '', r.audience, 'niches', 'audience', w));
+  c.append(window.bmsEl('p', 'bms-muted', 'Spend: ' + r.spend_signal));
+  c.append(window.bmsEl('p', 'bms-idea', 'Designs: ' + r.design_ideas));
+  c.append(window.bmsEl('p', 'bms-muted', 'Sell on: ' + r.best_channel + ' · Risks: ' + r.risks));
+  c.append(window.bmsEl('p', 'bms-act', '→ ' + r.advantage));
+  const l = window.bmsLink(r.link); if (l) { const p = window.bmsEl('p', 'bms-muted'); p.append(l); c.append(p); }
+  return c;
+};
+dash.draw('nicheTop', (el) => window.bmsFill(el, 'niches', window.bmsRows('niches').filter((r) => r.rank).sort((a, b) => Number(a.rank) - Number(b.rank)), window.bmsNicheCard));
+dash.draw('nicheTable', (tb) => {
+  const k = window.bmsState.sort;
+  const rows = window.bmsRows('niches').slice().sort((a, b) => Number(b[k]) - Number(a[k]));
+  tb.replaceChildren();
+  rows.forEach((r) => {
+    const tr = document.createElement('tr');
+    ['niche', 'group', 'score_overall', 'score_steady', 'score_spend', 'score_competition', 'score_fit', 'best_channel'].forEach((f) => {
+      const td = document.createElement('td'); td.textContent = r[f] == null ? '' : String(r[f]); if (f.startsWith('score')) td.className = 'n'; tr.append(td);
+    });
+    tb.append(tr);
+  });
+});
+dash.draw('edges', (el) => {
+  if (!window.bmsOk('edges')) { el.textContent = '—'; return; }
+  const rows = window.bmsRows('edges');
+  el.replaceChildren();
+  [['pre-launch', 'Before launch'], ['launch', 'At launch'], ['month 2+', 'Month 2 and later'], ['ongoing', 'Every week']].forEach(([k, label]) => {
+    const g = rows.filter((r) => r.when === k).sort((a, b) => Number(a.rank) - Number(b.rank));
+    if (!g.length) return;
+    const col = window.bmsEl('div', 'bms-card');
+    col.append(window.bmsEl('h3', '', label));
+    const ol = window.bmsEl('ol', 'bms-list');
+    g.forEach((r) => {
+      const li = window.bmsEl('li'), w = window.bmsEnc({ rank: r.rank });
+      li.append(window.bmsEl('b', '', r.tactic, 'edges', 'tactic', w), window.bmsEl('div', 'bms-muted', r.why + ' · ' + r.cost + ' · ' + r.time_per_week + '/week'));
+      ol.append(li);
+    });
+    col.append(ol); el.append(col);
+  });
+});
 dash.draw('table', (tb) => {
   const rows = window.bmsRows().slice().sort((a, b) => String(b.week).localeCompare(String(a.week)) || String(a.section).localeCompare(String(b.section)) || a.rank - b.rank);
   tb.replaceChildren();
   rows.forEach((r) => {
     const tr = document.createElement('tr');
-    tr.dataset.key = [r.week, r.section, r.rank].map((v) => encodeURIComponent(v)).join(',');
-    ['week', 'section', 'rank', 'title', 'detail', 'scale', 'idea'].forEach((f) => {
-      const td = document.createElement('td'); td.textContent = r[f] == null ? '' : String(r[f]); tr.append(td);
-    });
+    ['week', 'section', 'rank', 'title', 'detail', 'scale', 'idea'].forEach((f) => { const td = document.createElement('td'); td.textContent = r[f] == null ? '' : String(r[f]); tr.append(td); });
     tb.append(tr);
   });
 });
 
-dash.draw('chart', (el) => {
-  const d = dash.data('topics');
-  if (d.status !== 'ok') { el.textContent = '—'; return; }
-  const rows = d.data.map((r) => ({ week: String(r.week), topic: String(r.topic), score: Number(r.score) }));
-  el.replaceChildren();
-  const weeks = Array.from(new Set(rows.map((r) => r.week))).sort();
-  const topics = Array.from(new Set(rows.map((r) => r.topic)));
-  const W = Math.max(280, el.clientWidth), H = 240, m = { t: 10, r: 10, b: 28, l: 28 };
-  const x = d3.scalePoint().domain(weeks).range([m.l, W - m.r]).padding(weeks.length < 2 ? 0.5 : 0.1);
-  const y = d3.scaleLinear().domain([0, 5]).range([H - m.b, m.t]);
-  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Buzz score from 0 to 5 for each tracked topic by week');
-  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x)).selectAll('line,path').style('stroke', 'var(--cds-chart-axis)');
-  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5)).selectAll('line,path').style('stroke', 'var(--cds-chart-axis)');
-  const tip = d3.select(el).append('div').attr('class', 'bms-tip').style('display', 'none');
-  topics.forEach((t, i) => {
-    const pts = rows.filter((r) => r.topic === t).sort((a, b) => a.week.localeCompare(b.week));
-    const col = dash.colors[i % dash.colors.length];
-    svg.append('path').datum(pts).attr('fill', 'none').style('stroke', col).attr('stroke-width', 2)
-      .attr('d', d3.line().x((p) => x(p.week)).y((p) => y(p.score)));
-    svg.selectAll(null).data(pts).enter().append('circle').attr('r', 5).attr('cx', (p) => x(p.week)).attr('cy', (p) => y(p.score))
-      .style('fill', col)
-      .on('pointerenter', (ev, p) => { tip.style('display', 'block').text(p.topic + ' · ' + p.week + ': ' + p.score + '/5'); })
-      .on('pointermove', (ev) => { const b = el.getBoundingClientRect(); tip.style('left', (ev.clientX - b.left + 10) + 'px').style('top', (ev.clientY - b.top - 28) + 'px'); })
-      .on('pointerleave', () => tip.style('display', 'none'));
-  });
-  const leg = d3.select(el).append('div').attr('class', 'bms-muted');
-  topics.forEach((t, i) => {
-    const last = rows.filter((r) => r.topic === t).sort((a, b) => b.week.localeCompare(a.week))[0];
-    const s = leg.append('span').style('margin-right', '12px');
-    s.append('span').style('color', dash.colors[i % dash.colors.length]).text('● ');
-    s.append('span').text(t + ' ' + last.score + '/5');
-  });
-});
-
+document.querySelectorAll('#bmsSort').forEach((s) => s.addEventListener('change', () => { window.bmsState.sort = s.value; dash.draw('nicheTable'); }));
 document.querySelectorAll('.bms-tab').forEach((b) => {
   b.addEventListener('click', () => {
     const id = b.dataset.tab;
@@ -244,9 +373,5 @@ document.querySelectorAll('.bms-tab').forEach((b) => {
     dash.setLink(id);
   });
 });
-(function () {
-  const h = (location.hash || '').slice(1);
-  const b = h && document.querySelector('.bms-tab[data-tab="' + h + '"]');
-  if (b) b.click();
-})();
+(function () { const h = (location.hash || '').slice(1); const b = h && document.querySelector('.bms-tab[data-tab="' + h + '"]'); if (b) b.click(); })();
 </script>

@@ -271,7 +271,7 @@ def main():
             "hex": fab_of(num), "light": lum(fab_of(num)) > 450, "placement": PLACE[d["place"]], "price": BASICS_PRICE["tee"], "sizes": BASICS_SIZES,
             "img": "img/" + main, "imgs": imgs, "featured": None, "tier": "basics", "chart": "tee-basics", "fabric": "Fabric: 100% Cotton",
             "details": ["Fabric: 100% Cotton", f"Color: {color}"] + BASICS_TEE_DETAILS + [PREORDER, "All sales final: check the size guide"],
-            "notes": ["Cotton fabric, plastic-based ink", "All sales final: check the size guide"],
+            "notes": ["All sales final: check the size guide"],
         })
     num = BASICS_JACKET; d = designs[num - 1]
     main, extra, sides, cname = I.render_jacket(num, d, IMG)
