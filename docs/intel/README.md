@@ -34,7 +34,11 @@ Updated 2026-11-29. Full reports are linked below; read them only if you need th
 - **Weekly trend scan:** Sundays at 6:42 pm ET (steps in SCAN.md). It writes to `weekly/` and updates the section below. Pause or delete it in your Claude scheduled tasks list.
 
 ## Latest weekly scan
-(first run pending)
+**2026-11-29**: [weekly/2026-11-29.md](weekly/2026-11-29.md)
+- Post a "year in grief" recap on Wrapped day (predicted Wed Dec 2): "Your top genre this year: Grief."
+- Write product pages for AI shopping agents (fabric %, GSM, fit, "no plastic"); AI retail traffic is forecast at +130% this season.
+- Open a gift notice + January preorder before Dec 15 (Black Friday online set a record of $13.1B).
+- Keep one gym-skeleton template ready: "5 minutes a day. 6 feet down." Big push Jan 1–15.
 
 ## Full reports
 - [apparel-trends.md](apparel-trends.md): fit, sizes, colors, designs, age, gender

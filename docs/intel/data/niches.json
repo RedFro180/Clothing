@@ -42,9 +42,9 @@
  {
   "niche": "ER / ICU / night-shift nurses",
   "group": "overlaps-brand",
-  "audience": "3.39M US RNs (2024, BLS via Stacker) plus LPNs, techs, students; mostly women 25–50; families buy gifts",
-  "steady_signal": "Profession never goes away; RN jobs projected +4.9% 2024–34; Nurses Week fixed May 6–12 every year",
-  "spend_signal": "Scrubs spend est. $150–510/yr per nurse (Incredible Health, The Pricer); RN median pay $93,600 (2024); gift buying at Nurses Week, graduation, holidays",
+  "audience": "~3.5M US RN jobs (2025, BLS OOH) plus LPNs, techs, students; mostly women 25–50; families buy gifts",
+  "steady_signal": "Profession never goes away; RN jobs projected +6% 2025–35 (BLS); Nurses Week fixed May 6–12 every year",
+  "spend_signal": "Scrubs spend est. $150–510/yr per nurse (Incredible Health, The Pricer); RN median pay $97,550 (May 2025, BLS); gift buying at Nurses Week, graduation, holidays",
   "competition": "Generic 'funny nurse' is saturated (Printify, Gelato); unit-specific (ER, ICU, NICU, hospice) far less; no dominant dark-humor brand found",
   "product_ideas": "Break-room hoodie; long-sleeve under-scrub tee; unit crewneck",
   "design_ideas": "Gallows-humor shift lines (no patient mockery, no HIPAA-ish details); 'charting at 3 a.m.' skeleton; coffee + defib heart art",
@@ -57,7 +57,7 @@
   "score_fit": "8",
   "score_overall": "7.25",
   "rank": "3",
-  "link": "https://printify.com/knowledge-hub/nurse-gifts-to-sell-with-print-on-demand/"
+  "link": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm"
  },
  {
   "niche": "Death-care workers (morticians, embalmers, crematory, hospice, death doulas)",

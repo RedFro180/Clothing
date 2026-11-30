@@ -657,25 +657,25 @@
   "week": "2026-11-29",
   "topic": "Goth mainstream",
   "score": 4,
-  "basis": "estimate"
+  "basis": "reported"
  },
  {
   "week": "2026-11-29",
   "topic": "Gym memes",
-  "score": 4,
+  "score": 3,
   "basis": "estimate"
  },
  {
   "week": "2026-11-29",
   "topic": "Halloween / spooky season",
-  "score": 0.0,
+  "score": 0,
   "basis": "estimate"
  },
  {
   "week": "2026-11-29",
   "topic": "Holiday gifting",
-  "score": 5.0,
-  "basis": "reported"
+  "score": 5,
+  "basis": "data"
  },
  {
   "week": "2026-11-29",
@@ -698,7 +698,13 @@
  {
   "week": "2026-11-29",
   "topic": "TikTok Shop changes",
-  "score": 3.5,
+  "score": 3,
   "basis": "reported"
+ },
+ {
+  "week": "2026-11-29",
+  "topic": "AI shopping agents",
+  "score": 4,
+  "basis": "data"
  }
 ]
