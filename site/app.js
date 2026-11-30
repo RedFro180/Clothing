@@ -51,7 +51,7 @@
   const tierRange = t => { const pr = P.filter(p => p.tier === t).map(p => p.price); return pr.length ? [Math.min(...pr), Math.max(...pr)] : null; };
   const rangeText = t => { const r = tierRange(t); return !r ? "" : r[0] === r[1] ? money(r[0]) : `${money(r[0])}–${money(r[1])}`; };
   const FIT = C.FIT || {}, WEIGHT = C.WEIGHT || {}, SET_OFF = Math.max(0, Number(C.SET_DISCOUNT) || 0);
-  // fit + weight are per size-chart key: hoodie, tee, sweatpants... and hoodie-basics, tee-basics, jacket
+  // fit + weight are per size-chart key: hoodie, tee, sweatpants... and hoodie-basics, tee-basics
   const fitText = p => { const t = p.chart || p.type; return [typeof FIT[t] === "string" && FIT[t].trim() ? "Fit: " + FIT[t].trim() : "", typeof WEIGHT[t] === "string" && WEIGHT[t].trim() ? "Fabric weight: " + WEIGHT[t].trim() : ""].filter(Boolean).join(" · "); };
   // saved items (on this device only)
   const savedIds = () => { try { const v = JSON.parse(localStorage.getItem("saved")); return Array.isArray(v) ? v.filter(id => byId[id]).slice(0, 50) : []; } catch { return []; } };
@@ -66,6 +66,13 @@
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
 
   const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
+  // ---------- feature switches (config.js; missing = on) ----------
+  const on = k => C[k] !== false;
+  const VOICE = on("VOICE"), MOTION = on("MOTION_REVEAL"), SHARE_SAVED = on("SHARE_SAVED");
+  const pickOne = a => a[Math.floor(Math.random() * a.length)];
+  // a shared saved list (?saved=slug1,slug2): only real product links, max 50; shown apart from the visitor's own saves
+  const SHARED_PARAM = SHARE_SAVED ? [...new Set((new URLSearchParams(location.search).get("saved") || "").split(",").map(x => x.trim()).filter(x => bySlug[x]))].slice(0, 50).join(",") : "";
+  const SHARED = SHARED_PARAM ? SHARED_PARAM.split(",").map(x => bySlug[x].id) : [];
 
   // ---------- branding ----------
   document.title = TIERS.length > 1 ? `${C.BRAND} | Dark-humor clothing in two lines: ${TIER.natural} and ${TIER.basics}` : `${C.BRAND} | Dark-humor clothing`;
@@ -145,68 +152,91 @@
     card.addEventListener("pointerleave", () => { hover = false; kick(); });
   }
 
-  // ---------- featured ring: featured hoodies standing in a slowly turning 3-D circle ----------
+  // ---------- featured ring: featured items standing in a slowly turning 3-D circle ----------
+  // Cheap by design (audit 2026-11-30): the frame loop only runs while the ring is on screen, no pop-up is open, the tab is
+  // visible and it's actually turning; place() skips frames where nothing moved and only writes styles that changed;
+  // the dimming of side/back items is a cross-fade between two copies of the picture (one with a fixed, pre-drawn
+  // brightness filter), so no filter is animated per frame.
   (function ring() {
     const box = $("#ring"); if (!box) return;
     const list = P.filter(p => p.featured).sort((a, b) => a.featured - b.featured);
     if (!list.length) { box.closest(".ring-sec").hidden = true; return; }
     const N = list.length, step = Math.PI * 2 / N;
-    const items = list.map(p => el("button", { class: "ring-card", type: "button", "aria-label": `${p.name}, ${p.color}, ${money(p.price)}. View`, onclick: () => openProduct(p) },
-      el("div", { class: "tile" }, el("img", { src: p.img, alt: `${p.color} ${p.typeLabel.toLowerCase()}: ${p.name}`, width: 560, height: 570, draggable: "false" })),
+    const items = list.map(p => el("button", { class: "ring-card", type: "button", "aria-label": `${p.name}, ${p.color} ${p.typeLabel.toLowerCase()}, ${money(p.price)}. View`, onclick: () => openProduct(p) },
+      el("div", { class: "tile" },
+        el("img", { class: "ring-dim", src: p.img, alt: "", "aria-hidden": "true", width: 560, height: 570, draggable: "false" }),
+        el("img", { class: "ring-lit", src: p.img, alt: `${p.color} ${p.typeLabel.toLowerCase()}: ${p.name}`, width: 560, height: 570, draggable: "false" })),
       el("span", { class: "shadow", "aria-hidden": "true" }),
       onePrice(p) ? null : el("p", { class: "price", text: money(p.price) })));
     box.append(...items);
+    const lit = items.map(it => it.querySelector(".ring-lit"));
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     const speed = (Math.PI * 2) / ((Number(C.HERO_SPEED) || 40) * 1000);   // radians per ms
-    let angle = 0, target = null, hover = false, kbd = false, stopped = false, last = 0, stepClock = 0;
-    function place() {
-      const W = box.clientWidth, R = Math.min(W * (W < 600 ? 0.4 : 0.33), 600), lift = Math.min(W * 0.05, 46);
+    let angle = 0, target = null, hover = false, kbd = false, stopped = false, last = 0, raf = 0, onScreen = true;
+    let placedAngle = null, placedW = -1;
+    const prev = items.map(() => ({}));   // last written values per card: only write what changed
+    const put = (i, k, v, fn) => { if (prev[i][k] !== v) { prev[i][k] = v; fn(v); } };
+    function place(force) {
+      const W = box.clientWidth;
+      if (!force && angle === placedAngle && W === placedW) return;
+      placedAngle = angle; placedW = W;
+      const R = Math.min(W * (W < 600 ? 0.4 : 0.33), 600), lift = Math.min(W * 0.05, 46);
       items.forEach((it, i) => {
         const t = angle + i * step, x = Math.sin(t) * R, z = Math.cos(t);       // z: 1 front, -1 back
         const s = 0.55 + 0.45 * (z + 1) / 2;
-        it.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${(z * lift).toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
-        it.style.zIndex = String(Math.round((z + 1) * 50));
         const op = Math.max(0, Math.min(1, (z + 0.25) / 0.75));      // fades out as it turns away, gone at the back
-        it.style.opacity = op.toFixed(3);
-        it.style.visibility = op < 0.02 ? "hidden" : "visible";
-        it.style.pointerEvents = op > 0.6 ? "auto" : "none";
-        it.style.filter = `brightness(${(0.55 + 0.45 * (z + 1) / 2).toFixed(3)})`;
-        it.tabIndex = z > 0.7 ? 0 : -1;
-        it.classList.toggle("front", z > 0.97);
+        put(i, "tf", `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${(z * lift).toFixed(1)}px, 0) scale(${s.toFixed(3)})`, v => it.style.transform = v);
+        put(i, "z", String(Math.round((z + 1) * 50)), v => it.style.zIndex = v);
+        put(i, "op", op.toFixed(2), v => it.style.opacity = v);
+        put(i, "vis", op < 0.02 ? "hidden" : "visible", v => it.style.visibility = v);
+        put(i, "pe", op > 0.6 ? "auto" : "none", v => it.style.pointerEvents = v);
+        put(i, "lit", ((z + 1) / 2).toFixed(2), v => lit[i].style.opacity = v);   // bright copy over the pre-dimmed copy
+        put(i, "tab", z > 0.7 ? 0 : -1, v => it.tabIndex = v);
+        put(i, "front", z > 0.97, v => it.classList.toggle("front", v));
       });
     }
-    function turn(dir) {   // step to the next/previous hoodie
-      const k = Math.round(-angle / step) + dir; target = -k * step;
+    function turn(dir) {   // step to the next/previous item
+      const k = Math.round(-angle / step) + dir; target = -k * step; kick();
     }
+    const dialogOpen = () => !!document.querySelector("dialog[open]");
+    const spinning = () => !stopped && !hover && !kbd && !still;
+    const wants = () => onScreen && !document.hidden && !dialogOpen() && (target !== null || spinning());
     function frame(now) {
+      raf = 0;
+      if (!wants()) { last = 0; return; }   // asleep until kick()
       const dt = last ? Math.min(now - last, 50) : 16; last = now;
       if (target !== null) {
         const d = target - angle; angle += d * 0.12; if (Math.abs(d) < 0.002) { angle = target; target = null; }
-      } else if (!stopped && !hover && !kbd && !document.hidden) {
-        if (!still) angle -= speed * dt;                       // continuous slow spin
-        else if ((stepClock += dt) > 5000) { stepClock = 0; turn(1); }   // reduced motion: gentle step every 5 s
-      }
-      place(); requestAnimationFrame(frame);
+      } else angle -= speed * dt;                                // continuous slow spin
+      place();
+      raf = requestAnimationFrame(frame);
     }
-    // keyboard: left/right arrows turn the ring when a hoodie in it has focus (replaces the on-screen arrows)
+    function kick() { if (!raf && wants()) { last = 0; raf = requestAnimationFrame(frame); } }
+    // reduced motion: no continuous spin, just a gentle step every 5 s (paused, hidden, off screen or under a pop-up = no step)
+    if (still) setInterval(() => { if (!stopped && !hover && !kbd && onScreen && !document.hidden && !dialogOpen()) turn(1); }, 5000);
+    // keyboard: left/right arrows turn the ring when an item in it has focus
     box.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); turn(e.key === "ArrowRight" ? 1 : -1); } });
     const sec = box.closest(".ring-sec");
-    // pause only while a mouse is over a hoodie or the keyboard is on one; taps and arrow clicks don't stop it
+    // pause only while a mouse is over an item or the keyboard is on one; taps don't stop it
     items.forEach(it => {
       it.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hover = true; });
-      it.addEventListener("pointerleave", () => { hover = false; });
+      it.addEventListener("pointerleave", () => { hover = false; kick(); });
       it.addEventListener("focus", () => { kbd = it.matches(":focus-visible"); });
-      it.addEventListener("blur", () => { kbd = false; });
+      it.addEventListener("blur", () => { kbd = false; kick(); });
     });
     const pp = $("#ringPause");
     pp.addEventListener("click", () => { stopped = !stopped; pp.setAttribute("aria-pressed", stopped); pp.textContent = stopped ? "\u25B6" : "\u275A\u275A";
-      pp.setAttribute("aria-label", stopped ? "Start spinning" : "Stop spinning"); });
+      pp.setAttribute("aria-label", stopped ? "Start spinning" : "Stop spinning"); kick(); });
     let sx = null, swiped = false;
     box.addEventListener("pointerdown", e => { sx = e.clientX; swiped = false; });
     box.addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) { swiped = true; turn(e.clientX < sx ? 1 : -1); } sx = null; });
     box.addEventListener("click", e => { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
-    window.addEventListener("resize", place);
-    place(); requestAnimationFrame(frame);
+    window.addEventListener("resize", () => place(true));
+    document.addEventListener("visibilitychange", kick);
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; kick(); }).observe(sec);
+    // wake up when the last pop-up closes
+    const mo = new MutationObserver(kick); document.querySelectorAll("dialog").forEach(d => mo.observe(d, { attributes: true, attributeFilter: ["open"] }));
+    place(true); kick();
   })();
 
   // ---------- filters ----------
@@ -294,6 +324,7 @@
     if (fCat.value) u.set("cat", fCat.value); if (fTheme.value) u.set("theme", fTheme.value); if (fTier.value) u.set("tier", fTier.value);
     if (fColor.value) u.set("color", fColor.value); if (fSort.value !== "featured") u.set("sort", fSort.value);
     if (fSearch.value.trim()) u.set("q", fSearch.value.trim());
+    if (SHARED_PARAM) u.set("saved", SHARED_PARAM);
     const s = u.toString();
     history.replaceState(history.state, "", location.pathname + (s ? "?" + s : "") + location.hash);
   }
@@ -330,7 +361,8 @@
       (!fCat.value || p.type === fCat.value) && (!fTheme.value || p.theme === fTheme.value) &&
       (!fColor.value || p.color === fColor.value) && (!fTier.value || p.tier === fTier.value) &&
       words.every(w => haystack(p).includes(w)));
-    if (fSort.value === "az") list.sort((a, b) => a.name.localeCompare(b.name));
+    if (fSort.value === "az") list.sort((a, b) => a.name.localeCompare(b.name) || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type)
+      || (a.tier === b.tier ? 0 : a.tier === "natural" ? -1 : 1) || b.price - a.price || a.typeLabel.localeCompare(b.typeLabel));   // same caption: grouped by item type
     else if (fSort.value === "new") list.sort((a, b) => b.id - a.id);
     else list = mixTypes(list.sort((a, b) => (a.featured || 999) - (b.featured || 999) || a.id - b.id));
     const tt = type || (LIVE.length === 1 ? LIVE[0] : null);
@@ -344,16 +376,21 @@
         el("p", { class: "tips" }, el("button", { type: "button", class: "chip", text: `Show ${TIER[elsewhere]} ${(type || { many: "items" }).many}`,
           onclick: () => { fTier.value = elsewhere; render(); } }))));
     } else if (!list.length) {
-      const tips = ["skull", "coffin", "grief", "gym", "rot", "black"];
+      const tips = ["skeleton", "heart", "flies", "rot", "socks", "pink"].filter(w => P.some(p => haystack(p).includes(w)));
+      const qq = fSearch.value.trim();
       grid.append(el("div", { class: "empty" },
-        el("p", { text: words.length ? `Nothing matches "${fSearch.value.trim()}".` : "Nothing matches these filters." }),
+        el("p", { text: words.length ? (VOICE ? `Nothing buried under "${qq}". Dig somewhere else.` : `Nothing matches "${qq}".`) : (VOICE ? "Nothing here. Even the flies moved on." : "Nothing matches these filters.") }),
         el("p", { class: "tips" }, "Try: ", ...tips.map(w => el("button", { type: "button", class: "chip", text: w,
           onclick: () => { fCat.value = fTheme.value = fColor.value = fTier.value = ""; fSearch.value = w; render(); } })))));
       track("search_no_results", { q: fSearch.value.trim() });
     }
     else grid.append(...list.map(card));
+    if (rendered && MOTION) { grid.querySelectorAll(".card").forEach((c, i) => c.style.setProperty("--i", Math.min(i, 11)));   // short fade-up after a filter change
+      grid.classList.remove("refresh"); void grid.offsetWidth; grid.classList.add("refresh"); clearTimeout(refreshT); refreshT = setTimeout(() => grid.classList.remove("refresh"), 700); }
+    rendered = true;
     writeURL();
   }
+  let rendered = false, refreshT = 0;
 
   // search: ignore filler words, map common shopper words, match picture tags too
   const STOP = new Set(["a", "an", "the", "with", "and", "of", "for"]);
@@ -402,7 +439,7 @@
   // ---------- product dialog ----------
   const pd = $("#pd"); let cur = null, size = null;
   function openProduct(p, push = true) {
-    cur = p; size = null;
+    cur = p; size = null; opening = true;
     gallery(p);
     $("#sizeGuide").hidden = true; $("#sgBtn").setAttribute("aria-expanded", "false");
     $("#pdMeta").textContent = [p.featured ? C.FEATURED_LABEL : "", CAT.themes[p.theme], p.placement].filter(Boolean).join(" · ");
@@ -460,6 +497,8 @@
       const n = $("#pdNotes"), l = $("#pdLine"); (l.previousElementSibling && (l.previousElementSibling === $("#pdAdd") || l.previousElementSibling === n) ? l : n.previousElementSibling === $("#pdAdd") && !n.hidden ? n : $("#pdAdd")).after($("#pdAlso"));
     }
     $("#pdName").focus({ preventScroll: true }); // start on the product name, not the close button
+    opening = false;
+    requestAnimationFrame(() => setTimeout(() => { if (cur === p) $("#pdAlsoList").querySelectorAll("img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); }); }, 0));
   }
 
   // ---------- small storage helper (works even if storage is blocked) ----------
@@ -478,19 +517,26 @@
     $("#sizeNote").textContent = single ? (out ? "Sold out." : "One size.") : auto ? (out ? `Your size (${s}) is sold out in this one.` : `Size ${s} selected (your last size).`) : (out ? `${s} is sold out.` : "");
     setBuyMode(out);
   }
+  // The sections under the Add button (Available in, Buy it with, Get the set) are built after the pop-up's first paint
+  // while it opens, so a tap shows the pop-up sooner (audit 2026-11-30). Later size changes redraw them at once.
+  let opening = false, lowerJob = 0;
+  function drawLower(out) { drawAlts(out); drawWith(); drawSet(); }
   function setBuyMode(out) {
     $("#pdAdd").hidden = out; $(".qty").hidden = out;
     $("#notifyForm").hidden = !out;
     if (out) { $("#notifyTitle").textContent = `Tell me when ${size} is back`; setMethod("email"); }
-    drawAlts(out);
-    drawWith();
-    drawSet();
+    if (opening) {
+      ["#pdAlts", "#pdWith", "#pdSet"].forEach(s => { $(s).hidden = true; });
+      const job = ++lowerJob, p = cur;
+      requestAnimationFrame(() => setTimeout(() => { if (job === lowerJob && cur === p && pd.open) drawLower(out); }, 0));
+    } else { lowerJob++; drawLower(out); }
   }
   const soldOut = (p, s) => ((C.SOLD_OUT && C.SOLD_OUT[p.id]) || []).includes(s);
   function similar(p, n, s, sameType = true) {   // same type, same theme first, then same color, never the same item; only ones in size s if given
     const ok = q => q.id !== p.id && (!sameType || (q.type === p.type && q.tier === p.tier)) && (!s || !soldOut(q, s));
     const a = P.filter(q => ok(q) && q.theme === p.theme), b = P.filter(q => ok(q) && q.theme !== p.theme && q.color === p.color);
-    return [...a, ...b].slice(0, n);
+    const c = P.filter(q => ok(q) && q.theme !== p.theme && q.color !== p.color);   // small catalog: anything else of that item
+    return [...a, ...b, ...c].slice(0, n);
   }
   function mini(q, btn) {
     return el("div", { class: "mini" },
@@ -519,7 +565,7 @@
     const btns = list.map(q => el("button", { type: "button", role: "radio", class: "also", "aria-checked": String(q.id === p.id),
       tabindex: q.id === p.id ? "0" : "-1", "aria-label": `${lineLabel(q)}, ${money(q.price)}`,
       onclick: () => { if (q.id === p.id) return; track("variant_switched", { from: p.id, to: q.id, type: q.type }); openProduct(q); } },
-      el("span", { class: "also-pic" }, el("img", { src: q.img, alt: "", loading: "lazy" })),
+      el("span", { class: "also-pic" }, el("img", { "data-src": q.img, alt: "", width: 56, height: 56 })),   // pictures load after the pop-up shows
       el("span", { class: "also-l", text: lineLabel(q) }), el("span", { class: "also-p", text: money(q.price) })));
     btns.forEach((b, i) => b.addEventListener("keydown", e => {   // radio-group arrow keys
       const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return;
@@ -534,8 +580,8 @@
     // 2 of the same type, plus up to 2 add-ons of other types with the same design or theme (socks, hats...)
     const fresh = q => !bag.some(i => i.id === q.id);
     const same = similar(cur, 4, size).filter(fresh);
-    const others = P.filter(q => q.type !== cur.type && fresh(q) && designOf(q) !== designOf(cur) && q.theme === cur.theme)
-      .sort((a, b) => a.sizes.length - b.sizes.length);
+    const others = P.filter(q => q.type !== cur.type && fresh(q) && designOf(q) !== designOf(cur))
+      .sort((a, b) => (b.theme === cur.theme) - (a.theme === cur.theme) || a.sizes.length - b.sizes.length);
     const pick = [], seen = new Set();
     for (const q of others) { if (pick.length >= 2) break; if (!seen.has(q.type)) { seen.add(q.type); pick.push(q); } }
     const list = [...same.slice(0, 4 - pick.length), ...pick];
@@ -548,8 +594,10 @@
       onclick: e => {
         if (!qSize) { track("suggestion_opened", { from: cur.id, to: q.id }); openProduct(q); return; }
         if (soldOut(q, qSize)) { e.currentTarget.textContent = qOne ? "Sold out" : `${qSize} sold out`; return; }
-        if (!addToBag(q.id, qSize, 1, "buy_it_with")) return;
-        e.currentTarget.textContent = "Added ✓"; e.currentTarget.disabled = true;
+        const btn = e.currentTarget, got = addToBag(q.id, qSize, 1, "buy_it_with");
+        if (!got) return;
+        added([{ id: q.id, size: qSize, n: got }], btn.closest(".mini").querySelector("img"));
+        btn.textContent = "Added ✓"; btn.disabled = true;
         $("#pdMsg").textContent = `Added ${q.name} (${qOne ? q.typeLabel : qSize}). `;
         $("#pdMsg").append(el("button", { class: "link", type: "button", text: "View list", onclick: () => { pd.close(); openBag(); } }));
       } }));
@@ -638,8 +686,6 @@
       "Waist: edge to edge across the waistband, relaxed, then double it.", "Hip: edge to edge at the widest point, then double it.", "Inseam: crotch seam to the bottom of the cuff."] },
   };
   GUIDE["hoodie-basics"] = GUIDE.hoodie; GUIDE["tee-basics"] = GUIDE.tee;
-  GUIDE.jacket = { cols: [["chest", "Chest"], ["length", "Length"], ["sleeve", "Sleeve"]], how: ["Use a jacket you own that fits the way you like. Snap it closed and lay it flat.",
-    "Chest: armpit to armpit, then double it.", "Length: top of the shoulder next to the collar, straight down to the hem.", "Sleeve: center back of the collar to the end of the cuff."] };
   function sizeGuideFor(p) {
     const box = $("#sizeGuide"); box.replaceChildren();
     const key = p.chart || p.type, g = GUIDE[key], u = C.SIZE_UNITS || "in";
@@ -649,6 +695,7 @@
     const filled = rows.some(r => g.cols.some(([k]) => r[k]));
     const unit = p.type === "socks" ? "" : ` (${u})`;
     const ftx = fitText(p); if (ftx) box.append(el("p", { class: "sg-fit", text: ftx }));
+    if (C.FIT_FINDER === true && filled && g.cols.some(([k]) => k === "chest") && rows.some(r => parseFloat(r.chest) > 0)) box.append(fitFinder(p, rows, u));
     box.append(
       el("p", { class: "sg-title", text: "How to measure" }),
       el("ol", {}, ...g.how.map(t => el("li", { text: t }))),
@@ -664,10 +711,11 @@
   $("#pdAdd").addEventListener("click", () => {
     if (!size) { $("#pdMsg").textContent = "Pick a size first."; return; }
     const n = clampQ($("#pdQty").value);
-    const before = bagQty();
-    if (!addToBag(cur.id, size, n)) return;
-    $("#pdMsg").textContent = `Added ${bagQty() - before} × ${size}. `;
+    const got = addToBag(cur.id, size, n);
+    if (!got) return;
+    $("#pdMsg").textContent = `Added ${got} × ${size}. `;
     $("#pdMsg").append(el("button", { class: "link", type: "button", text: "View list", onclick: () => { pd.close(); openBag(); } }));
+    added([{ id: cur.id, size, n: got }], $("#pdImg"));
   });
   $("#pdShare").addEventListener("click", async () => {
     const url = location.origin + location.pathname + "#" + cur.slug;
@@ -729,7 +777,7 @@
     track("added_to_list", { id, name: byId[id].name, size: sz, qty: n, from: from || "product", tier: byId[id].tier });
     const hit = bag.find(i => i.id === id && i.size === sz);
     if (hit) hit.qty = Math.min(MAXQ, hit.qty + n); else bag.push({ id, size: sz, qty: n });
-    save(); return true;
+    save(); return n;   // how many were added (for Undo)
   }
   const bagEl = $("#bag");
   function shipping(qty, subtotal) {
@@ -740,7 +788,7 @@
   }
   function drawBag() {
     const box = $("#bagItems"); box.replaceChildren();
-    if (!bag.length) box.append(el("p", { class: "note", text: "Your list is empty. Open something, pick a size and add it." }));
+    if (!bag.length) box.append(el("p", { class: "note", text: VOICE ? "Your list is empty. So is everything, eventually. Open something, pick a size and add it." : "Your list is empty. Open something, pick a size and add it." }));
     bag.forEach((i, idx) => {
       const p = byId[i.id];
       box.append(el("div", { class: "bag-item" },
@@ -806,7 +854,7 @@
     const note = String(f.get("note") || "").trim().slice(0, 500);
     if (name.length < 2) { msg.textContent = "Please enter your name."; return; }
     if (!emailOk(email)) { msg.textContent = "Please enter a valid email."; return; }
-    if (!f.get("agree")) { msg.textContent = "Please confirm you checked the size guide."; return; }
+    if (!f.get("agree")) { msg.textContent = "Please tick the box to agree to the Terms of Sale."; return; }
     if (!bag.length) return;
     if (!rateOk()) { msg.textContent = `Too many requests from this device. Try again in a few minutes or email ${C.CONTACT_EMAIL}.`; return; }
     const qty = bagQty(), sub0 = bag.reduce((s, i) => s + byId[i.id].price * i.qty, 0), disc = setDiscount(bag), sub = sub0 - disc, ship = shipping(qty, sub);
@@ -863,21 +911,33 @@
   let listKind = "recent";
   function drawList(kind) {
     listKind = kind;
-    const saved = kind === "saved";
-    $("#rvTitle").textContent = saved ? "Saved" : "Recently viewed";
-    $("#tabSaved").setAttribute("aria-selected", String(saved)); $("#tabRecent").setAttribute("aria-selected", String(!saved));
+    const saved = kind === "saved", shared = kind === "shared";
+    $("#rvTitle").textContent = saved ? "Saved" : shared ? "Shared with you" : "Recently viewed";
+    $("#tabSaved").setAttribute("aria-selected", String(saved)); $("#tabRecent").setAttribute("aria-selected", String(kind === "recent"));
+    $("#tabShared").setAttribute("aria-selected", String(shared)); $("#tabShared").hidden = !SHARED.length;
+    [$("#tabSaved"), $("#tabRecent"), $("#tabShared")].forEach(t => { t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1; });
     $("#rvClear").textContent = saved ? "Clear saved" : "Clear history";
-    const list = (saved ? savedIds() : (store.get("recent") || [])).map(id => byId[id]).filter(Boolean);
-    $("#rvClear").hidden = !list.length;
+    const list = (saved ? savedIds() : shared ? SHARED : (store.get("recent") || [])).map(id => byId[id]).filter(Boolean);
+    $("#rvClear").hidden = !list.length || shared;
+    // share a saved list as a link; a shared list can be copied into your own saves (never overwritten automatically)
+    $("#shareMsg").textContent = "";
+    $("#rvShare").hidden = !SHARE_SAVED || !list.length || kind === "recent";
+    $("#shareSaved").hidden = !saved; $("#saveShared").hidden = !shared;
     $("#rvList").replaceChildren(...(list.length ? list.map(p => el("div", { class: "rv-row" },
       el("button", { type: "button", class: "rv-item", onclick: () => { rv.close(); openProduct(p); } },
         el("div", { class: "tile" }, el("img", { src: p.img, alt: "" })),
         el("span", { class: "rv-name", text: p.name }), el("span", { class: "rv-price", text: `${p.typeLabel} · ${money(p.price)}` })),
       saved ? el("button", { type: "button", class: "link rv-x", "aria-label": `Remove ${p.name} from saved`, text: "Remove", onclick: () => { toggleSave(p); drawList("saved"); } }) : null))
-      : [el("p", { class: "note", text: saved ? "Nothing saved yet. Tap the heart on anything you like." : "Nothing yet. Items you open show up here." })]));
+      : [el("p", { class: "note", text: saved ? (VOICE ? "Nothing saved. Nothing lasts either. Tap the heart anyway." : "Nothing saved yet. Tap the heart on anything you like.") : shared ? "Nothing in this shared list exists anymore." : "Nothing yet. Items you open show up here." })]));
   }
   $("#tabSaved").addEventListener("click", () => drawList("saved"));
   $("#tabRecent").addEventListener("click", () => drawList("recent"));
+  $("#tabShared").addEventListener("click", () => drawList("shared"));
+  // tabs: arrow keys move between them (WAI-ARIA tabs pattern)
+  $(".rv-tabs").addEventListener("keydown", e => {
+    const tabs = [...document.querySelectorAll(".rv-tabs [role=tab]")].filter(t => !t.hidden), i = tabs.indexOf(document.activeElement);
+    const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!k || i < 0) return;
+    e.preventDefault(); const t = tabs[(i + k + tabs.length) % tabs.length]; t.focus(); t.click(); });
   $("#svBtn").addEventListener("click", () => { drawList("saved"); rv.showModal(); });
 
   // ---------- get the set: hoodie + sweatpants in the same design ----------
@@ -907,6 +967,8 @@
         const out = pair.filter(q => soldOut(q, setPick[q.id]));
         if (out.length) { $("#pdMsg").textContent = `${out.map(q => `${q.typeLabel} ${setPick[q.id]}`).join(" and ")} is sold out. Pick another size.`; return; }
         const ok = pair.map(q => addToBag(q.id, setPick[q.id], 1, "set"));
+        const done = pair.map((q, i) => ({ id: q.id, size: setPick[q.id], n: ok[i] })).filter(x => x.n);
+        if (done.length) added(done, $("#pdSetBody img"));
         if (!ok.every(Boolean)) return;
         pair.forEach(q => store.set("last-size-" + q.type, setPick[q.id]));
         track("set_added", { design: designOf(p), hoodie: setPick[pair[0].id], sweatpants: setPick[pair[1].id] });
@@ -973,5 +1035,217 @@
   const legal = document.querySelector("[data-business]");
   if (legal) legal.textContent = [cfg("BUSINESS_NAME"), cfg("BUSINESS_ADDRESS")].filter(Boolean).join(" · ");
 
+
+  // =====================================================================================================
+  // FEATURES (2026-11-30): voice, add feedback, news strip, search suggestions, dig one up, scroll reveal,
+  // shared saves, fit finder, honest drop countdown. Each can be switched off in config.js.
+  // =====================================================================================================
+
+  // ---------- "added" feedback: picture flies to the list button, count pulses, message with Undo ----------
+  const toastEl = $("#toast"), toastText = $("#toastText"), toastActs = $("#toastActs");
+  let toastT = 0, toastHold = false, lastAdd = null;
+  function hideToast() { const had = toastEl.contains(document.activeElement); toastEl.classList.remove("show"); toastActs.hidden = true; toastText.textContent = ""; lastAdd = null;
+    if (had) (pd.open ? $("#pdAdd") : $("#bagBtn")).focus({ preventScroll: true }); }
+  function armToast() { clearTimeout(toastT); toastT = setTimeout(() => { if (toastHold) armToast(); else hideToast(); }, 7000); }
+  toastEl.addEventListener("pointerenter", () => { toastHold = true; }); toastEl.addEventListener("pointerleave", () => { toastHold = false; });
+  toastEl.addEventListener("focusin", () => { toastHold = true; }); toastEl.addEventListener("focusout", () => { toastHold = false; });
+  function fly(img) {
+    if (STILL || !img || !img.getBoundingClientRect || !img.currentSrc && !img.src) return;
+    const a = img.getBoundingClientRect(), b = $("#bagBtn").getBoundingClientRect(); if (!a.width || !b.width) return;
+    const sz = Math.min(140, a.width, a.height), x0 = a.left + (a.width - sz) / 2, y0 = a.top + (a.height - sz) / 2;
+    const ghost = el("img", { src: img.currentSrc || img.src, alt: "", "aria-hidden": "true", class: "fly-ghost", style: `left:${x0}px;top:${y0}px;width:${sz}px;height:${sz}px` });
+    (document.querySelector("dialog[open]") || document.body).append(ghost);
+    const dx = b.left + b.width / 2 - (x0 + sz / 2), dy = b.top + b.height / 2 - (y0 + sz / 2);
+    const an = ghost.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(.55)`, opacity: .9, offset: .45 },
+      { transform: `translate(${dx}px, ${dy}px) scale(.12)`, opacity: .2 }], { duration: 560, easing: "cubic-bezier(.45,.05,.55,.95)" });
+    an.onfinish = an.oncancel = () => ghost.remove();
+  }
+  function added(entries, img) {
+    const cnt = $("#bagCount");
+    if (!on("ADD_FEEDBACK")) return;
+    if (!STILL) { cnt.classList.remove("pulse"); void cnt.offsetWidth; cnt.classList.add("pulse"); }
+    fly(img);
+    lastAdd = entries.map(x => ({ ...x }));
+    const what = entries.map(x => { const q = byId[x.id]; return q.sizes.length === 1 ? q.typeLabel.toLowerCase() : `${q.typeLabel.toLowerCase()}, ${x.size}`; }).join(" + ");
+    const host = document.querySelector("dialog[open]") || document.body;
+    if (toastEl.parentNode !== host) host.append(toastEl);   // a pop-up is in the top layer: the message must be inside it to show and be read out
+    toastActs.hidden = false; toastEl.classList.add("show");
+    toastText.textContent = "";
+    requestAnimationFrame(() => { toastText.textContent = `${VOICE ? pickOne(["Bagged:", "Tagged and bagged:", "On the list:"]) : "Added:"} ${what} · ${bagQty()} on your list`; });
+    armToast();
+  }
+  $("#toastUndo").addEventListener("click", () => {
+    if (!lastAdd) return;
+    lastAdd.forEach(x => { const i = bag.findIndex(b => b.id === x.id && b.size === x.size); if (i < 0) return; bag[i].qty -= x.n; if (bag[i].qty <= 0) bag.splice(i, 1); });
+    track("add_undone", { items: lastAdd.map(x => x.id).join(",") });
+    save(); if (bagEl.open) drawBag();
+    lastAdd = null; toastActs.hidden = true; toastText.textContent = VOICE ? "Dug back out. Removed from your list." : "Removed from your list.";
+    if (pd.open) { $("#pdMsg").textContent = ""; pd.querySelectorAll(".mini-add[disabled]").forEach(b => { b.disabled = false; b.textContent = "+ Add"; }); }
+    (pd.open && !$("#pdAdd").hidden ? $("#pdAdd") : $("#bagBtn")).focus({ preventScroll: true });   // the Undo button goes away: keep focus somewhere sensible
+    armToast();
+  });
+  $("#toastView").addEventListener("click", () => { hideToast(); if (pd.open) pd.close(); openBag(); });
+  document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { if (toastEl.parentNode === d) { hideToast(); document.body.append(toastEl); } }));
+
+  // ---------- news strip (real facts from config) with pause (WCAG 2.2.2); no auto-change under reduced motion ----------
+  (function ticker() {
+    const box = $("#ticker"); if (!box || C.TICKER_ON === false || !Array.isArray(C.TICKER)) return;
+    const tokens = { ship_window: SHIP_WINDOW, free_ship_over: Number(C.FREE_SHIP_OVER) > 0 ? money(Number(C.FREE_SHIP_OVER)) : "", shipping: shipLine() };
+    const lines = C.TICKER.filter(t => typeof t === "string").map(t => {
+      let missing = false; const v = t.replace(/\{(\w+)\}/g, (m, k) => { const x = tokens[k]; if (!x) missing = true; return x || ""; });
+      return missing ? "" : v.trim(); }).filter(Boolean).slice(0, 8);
+    if (!lines.length) return;
+    box.hidden = false;
+    const line = $("#tkLine"), btn = $("#tkBtn");
+    let i = 0, paused = false, hold = false;
+    const showLine = () => { line.classList.remove("in"); void line.offsetWidth; line.textContent = lines[i]; line.classList.add("in"); };
+    showLine();
+    if (lines.length < 2) { btn.hidden = true; return; }
+    if (STILL) {   // nothing changes on its own: the button steps to the next fact
+      btn.textContent = "›"; btn.setAttribute("aria-label", "Next news line"); btn.removeAttribute("aria-pressed");
+      btn.addEventListener("click", () => { i = (i + 1) % lines.length; showLine(); }); return;
+    }
+    btn.addEventListener("click", () => { paused = !paused; btn.setAttribute("aria-pressed", String(paused)); btn.textContent = paused ? "▶" : "❚❚";
+      btn.setAttribute("aria-label", paused ? "Play news" : "Pause news"); });
+    box.addEventListener("pointerenter", () => { hold = true; }); box.addEventListener("pointerleave", () => { hold = false; });
+    box.addEventListener("focusin", () => { hold = true; }); box.addEventListener("focusout", () => { hold = false; });
+    setInterval(() => { if (paused || hold || document.hidden) return; i = (i + 1) % lines.length; showLine(); }, 6000);
+  })();
+
+  // ---------- honest drop countdown: a real future date from config, gone once it passes, never resets ----------
+  (function countdown() {
+    const box = $("#dropCount"), when = Date.parse(cfg("NEXT_DROP"));
+    if (!box || !(when > Date.now())) return;
+    const label = cfg("NEXT_DROP_LABEL") || "Next drop";
+    const date = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(when));
+    function tick() {
+      const ms = when - Date.now(); if (ms <= 0) { box.hidden = true; return; }
+      const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+      box.textContent = `${label}: ${date} · in ${d ? `${d} day${d > 1 ? "s" : ""} ${h} h` : h ? `${h} h ${m} min` : `${m} min`}`;
+      box.hidden = false; setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+    }
+    tick();
+  })();
+
+  // ---------- search suggestions as you type (combobox + listbox, up to 6 with pictures) ----------
+  (function suggest() {
+    const box = $("#sugList"); if (!box || C.SEARCH_SUGGEST === false) return;
+    const inp = fSearch; let act = -1, found = [], tmr = 0, quiet = false;
+    inp.setAttribute("role", "combobox"); inp.setAttribute("aria-autocomplete", "list"); inp.setAttribute("aria-controls", "sugList"); inp.setAttribute("aria-expanded", "false");
+    function close() { box.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); act = -1; }
+    function mark(k) {
+      act = k; box.querySelectorAll("[role=option]").forEach((o, j) => o.setAttribute("aria-selected", String(j === k)));
+      if (k >= 0) { inp.setAttribute("aria-activedescendant", "sug-" + k); box.children[k].scrollIntoView({ block: "nearest" }); } else inp.removeAttribute("aria-activedescendant");
+    }
+    function draw() {
+      const words = searchWords(inp.value);
+      if (!inp.value.trim() || !words.length || document.activeElement !== inp) return close();
+      found = mixTypes(P.filter(p => words.every(w => haystack(p).includes(w))).sort((a, b) => (a.featured || 999) - (b.featured || 999) || a.id - b.id)).slice(0, 6);
+      if (!found.length) return close();
+      box.replaceChildren(...found.map((p, k) => el("li", { role: "option", id: "sug-" + k, "aria-selected": "false", class: "sug",
+          onpointerdown: e => e.preventDefault(), onclick: () => pick(k) },
+        el("span", { class: "sug-pic" }, el("img", { src: p.img, alt: "", width: 44, height: 44 })),
+        el("span", { class: "sug-name", text: p.name }),
+        el("span", { class: "sug-meta", text: `${p.color} · ${lineLabel(p)} · ${money(p.price)}` }))));
+      box.hidden = false; inp.setAttribute("aria-expanded", "true"); mark(-1);
+    }
+    function pick(k) {
+      const p = found[k]; if (!p) return;
+      track("search_preview_click", { q: inp.value.trim(), id: p.id, rank: k + 1 });
+      close(); quiet = true; openProduct(p);   // focus comes back here when the pop-up closes: don't reopen the list then
+    }
+    inp.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(draw, 90); });
+    inp.addEventListener("focus", () => { if (quiet) { quiet = false; return; } if (inp.value.trim()) draw(); });
+    inp.addEventListener("pointerdown", () => { quiet = false; });
+    inp.addEventListener("blur", () => setTimeout(close, 120));
+    inp.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (box.hidden) { draw(); if (box.hidden) return; }
+        e.preventDefault(); const n = found.length; mark(e.key === "ArrowDown" ? (act + 1) % n : (act - 1 + n) % n);
+      } else if (e.key === "Enter") {
+        if (!box.hidden && act >= 0) { e.preventDefault(); pick(act); } else close();
+      } else if (e.key === "Escape" && !box.hidden) { e.preventDefault(); close(); }
+    });
+  })();
+
+  // ---------- dig one up: a random product (never the same twice in a row) ----------
+  (function dig() {
+    const b = $("#digBtn"); if (!b || C.DIG_BUTTON === false || P.length < 2) return;
+    b.hidden = false; let lastDug = null, busy = false;
+    b.setAttribute("aria-label", "Dig one up: open a random product");
+    b.addEventListener("click", () => {
+      if (busy) return;
+      const pool = P.filter(p => p.id !== lastDug && (!cur || !pd.open || p.id !== cur.id)), q = pickOne(pool.length ? pool : P);
+      lastDug = q.id; track("random_design", { id: q.id });
+      if (STILL) { openProduct(q); return; }
+      busy = true; b.classList.add("digging");
+      setTimeout(() => { b.classList.remove("digging"); busy = false; openProduct(q); }, 650);
+    });
+  })();
+
+  // ---------- scroll reveal + filter fade (CSS does the work; off under reduced motion) ----------
+  if (MOTION) document.documentElement.classList.add("fx");
+
+  // ---------- share a saved list / open one that was shared ----------
+  $("#shareSaved").addEventListener("click", async () => {
+    const ids = savedIds(); if (!ids.length) return;
+    const url = location.href.split(/[?#]/)[0] + "?saved=" + ids.map(id => byId[id].slug).join(",");
+    const msg = $("#shareMsg"); let method = "shown";
+    try {
+      if (navigator.share) { await navigator.share({ title: `${C.BRAND}: saved`, text: VOICE ? "Things I'd be buried in." : "My saved list", url }); method = "share"; msg.textContent = "Shared."; }
+      else { await navigator.clipboard.writeText(url); method = "copy"; msg.textContent = "Link copied. Anyone with it sees this list; their own saves stay theirs."; }
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      msg.replaceChildren("Copy this link: ", el("span", { class: "share-url", text: url }));
+    }
+    track("saves_shared", { count: ids.length, method });
+  });
+  $("#saveShared").addEventListener("click", () => {
+    const mine = savedIds(), add = SHARED.filter(id => !mine.includes(id));
+    store.set("saved", [...add, ...mine].slice(0, 50)); syncSave();
+    $("#shareMsg").textContent = add.length ? `Saved ${add.length} to your list.` : "They're all in your saves already.";
+    track("shared_saves_kept", { count: add.length });
+  });
+
+  // ---------- fit finder: height + weight + fit → a suggested size (only when the chart has real chest numbers) ----------
+  function fitFinder(p, rows, unit) {
+    const cm = unit === "cm", out = el("p", { class: "ff-out", role: "status" });
+    const h = el("input", { type: "number", inputmode: "decimal", min: cm ? 120 : 48, max: cm ? 230 : 90, required: true, id: "ffH" });
+    const w = el("input", { type: "number", inputmode: "decimal", min: cm ? 35 : 80, max: cm ? 250 : 550, required: true, id: "ffW" });
+    const fits = [["closer", "Closer"], ["regular", "Regular"], ["relaxed", "Roomy"]];
+    const form = el("form", { class: "ff", "aria-labelledby": "ffTitle" },
+      el("p", { class: "sg-title", id: "ffTitle", text: "Find my size" }),
+      el("div", { class: "ff-row" },
+        el("label", { for: "ffH", text: cm ? "Height (cm)" : "Height (inches)" }), h,
+        el("label", { for: "ffW", text: cm ? "Weight (kg)" : "Weight (lb)" }), w),
+      el("fieldset", { class: "ff-fit" }, el("legend", { text: "How do you like it to fit?" }),
+        ...fits.map(([v, l], k) => el("label", {}, el("input", { type: "radio", name: "ffFit", value: v, checked: k === 1 ? "" : null }), " " + l))),
+      el("button", { type: "submit", class: "btn", text: "Suggest a size" }), out);
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      let hi = parseFloat(h.value), wi = parseFloat(w.value); if (!(hi > 0 && wi > 0)) { out.textContent = "Enter your height and weight."; return; }
+      if (cm) { hi /= 2.54; wi *= 2.2046; }
+      const body = 0.36 * hi + 0.068 * wi + 3;                     // rough chest estimate (inches) from height + weight
+      const pref = (form.querySelector("input[name=ffFit]:checked") || {}).value || "regular", ease = { closer: 2, regular: 4, relaxed: 7 }[pref];
+      const want = body + ease;
+      const chest = r => { let c = parseFloat(r.chest); if (cm) c /= 2.54; return c > 0 && c < 32 ? c * 2 : c; };   // flat width → around
+      const ok = rows.filter(r => chest(r) > 0 && p.sizes.includes(r.size));
+      const pickR = ok.find(r => chest(r) >= want) || ok[ok.length - 1];
+      if (!pickR) { out.textContent = "No measurements for this item yet."; return; }
+      const f = n => cm ? `${Math.round(n * 2.54)} cm` : `${Math.round(n)} in`;
+      out.replaceChildren(el("strong", { text: `Suggested: ${pickR.size}. ` }),
+        `Your chest is probably about ${f(body)}; with a ${pref === "relaxed" ? "roomy" : pref} fit you want about ${f(want)}, and ${pickR.size} measures ${f(chest(pickR))} around. `,
+        chest(pickR) < want ? "That's the biggest size, so it may fit closer than you like. " : "",
+        "It's an estimate: compare with something you own. ",
+        el("button", { type: "button", class: "link", text: `Pick ${pickR.size}`, onclick: () => { pickSize(pickR.size, false); track("fit_finder_used", { id: p.id, size: pickR.size, fit: pref }); } }));
+    });
+    return form;
+  }
+
+  // footer voice line
+  if (VOICE) { $("#footVoice").textContent = "Everything ends. The stitching shouldn't."; $("#footVoice").hidden = false; }
+
   syncSave(); updateCount(); render(); fromHash();
+  // someone shared their saved list: show it (their saves stay apart from this visitor's own)
+  if (SHARED.length && !pd.open) { drawList("shared"); rv.showModal(); track("shared_saves_opened", { count: SHARED.length }); }
 })();

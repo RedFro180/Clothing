@@ -3,7 +3,7 @@ const { chromium, devices } = require('playwright');
 const fs = require('fs');
 const URL0 = 'file://' + require('path').join(__dirname, '..', 'site', 'index.html');
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const pick = a => a[Math.floor(rnd() * a.length)];
-const SEARCHES = ['skull', 'skeleton', 'black', 'gym', 'grief', 'funny', 'coffin', 'reaper', 'sad', 'death', 'pink', 'heavy', 'lift', 'grave', 'bones', 'rot', 'xl', 'zip up', 'mom', 'depression'];
+const SEARCHES = ['skeleton', 'meat', 'heart', 'flies', 'rot', 'pink', 'blue', 'red', 'bones', 'anatomy', 'socks', 'tee', 'beanie', 'funny', 'dark', 'sad', 'xl', 'zip up', 'organ', 'decay'];
 const PERSONAS = [
   ['ring-impulse', 'Sees the spinning ring, taps a hoodie, buys'],
   ['search', 'Knows a vibe, types a search'],
@@ -22,7 +22,7 @@ const PERSONAS = [
   ['set-buyer', 'Wants the matching hoodie + sweatpants, uses "Get the set"'],
   ['budget', 'On a budget: taps the Basics line, checks the fabric line, buys a Basics hoodie or tee'],
 ];
-const SOLD = { 10: ['L'], 27: ['M', 'L'], 44: ['XL'], 11: ['S'] };
+const SOLD = { 66: ['L'], 105: ['XL'], 11: ['S'] };
 (async () => {
   const b = await chromium.launch(); const runs = [];
   for (let i = 0; i < 50; i++) {
@@ -37,12 +37,12 @@ const SOLD = { 10: ['L'], 27: ['M', 'L'], 44: ['XL'], 11: ['S'] };
     let dropSeen = false;
     const closeDrop = async () => { if (await p.locator('#dropCard').isVisible().catch(() => false)) { dropSeen = true; await p.click('#dropCardX'); clicks++; log.push('closed drop-alert card'); } };
     const act = async (label, fn) => { try { await closeDrop(); await fn(); clicks++; log.push(label); } catch (e) { friction.push('FAILED: ' + label + ' (' + e.message.split('\n')[0].slice(0, 80) + ')'); } };
-    const startUrl = persona === 'shared-link' ? URL0 + '#' + pick(['everyone-gets-a-toe-tag', 'grief-has-weight', 'skeleton-wearing-meat', 'the-dirt-always-wins']) : URL0;
+    const startUrl = persona === 'shared-link' ? URL0 + '#' + pick(['a-heart-is-just-meat', 'flies-know-something', 'skeleton-wearing-meat', 'flies-know-something-tee']) : URL0;
     await p.goto(startUrl); await p.waitForTimeout(500);
     const vh = await p.evaluate(() => innerHeight);
     const firstScreen = await p.evaluate(() => ({ products: [...document.querySelectorAll('.ring-card, #grid .card')].filter(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > .5; }).length,
       priceVisible: [...document.querySelectorAll('.price, [data-for="fCat"] .tp, #heroShip, #resultCount')].some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }) }));
-    if (persona === 'returning') { await p.evaluate(() => localStorage.setItem('recent', JSON.stringify([60, 27, 44]))); await p.reload(); await p.waitForTimeout(400); }
+    if (persona === 'returning') { await p.evaluate(() => localStorage.setItem('recent', JSON.stringify([66, 1105, 2011]))); await p.reload(); await p.waitForTimeout(400); }
     const openCard = async sel => { await p.locator(sel).scrollIntoViewIfNeeded(); scrolls++; await p.locator(sel).click({ force: true }); await p.waitForTimeout(250); };
     const gridToView = async () => { await p.locator('#filters').scrollIntoViewIfNeeded(); scrolls++; };
     let wantSize = pick(['S', 'M', 'L', 'L', 'XL', 'XL', '2XL']);
@@ -54,15 +54,15 @@ const SOLD = { 10: ['L'], 27: ['M', 'L'], 44: ['XL'], 11: ['S'] };
       if (n === 0) { friction.push(`search "${q}" found nothing`); await act('clear filters', () => p.click('#clearBtn')); }
       await act('open first result', () => openCard('#grid .card >> nth=0'));
     }
-    if (persona === 'theme') { await gridToView(); const t = pick(['morgue', 'rot', 'anatomy', 'grave', 'grief', 'iron']); await act('search theme "' + t + '"', () => p.fill('#fSearch', t)); await p.waitForTimeout(300);
+    if (persona === 'theme') { await gridToView(); const t = pick(['rot', 'anatomy', 'decay', 'organs']); await act('search theme "' + t + '"', () => p.fill('#fSearch', t)); await p.waitForTimeout(300);
       if (!(await p.locator('#grid .card').count())) friction.push(`theme search "${t}" found nothing`); await act('open a result', () => openCard('#grid .card >> nth=' + Math.floor(rnd() * 4))); }
-    if (persona === 'color') { await gridToView(); const c = pick(['Black', 'Olive', 'Oxblood', 'Indigo', 'Plum', 'Sand', 'Charcoal']);
+    if (persona === 'color') { await gridToView(); const c = pick(['Dusty rose', 'Oxblood', 'Indigo']);
       const chip = p.locator('[data-for="fColor"] .chip', { hasText: c }); const inView = await chip.evaluate(e => { const r = e.getBoundingClientRect(); return r.right <= innerWidth && r.left >= 0; });
       if (!inView) friction.push(`color "${c}" chip off-screen; had to swipe the row`);
       await act('color chip ' + c, () => chip.click()); await act('open a result', () => openCard('#grid .card >> nth=0')); }
-    if (persona === 'scroll') { const k = 8 + Math.floor(rnd() * 30); await act(`scroll to product #${k + 1}`, () => openCard(`#grid .card >> nth=${k}`)); scrolls += Math.round(k / (phone ? 2 : 4)); }
+    if (persona === 'scroll') { const k = 4 + Math.floor(rnd() * 24); await act(`scroll to product #${k + 1}`, () => openCard(`#grid .card >> nth=${k}`)); scrolls += Math.round(k / (phone ? 2 : 4)); }
     if (persona === 'multi') { await act('open product', () => openCard('#grid .card >> nth=1')); }
-    if (persona === 'soldout') { await act('open toe tag (L sold out)', async () => { await p.evaluate(() => location.hash = 'everyone-gets-a-toe-tag'); await p.waitForTimeout(300); }); wantSize = 'L'; }
+    if (persona === 'soldout') { await act('open heart hoodie (L sold out)', async () => { await p.evaluate(() => location.hash = 'a-heart-is-just-meat'); await p.waitForTimeout(300); }); wantSize = 'L'; }
     if (persona === 'sizeunsure') { await act('open product', () => openCard('#grid .card >> nth=' + Math.floor(rnd() * 12))); }
     if (persona === 'category') { await gridToView(); const t = pick(['Tees', 'Hats', 'Underwear', 'Socks', 'Sweatpants']); await act('type chip ' + t, () => p.locator('[data-for="fCat"] .chip', { hasText: t }).first().click());
       const n = await p.locator('#grid .card').count(); log.push(`${t}: ${n} items`); if (!n) friction.push(`${t}: no items`);
@@ -80,7 +80,7 @@ const SOLD = { 10: ['L'], 27: ['M', 'L'], 44: ['XL'], 11: ['S'] };
       const fab = await p.textContent('#pdDetails li').catch(() => '');
       if (!/^Fabric: .*\d+% /.test(fab)) friction.push('Basics product: Fabric line with fiber % is not first in Details (' + fab.slice(0, 40) + ')');
       if (/natural|eco|sustainab|plastic-free/i.test(await p.textContent('#pdDetails'))) friction.push('Basics product uses a natural/eco/plastic-free claim');
-      const price = await p.textContent('#pdPrice'); if (!/\$(30|55|70)(?!\d)/.test(price)) friction.push('Basics price looks wrong: ' + price);
+      const price = await p.textContent('#pdPrice'); if (!/\$(30|55)(?!\d)/.test(price)) friction.push('Basics price looks wrong: ' + price);
     }
     if (persona === 'saver') {
       await gridToView();
@@ -92,7 +92,7 @@ const SOLD = { 10: ['L'], 27: ['M', 'L'], 44: ['XL'], 11: ['S'] };
       const rows = await p.locator('#rvList .rv-item').count(); if (rows !== 2) friction.push(`Saved list shows ${rows}`);
       await act('open a saved item', () => p.locator('#rvList .rv-item').first().click()); await p.waitForTimeout(300); }
     if (persona === 'set-buyer') {
-      await act('open a hoodie that has sweatpants', async () => { await p.evaluate(() => { location.hash = pickSet(); function pickSet() { const s = ['the-box-will-be-heavy', 'grief-has-weight', 'the-dirt-always-wins', 'everyone-gets-a-toe-tag']; return s[Math.floor(Math.random() * s.length)]; } }); await p.waitForTimeout(400); });
+      await act('open a hoodie that has sweatpants', async () => { await p.evaluate(() => { location.hash = pickSet(); function pickSet() { const s = ['skeleton-wearing-meat', 'a-heart-is-just-meat', 'flies-know-something']; return s[Math.floor(Math.random() * s.length)]; } }); await p.waitForTimeout(400); });
       const vis = await p.locator('#pdSet').isVisible(); if (!vis) friction.push('no "Get the set" on a hoodie with matching sweatpants');
       else {
         const n0 = await p.evaluate(() => (JSON.parse(localStorage.getItem('preorder-list-v1') || '[]')).length);
@@ -108,7 +108,7 @@ const SOLD = { 10: ['L'], 27: ['M', 'L'], 44: ['XL'], 11: ['S'] };
       else { const t = pick(['Tee', 'Beanie', 'Dad cap', 'Boxers', 'Socks', 'Sweatpants']);
         await act('switch to ' + t, () => p.locator('#pdAlsoList .also', { hasText: t }).first().click()); await p.waitForTimeout(300);
         const after = await p.evaluate(() => ({ name: document.querySelector('#pdName').textContent, on: document.querySelector('#pdAlsoList [aria-checked="true"] .also-l').textContent }));
-        if (after.name !== before || after.on !== t) friction.push(`picker switch wrong: ${JSON.stringify(after)}`); else log.push('switched to ' + t); } }
+        if (after.name !== before || !after.on.toLowerCase().includes(t.toLowerCase())) friction.push(`picker switch wrong: ${JSON.stringify(after)}`); else log.push('switched to ' + t); } }
     if (persona === 'returning') { const vis = await p.locator('#rvBtn').isVisible(); if (!vis) friction.push('recently viewed button not visible'); await act('open recently viewed', () => p.click('#rvBtn')); await act('pick from recent', () => p.locator('.rv-item').first().click()); }
     // ---------- inside product ----------
     const open = await p.evaluate(() => document.querySelector('#pd').open);

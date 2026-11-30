@@ -45,7 +45,7 @@ const { chromium } = require('playwright');
   await add(p, 0); await p.click('#bagBtn'); R.priceAfterEdit = (await p.textContent('#bagTotal')).replace(/\s+/g, ' ').slice(0, 40); await c.close();
   console.log(JSON.stringify(R, null, 1)); console.log('page errors', errs); await b.close();
   const ok = R.qtyCapped === '3' && R.maxOrder === '8' && R.tamperedCount === '3' && R.honeypotMsg === 'Sent.' && !R.honeypotTracked
-    && /check your details/.test(R.instantMsg) && /size guide/.test(R.noAgreeMsg) && /valid email/.test(R.badEmailMsg) && R.noScriptRan
+    && /check your details/.test(R.instantMsg) && /Terms of Sale/.test(R.noAgreeMsg) && /valid email/.test(R.badEmailMsg) && R.noScriptRan
     && /Too many/.test(R.rate[3]) && !errs.length;
   console.log(ok ? 'ABUSE TESTS PASSED' : 'ABUSE TESTS FAILED'); process.exit(ok ? 0 : 1);
 })();

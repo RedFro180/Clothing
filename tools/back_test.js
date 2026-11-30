@@ -24,9 +24,9 @@ const OTHER = "file://" + path.join(__dirname, "..", "site", "policies.html");
     await p.evaluate(() => document.querySelector("#grid .card").click()); await p.waitForTimeout(300);
     await p.keyboard.press("Escape"); await p.waitForTimeout(400); ok("Esc closes", (await open()) === "-");
     await back(); ok("Back with nothing open leaves the shop", /policies\.html/.test(p.url()), p.url());
-    await p.goto(URL0 + "#the-box-will-be-heavy"); await p.waitForTimeout(600); ok("shared link opens product", (await open()) === "pd");
+    await p.goto(URL0 + "#flies-know-something"); await p.waitForTimeout(600); ok("shared link opens product", (await open()) === "pd");
     await back(); ok("Back closes a shared-link product", (await open()) === "-", await open());
-    await p.evaluate(() => { location.hash = "everyone-gets-a-toe-tag"; }); await p.waitForTimeout(400);
+    await p.evaluate(() => { location.hash = "a-heart-is-just-meat"; }); await p.waitForTimeout(400);
     ok("changing the #product link opens it", (await open()) === "pd", await open());
     await c.close();
   }

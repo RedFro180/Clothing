@@ -1255,3 +1255,128 @@ dialog:not([open]) { display: none !important; }
 /* line chips + color dots: wrap instead of widening the page on mid-size windows */
 @media (min-width: 601px) { .fb-row { flex-wrap: wrap; row-gap: 8px; } }
 @media (max-width: 360px) { #filters .chips.tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ===== SPEED + TRIM (2026-11-30, audit fixes 1–4, 7, 11; 6 item types) ===== */
+/* ring: two copies of each picture; the dim one has a fixed filter (drawn once), the bright one fades over it (cheap opacity only) */
+.ring-card .tile img.ring-dim { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(.55) drop-shadow(0 0 1.2px rgba(236,229,216,.5)); }
+.ring-card .tile img.ring-lit { position: relative; will-change: opacity; }
+/* grid: content-visibility:auto was tried (audit fix 3) and removed: on iPhone SE skipped cells came back ~17px off their
+   real height, so the page jumped 8–33px under an open pop-up. With 30 products every card is cheap to render anyway. */
+/* 6 item types: one row of 6 on wide and mid screens, 3 + 3 on phones */
+@media (min-width: 1101px) {
+  .fb-top { flex-wrap: nowrap; gap: 14px; }
+  .tabs-row { flex: 1 1 auto; min-width: 0; }
+  #filters .chips.tabs { flex-wrap: nowrap !important; gap: 6px; }
+  #filters .chips.tabs .chip { flex: 0 1 auto !important; padding: 0 12px; font-size: 13.5px; gap: 5px; }
+  #filters .chips.tabs .tp { font-size: 12.5px; }
+  .fb-tools { flex: 0 0 auto; }
+}
+@media (min-width: 601px) and (max-width: 1100px) { #filters .chips.tabs { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; } }
+@media (max-width: 600px) { #filters .chips.tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } #filters .chips.tabs .chip { font-size: 14px; } }
+/* 3 colors: dots in one row on phones */
+@media (max-width: 600px) { #filters .chips.dots { display: flex !important; gap: 10px; justify-content: flex-start; } }
+/* round focus ring on the list / saved close buttons (matched the square default before) */
+.x { width: 44px; height: 44px; border-radius: 50%; display: inline-grid; place-items: center; padding: 0; }
+.x:focus-visible { outline: 2px solid #8f2a25; outline-offset: 1px; border-radius: 50%; }
+
+/* ===== FEATURES (2026-11-30): news strip, search suggestions, dig one up, added feedback, scroll reveal, shared saves, fit finder ===== */
+/* news strip above the header (real facts from config.js TICKER) */
+.ticker { position: relative; z-index: 21; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 34px; padding: 4px 52px;
+  background: #1c1815; border-bottom: 1px solid rgba(236,229,216,.10); color: #d9d1c3; font: 500 13px/1.35 var(--sans); letter-spacing: .02em; text-align: center; }
+.ticker[hidden] { display: none; }
+.tk-line { margin: 0; }
+.tk-btn { position: absolute; right: max(12px, calc((100% - var(--wrap)) / 2)); top: 50%; transform: translateY(-50%); width: 28px; height: 28px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(15,13,12,.5); border: 1px solid rgba(236,229,216,.25); color: rgba(236,229,216,.75); font-size: 10px; letter-spacing: -1.5px; cursor: pointer; }
+.tk-btn::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }   /* 44px tap area */
+.tk-btn:hover, .tk-btn:focus-visible { color: #ece5d8; border-color: rgba(236,229,216,.7); }
+.tk-btn:focus-visible { outline: 2px solid #c9a27e; outline-offset: 2px; }
+@media (max-width: 600px) { .ticker { font-size: 12.5px; padding: 4px 46px 4px 14px; justify-content: flex-start; text-align: left; } .tk-btn { right: 8px; } }
+@media (prefers-reduced-motion: no-preference) { .tk-line.in { animation: tkIn .45s ease-out; } }
+@keyframes tkIn { from { opacity: 0; translate: 0 4px; } }
+/* honest drop countdown (only with a real future date) */
+.drop-count { display: inline-block; margin: 10px 0 0; padding: 5px 12px; border: 1px solid rgba(236,229,216,.22); border-radius: 999px; font: 600 13px/1.3 var(--sans); color: #ece5d8; }
+.drop-count[hidden] { display: none; }
+/* search suggestions */
+.fb-tools { position: relative; }
+.sugs { position: absolute; z-index: 30; top: calc(100% + 2px); left: 0; width: min(400px, calc(100vw - 24px)); max-height: min(70vh, 460px); overflow-y: auto; margin: 0; padding: 6px; list-style: none;
+  background: #f4efe6; color: #1a1714; border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(26,23,20,.12); }
+.sugs[hidden] { display: none; }
+.sug { display: grid; grid-template-columns: 48px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 6px 8px; border-radius: 12px; cursor: pointer; min-height: 56px; }
+.sug-pic { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: 10px; background: #e8e2d6; overflow: hidden; display: block; }
+.sug-pic img { width: 100%; height: 100%; object-fit: contain; }
+.sug-name { font: 600 14px/1.25 var(--sans); align-self: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sug-meta { font: 400 12.5px/1.3 var(--sans); color: #5e554b; align-self: start; }
+.sug:hover, .sug[aria-selected="true"] { background: #e2d6c4; }
+.sug[aria-selected="true"] { box-shadow: inset 0 0 0 2px #8f2a25; }
+@media (max-width: 600px) { .sugs { width: 100%; } }
+/* dig one up */
+.result-bar { flex-wrap: wrap; }
+.dig { position: relative; margin-left: auto; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px 0 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(236,229,216,.22); background: transparent; color: #d9d1c3; font: 600 13.5px/1 var(--sans); }
+.dig[hidden] { display: none; }
+.dig:hover { border-color: rgba(236,229,216,.5); color: #ece5d8; }
+.dig:focus-visible { outline: 2px solid #c9a27e; outline-offset: 2px; }
+@media (pointer: coarse) { .dig { height: 44px; } }
+.dig-ico { transform-origin: 30% 80%; }
+.dirt { position: absolute; left: 18px; top: 22px; width: 4px; height: 4px; border-radius: 50%; background: transparent; pointer-events: none; }
+.dig.digging .dig-ico { animation: dig .3s ease-in-out 2; }
+.dig.digging .dirt { animation: dirt .6s ease-out; }
+@keyframes dig { 0% { transform: rotate(0); } 50% { transform: rotate(-28deg) translateY(2px); } 100% { transform: rotate(0); } }
+@keyframes dirt { 0% { background: #7a6c50; box-shadow: 0 0 #7a6c50, 0 0 #5c5040, 0 0 #7a6c50, 0 0 #5c5040; }
+  100% { background: transparent; box-shadow: -10px -16px rgba(122,108,80,0), 6px -20px rgba(92,80,64,0), -4px -24px rgba(122,108,80,0), 12px -12px rgba(92,80,64,0); } }
+/* added: list count pulse, flying picture, message with Undo */
+.count.pulse { animation: pulse .5s ease-out; }
+@keyframes pulse { 0% { transform: scale(1); } 40% { transform: scale(1.45); background: #c0443c; } 100% { transform: scale(1); } }
+.fly-ghost { position: fixed; z-index: 10000; pointer-events: none; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0,0,0,.35)); }
+.toast { position: fixed; z-index: 9000; left: 50%; bottom: 22px; translate: -50% 14px; display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; justify-content: center;
+  max-width: min(560px, calc(100vw - 24px)); padding: 10px 10px 10px 18px; border-radius: 18px; background: #1a1714; color: #f4efe6; font: 500 14.5px/1.35 var(--sans);
+  box-shadow: 0 14px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(236,229,216,.14); opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; }
+.toast.show { opacity: 1; translate: -50% 0; pointer-events: auto; }
+.toast-acts { display: inline-flex; gap: 4px; }
+.toast-acts[hidden] { display: none; }
+.toast-btn { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(236,229,216,.3); background: none; color: #f4efe6; font: 600 13.5px/1 var(--sans); cursor: pointer; }
+.toast-btn:hover { border-color: #f4efe6; }
+.toast-btn:focus-visible { outline: 2px solid #e6c9a8; outline-offset: 2px; }
+@media (pointer: coarse) { .toast-btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; translate: -50% 0; } }
+/* scroll reveal (pure CSS; browsers without scroll-driven animations just show the cards) + short fade after filter changes */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fx .grid .card-cell { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 32px; scale: .96; } }
+@media (prefers-reduced-motion: no-preference) {
+  .fx .grid.refresh .card { animation: refresh .42s ease-out both; animation-delay: calc(var(--i, 0) * 28ms); }
+}
+@keyframes refresh { from { opacity: 0; translate: 0 12px; } }
+/* footer line */
+.foot-voice { font-style: italic; color: #8f8578 !important; }
+.foot-voice[hidden] { display: none; }
+/* saved panel: share / shared with you */
+.rv-share { display: grid; gap: 6px; margin: 12px 0 4px; }
+.rv-share[hidden] { display: none; }
+.rv-share .btn[hidden] { display: none; }
+.share-url { display: block; margin-top: 4px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; word-break: break-all; user-select: all; }
+.rv-tabs button[hidden] { display: none; }
+.rv-tabs button:focus-visible { outline: 2px solid #8f2a25; outline-offset: 2px; }
+/* fit finder (inside the size guide, only once the chart has numbers) */
+.ff { display: grid; gap: 10px; margin: 0 0 14px; padding: 12px; border: 1px solid #e0d6c6; border-radius: 14px; background: #fbf8f2; }
+.ff .sg-title { margin: 0; }
+.ff-row { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: center; font-size: 14px; }
+.ff-row input { height: 44px; padding: 0 12px; border: 1px solid #cbbfab; border-radius: 10px; font-size: 16px; width: 100%; min-width: 0; background: #fff; color: #1a1714; }
+.ff-fit { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.ff-fit legend { font-weight: 600; margin-bottom: 4px; padding: 0; }
+.ff-fit label { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+.ff-out { margin: 0; font-size: 14px; line-height: 1.45; }
+.ff-out:empty { display: none; }
+/* the filter bar is its own stacking context (backdrop blur): lift it over the grid so search suggestions sit on top */
+#filters.fbar { position: relative; top: auto; z-index: 6; }
+@media (max-width: 600px) { #filters .chips.dots .chip.dot { flex: 0 0 auto; } }
+@media (max-width: 600px) {
+  .toast { left: 10px; right: 10px; translate: 0 14px; max-width: none; flex-wrap: nowrap; padding: 6px 6px 6px 14px; gap: 8px; font-size: 14px; border-radius: 16px; }
+  .toast.show { translate: 0 0; }
+  .toast-text { flex: 1 1 auto; min-width: 0; }
+  .toast-btn { padding: 0 10px; }
+}
+@media (max-width: 600px) { .rv-tabs button { padding: 0 6px; font-size: 13px; line-height: 1.15; } }

@@ -52,7 +52,8 @@ async function popupFits(p, ok, tag = "") {
 
     // full customer order: search, open, size, add, list, form, send
     await p.evaluate(() => document.querySelector("#shop").scrollIntoView({ behavior: "instant" }));
-    await p.fill("#fSearch", "skull"); await p.waitForTimeout(400);
+    await p.fill("#fSearch", "skeleton"); await p.waitForTimeout(400);
+    await p.keyboard.press("Escape"); await p.waitForTimeout(100);   // close the search suggestions (they sit over the grid while typing)
     ok("search finds hoodies", (await p.locator("#grid .card").count()) > 0);
     await p.locator("#grid .card").first().click(); await p.waitForTimeout(400);
     await popupFits(p, ok);

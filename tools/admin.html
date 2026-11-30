@@ -97,7 +97,6 @@
       <label>Basics hoodie fabric weight <small>e.g. 310 GSM</small><input type="text" data-obj="WEIGHT" data-sub="hoodie-basics" maxlength="40"></label>
       <label>Basics tee fit <input type="text" data-obj="FIT" data-sub="tee-basics" maxlength="140"></label>
       <label>Basics tee fabric weight <input type="text" data-obj="WEIGHT" data-sub="tee-basics" maxlength="40"></label>
-      <label>Coach jacket fit <input type="text" data-obj="FIT" data-sub="jacket" maxlength="140"></label>
       <label>Sweatpants fabric weight <input type="text" data-obj="WEIGHT" data-sub="sweatpants" maxlength="40"></label>
       <label>Boxers fit <input type="text" data-obj="FIT" data-sub="underwear" maxlength="140"></label>
       <label>Socks fit <input type="text" data-obj="FIT" data-sub="socks" maxlength="140"></label>
@@ -119,6 +118,22 @@
     <h3>Hoodies</h3>
     <table><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Sleeve</th></tr></thead><tbody id="sizeRows"></tbody></table>
     <div id="otherCharts"></div></section>
+
+  <section><h2>Shop features</h2><p class="hint">Switch each one on or off. All of them respect the shopper's "reduce motion" setting.</p>
+    <div class="grid">
+      <label class="check"><input type="checkbox" data-k="VOICE" data-bool> Dark, dry wording (empty list, no results, "added" message, footer line)</label>
+      <label class="check"><input type="checkbox" data-k="ADD_FEEDBACK" data-bool> After Add: picture flies to the list, message with Undo</label>
+      <label class="check"><input type="checkbox" data-k="SEARCH_SUGGEST" data-bool> Search suggestions with pictures while typing</label>
+      <label class="check"><input type="checkbox" data-k="DIG_BUTTON" data-bool> "Dig one up" button (random product)</label>
+      <label class="check"><input type="checkbox" data-k="MOTION_REVEAL" data-bool> Products rise in on scroll; fade when filters change</label>
+      <label class="check"><input type="checkbox" data-k="SHARE_SAVED" data-bool> "Share this list" in Saved</label>
+      <label class="check"><input type="checkbox" data-k="FIT_FINDER" data-bool> "Find my size" in the size guide <small>(shows once the size chart has chest numbers)</small></label>
+      <label class="check"><input type="checkbox" data-k="TICKER_ON" data-bool> News strip above the header</label>
+      <label>Next drop date <small>Real date only, e.g. 2027-01-15T18:00:00-05:00. Blank = hidden. Disappears after it passes.</small><input type="text" data-k="NEXT_DROP" maxlength="40"></label>
+      <label>Next drop label <small>e.g. Next drop</small><input type="text" data-k="NEXT_DROP_LABEL" maxlength="30"></label>
+    </div>
+    <label style="display:block;margin-top:8px">News strip lines <small>One per line. {ship_window} and {free_ship_over} fill in from the settings above; a line whose value is empty is skipped. Real facts only: no "only 3 left", fake timers or "people viewing".</small><textarea id="tickerText" rows="5" style="width:100%;height:auto"></textarea></label>
+  </section>
 
   <section><h2>Data &amp; extras</h2>
     <div class="grid">
@@ -149,6 +164,10 @@
     i.value = C[o][k] ?? "";
     i.addEventListener("input", () => { C[o][k] = i.value.trim(); build(); });
   });
+  // news strip lines (one per line)
+  C.TICKER = Array.isArray(C.TICKER) ? C.TICKER : [];
+  $("#tickerText").value = C.TICKER.join("\n");
+  $("#tickerText").addEventListener("input", () => { C.TICKER = $("#tickerText").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 8); build(); });
   // size chart
   const sizes = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
   sizes.forEach(s => { if (!C.SIZE_CHART.find(r => r.size === s)) C.SIZE_CHART.push({ size: s, chest: "", length: "", sleeve: "" }); });
@@ -167,7 +186,6 @@
     sweatpants: { title: "Sweatpants (inches, flat)", sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL"], cols: [["waist", "Waist"], ["hip", "Hip"], ["inseam", "Inseam"]] },
     "hoodie-basics": { title: "Basics hoodie (inches, flat)", sizes: ["S", "M", "L", "XL", "2XL", "3XL"], cols: [["chest", "Chest"], ["length", "Length"], ["sleeve", "Sleeve"]] },
     "tee-basics": { title: "Basics tee (inches, flat)", sizes: ["S", "M", "L", "XL", "2XL", "3XL"], cols: [["chest", "Chest"], ["length", "Length"], ["sleeve", "Sleeve"]] },
-    jacket: { title: "Basics coach jacket (inches, flat, snapped)", sizes: ["S", "M", "L", "XL", "2XL", "3XL"], cols: [["chest", "Chest"], ["length", "Length"], ["sleeve", "Sleeve"]] },
   };
   C.SIZE_CHARTS = C.SIZE_CHARTS || {};
   for (const [t, g] of Object.entries(OTHER)) {
@@ -269,8 +287,24 @@ ${Object.entries(C.SIZE_CHARTS).map(([t, rows]) => `    ${/^[A-Za-z_]\w*$/.test(
   DROP_PROMPT: ${C.DROP_PROMPT === false ? "false" : "true"},
   // About section (text "" hides it).
   ABOUT: ${JSON.stringify(C.ABOUT || { title: "", text: "", photo: "" })},
-  // The spinning ring shows the Featured hoodies. Seconds for one full turn; bigger = slower.
+  // The spinning ring shows the Featured items. Seconds for one full turn; bigger = slower.
   HERO_SPEED: ${Number(C.HERO_SPEED) || 24},
+  // Shop features (true = on). All follow the shopper's "reduce motion" setting.
+  VOICE: ${C.VOICE === false ? "false" : "true"},
+  ADD_FEEDBACK: ${C.ADD_FEEDBACK === false ? "false" : "true"},
+  // News strip: real facts only. {ship_window} / {free_ship_over} fill in; a line with an empty value is skipped.
+  TICKER_ON: ${C.TICKER_ON === false ? "false" : "true"},
+  TICKER: [
+${(C.TICKER || []).map(t => "    " + q(t) + ",").join("\n")}
+  ],
+  SEARCH_SUGGEST: ${C.SEARCH_SUGGEST === false ? "false" : "true"},
+  DIG_BUTTON: ${C.DIG_BUTTON === false ? "false" : "true"},
+  MOTION_REVEAL: ${C.MOTION_REVEAL === false ? "false" : "true"},
+  SHARE_SAVED: ${C.SHARE_SAVED === false ? "false" : "true"},
+  FIT_FINDER: ${C.FIT_FINDER === false ? "false" : "true"},
+  // Next drop: a real future date ("" = hidden). It disappears once the date passes and never resets.
+  NEXT_DROP: ${q(C.NEXT_DROP || "")},
+  NEXT_DROP_LABEL: ${q(C.NEXT_DROP_LABEL || "Next drop")},
 };
 `;
   }
@@ -296,6 +330,12 @@ ${Object.entries(C.SIZE_CHARTS).map(([t, rows]) => `    ${/^[A-Za-z_]\w*$/.test(
     if (/best ?sell/i.test(C.FEATURED_LABEL || "")) W.push("Only say best seller once real sales back it up.");
     for (const k of Object.keys(C.SOLD_OUT)) if (!ids.has(Number(k))) E.push(`Sold-out design ${k} doesn't exist.`);
     if (!C.SIZE_CHART.some(r => r.chest || r.length || r.sleeve)) W.push("Size guide has no measurements yet.");
+    for (const t of C.TICKER || []) {
+      if (/only \d+ left|selling fast|almost gone|\d+ (people|others) (are )?(viewing|looking|watching)|ends (soon|tonight)|hurry|last chance/i.test(t)) E.push(`News line "${t}" reads as fake urgency. Only real facts.`);
+      const bad = (t.match(/\{(\w+)\}/g) || []).filter(x => !["{ship_window}", "{free_ship_over}", "{shipping}"].includes(x)); if (bad.length) E.push(`News line uses unknown ${bad.join(", ")}.`);
+    }
+    if (C.NEXT_DROP && !(Date.parse(C.NEXT_DROP) > 0)) E.push("Next drop date isn't a date (e.g. 2027-01-15T18:00:00-05:00).");
+    else if (C.NEXT_DROP && Date.parse(C.NEXT_DROP) < Date.now()) W.push("Next drop date is in the past, so it's hidden.");
     return { E, W };
   }
   function build() {

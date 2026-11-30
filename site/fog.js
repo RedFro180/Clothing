@@ -1,6 +1,6 @@
 // Background: a warm near-black "darkroom" with slow drifting smoke, film grain and a soft vignette.
 // Colors come from the brand (bone, a hint of oxblood), not Halloween orange/green/purple.
-// Draws on <canvas id="space"> behind the page. Pauses when the tab is hidden;
+// Draws on <canvas id="space"> behind the page. Pauses when the tab is hidden or a pop-up is open;
 // one still frame if the visitor prefers reduced motion.
 (() => {
   "use strict";
@@ -92,14 +92,34 @@
     ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
   }
 
+  // Speed (audit 2026-11-30): sleeps while a pop-up covers the page or the tab is hidden; 30 fps on low-end devices
+  // (4 or fewer CPU cores / 4 GB or less memory) or when frames are measured slow; a still frame if even that is too slow.
+  const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  let started = performance.now(), minGap = lowEnd ? 33 : 0, raf = 0, ema = 16, n = 0, frozen = false, slow30 = 0;
+  const covered = () => !!document.querySelector("dialog[open]");
   function loop(now) {
-    const dt = last ? Math.min(now - last, 50) : 16; last = now;
-    if (!document.hidden) frame(dt);
-    requestAnimationFrame(loop);
+    raf = 0;
+    if (document.hidden || covered() || frozen) { last = 0; return; }   // asleep until wake()
+    const gap = last ? now - last : Infinity;   // first frame after waking always draws
+    if (gap >= minGap - 2) {
+      if (last && now - started > 4000) { ema = ema * 0.92 + Math.min(gap, 200) * 0.08; n++; }   // ignore the busy first seconds of page load
+      const dt = last ? Math.min(gap, 50) : 16; last = now;
+      frame(dt);
+      // measured: frames keep arriving late → drop to 30 fps; still late at 30 fps for ~3 s → keep one still frame
+      if (n > 45 && !minGap && ema > 24) { minGap = 33; n = 0; ema = 33; }
+      else if (n > 90 && minGap && ema > 60) { if (++slow30 > 1) { frozen = true; return; } n = 0; }
+    }
+    raf = requestAnimationFrame(loop);
   }
+  function wake() { if (!still && !raf && !frozen && !document.hidden && !covered()) { last = 0; raf = requestAnimationFrame(loop); } }
 
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(setup, 150); });
-  window.addEventListener("scroll", () => { scrollY = window.scrollY || 0; if (still) frame(0); }, { passive: true });
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { setup(); if (frozen) frame(0); }, 150); });
+  window.addEventListener("scroll", () => { scrollY = window.scrollY || 0; if (still || frozen) frame(0); }, { passive: true });
+  document.addEventListener("visibilitychange", wake);
+  // pop-ups are dialogs: watch their open attribute (dialogs exist before this runs only if the script is after them, so watch the body too)
+  const mo = new MutationObserver(wake);
+  const watch = () => document.querySelectorAll("dialog").forEach(d => mo.observe(d, { attributes: true, attributeFilter: ["open"] }));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
   setup();
-  if (!still) requestAnimationFrame(loop);
+  if (!still) wake();
 })();

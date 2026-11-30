@@ -16,8 +16,12 @@ SITE = os.path.normpath(os.path.join(HERE, "..", "site"))
 IMG = os.path.join(SITE, "img")
 PHOTOS = os.path.join(SITE, "photos")   # drop real photos here as NN-anything.jpg (e.g. 11-front.jpg); they show first
 
-# Design numbers shown in the top row, in order. Swap for real best sellers once orders exist.
-FEATURED = [11, 10, 27, 44, 29, 60, 13, 48]
+# The shop carries only these designs (owner decision 2026-11-30), each on every item in both lines.
+DESIGNS = [11, 66, 105]       # "You are a skeleton wearing meat." / "A heart is just meat." / "The flies know something."
+# The spinning ring at the top, in order: (picture kind, design number). A mix of the 3 designs across item types.
+# Swap for real best sellers once orders exist.
+FEATURED = [("hoodie", 11), ("tee", 66), ("hoodie", 105), ("sweatpants", 11), ("hoodie", 66), ("tee", 105), ("sweatpants", 66), ("tee", 11)]
+def feat(kind, num): return FEATURED.index((kind, num)) + 1 if (kind, num) in FEATURED else None
 PRICE = 150          # hoodie price, USD (docs/margin-model.xlsx: ~52% margin at $150, US conventional)
 SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"]
 
@@ -30,7 +34,6 @@ TYPES = [
     ("underwear", "Underwear", "pair of boxers", "boxers", 38, True),
     ("socks", "Socks", "pair of socks", "socks", 24, True),
     ("sweatpants", "Sweatpants", "pair of sweatpants", "sweatpants", 140, True),
-    ("jacket", "Jackets", "jacket", "jackets", 70, True),          # Basics line only (coach jacket)
 ]
 TPRICE = {t[0]: t[4] for t in TYPES}
 NATURAL_DYE = "Natural dyes fade gradually with sun and washing"
@@ -76,11 +79,10 @@ FABRIC = {"hoodie": "Fabric: 70% Cotton, 30% Hemp" + TARGET, "tee": "Fabric: 70%
 # ---------- Basics line (docs/value-line.md, docs/value-line-manufacturing.md) ----------
 # Lower-price line on ready-made blanks with a 1-color plastisol print. Polyester and plastisol are allowed here, so
 # NOTHING on these products may say natural, eco, sustainable or plastic-free (FTC Green Guides).
-# Designs: type-only / mild, ad risk L (designs/concepts.md), none from the 12-design STARTER set.
-BASICS_HOODIES = [12, 22, 24, 29, 37, 86]
-BASICS_TEES = [12, 24]          # tee pictures reuse the starter tees' plain side + fabric (same color), so only 2 new files each
-BASICS_JACKET = 86              # one coach jacket, black (docs/value-line-manufacturing.md §4b, §7)
-BASICS_PRICE = {"hoodie": 55, "tee": 30, "jacket": 70}
+# Same 3 designs as the Natural line; Basics reuse the Natural pictures of the same design (no new files).
+BASICS_HOODIES = DESIGNS
+BASICS_TEES = DESIGNS
+BASICS_PRICE = {"hoodie": 55, "tee": 30}
 BASICS_SIZES = ["S", "M", "L", "XL", "2XL", "3XL"]
 PLASTISOL = "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)"
 BASICS_HOODIE_DETAILS = ["Brushed fleece, midweight (~300–330 GSM)",
@@ -90,9 +92,6 @@ BASICS_HOODIE_DETAILS = ["Brushed fleece, midweight (~300–330 GSM)",
 BASICS_TEE_DETAILS = ["Ringspun cotton jersey, ~200–220 GSM", PLASTISOL,
     "Cotton fabric, but the ink is plastic-based, so this tee is not part of the no-plastic line",
     "Care: wash cold inside out, tumble low or hang dry. Don't iron the print."]
-BASICS_JACKET_DETAILS = ["Water-resistant, not waterproof: a PFAS-free water-repellent finish sheds light rain. Seams are not taped, and the finish wears down with washing.",
-    "Snap front, turn-down collar, side pockets, drawcord hem", "Print: plastisol screen print on the back (PVC-based ink, made to bond to nylon)",
-    "Care: wash cold, hang dry. No dryer, no iron, no fabric softener (it stops the water-repellent finish working)."]
 BASICS_TAGS = "basics budget cheap value lower price"
 
 THEMES = {
@@ -195,6 +194,8 @@ def main():
         os.remove(os.path.join(IMG, f))
     products = []
     for i, d in enumerate(S.all_designs(), 1):
+        if i not in DESIGNS:
+            continue
         f = S.render(i, d, clean=True, out=IMG)
         extra = S.extra_views(i, d, IMG)
         cname, fab, ink = S.color_for(i)
@@ -212,7 +213,7 @@ def main():
             "type": "hoodie", "typeLabel": "Hoodie", "word": "hoodie", "theme": theme_for(d), "color": cname.split(" (")[0],
             "colorNote": cname, "tags": search_tags(d, theme_for(d), cname.split(" (")[0]) + " " + HOODIE_TAGS, "hex": fab, "light": lum(fab) > 450,
             "placement": PLACE[d["place"]], "price": PRICE, "sizes": SIZES, "img": "img/" + f, "imgs": imgs,
-            "featured": FEATURED.index(i) + 1 if i in FEATURED else None,
+            "featured": feat("hoodie", i),
             "tier": "natural", "chart": "hoodie", "fabric": FABRIC["hoodie"],
             "details": [FABRIC["hoodie"], f"Color: {cname}"] + HOODIE_DETAILS + [f"{PLACE[d['place']]}, natural-dye or embroidered", NATURAL_DYE, PREORDER, "All sales final: check the size guide"],
             "notes": [],
@@ -220,7 +221,7 @@ def main():
     designs = S.all_designs()
     for k, (kind, typ, label, sizes, placement, details, notes, *rest) in enumerate(ITEMS, 1):
         price = rest[0] if rest else TPRICE[typ]
-        for num in I.STARTER:
+        for num in DESIGNS:
             d = designs[num - 1]
             main, extra, sides, cname = I.render_item(kind, num, d, IMG)
             color = cname.split(" (")[0]
@@ -238,7 +239,7 @@ def main():
                 "type": typ, "typeLabel": label, "word": SINGULAR[typ] if typ != "hats" else label.lower(), "theme": theme, "color": color, "colorNote": cname,
                 "tags": search_tags(d, theme, color) + " " + TYPE_TAGS[kind], "hex": fab_of(num), "light": lum(fab_of(num)) > 450,
                 "placement": placement or PLACE[d["place"]], "price": price, "sizes": sizes, "img": "img/" + main, "imgs": imgs,
-                "featured": None,
+                "featured": feat(kind, num),
                 "tier": "natural", "chart": typ, "fabric": FABRIC[kind],
                 "details": [FABRIC[kind], f"Color: {cname}"] + details + ([f"{placement or PLACE[d['place']]}, natural dye"] if typ in ("tee", "sweatpants") else []) + [NATURAL_DYE, PREORDER],
                 "notes": notes,
@@ -261,42 +262,31 @@ def main():
             "details": ["Fabric: 80% Cotton, 20% Polyester", f"Color: {color}"] + BASICS_HOODIE_DETAILS + [PREORDER, "All sales final: check the size guide"],
             "notes": ["All sales final: check the size guide"],
         })
-    for num in BASICS_TEES:           # tee pictures: new front + close-up; plain side and fabric match the starter tees of the same color
-        d = designs[num - 1]
-        main, extra, sides, cname = I.render_item("tee", num, d, IMG)
+    by_tee = {p["design"]: p for p in products if p["type"] == "tee" and p["tier"] == "natural"}
+    for num in BASICS_TEES:           # same pictures as the Natural tee of this design (no new files)
+        d, t = designs[num - 1], by_tee[num]
         color, theme = plain(num), theme_for(d)
-        imgs = [{"src": "img/" + main, "alt": f"{sides[0]}, with print"}, {"src": "img/" + extra[0], "alt": f"{sides[1]}, plain"},
-                {"src": "img/" + extra[1], "alt": "Print close-up"}, {"src": "img/" + extra[2], "alt": f"Fabric color: {color}"}]
+        imgs = [dict(im) for im in t["imgs"] if not im["src"].startswith("photos/")]
+        for im in imgs:
+            im["alt"] = im["alt"].replace("with design", "with print").replace("Design close-up", "Print close-up")
+        imgs[-1]["alt"] = f"Fabric color: {color}"
         products.append({
             "id": 9000 + num, "design": num, "slug": d["slug"] + "-basics-tee", "name": title_case(d["lines"]), "sub": d["sub"],
             "type": "tee", "typeLabel": "Tee", "word": "tee", "theme": theme, "color": color, "colorNote": color,
             "tags": search_tags(d, theme, color) + " tee tees t-shirt tshirt shirt cotton jersey " + BASICS_TAGS,
             "hex": fab_of(num), "light": lum(fab_of(num)) > 450, "placement": PLACE[d["place"]], "price": BASICS_PRICE["tee"], "sizes": BASICS_SIZES,
-            "img": "img/" + main, "imgs": imgs, "featured": None, "tier": "basics", "chart": "tee-basics", "fabric": "Fabric: 100% Cotton",
+            "img": t["img"], "imgs": imgs, "featured": None, "tier": "basics", "chart": "tee-basics", "fabric": "Fabric: 100% Cotton",
             "details": ["Fabric: 100% Cotton", f"Color: {color}"] + BASICS_TEE_DETAILS + [PREORDER, "All sales final: check the size guide"],
             "notes": ["All sales final: check the size guide"],
         })
-    num = BASICS_JACKET; d = designs[num - 1]
-    main, extra, sides, cname = I.render_jacket(num, d, IMG)
-    imgs = [{"src": "img/" + main, "alt": "Back, with print"}, {"src": "img/" + extra[0], "alt": "Front, snap closure"},
-            {"src": "img/" + extra[1], "alt": "Print close-up"}, {"src": "img/" + extra[2], "alt": f"Fabric: {cname} nylon"}]
-    products.append({
-        "id": 10000 + num, "design": num, "slug": d["slug"] + "-coach-jacket", "name": title_case(d["lines"]), "sub": d["sub"],
-        "type": "jacket", "typeLabel": "Coach jacket", "word": "jacket", "theme": theme_for(d), "color": cname, "colorNote": cname,
-        "tags": search_tags(d, theme_for(d), cname) + " jacket jackets coach windbreaker nylon rain water-resistant outerwear " + BASICS_TAGS,
-        "hex": I.JACKET_COLOR[1], "light": False, "placement": "Back print", "price": BASICS_PRICE["jacket"], "sizes": BASICS_SIZES,
-        "img": "img/" + main, "imgs": imgs, "featured": None, "tier": "basics", "chart": "jacket",
-        "fabric": "Fabric: Shell 100% Nylon. Lining: see label (cotton/polyester)",
-        "details": ["Fabric: Shell 100% Nylon. Lining: see label (cotton/polyester)", f"Color: {cname}"] + BASICS_JACKET_DETAILS + [PREORDER, "All sales final: check the size guide"],
-        "notes": ["Water-resistant, not waterproof", "All sales final: check the size guide"],
-    })
     dedupe(products)
     fonts = os.path.join(SITE, "fonts")
     os.makedirs(fonts, exist_ok=True)
     for f in os.listdir(S.FD):   # the site uses Pirata One (logo) and Oswald (buttons, labels)
         if f.split("-")[0] in ("pirata", "oswald") or f in ("LICENSE-pirata-one.txt", "LICENSE-oswald.txt"):
             shutil.copy(os.path.join(S.FD, f), fonts)
-    data = {"products": products, "themes": THEMES,
+    used = {p["theme"] for p in products}
+    data = {"products": products, "themes": {k: v for k, v in THEMES.items() if k in used},
             "types": [{"id": i, "label": l, "one": one, "many": many, "live": live, "price": pr} for i, l, one, many, pr, live in TYPES]}
     with open(os.path.join(SITE, "products.js"), "w") as fh:
         fh.write("// Generated by tools/build_site.py. Do not edit by hand.\nwindow.CATALOG = ")

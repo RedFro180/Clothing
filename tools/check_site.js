@@ -25,7 +25,7 @@ if (C) {
   if (blank("BUSINESS_NAME") || blank("BUSINESS_ADDRESS")) warn("config.js: BUSINESS_NAME / BUSINESS_ADDRESS are empty (policies page, footer, CAN-SPAM).");
   if (blank("SHIP_WINDOW")) warn("config.js: SHIP_WINDOW is empty: with no stated ship time the FTC Mail Order Rule expects shipping within 30 days.");
   const fit = C.FIT || {};
-  if (!["hoodie", "tee", "sweatpants", "hoodie-basics", "tee-basics", "jacket"].every(t => typeof fit[t] === "string" && fit[t].trim())) warn("config.js: FIT is empty for some items. All sales are final, so tell buyers how each item fits (tools/admin.html → Fit).");
+  if (!["hoodie", "tee", "sweatpants", "hoodie-basics", "tee-basics"].every(t => typeof fit[t] === "string" && fit[t].trim())) warn("config.js: FIT is empty for some items. All sales are final, so tell buyers how each item fits (tools/admin.html → Fit).");
   if (C.SET_DISCOUNT !== undefined && !(Number(C.SET_DISCOUNT) >= 0 && Number(C.SET_DISCOUNT) < 140)) err("config.js: SET_DISCOUNT must be a number of dollars from 0 to less than the sweatpants price.");
   const ab = C.ABOUT || {};
   if (ab.photo && !(/^[\w\-./]+\.(jpe?g|png|webp|svg)$/i.test(ab.photo) && !ab.photo.startsWith("/") && !ab.photo.includes(".."))) err("config.js: ABOUT.photo must be a file inside the site folder, e.g. photos/about.jpg.");
@@ -53,6 +53,24 @@ if (C) {
   if (num("MAX_QTY_PER_ITEM") && C.MAX_QTY_PER_ITEM < 1) err("config.js: MAX_QTY_PER_ITEM must be at least 1.");
   if (num("MAX_ITEMS_PER_ORDER") && num("LARGE_ORDER_ITEMS") && C.LARGE_ORDER_ITEMS > C.MAX_ITEMS_PER_ORDER) warn("config.js: LARGE_ORDER_ITEMS is above MAX_ITEMS_PER_ORDER, so the large-order flag never shows.");
   for (const k of ["FORM_ENDPOINT", "INSTAGRAM", "TIKTOK", "POSTHOG_HOST"]) if (C[k] && !/^https:\/\/\S+$/.test(C[k])) err(`config.js: ${k} must start with https://`);
+  // shop features (2026-11-30): on/off switches, honest news strip, real drop date only
+  for (const k of ["VOICE", "ADD_FEEDBACK", "TICKER_ON", "SEARCH_SUGGEST", "DIG_BUTTON", "MOTION_REVEAL", "SHARE_SAVED", "FIT_FINDER"])
+    if (C[k] !== undefined && typeof C[k] !== "boolean") err(`config.js: ${k} must be true or false (no quotes).`);
+  if (C.TICKER !== undefined) {
+    if (!Array.isArray(C.TICKER) || C.TICKER.some(t => typeof t !== "string")) err("config.js: TICKER must be a list of lines in quotes.");
+    else for (const t of C.TICKER) {
+      if (t.length > 140) warn(`config.js: TICKER line is long (${t.length} characters); keep news lines short.`);
+      if (/only \d+ left|selling fast|almost gone|\d+ (people|others) (are )?(viewing|looking|watching)|ends (soon|tonight)|hurry|last chance/i.test(t))
+        err(`config.js: TICKER line "${t}" reads as fake urgency or fake social proof (FTC dark patterns). Only state real facts.`);
+      const bad = (t.match(/\{(\w+)\}/g) || []).filter(x => !["{ship_window}", "{free_ship_over}", "{shipping}"].includes(x));
+      if (bad.length) err(`config.js: TICKER uses unknown ${bad.join(", ")} (use {ship_window}, {free_ship_over} or {shipping}).`);
+    }
+  }
+  if (C.NEXT_DROP) {
+    const d = Date.parse(C.NEXT_DROP);
+    if (!(d > 0)) err('config.js: NEXT_DROP is not a date. Use e.g. "2027-01-15T18:00:00-05:00" or "" to hide it.');
+    else if (d < Date.now()) warn("config.js: NEXT_DROP is in the past, so the countdown is hidden. Set the next real date or \"\".");
+  }
   if (!C.FORM_ENDPOINT) warn("config.js: FORM_ENDPOINT is empty, so orders open the shopper's email app (many won't finish).");
   if (C.POSTHOG_KEY && !/^phc_[A-Za-z0-9]+$/.test(C.POSTHOG_KEY)) err("config.js: POSTHOG_KEY should look like phc_ followed by letters/numbers.");
   if (C.SMS_ENABLED && !C.FORM_ENDPOINT) warn("config.js: SMS_ENABLED is on but there's no FORM_ENDPOINT to receive the phone numbers.");
@@ -96,11 +114,10 @@ if (CAT) {
       const t = [p.name, p.sub, p.colorNote, p.tags, ...(p.details || []), ...(p.notes || []), ...(p.imgs || []).map(i => i.alt)].join(" ");
       const bad = t.match(/\bnatural\b|\beco\b|sustainab|plastic[- ]free|organic/i);
       if (bad) err(`products.js: Basics #${p.id} says "${bad[0]}". Basics may not claim natural, eco, sustainable, organic or plastic-free.`);
-      if (/waterproof/i.test(t.replace(/not waterproof/ig, ""))) err(`products.js: Basics #${p.id} says waterproof. The jacket is water-resistant only.`);
     }
   }
   if ((CAT.products || []).some(p => !p.imgs || p.imgs.length < 4)) err("products.js: some products have fewer than 4 pictures.");
-  if (!CAT.products.some(p => p.featured)) warn("No featured hoodies: the spinning ring will be empty.");
+  if (!CAT.products.some(p => p.featured)) warn("No featured items: the spinning ring will be empty.");
   if (C && C.SOLD_OUT) {
     if (typeof C.SOLD_OUT !== "object" || Array.isArray(C.SOLD_OUT)) err("config.js: SOLD_OUT must look like { 11: [\"S\", \"XL\"] }.");
     else for (const [k, v] of Object.entries(C.SOLD_OUT)) {

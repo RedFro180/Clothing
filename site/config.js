@@ -1,7 +1,7 @@
 // Site settings. Change these, no code knowledge needed.
 window.SITE_CONFIG = {
   BRAND: "Brand Name",                 // placeholder until you pick a name
-  // Headline. Don't claim "no plastic" or "natural" for the whole shop: the Basics line has polyester, nylon and plastisol
+  // Headline. Don't claim "no plastic" or "natural" for the whole shop: the Basics line has polyester and plastisol
   // (FTC Green Guides). Keep those claims on the Natural line only.
   TAGLINE: "Dark humor. Natural or Basics.",
   // Small line above the headline. {natural} and {basics} are replaced with the line names below.
@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   // Basics are printed on imported blanks: copy the country from the blank's label (FTC Textile Rule), e.g.
   // "Made in Honduras, printed in USA". Text with [brackets] is a placeholder and is NOT shown to shoppers.
   ORIGIN_BASICS: "Made in [country on blank label], printed in USA",
-  // California Prop 65 warning for Basics (plastisol ink, polyester, nylon). Only shown when PROP65_SHOW is true and the text is filled.
+  // California Prop 65 warning for Basics (plastisol ink, polyester). Only shown when PROP65_SHOW is true and the text is filled.
   // Ask the printer for a phthalate-free plastisol statement first; if a warning is needed, use the official wording, e.g.
   // "WARNING: This product can expose you to chemicals including [chemical], which is known to the State of California to cause
   //  [cancer / birth defects or other reproductive harm]. For more information go to www.P65Warnings.ca.gov."
@@ -57,7 +57,7 @@ window.SITE_CONFIG = {
   INSTAGRAM: "",
   TIKTOK: "",
   // Size guides (garment measured flat). Blank = "Measurements coming soon". Natural hoodies use SIZE_CHART below;
-  // everything else is here. Basics line: "hoodie-basics", "tee-basics", "jacket" (different blanks, so measure them separately). Hats are one size.
+  // everything else is here. Basics line: "hoodie-basics", "tee-basics" (different blanks, so measure them separately). Hats are one size.
   SIZE_CHARTS: {
     tee: [
       { size: "S", chest: "", length: "", sleeve: "" }, { size: "M", chest: "", length: "", sleeve: "" },
@@ -82,11 +82,6 @@ window.SITE_CONFIG = {
       { size: "L", chest: "", length: "", sleeve: "" }, { size: "XL", chest: "", length: "", sleeve: "" },
       { size: "2XL", chest: "", length: "", sleeve: "" }, { size: "3XL", chest: "", length: "", sleeve: "" },
     ],
-    jacket: [
-      { size: "S", chest: "", length: "", sleeve: "" }, { size: "M", chest: "", length: "", sleeve: "" },
-      { size: "L", chest: "", length: "", sleeve: "" }, { size: "XL", chest: "", length: "", sleeve: "" },
-      { size: "2XL", chest: "", length: "", sleeve: "" }, { size: "3XL", chest: "", length: "", sleeve: "" },
-    ],
     sweatpants: [
       { size: "S", waist: "", hip: "", inseam: "" }, { size: "M", waist: "", hip: "", inseam: "" },
       { size: "L", waist: "", hip: "", inseam: "" }, { size: "XL", waist: "", hip: "", inseam: "" },
@@ -106,8 +101,8 @@ window.SITE_CONFIG = {
   ],
   // How each item fits and fabric weight, shown on every product and in the size guide. Blank = hidden.
   // All sales are final, so fill these in: e.g. FIT hoodie "Relaxed, boxy fit. True to size; size down for a closer fit." WEIGHT hoodie "400 GSM".
-  // hoodie-basics / tee-basics / jacket = the Basics line (different blanks, different fit).
-  FIT: { hoodie: "", tee: "", sweatpants: "", underwear: "", socks: "", hats: "", "hoodie-basics": "", "tee-basics": "", jacket: "" },
+  // hoodie-basics / tee-basics = the Basics line (different blanks, different fit).
+  FIT: { hoodie: "", tee: "", sweatpants: "", underwear: "", socks: "", hats: "", "hoodie-basics": "", "tee-basics": "" },
   WEIGHT: { hoodie: "", tee: "", sweatpants: "", "hoodie-basics": "", "tee-basics": "" },
   // "Get the set" (hoodie + sweatpants in the same design). Dollars off when both are in one order; 0 = no discount.
   SET_DISCOUNT: 0,
@@ -120,6 +115,27 @@ window.SITE_CONFIG = {
   //          getting through it, not giving up. If it's more than a joke tonight, call or text 988."
   //   photo: "photos/about.jpg" (optional; put the file in site/photos)
   ABOUT: { title: "", text: "", photo: "" },
-  // The spinning ring at the top shows the Featured hoodies (FEATURED in tools/build_site.py).
+  // The spinning ring at the top shows the Featured items (FEATURED in tools/build_site.py).
   HERO_SPEED: 24,                      // seconds for one full turn of the ring; bigger = slower
+  // ---------- shop features (true = on, false = off). All of them follow "reduce motion" settings. ----------
+  VOICE: true,                         // dark, dry wording for empty list, no results, "added" message, footer line, empty saves
+  ADD_FEEDBACK: true,                  // after Add: picture flies to the list button, count pulses, message with Undo
+  // News strip above the header. Real facts only: no fake stock, timers or "people viewing" (FTC dark patterns).
+  // {ship_window} = SHIP_WINDOW, {free_ship_over} = FREE_SHIP_OVER as money. A line whose {value} is empty is skipped.
+  TICKER_ON: true,
+  TICKER: [
+    "{ship_window}",
+    "Free shipping on orders {free_ship_over}+",
+    "Preorders open. Nothing is charged until we confirm a ship date.",
+    "If it's more than a joke tonight: call or text 988.",
+  ],
+  SEARCH_SUGGEST: true,                // up to 6 matching products with pictures under the search box while typing
+  DIG_BUTTON: true,                    // "Dig one up" button: opens a random product
+  MOTION_REVEAL: true,                 // products rise in as you scroll; a short fade when filters change
+  SHARE_SAVED: true,                   // "Share this list" in Saved: a link others can open without touching their own saves
+  FIT_FINDER: true,                    // "Find my size" in the size guide. Stays hidden until the size chart has chest numbers.
+  // Next drop date: shown as "Next drop: <date> · in 3 days" ONLY while it's in the future, then it disappears.
+  // Use a real date you will keep (FTC: no fake or resetting countdowns). Format: "2027-01-15T18:00:00-05:00". "" = hidden.
+  NEXT_DROP: "",
+  NEXT_DROP_LABEL: "Next drop",
 };
