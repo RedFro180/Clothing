@@ -1735,4 +1735,22 @@
   syncSave(); updateCount(); render(); fromHash();
   // someone shared their saved list: show it (their saves stay apart from this visitor's own)
   if (SHARED.length && !pd.open) { drawList("shared"); rv.showModal(); track("shared_saves_opened", { count: SHARED.length }); }
+
+  // FLOAT (2026-12-01): clothes hover above the gallery floor drawn by fog.js. Only items on screen animate
+  // (IntersectionObserver), each on its own timing so they don't bob in step; low-end devices keep a still float.
+  (function floatItems() {
+    if (!on("FLOAT")) return;
+    const root = document.documentElement; root.classList.add("float-on");
+    if ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4) root.classList.add("low-motion");
+    if (STILL || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("afloat", e.isIntersecting)), { rootMargin: "80px 0px" });
+    const prep = n => {
+      if (n.dataset.bob) return; n.dataset.bob = "1";
+      const t = 5 + Math.random() * 2;
+      n.style.setProperty("--bob-t", t.toFixed(2) + "s"); n.style.setProperty("--bob-d", (-Math.random() * t).toFixed(2) + "s");
+      n.style.setProperty("--bob", (-4 - Math.random() * 3).toFixed(1) + "px"); io.observe(n);
+    };
+    const scan = () => document.querySelectorAll(".card-cell, .ring-card").forEach(prep);
+    scan(); const g = $("#grid"); if (g) new MutationObserver(scan).observe(g, { childList: true });
+  })();
 })();

@@ -142,6 +142,8 @@ window.SITE_CONFIG = {
   EASTER_EGGS: true,                   // a skeleton strolls along the bottom (type ↑↑↓↓←→←→BA, or hold the logo 1 s); grave drawing when a search finds nothing
   MASCOT: true,                        // sleeping cotton skeleton, bottom-left: wakes on hover/tap with "Need a size?", "Dig one up", "Hush" (hides 7 days)
   COFFIN_ICON: true,                   // the preorder list button's coffin fills up as items are added (dirt puff on add)
+  ROOM: true,                          // background = a dark gallery room (wall, floor, lamp reflections); false = plain smoke
+  FLOAT: true,                         // clothes hover above the floor with a slow bob and a floor shadow
   GLOW_STRENGTH: 0.8,                  // red lamp glowing through the background smoke: 0 = off, 1 = strongest
   GLOW_COLOR: "#c4322a",               // lamp color (#rrggbb); keep it dark enough that light text stays readable
   NIGHT_SHIFT: true,                   // visitor's local time: 00:00–05:00 darker smoke, thin moon, line below; 05:00–07:00 a faint warm tint

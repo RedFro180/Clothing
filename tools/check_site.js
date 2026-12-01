@@ -57,7 +57,7 @@ if (C) {
   for (const k of ["VOICE", "ADD_FEEDBACK", "TICKER_ON", "SEARCH_SUGGEST", "DIG_BUTTON", "MOTION_REVEAL", "SHARE_SAVED", "FIT_FINDER"])
     if (C[k] !== undefined && typeof C[k] !== "boolean") err(`config.js: ${k} must be true or false (no quotes).`);
   // stand-out extras (2026-11-30): on/off switches, story photos inside the site, night line on the right side of the design line
-  for (const k of ["EASTER_EGGS", "MASCOT", "COFFIN_ICON", "NIGHT_SHIFT", "EPITAPH_MAKER", "TOE_TAG", "FIELD_STORY", "FIT_SILHOUETTE"])
+  for (const k of ["EASTER_EGGS", "MASCOT", "COFFIN_ICON", "NIGHT_SHIFT", "EPITAPH_MAKER", "TOE_TAG", "FIELD_STORY", "FIT_SILHOUETTE", "ROOM", "FLOAT"])
     if (C[k] !== undefined && typeof C[k] !== "boolean") err(`config.js: ${k} must be true or false (no quotes).`);
   if (C.GLOW_STRENGTH !== undefined && !(typeof C.GLOW_STRENGTH === "number" && C.GLOW_STRENGTH >= 0 && C.GLOW_STRENGTH <= 1)) err("config.js: GLOW_STRENGTH must be a number from 0 to 1.");
   if (C.GLOW_COLOR !== undefined && !/^#[0-9a-f]{6}$/i.test(C.GLOW_COLOR)) err("config.js: GLOW_COLOR must look like #c4322a.");

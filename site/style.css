@@ -1589,3 +1589,26 @@ dialog:not([open]) { display: none !important; }
 .ring-sec::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 2%; height: 34%; z-index: -1; pointer-events: none;
   background: radial-gradient(50% 60% at 62% 70%, rgba(196,50,42,.16), rgba(143,42,37,.06) 55%, transparent 75%); filter: blur(6px); opacity: var(--glow-o, 1); }
 @media (max-width: 700px) { .ring-sec::after { left: 0; right: 0; height: 30%; } }
+
+/* ===== FLOAT (2026-12-01): the gallery room is drawn by fog.js; here the clothes hover above its floor ===== */
+#grain { position: fixed; inset: -60px; z-index: -1; pointer-events: none; opacity: .045; background-size: 220px 220px; }
+@media (prefers-reduced-motion: no-preference) { #grain { animation: grain .44s steps(4) infinite; } }
+@keyframes grain { 0% { translate: 0 0 } 25% { translate: -37px 21px } 50% { translate: 19px -43px } 75% { translate: -12px 33px } 100% { translate: 0 0 } }
+/* soft light behind each item is dimmer: the room's lamp does the lighting now */
+.float-on .card .stage::before { opacity: .55; }
+.float-on .card .shadow { bottom: -3%; left: 22%; right: 22%; height: 6%; background: radial-gradient(closest-side, rgba(0,0,0,.8), rgba(0,0,0,0)); transform-origin: 50% 50%; }
+.float-on .ring-card .shadow { bottom: -7%; transform-origin: 50% 50%; }
+/* faint red bounce on the floor under each ring hoodie */
+.float-on .ring-card .tile::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -11%; height: 7%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(196,50,42,.22), rgba(196,50,42,0)); opacity: var(--glow-o, 1); }
+@keyframes bob { 0%, 100% { translate: 0 0 } 50% { translate: 0 var(--bob, -6px) } }
+@keyframes bobShadow { 0%, 100% { scale: 1; opacity: 1 } 50% { scale: .8 .75; opacity: .55 } }
+@media (prefers-reduced-motion: no-preference) {
+  .float-on .afloat .card .turn, .float-on .afloat.ring-card img { animation: bob var(--bob-t, 6s) ease-in-out var(--bob-d, 0s) infinite; }
+  .float-on .afloat .card .shadow, .float-on .afloat.ring-card .shadow { animation: bobShadow var(--bob-t, 6s) ease-in-out var(--bob-d, 0s) infinite; }
+  /* hold still while someone is looking closely, spinning, or a pop-up is open */
+  .float-on .afloat .card:hover .turn, .float-on .afloat .card:hover .shadow, .float-on .afloat .card .stage:active .turn, .float-on .afloat .card .stage:active .shadow,
+  .float-on.low-motion .afloat .turn, .float-on.low-motion .afloat .shadow, .float-on.low-motion .afloat img,
+  html:has(dialog[open]) .float-on .afloat *, html:has(dialog[open]) .float-on .afloat { animation-play-state: paused !important; }
+}
+.float-on.low-motion .afloat .turn, .float-on.low-motion .afloat img, .float-on.low-motion .afloat .shadow { animation: none !important; }
