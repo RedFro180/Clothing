@@ -73,7 +73,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.7"
  },
  {
   "i": 3,
@@ -105,7 +105,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.2"
+  "secs": "2.3"
  },
  {
   "i": 4,
@@ -142,7 +142,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.5"
  },
  {
   "i": 5,
@@ -178,7 +178,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.6"
+  "secs": "4.7"
  },
  {
   "i": 6,
@@ -221,7 +221,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.4"
  },
  {
   "i": 7,
@@ -259,7 +259,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.5"
+  "secs": "5.4"
  },
  {
   "i": 8,
@@ -334,7 +334,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "5.0"
  },
  {
   "i": 10,
@@ -403,7 +403,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.6"
  },
  {
   "i": 12,
@@ -595,7 +595,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.8"
  },
  {
   "i": 17,
@@ -633,7 +633,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.7"
+  "secs": "5.5"
  },
  {
   "i": 18,
@@ -669,7 +669,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.4"
+  "secs": "2.5"
  },
  {
   "i": 19,
@@ -743,7 +743,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.1"
+  "secs": "5.0"
  },
  {
   "i": 21,
@@ -781,7 +781,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.5"
+  "secs": "6.3"
  },
  {
   "i": 22,
@@ -1011,7 +1011,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "4.8"
  },
  {
   "i": 28,
@@ -1042,7 +1042,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.9"
+  "secs": "1.7"
  },
  {
   "i": 29,
@@ -1080,7 +1080,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.4"
  },
  {
   "i": 30,
@@ -1115,7 +1115,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.2"
+  "secs": "4.3"
  },
  {
   "i": 31,
@@ -1152,7 +1152,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.4"
+  "secs": "4.3"
  },
  {
   "i": 32,
@@ -1191,7 +1191,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.2"
+  "secs": "5.7"
  },
  {
   "i": 33,
@@ -1234,7 +1234,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.6"
  },
  {
   "i": 34,
@@ -1310,7 +1310,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.7"
+  "secs": "5.9"
  },
  {
   "i": 36,
@@ -1351,7 +1351,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.2"
  },
  {
   "i": 37,
@@ -1387,7 +1387,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.2"
  },
  {
   "i": 38,
@@ -1462,7 +1462,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.8"
  },
  {
   "i": 40,
@@ -1500,7 +1500,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "5.6"
  },
  {
   "i": 41,
@@ -1579,7 +1579,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.5"
+  "secs": "5.3"
  },
  {
   "i": 43,
@@ -1618,7 +1618,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "5.1"
  },
  {
   "i": 44,
@@ -1656,7 +1656,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.6"
+  "secs": "4.5"
  },
  {
   "i": 45,
@@ -1831,7 +1831,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.4"
+  "secs": "4.2"
  },
  {
   "i": 50,
