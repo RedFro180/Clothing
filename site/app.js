@@ -49,6 +49,13 @@
   const PROP65 = C.PROP65_SHOW === true && cfg("PROP65_WARNING") ? cfg("PROP65_WARNING") : "";
   const originOf = p => p.tier === "basics" ? ORIGIN_B : ORIGIN;
   const tierRange = t => { const pr = P.filter(p => p.tier === t).map(p => p.price); return pr.length ? [Math.min(...pr), Math.max(...pr)] : null; };
+  // one line under the line switch, built from the products' own fabric data (plastic-free wording only for Natural)
+  const lineNote = t => {
+    const bh = P.find(p => p.tier === "basics" && p.type === "hoodie"), bf = bh && bh.fabric ? bh.fabric.replace(/^Fabric:\s*/, "").replace(/\s*\(.*\)$/, "").replace(", ", " / ").toLowerCase() : "";
+    if (t === "natural") return `Hemp/cotton and other natural fibers, natural dye, no plastic anywhere · ${rangeText("natural")}.`;
+    if (t === "basics") return `Ready-made blanks${bf ? ` (hoodies ${bf})` : ""}, printed · lower price, ${rangeText("basics")}.`;
+    return `Two lines: ${TIER.natural || "Natural"} (natural fiber, no plastic) and ${TIER.basics || "Basics"} (ready-made blanks, lower price).`;
+  };
   const rangeText = t => { const r = tierRange(t); return !r ? "" : r[0] === r[1] ? money(r[0]) : `${money(r[0])}–${money(r[1])}`; };
   const FIT = C.FIT || {}, WEIGHT = C.WEIGHT || {}, SET_OFF = Math.max(0, Number(C.SET_DISCOUNT) || 0);
   // fit + weight are per size-chart key: hoodie, tee, sweatpants... and hoodie-basics, tee-basics
@@ -246,8 +253,8 @@
     ...CAT.types.map(t => el("option", { value: t.id, text: t.live ? `${t.label} (${countType(t.id)})` : `${t.label} (coming soon)` })));
   fTheme.append(el("option", { value: "", text: "All themes" }),
     ...Object.entries(CAT.themes).map(([k, v]) => el("option", { value: k, text: `${v} (${P.filter(p => p.theme === k).length})` })));
-  fTier.append(el("option", { value: "", text: "Both lines" }), ...TIERS.map(t => el("option", { value: t, text: TIER[t] })));
-  if (TIERS.length < 2) fTier.closest(".frow").hidden = true;
+  fTier.append(el("option", { value: "", text: "All lines" }), ...TIERS.map(t => el("option", { value: t, text: TIER[t] })));
+  if (TIERS.length < 2) fTier.closest(".linebar").hidden = true;
   const colors = [...new Set(P.map(p => p.color))].sort();
   fColor.append(el("option", { value: "", text: "All colors" }), ...colors.map(c => el("option", { value: c, text: c })));
 
@@ -257,12 +264,12 @@
   function chips(sel) {
     const box = document.querySelector(`.chips[data-for="${sel.id}"]`);
     box.setAttribute("role", "radiogroup"); box.setAttribute("aria-labelledby", sel.id + "Lbl");
-    const toggle = sel.id === "fCat" || sel.id === "fColor" || sel.id === "fTier";   // no "All" button: nothing selected = everything; tap the selected one again to clear
+    const toggle = sel.id === "fCat" || sel.id === "fColor";   // the line switch is a real 3-way switch: "All lines" is its own button   // no "All" button: nothing selected = everything; tap the selected one again to clear
     const items = [...sel.options].filter(o => !(toggle && o.value === "")).map(o => {
       const soon = /\(coming soon\)/.test(o.text);
       const m = o.text.replace(/\s*\(coming soon\)/, "").match(/^(.*?)(?:\s*\((\d+)\))?$/);
       let label = m[1], n = m[2];
-      if (o.value === "") label = "All";
+      if (o.value === "") label = sel.id === "fTier" ? "All lines" : "All";
       const full = label;
       if (sel.id === "fTheme" && o.value) label = label.split(" & ")[0];          // short theme names on the buttons ("Morgue", "Rot"...)
       const dot = sel.id === "fColor";                                              // colors are swatch dots ("All" = a mixed dot); names stay for screen readers
@@ -292,6 +299,11 @@
         const tp = b.querySelector(".tp"), v = tabPriceFor(b.dataset.v); if (!tp) return;
         b.hidden = /only/.test(v) && sel.value !== b.dataset.v;
         tp.textContent = v; b.setAttribute("aria-label", `${b.querySelector(".cl").textContent}, ${/only/.test(v) ? v : v + " each"}`); });
+      if (sel.id === "fTier") {   // sliding marker under the picked line + the one-line note below the switch
+        const i = Math.max(0, items.findIndex(b => b.dataset.v === sel.value));
+        box.style.setProperty("--seg-i", i); box.style.setProperty("--seg-n", items.length);
+        const n = $("#tierNoteText"); if (n) n.textContent = lineNote(sel.value).replace(/(\$\d+)–(\$\d+)/g, "$1\u2060–\u2060$2");   // keep "$16–$150" on one line
+      }
       if (sel.id === "fColor") items.forEach(b => { b.hidden = !!fTier.value && sel.value !== b.dataset.v && !P.some(p => p.tier === fTier.value && p.color === b.dataset.v); });
       items.forEach(b => { const on = b.dataset.v === sel.value; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
       const first = items.find(b => !b.hidden);

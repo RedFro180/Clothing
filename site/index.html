@@ -114,6 +114,9 @@
       <p class="one-price" id="onePrice" hidden></p>
     </div>
     <form class="filters fbar" id="filters" aria-label="Filter products">
+      <div class="linebar frow tierrow"><span class="frow-label sr" id="fTierLbl">Line</span>
+        <select id="fTier" class="sr" tabindex="-1" aria-hidden="true"></select><div class="chips tiers seg" data-for="fTier"></div>
+        <p class="line-note" id="tierNote" aria-live="polite"><span id="tierNoteText"></span> <a href="#lines" class="line-cmp">Compare lines</a></p></div>
       <div class="fb-top">
         <div class="frow tabs-row"><span class="frow-label sr" id="fCatLbl">Shop</span>
           <select id="fCat" class="sr" tabindex="-1" aria-hidden="true"></select><div class="chips tabs" data-for="fCat"></div></div>
@@ -134,9 +137,6 @@
       </div>
       <div class="fb-row">
         <select id="fTheme" class="sr" tabindex="-1" aria-hidden="true" hidden></select>
-        <div class="frow tierrow"><span class="frow-label sr" id="fTierLbl">Line</span>
-          <select id="fTier" class="sr" tabindex="-1" aria-hidden="true"></select><div class="chips tiers" data-for="fTier"></div></div>
-        <span class="fdiv" aria-hidden="true"></span>
         <div class="frow"><span class="frow-label sr" id="fColorLbl">Color</span>
           <select id="fColor" class="sr" tabindex="-1" aria-hidden="true"></select><div class="chips dots" data-for="fColor"></div></div>
       </div>
