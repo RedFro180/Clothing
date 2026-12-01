@@ -102,7 +102,7 @@ def real_email(C):
 
 def tier_names(C):
     T = C.get("TIER_NAMES") or {}
-    return {k: (T.get(k).strip() if isinstance(T.get(k), str) and T.get(k).strip() else d) for k, d in (("natural", "Natural"), ("basics", "Basics"))}
+    return {k: (T.get(k).strip() if isinstance(T.get(k), str) and T.get(k).strip() else d) for k, d in (("natural", "Natural"), ("basics", "Common"))}
 
 def ship_line(C):
     """Same wording as policies.js."""

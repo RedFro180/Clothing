@@ -76,11 +76,11 @@ const SOLD = { 105: ['XL'], 11: ['S'] };
     if (persona === 'addon') { await act('open hoodie', () => openCard('#grid .card >> nth=0')); }
     if (persona === 'budget') {
       await gridToView();
-      await act('tap Basics line', () => p.locator('[data-for="fTier"] .chip', { hasText: 'Basics' }).click()); await p.waitForTimeout(250);
+      await act('tap Common line', () => p.locator('[data-for="fTier"] .chip', { hasText: 'Common' }).click()); await p.waitForTimeout(250);
       const n = await p.locator('#grid .card').count(); log.push(`Basics: ${n} items`); if (!n) friction.push('Basics filter: no items');
       const badges = await p.$$eval('#grid .card .tier-badge', e => e.map(x => x.textContent));
-      if (!badges.length || badges.some(t => t !== 'Basics')) friction.push('Basics filter shows a non-Basics item or no line badge');
-      if (!/Basics/.test(await p.textContent('#resultCount'))) friction.push('result line does not say Basics');
+      if (!badges.length || badges.some(t => t !== 'Common')) friction.push('Basics filter shows a non-Basics item or no line badge');
+      if (!/Common/.test(await p.textContent('#resultCount'))) friction.push('result line does not say Common');
       await act('open a Basics item', () => openCard('#grid .card >> nth=' + Math.floor(rnd() * Math.min(n, 4))));
       const fab = await p.textContent('#pdDetails li').catch(() => '');
       if (!/^Fabric: .*\d+% /.test(fab)) friction.push('Basics product: Fabric line with fiber % is not first in Details (' + fab.slice(0, 40) + ')');

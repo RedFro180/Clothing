@@ -3,12 +3,12 @@ window.SITE_CONFIG = {
   BRAND: "Brand Name",                 // placeholder until you pick a name
   // Headline. Don't claim "no plastic" or "natural" for the whole shop: the Basics line has polyester and plastisol
   // (FTC Green Guides). Keep those claims on the Natural line only.
-  TAGLINE: "Dark humor. Natural or Basics.",
+  TAGLINE: "Dark humor. Natural or Common.",
   // Small line above the headline. {natural} and {basics} are replaced with the line names below.
   KICKER: "Two lines: {natural} (no plastic) and {basics}",
   // The two lines (quality tiers). Rename here; the whole site and the policies page follow.
-  //   natural = hemp/cotton/merino, natural dyes, no plastic.   basics = lower price, ready-made blanks, plastisol print.
-  TIER_NAMES: { natural: "Natural", basics: "Basics" },
+  //   natural = hemp/cotton/merino, natural dyes, no plastic.   basics = lower price, cotton/polyester, plastisol print (shown as "Common").
+  TIER_NAMES: { natural: "Natural", basics: "Common" },
   // Label for the top row. Keep "Featured" until you have real sales; calling unsold
   // items "best sellers" is a false claim (FTC Act Section 5).
   FEATURED_LABEL: "Featured",

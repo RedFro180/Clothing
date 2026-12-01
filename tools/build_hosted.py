@@ -130,7 +130,7 @@ def llms_txt(C, CAT, base, has_sitemap):
     root = base or "./"
     lines = [f"# {seo.cfg(C, 'BRAND') or 'Brand'}", "",
              f"> Dark-humor clothing in two lines. {T['natural']} line: hemp, cotton and merino wool, natural dyes, no plastic in the "
-             f"fabric, rib, thread, drawcords, labels or print. {T['basics']} line: lower price, ready-made blanks with plastisol "
+             f"fabric, rib, thread, drawcords, labels or print. {T['basics']} line: lower price, cotton/polyester with plastisol "
              "(PVC-based) prints; hoodie 80% cotton / 20% polyester, tee 100% cotton. Exact fiber content is on each product page.",
              "", "Preorder requests only: the site takes no payment. We email a ship date and payment link.", "",
              f"- Shop: {root}", f"- Product data (JSON): {base}products.json"]

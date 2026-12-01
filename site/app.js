@@ -3,7 +3,7 @@
   const C = window.SITE_CONFIG, CAT = window.CATALOG, P = CAT.products;
   // ---------- two lines (tiers): names come from config.js so the owner can rename them ----------
   const TN0 = (C.TIER_NAMES || {});
-  const TIER = { natural: (typeof TN0.natural === "string" && TN0.natural.trim()) || "Natural", basics: (typeof TN0.basics === "string" && TN0.basics.trim()) || "Basics" };
+  const TIER = { natural: (typeof TN0.natural === "string" && TN0.natural.trim()) || "Natural", basics: (typeof TN0.basics === "string" && TN0.basics.trim()) || "Common" };
   const TIERS = ["natural", "basics"].filter(t => P.some(p => (p.tier || "natural") === t));
   P.forEach(p => { p.tier = p.tier || "natural"; p.baseLabel = p.baseLabel || p.typeLabel; });
   const bothTiers = type => TIERS.every(t => P.some(p => p.type === type && p.tier === t));
@@ -53,8 +53,8 @@
   const lineNote = t => {
     const bh = P.find(p => p.tier === "basics" && p.type === "hoodie"), bf = bh && bh.fabric ? bh.fabric.replace(/^Fabric:\s*/, "").replace(/\s*\(.*\)$/, "").replace(", ", " / ").toLowerCase() : "";
     if (t === "natural") return `Hemp/cotton and other natural fibers, natural dye, no plastic anywhere · ${rangeText("natural")}.`;
-    if (t === "basics") return `Ready-made blanks${bf ? ` (hoodies ${bf})` : ""}, printed · lower price, ${rangeText("basics")}.`;
-    return `Two lines: ${TIER.natural || "Natural"} (natural fiber, no plastic) and ${TIER.basics || "Basics"} (ready-made blanks, lower price).`;
+    if (t === "basics") return `${bf ? `Hoodies ${bf}, tees 100% cotton` : "Cotton and cotton/polyester"}, printed · lower price, ${rangeText("basics")}.`;
+    return `Two lines: ${TIER.natural || "Natural"} (natural fiber, no plastic) and ${TIER.basics || "Basics"} (lower price).`;
   };
   const rangeText = t => { const r = tierRange(t); return !r ? "" : r[0] === r[1] ? money(r[0]) : `${money(r[0])}–${money(r[1])}`; };
   const FIT = C.FIT || {}, WEIGHT = C.WEIGHT || {}, SET_OFF = Math.max(0, Number(C.SET_DISCOUNT) || 0);

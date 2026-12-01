@@ -59,7 +59,7 @@
       <label>Tagline <small>Don't claim "no plastic" for the whole shop (Basics has polyester + plastisol)</small><input type="text" data-k="TAGLINE" maxlength="80"></label>
       <label>Line above the tagline <small>{natural} / {basics} = the line names</small><input type="text" data-k="KICKER" maxlength="80"></label>
       <label>Main line name <small>hemp/cotton, no plastic (default Natural)</small><input type="text" data-obj="TIER_NAMES" data-sub="natural" maxlength="24"></label>
-      <label>Lower-price line name <small>default Basics; never "natural", "eco" or "plastic-free"</small><input type="text" data-obj="TIER_NAMES" data-sub="basics" maxlength="24"></label>
+      <label>Lower-price line name <small>default Common; never "natural", "eco" or "plastic-free"</small><input type="text" data-obj="TIER_NAMES" data-sub="basics" maxlength="24"></label>
       <label>Contact email <input type="email" data-k="CONTACT_EMAIL"></label>
       <label>Shop web address <small>e.g. https://yourbrand.com, once you have it (search links, sitemap, feed)</small><input type="url" data-k="SITE_URL" maxlength="100"></label>
       <label>Top-row label <small>Keep "Featured" until real sales</small><input type="text" data-k="FEATURED_LABEL" maxlength="24"></label>
@@ -256,7 +256,7 @@ window.SITE_CONFIG = {
   // Line above the tagline; {natural} and {basics} become the line names.
   KICKER: ${q(C.KICKER || "")},
   // The two lines. natural = hemp/cotton, no plastic. basics = lower price, ready-made blanks, plastisol print.
-  TIER_NAMES: ${JSON.stringify({ natural: (C.TIER_NAMES || {}).natural || "Natural", basics: (C.TIER_NAMES || {}).basics || "Basics" })},
+  TIER_NAMES: ${JSON.stringify({ natural: (C.TIER_NAMES || {}).natural || "Natural", basics: (C.TIER_NAMES || {}).basics || "Common" })},
   // Keep "Featured" until you have real sales; calling unsold items "best sellers" is a false claim (FTC Act Section 5).
   FEATURED_LABEL: ${q(C.FEATURED_LABEL)},
   // Where preorder / notify-me requests go. "" = the shopper's email app opens instead.
