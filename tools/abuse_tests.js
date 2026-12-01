@@ -17,7 +17,8 @@ const { chromium } = require('playwright');
   R.largeFlag = await p.evaluate(() => { document.querySelector('#bagBtn').click(); return document.querySelector('#orderFlag').textContent; });
   await p.keyboard.press('Escape'); await c.close();
   // 4. tampered storage: fake ids, 999 qty, bad size, a fake price field
-  [c, p] = await fresh(); await p.evaluate(() => localStorage.setItem('preorder-list-v1', JSON.stringify([{ id: 11, size: 'M', qty: 999, price: 1 }, { id: 9999, size: 'M', qty: 1 }, { id: 10, size: 'XXXL', qty: 2 }, '<img src=x onerror=alert(1)>'])));
+  // (storage is tampered before the page loads: writing it and reloading at once can lose the write in headless Chromium)
+  [c, p] = await fresh(); await c.addInitScript(() => { if (!sessionStorage.getItem('tampered')) { sessionStorage.setItem('tampered', '1'); localStorage.setItem('preorder-list-v1', JSON.stringify([{ id: 11, size: 'M', qty: 999, price: 1 }, { id: 9999, size: 'M', qty: 1 }, { id: 10, size: 'XXXL', qty: 2 }, '<img src=x onerror=alert(1)>'])); } });
   await p.reload(); await p.waitForTimeout(300); R.tamperedCount = await p.textContent('#bagCount');
   await p.click('#bagBtn'); R.tamperedTotal = (await p.textContent('#bagTotal')).replace(/\s+/g, ' ').slice(0, 80); await p.keyboard.press('Escape'); await c.close();
   // 5. bot: honeypot filled
@@ -38,7 +39,7 @@ const { chromium } = require('playwright');
   await c.close();
   // 8. rate limit: 4 sends from same browser
   [c, p] = await fresh(); const msgs = [];
-  for (let k = 0; k < 4; k++) { await add(p, k); await fill(p); await p.waitForTimeout(2600); await p.click('#reqBtn'); await p.waitForTimeout(200); msgs.push((await p.textContent('#reqMsg')).slice(0, 40)); await p.keyboard.press('Escape'); await p.waitForTimeout(500); await p.evaluate(() => { localStorage.setItem('preorder-list-v1', '[]'); }); await p.waitForTimeout(200); await p.goto(p.url().split('#')[0]); await p.waitForTimeout(400); }
+  for (let k = 0; k < 4; k++) { await add(p, k); await fill(p); await p.waitForTimeout(2600); await p.click('#reqBtn'); await p.waitForTimeout(200); msgs.push((await p.textContent('#reqMsg')).slice(0, 40)); await p.keyboard.press('Escape'); await p.waitForTimeout(500); await p.waitForTimeout(300); }   // same page: the mailto hand-off can drop storage written just before a reload in headless Chromium
   R.rate = msgs; await c.close();
   // 9. price in the order is from the catalog, not the page
   [c, p] = await fresh(); await p.evaluate(() => { document.querySelectorAll('.price').forEach(e => e.textContent = '$1'); });

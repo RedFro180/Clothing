@@ -1584,3 +1584,8 @@ dialog:not([open]) { display: none !important; }
 #reqForm input:not([type=checkbox]), #reqForm textarea { min-width: 0; width: 100%; }
 .bag .bag-head { z-index: 3; }   /* sticky list header stays above the form and the toe tag when scrolled */
 @media (max-width: 600px) { .bag-btn { padding-left: 14px !important; } .bag-btn .coffin { margin: 0; position: absolute; left: 4px; top: 50%; translate: 0 -50%; width: 9px; height: 14px; } .puff { left: 9px; } }
+
+/* ===== DEPTH (2026-12-01): the spinning hoodies stand in the same red lamp light as the background (fog.js) ===== */
+.ring-sec::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 2%; height: 34%; z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 60% at 62% 70%, rgba(196,50,42,.16), rgba(143,42,37,.06) 55%, transparent 75%); filter: blur(6px); opacity: var(--glow-o, 1); }
+@media (max-width: 700px) { .ring-sec::after { left: 0; right: 0; height: 30%; } }
