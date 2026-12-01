@@ -73,7 +73,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.7"
+  "secs": "5.8"
  },
  {
   "i": 3,
@@ -178,7 +178,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.5"
  },
  {
   "i": 6,
@@ -221,7 +221,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.5"
+  "secs": "5.3"
  },
  {
   "i": 7,
@@ -334,7 +334,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.1"
+  "secs": "5.0"
  },
  {
   "i": 10,
@@ -438,7 +438,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.2"
+  "secs": "4.1"
  },
  {
   "i": 13,
@@ -475,7 +475,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.4"
+  "secs": "4.3"
  },
  {
   "i": 14,
@@ -514,7 +514,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.7"
+  "secs": "5.5"
  },
  {
   "i": 15,
@@ -542,7 +542,7 @@
    "pick sweatpants size in set",
    "add both",
    "set added",
-   "viewing: A heart is just meat.",
+   "viewing: You are a skeleton wearing meat.",
    "pick size XL",
    "add to preorder list",
    "msg: Added 1 × XL. View list",
@@ -554,7 +554,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.6"
  },
  {
   "i": 16,
@@ -592,7 +592,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "5.0"
  },
  {
   "i": 17,
@@ -630,7 +630,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.4"
  },
  {
   "i": 18,
@@ -666,7 +666,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.5"
+  "secs": "2.4"
  },
  {
   "i": 19,
@@ -702,7 +702,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.2"
  },
  {
   "i": 20,
@@ -778,7 +778,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.7"
+  "secs": "5.9"
  },
  {
   "i": 22,
@@ -815,7 +815,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.5"
  },
  {
   "i": 23,
@@ -894,7 +894,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.3"
  },
  {
   "i": 25,
@@ -969,7 +969,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.6"
+  "secs": "4.5"
  },
  {
   "i": 27,
@@ -1008,7 +1008,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.1"
+  "secs": "4.9"
  },
  {
   "i": 28,
@@ -1017,7 +1017,7 @@
   "device": "desktop",
   "vh": 1000,
   "firstScreen": {
-   "products": 4,
+   "products": 3,
    "priceVisible": true
   },
   "clicks": 4,
@@ -1039,7 +1039,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.7"
+  "secs": "1.6"
  },
  {
   "i": 29,
@@ -1077,7 +1077,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.6"
+  "secs": "4.5"
  },
  {
   "i": 30,
@@ -1112,7 +1112,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.6"
+  "secs": "4.5"
  },
  {
   "i": 31,
@@ -1149,7 +1149,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.4"
  },
  {
   "i": 32,
@@ -1188,7 +1188,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.8"
  },
  {
   "i": 33,
@@ -1216,7 +1216,7 @@
    "pick sweatpants size in set",
    "add both",
    "set added",
-   "viewing: You are a skeleton wearing meat.",
+   "viewing: A heart is just meat.",
    "pick size XL",
    "add to preorder list",
    "msg: Added 1 × XL. View list",
@@ -1266,7 +1266,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.1"
+  "secs": "5.0"
  },
  {
   "i": 35,
@@ -1345,7 +1345,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.2"
  },
  {
   "i": 37,
@@ -1381,7 +1381,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.2"
  },
  {
   "i": 38,
@@ -1407,7 +1407,7 @@
    "search \"socks\"",
    "results: 6",
    "open first result",
-   "viewing: A heart is just meat.",
+   "viewing: The flies know something.",
    "pick size L/XL",
    "add to preorder list",
    "msg: Added 1 × L/XL. View list",
@@ -1456,7 +1456,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.7"
  },
  {
   "i": 40,
@@ -1494,7 +1494,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.2"
  },
  {
   "i": 41,
@@ -1530,7 +1530,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "4.7"
  },
  {
   "i": 42,
@@ -1612,7 +1612,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "5.3"
  },
  {
   "i": 44,
@@ -1650,7 +1650,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.6"
+  "secs": "4.5"
  },
  {
   "i": 45,
@@ -1757,7 +1757,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.4"
  },
  {
   "i": 48,
@@ -1864,6 +1864,6 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.8"
+  "secs": "4.9"
  }
 ]
