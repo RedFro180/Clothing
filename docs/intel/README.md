@@ -41,6 +41,7 @@ Updated 2026-11-29. Full reports are linked below; read them only if you need th
 - Keep one gym-skeleton template ready: "5 minutes a day. 6 feet down." Big push Jan 1–15.
 
 ## Full reports
+- [../viral-growth.md](../viral-growth.md): going viral, the free-creator system, moment drops (calendar + 5-question gate), legal checklist (2026-12-03)
 - [apparel-trends.md](apparel-trends.md): fit, sizes, colors, designs, age, gender
 - [store-shopify-tiktok.md](store-shopify-tiktok.md): website gaps, Shopify, TikTok Shop
 - [social-timing.md](social-timing.md): post times, seasons, weather, trend tools

@@ -180,6 +180,16 @@
   "verified": "no"
  },
  {
+  "date": "2027-01-08",
+  "end": "",
+  "title": "Quitters Day",
+  "type": "moment",
+  "why": "Second Friday of January: when most resolutions are said to quit. Strongest gym + death fit.",
+  "action": "Moment drop #301 'Here lies your resolution.' 48-72 h preorder window (docs/viral-growth.md section 3)",
+  "link": "https://nationaltoday.com/quitters-day/",
+  "verified": "date computed"
+ },
+ {
   "date": "2027-01-15",
   "end": "",
   "title": "Federal Q4 2026 estimated tax due (and Ohio IT 1040ES)",
@@ -288,6 +298,16 @@
   "action": "Confirm with the organizer; walk it to scout reptile vendors",
   "link": "https://www.cantonfair.net/event/29316-columbus-pet-expo-31st-annual-2027",
   "verified": "no"
+ },
+ {
+  "date": "2027-03-14",
+  "end": "",
+  "title": "Daylight saving starts (lose an hour)",
+  "type": "moment",
+  "why": "Everyone loses an hour; no victims",
+  "action": "Moment drop #302 'One hour closer. Thanks, clocks.'",
+  "link": "https://www.timeanddate.com/time/dst/2027a.html",
+  "verified": "yes"
  },
  {
   "date": "2027-04-01",
