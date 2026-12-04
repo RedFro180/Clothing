@@ -1583,7 +1583,7 @@ dialog:not([open]) { display: none !important; }
 @media (min-width: 700px) { #reqForm { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 #reqForm input:not([type=checkbox]), #reqForm textarea { min-width: 0; width: 100%; }
 .bag .bag-head { z-index: 3; }   /* sticky list header stays above the form and the toe tag when scrolled */
-@media (max-width: 600px) { .bag-btn { padding-left: 14px !important; } .bag-btn .coffin { margin: 0; position: absolute; left: 4px; top: 50%; translate: 0 -50%; width: 9px; height: 14px; } .puff { left: 9px; } }
+@media (max-width: 600px) { .bag-btn { padding-left: 24px !important; } .bag-btn .coffin { margin: 0; position: absolute; left: 10px; top: 50%; translate: 0 -50%; width: 9px; height: 14px; } .puff { left: 15px; } }
 
 /* ===== DEPTH (2026-12-01): the spinning hoodies stand in the same red lamp light as the background (fog.js) ===== */
 .ring-sec::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 2%; height: 34%; z-index: -1; pointer-events: none;

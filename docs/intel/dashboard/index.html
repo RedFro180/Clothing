@@ -68,6 +68,24 @@
 .b-calc{font-size:1.1rem;font-weight:var(--cds-font-weight-medium);margin:10px 0 4px}
 .b-check{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption)}
 .b-kpi .b-bar{margin-top:6px}
+.b-pace{margin-top:var(--cds-gap-md);position:relative}
+.b-pace-v{margin:0 0 6px;font-size:1.05rem;font-weight:var(--cds-font-weight-medium)}
+.b-pace svg{display:block;width:100%;height:auto;overflow:visible}
+.b-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--cds-gap-sm)}
+.b-plan .b-card{padding:var(--cds-pad-md);display:flex;flex-direction:column;gap:4px}
+.b-plan .day{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:flex;justify-content:space-between}
+.b-plan .day b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.b-plan .what{font-weight:var(--cds-font-weight-medium);line-height:1.3}
+.b-plan .cap{font-family:var(--font-anthropic-serif);line-height:1.3}
+.b-plan .off{opacity:.65}
+.b-plan .today{border-color:var(--color-fg)}
+.b-risk{font-size:11px;line-height:1.35;border-radius:6px;padding:3px 6px;margin-top:auto;border:1px solid var(--color-border-line);color:var(--color-fg-muted)}
+.b-risk.low{color:var(--color-ok);border-color:var(--color-ok)}
+.b-risk.watch{color:var(--color-warn);border-color:var(--color-warn)}
+.b-row details{grid-column:2/4;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.b-row details summary{cursor:pointer;font-size:11px}
+.b-memes>details>summary{cursor:pointer;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);padding:4px 0}
+.b-memes>details[open]{display:flex;flex-direction:column;gap:10px}
 </style>
 
 <div class="b">
@@ -75,11 +93,11 @@
     <h1 id="title">Bury Me Softly · this week</h1>
     <select class="dash-select" id="bWeek" data-draw="week" aria-label="Week" data-source="items"></select>
   </div>
-  <p class="b-lede" data-draw="lede">—</p>
   <p class="b-verdict" id="verdict" data-draw="verdict" data-source="topics memes calendar">—</p>
 
   <h2 id="hMine">My numbers <small data-draw="mineNote" data-source="mynums">—</small></h2>
   <div class="b-kpis" data-draw="mine" data-source="mynums"></div>
+  <div class="b-card b-pace" id="pace"><p class="b-pace-v" data-draw="pace" data-source="mynums calendar">—</p><div data-draw="paceChart" data-source="mynums calendar"></div></div>
   <details class="b-log" id="logForm"><summary>Log this week's numbers (2 minutes)</summary>
     <form class="b-form" id="bLog">
       <label>Waitlist emails<input name="waitlist" type="number" min="0" inputmode="numeric"></label>
@@ -106,13 +124,15 @@
   <h2 id="hMarket">Out there this week</h2>
   <div class="b-kpis" id="kpis">
     <div class="b-card b-kpi" id="kMeme"><div class="l">Biggest meme reach</div><div class="n" data-draw="kMeme" data-source="memes">—</div><div class="s b-m" data-draw="kMemeName">—</div></div>
-    <div class="b-card b-kpi" id="kEvents"><div class="l">Big events this week</div><div class="n" data-draw="kEvents" data-source="items">—</div><div class="s b-m">size 4–5 of 5: global, multi-week</div></div>
     <div class="b-card b-kpi" id="kHoodie"><div class="l">Hoodie demand</div><div class="n" data-draw="kHoodie" data-source="topics">—</div><div class="s" data-draw="kHoodieMove">—</div></div>
     <div class="b-card b-kpi" id="kNext"><div class="l">Next key date</div><div class="n" data-draw="kNext" data-source="calendar">—</div><div class="s b-m" data-draw="kNextName">—</div></div>
   </div>
 
   <h2 id="hDo">Do this week <small>tap one for details</small></h2>
   <div class="b-do" data-draw="do" data-source="items"></div>
+
+  <h2 id="hPlan">This week's posts <small>your local time · 5 posts: post to TikTok, then Reels</small></h2>
+  <div class="b-plan" data-draw="plan" data-source="memes items calendar"></div>
 
   <h2 id="hMemes">Top memes by engagement <small data-draw="memeNote">likes, comments, shares and views; green = fits the brand</small></h2>
   <div class="b-card"><div class="b-memes" data-draw="memes" data-source="memes"></div></div>
@@ -182,7 +202,7 @@ B.memeRows = () => {
   return B.pick('meme').map((r) => Object.assign({}, r, { engagement: '' }));
 };
 B.upcoming = () => B.rows('calendar').filter((r) => (r.end || r.date) >= B.today()).sort((a, b) => a.date.localeCompare(b.date));
-B.redraw = () => ['lede', 'kMeme', 'kMemeName', 'kEvents', 'do', 'memes', 'memeNote', 'ideas', 'rest'].forEach((n) => dash.draw(n));
+B.redraw = () => ['kMeme', 'kMemeName', 'do', 'plan', 'memes', 'memeNote', 'ideas', 'rest'].forEach((n) => dash.draw(n));
 B.dash = (el) => { el.textContent = '—'; };
 
 dash.calc('moves', {
@@ -220,11 +240,13 @@ dash.draw('do', (el) => {
 dash.draw('memeNote', (el) => { const has = B.rows('memes').some((r) => r.week === B.wk()); el.textContent = has ? 'ranked by reach (likes, comments, shares, views) · green = fits the brand' : 'no engagement numbers for this week yet; list as found'; });
 dash.draw('memes', (el) => {
   if (!B.ok('memes') && !B.ok('items')) return B.dash(el);
-  const rows = B.memeRows().slice(0, 12), src = B.rows('memes').some((r) => r.week === B.wk()) ? 'memes' : 'items';
+  const rows = B.memeRows().slice(0, 12), SHOW = 6, src = B.rows('memes').some((r) => r.week === B.wk()) ? 'memes' : 'items';
   const max = Math.max(1, ...rows.map((r) => B.num(r.engagement)));
   el.replaceChildren();
   if (!rows.length) { el.append(B.el('p', 'b-m', 'No memes saved for this week.')); return; }
+  let more = null;
   rows.forEach((r, i) => {
+    if (i === SHOW) { more = B.el('details'); more.append(B.el('summary', '', 'Show ' + (rows.length - SHOW) + ' more')); el.append(more); }
     const row = B.el('div', 'b-row'), w = B.enc({ week: r.week, rank: r.rank });
     const t = B.el('div', 't'); const u = B.url(r.link);
     if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.title; t.append(a); } else t.textContent = r.title;
@@ -235,9 +257,9 @@ dash.draw('memes', (el) => {
     fill.style.width = (n ? Math.max(3, (n / max) * 100) : 3) + '%';
     fill.style.background = r.in_genre === 'yes' ? 'var(--color-ok)' : r.in_genre === 'maybe' ? dash.colors[0] : 'var(--cds-chart-muted)';
     bar.append(fill); row.append(bar);
-    if (r.metric_note || r.detail) row.append(B.el('div', 'q', r.metric_note || r.detail));
     if (r.idea && r.in_genre !== 'no') { const q = B.el('div', 'q'); q.append(B.el('b', '', 'Idea: '), document.createTextNode(r.idea)); row.append(q); }
-    el.append(row);
+    if (r.metric_note || r.detail) { const d = B.el('details'); d.append(B.el('summary', '', 'Where the number is from'), B.el('div', '', r.metric_note || r.detail)); row.append(d); }
+    (more || el).append(row);
   });
 });
 
@@ -248,7 +270,7 @@ dash.draw('ideas', (el) => {
   all.forEach((r) => { if (r.idea && r.in_genre !== 'no' && !seen.has(r.idea)) { seen.add(r.idea); list.push(Object.assign({}, r, { _s: B.score(r, max) })); } });
   list.sort((a, b) => b._s - a._s);
   el.replaceChildren();
-  list.slice(0, 6).forEach((r) => { const c = B.el('div', 'b-card b-idea', r.idea); const bar = B.el('div', 'b-bar'), f = document.createElement('i'); f.style.width = Math.max(4, r._s * 100) + '%'; f.style.background = 'var(--color-ok)'; bar.append(f); c.append(bar, B.el('small', '', 'from: ' + r.title + (B.num(r.engagement) ? ' · ' + B.fmt(B.num(r.engagement)) + ' reach' : ''))); el.append(c); });
+  list.slice(0, 4).forEach((r) => { const c = B.el('div', 'b-card b-idea', r.idea); const bar = B.el('div', 'b-bar'), f = document.createElement('i'); f.style.width = Math.max(4, r._s * 100) + '%'; f.style.background = 'var(--color-ok)'; bar.append(f); c.append(bar, B.el('small', '', 'from: ' + r.title + (B.num(r.engagement) ? ' · ' + B.fmt(B.num(r.engagement)) + ' reach' : ''))); el.append(c); });
   if (!list.length) el.append(B.el('p', 'b-m', 'No ideas this week.'));
 });
 
@@ -417,6 +439,87 @@ dash.draw('bOut', (el) => {
   if (prof <= 0) { el.textContent = 'Profit per sale must be above $0.'; return; }
   const units = Math.ceil(fixed / prof);
   el.textContent = 'Sell ' + units + ' items → about ' + Math.ceil(units / 0.2).toLocaleString() + '–' + Math.ceil(units / 0.05).toLocaleString() + ' waitlist emails';
+});
+
+/* ---- Am I on pace? (waitlist vs a straight path to the goal by the next drop) ---- */
+B.pace = () => {
+  const m = B.mine().filter((r) => r.waitlist != null && r.waitlist !== ''), drop = B.drop(), goal = B.GOALS.waitlist;
+  if (!m.length || !drop) return { m, drop, goal };
+  const last = m[m.length - 1], v = Number(last.waitlist), weeksLeft = Math.max(0, B.days(drop.date) / 7);
+  const ch = m.slice(-4).map((r, i, a) => (i ? Number(r.waitlist) - Number(a[i - 1].waitlist) : null)).filter((x) => x != null);
+  const rate = ch.length ? ch.reduce((a, b) => a + b, 0) / ch.length : null;
+  const need = weeksLeft > 0 ? (goal - v) / weeksLeft : goal - v;
+  return { m, drop, goal, v, weeksLeft, rate, need, proj: rate == null ? null : Math.round(v + rate * weeksLeft) };
+};
+dash.draw('pace', (el) => {
+  const p = B.pace(), name = p.drop ? p.drop.title.replace(/ \(own plan\)/, '') : 'launch';
+  if (!p.drop) { el.textContent = 'Set a drop date in the calendar to track pace.'; return; }
+  if (!p.m.length) { el.textContent = 'Log your waitlist number to see if you are on pace for ' + B.fmt(p.goal) + ' by ' + B.date(p.drop.date) + '.'; el.className = 'b-pace-v'; return; }
+  const n = (x) => Math.round(x).toLocaleString();
+  let t, cls = '';
+  if (p.v >= p.goal) { t = 'Goal reached: ' + n(p.v) + ' on the waitlist.'; cls = 'b-up'; }
+  else if (p.rate == null) t = 'Need about +' + n(p.need) + ' a week for ' + Math.ceil(p.weeksLeft) + ' weeks to reach ' + n(p.goal) + ' by ' + B.date(p.drop.date) + '. Log next week to see your pace.';
+  else if (p.rate >= p.need) { t = 'On pace: +' + n(p.rate) + ' a week, +' + n(p.need) + ' needed. At this rate about ' + n(p.proj) + ' by ' + B.date(p.drop.date) + '.'; cls = 'b-up'; }
+  else { t = 'Behind: +' + n(Math.max(0, p.rate)) + ' a week, +' + n(p.need) + ' needed. At this rate about ' + n(Math.max(p.v, p.proj)) + ' by ' + B.date(p.drop.date) + ' (' + name + ').'; cls = 'b-dn'; }
+  el.textContent = t; el.className = 'b-pace-v ' + cls;
+});
+dash.draw('paceChart', (el) => {
+  const p = B.pace(); el.replaceChildren();
+  if (!p.drop || !p.m.length) return;
+  const W = Math.max(280, el.clientWidth || 600), H = 170, M = { t: 12, r: 70, b: 22, l: 40 };
+  const T = (s) => { const q = String(s).split('-').map(Number); return Date.UTC(q[0], q[1] - 1, q[2]); };
+  const first = p.m[0], end = p.drop.date;
+  const x = d3.scaleUtc().domain([T(first.week), T(end)]).range([M.l, W - M.r]);
+  const top = Math.max(p.goal, ...p.m.map((r) => Number(r.waitlist)));
+  const y = d3.scaleLinear().domain([0, top]).nice(4).range([H - M.b, M.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', 'Waitlist by week compared with the path to ' + p.goal + ' by ' + B.date(end));
+  y.ticks(4).forEach((t) => { svg.append('line').attr('x1', M.l).attr('x2', W - M.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--color-border-line)'); svg.append('text').attr('x', M.l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--color-fg-muted)').text(B.fmt(t)); });
+  [first.week, end].forEach((d, i) => svg.append('text').attr('x', x(T(d))).attr('y', H - 6).attr('text-anchor', i ? 'end' : 'start').style('font-size', '11px').style('fill', 'var(--color-fg-muted)').text(B.date(d)));
+  const v0 = Number(first.waitlist);
+  svg.append('line').attr('x1', x(T(first.week))).attr('y1', y(v0)).attr('x2', x(T(end))).attr('y2', y(p.goal)).style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+  svg.append('text').attr('x', x(T(end)) + 6).attr('y', y(p.goal) + 4).style('font-size', '11px').style('fill', 'var(--color-fg-muted)').text('goal ' + B.fmt(p.goal));
+  const line = d3.line().x((r) => x(T(r.week))).y((r) => y(Number(r.waitlist)));
+  svg.append('path').datum(p.m).attr('d', line).attr('fill', 'none').style('stroke', 'var(--color-ok)').attr('stroke-width', 2);
+  const tip = B.el('div', 'b-tip'); tip.hidden = true; el.append(tip);
+  p.m.forEach((r) => {
+    const cx = x(T(r.week)), cy = y(Number(r.waitlist));
+    svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 4).style('fill', 'var(--color-ok)').style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 14).attr('fill', 'transparent').style('cursor', 'default')
+      .on('mouseenter', () => { tip.textContent = 'Week of ' + B.date(r.week) + ': ' + Number(r.waitlist).toLocaleString(); tip.hidden = false; const k = el.clientWidth / W; tip.style.left = (cx * k + 8) + 'px'; tip.style.top = (cy * k + 36) + 'px'; })
+      .on('mouseleave', () => { tip.hidden = true; });
+  });
+  const last = p.m[p.m.length - 1];
+  svg.append('text').attr('x', x(T(last.week)) + 8).attr('y', y(Number(last.waitlist)) + 18).style('font-size', '12px').style('fill', 'var(--color-fg)').text(Number(last.waitlist).toLocaleString() + ' now');
+});
+
+/* ---- This week's posts: 5 posts on the best-supported days/times, captions from the ranked ideas ---- */
+B.PLAN = {
+  1: { what: '"Too dark?" comment reply', time: 'TikTok ~1 p.m. · Reel 2–4 p.m.', risk: ['low', 'Low risk: talking video, no art needed'] },
+  2: { what: 'Things my hoodie says at the gym', cap: 1, time: 'TikTok 2–6 p.m.', risk: ['watch', 'Instagram may not show death art to non-followers; use a type-only or mild design'] },
+  3: { what: '"This one ships" (dye, print, seam test)', time: 'TikTok 2–6 p.m. · Reel noon', risk: ['low', 'Low risk: process video'] },
+  4: { what: 'Things my hoodie says at the gym', cap: 1, time: 'TikTok 2–6 p.m. · Reel 9 a.m.', risk: ['watch', 'Same as Tuesday; keep exposed bones/organs out of anything you boost'] },
+  6: { what: '"Print it or bury it" vote (2–3 sketches)', time: 'TikTok 3–5 p.m.', risk: ['watch', 'Pick mild sketches; no gore, so it can be boosted later'] },
+  0: { what: 'Batch-shoot day', off: 1, time: 'film next week\'s 5 posts', risk: ['', 'No post needed'] },
+  5: { what: 'Rest, or a same-day moment post', off: 1, time: 'only if a moment fits the 5-question gate', risk: ['', 'Optional'] }
+};
+dash.draw('plan', (el) => {
+  const seen = new Set(), caps = [], all = B.memeRows().concat(B.pick('event'), B.pick('do'));
+  const max = Math.max(1, ...all.map((r) => B.num(r.engagement)));
+  all.filter((r) => r.idea && r.in_genre !== 'no').map((r) => Object.assign({}, r, { _s: B.score(r, max) })).sort((a, b) => b._s - a._s)
+    .forEach((r) => { if (!seen.has(r.idea)) { seen.add(r.idea); caps.push(r.idea); } });
+  const cal = B.rows('calendar'); el.replaceChildren();
+  const t = B.today().split('-').map(Number); let ci = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(Date.UTC(t[0], t[1] - 1, t[2] + i)), iso = d.toISOString().slice(0, 10), p = B.PLAN[d.getUTCDay()];
+    const c = B.el('div', 'b-card' + (p.off ? ' off' : '') + (i === 0 ? ' today' : ''));
+    const day = B.el('div', 'day'); day.append(B.el('b', '', i === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })), B.el('span', '', B.date(iso)));
+    c.append(day, B.el('div', 'what', p.what));
+    if (p.cap && caps.length) c.append(B.el('div', 'cap', '"' + caps[ci++ % caps.length] + '"'));
+    c.append(B.el('div', 'b-m', p.time));
+    cal.filter((r) => r.date === iso && r.type !== 'deadline').slice(0, 1).forEach((r) => c.append(B.el('div', 'b-m', 'Also today: ' + r.title)));
+    if (p.risk[1]) c.append(B.el('div', 'b-risk ' + p.risk[0], p.risk[1]));
+    el.append(c);
+  }
 });
 document.querySelectorAll('#cPrice, #cCost, #cChan').forEach((e) => e.addEventListener('input', () => dash.draw('cOut')));
 document.querySelectorAll('#cChan').forEach((e) => e.addEventListener('change', () => dash.draw('cOut')));
