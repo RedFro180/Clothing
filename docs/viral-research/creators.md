@@ -26,16 +26,16 @@ Not legal advice.
    | Step | Rate |
    |---|---|
    | Reply to cold outreach | 5–15% generic; 20–40% when personalized with follow-up |
-   | Post after receiving a gift (nano creators) | 40–60%, sometimes 60–80% at 1k–5k followers |
+   | Post after receiving a gift (nano creators) | 40–60% planning figure; InfluencerFee's tier table says 55–75% for 1k–10k |
 
    - 9 in 10 marketers say creators ghost gifting campaigns more than any other kind of collaboration (Modash, n=74, May 2026). [VENDOR]
 3. **With your costs, gifting hoodies to strangers is expensive.**
    - A Natural hoodie costs about $72 to make, plus about $10 shipping, so about $82 per gift.
-   - At a 50% post rate, that is about **$164 per post**. Nano creators quote $10–$100 per Instagram post and $20–$200 per TikTok (Influencer Marketing Hub). [VENDOR]
+   - At a 50% post rate, that is about **$164 per post**. Nano creators quote $10–$100 per Instagram post and $20–$100 per TikTok video (Influencer Marketing Hub). [VENDOR]
    - So cash would often be cheaper than gifting a $150 hoodie. Seed with cheaper items (socks, beanie, tee, Common hoodie) and keep Natural hoodies for people who already proved they will post.
-4. **TikTok Shop "refundable samples" move the cost onto the creator.** The creator buys the item and is refunded only if they hit a sales goal (one guide says within 60 days). [VENDOR guide; check Seller Center] For your margins this is the best-fit TikTok tool.
+4. **TikTok Shop "refundable samples" move the cost onto the creator.** The creator buys the item and is refunded when they make their first sale (TikTok Seller Center help); BigSeller says within 60 days. [OFFICIAL + VENDOR] For your margins this is the best-fit TikTok tool.
 5. **The FTC rules apply even when no cash changes hands.**
-   - A free product is a "material connection," so the post must be disclosed.
+   - A free product is a "material connection" whether or not you require a post (16 CFR 255.5(a): "regardless of whether the advertiser requires an endorsement in return"), so any post must be disclosed.
    - The brand must train its creators, monitor their posts and act on failures.
    - Fake or sentiment-conditioned reviews can cost up to **$53,088 per violation** (16 CFR 465, 2025 inflation figure). [OFFICIAL]
 
@@ -48,7 +48,7 @@ Not legal advice.
 **TikTok Shop**
 - **Open collaboration** (any creator can promote the product): the seller sets 1–80% of GMV per product, or lets TikTok set an "optimized" rate. [OFFICIAL: TikTok Ads help, "About open collaborations in Seller Center"]
 - **Targeted collaboration** (you invite specific creators): same 1–80% range. It overrides the open rate, so set it higher. Each creator is paid one rate per product. [OFFICIAL: "About target collaborations"]
-- **Shop Ads commission:** minimum is 30% of the standard rate. Example: a 10% standard rate means at least 3% on ads. [OFFICIAL]
+- **Shop Ads commission:** invited sellers only; a separate 1–80% rate for ad-driven orders (TikTok's example: 10% standard, 5% Shop Ads). No minimum is stated (help page, updated Mar 2026). [OFFICIAL]
 - **Typical apparel rates:**
 
   | Source | Rate | Type |
@@ -60,17 +60,16 @@ Not legal advice.
 
 - **Full cost to you:** FastMoss notes a 15% commission can cost close to 26.6% of net revenue once platform fees, shipping and returns are added. [VENDOR]
 - **Samples:**
-  - Creators must post within 14 days of the domestic ship date; the video must stay up at least 3 days, or the product must be shown in a LIVE. [OFFICIAL: TikTok Shop business blog]
+  - Creators must post within 14 days of receiving the sample, as a short video or LIVE; TikTok reminds them 3 days and 1 day before the deadline. Creators under $5K monthly GMV can request up to 5 samples (20 at $5K–150K, 50 above). [OFFICIAL: TikTok Shop blog, updated Apr 2025]
   - Public free-sample requests may be limited to creators with sales in the last 120 days. [VENDOR guides; sources disagree]
-  - Newer creators get about 5 active samples at a time (Fourthwall). [VENDOR]
   - Missed deadlines earn penalty points. [VENDOR]
-  - Refundable samples: the creator is refunded after hitting a GMV goal. [VENDOR: BigSeller, Shopappy]
+  - Refundable samples: the seller can "issue refunds when creators make their first sale". [OFFICIAL]
 - **Content limit:** TikTok Shop's "Prohibited Content for Platform Safety" rule (Aug 4, 2026) covers graphic violence and death imagery (from earlier project research). Route only mild or type-only designs through Shop affiliates.
 
 **Shopify Collabs**
 - Free on paid plans. A **2.9% processing fee** applies to commission payouts and is paid by the merchant. [OFFICIAL: Shopify help "Pay creators on Collabs"; Shopify Collabs page]
-- Plan eligibility: a Shopify community answer says all plans except Starter and Retail, Basic included, with no sales minimum. [platform community answer] Older guides say a $10k/yr sales minimum. **Check this in your admin.**
-- New creator sign-ups have reportedly been **paused since about April 2026**. Merchants can still invite creators directly. (awisee.com, gempages 2026) [VENDOR; UNVERIFIED by Shopify]
+- Plan eligibility: a Shopify community answer says all plans except Starter and Retail, Basic included, with no sales minimum. [OFFICIAL: Shopify Help Center "Shopify Collabs for merchants"; staff reply: "There are no minimums."] Older guides' $10k/yr minimum is out of date.
+- "Collabs isn't accepting new creator signups at this time." Merchants can still send direct invites and accept creator applications. [OFFICIAL: help.shopify.com/en/manual/promoting-marketing/collabs, read 2026-12-04; start date not stated]
 - Collabs Network is US/UK/Canada only. [OFFICIAL]
 
 **Affiliate apps** (pricing changes; check live pages)
@@ -78,7 +77,7 @@ Not legal advice.
 | App | Free plan | Paid plans |
 |---|---|---|
 | GoAffPro | "Hobby" plan: unlimited affiliates and sales, PayPal payouts | from $49/mo; no cut of sales |
-| UpPromote | 1 program; cap reported as 200 referrals/mo (Modash) or $3,000 referral sales/mo (UpPromote's own blog) | $29.99 / $89.99 / $199.99 per month plus a % of referral sales |
+| UpPromote | 1 program, $3,000 of referral sales reviewed per month (UpPromote pricing page, Dec 2026) | $29.99 + 2% / $89.99 + 1.5% / $199.99 + 1% of successful referral sales |
 
 Sources: G2, Modash 2026, UpPromote pricing page. [VENDOR]
 
@@ -160,19 +159,18 @@ Sources: TikTok Ads help; Meta developer docs; Instagram help. [OFFICIAL]
 | Reply rate, generic cold outreach | 5–15% | Favikon |
 | Reply rate, personalized + follow-up | 20–40% | Favikon |
 | Cold DM vs cold email | DMs 5–15%, email 15–30% | InfluencerFee |
-| Instagram DM average | 15–25% | other source; conflicts with the above |
+| Instagram DM / TikTok DM | 10–20% / 5–10% | InfluencerFee channel table |
 | Personalization lift | "up to 340%" | Outreaches.ai 2025 via Favikon; vendor claim |
 | General cold email | 5.8% | Belkins 2024, 16.5M emails; not influencer-specific |
 | Good targets | 30% reply, 10% close | Modash |
-| Gift → post, nano 1k–5k | 60–80% | InfluencerFee |
-| Gift → post, nano 5k–10k | 40–60% | InfluencerFee |
+| Gift → post, nano 1k–10k | 55–75% (table); "only 40–60% … will post" (text) | InfluencerFee |
 | Gift → post, fashion | 50–70% | InfluencerFee |
-| Gift → post, overall | "well below 50%" | InfluencerFee, another page |
-| Planning rule | contact 40–50 nano creators to land about 20 posts | InfluencerFee |
+| Gift → post, overall | "well below 50%" | InfluencerFee, another page (not found on the current page, Dec 2026) |
+| Planning rule | contact 40–50 nano creators to land about 20 posts | InfluencerFee (not found on the current page, Dec 2026) |
 | Mature gift + affiliate programs | 62% post | AInfluencer; unclear source |
 | TikTok Shop sampling, one large case | 4,910 sample requests → affiliate sales from 721 creators | Azalea Wang, self-reported Shorty Awards entry |
 | Ghosting | 9 in 10 marketers say gifting is ghosted most | Modash, n=74 |
-| Resale of gifts | about 1 in 2 marketers have seen gifts regifted or resold | Modash 2026 |
+| Resale of gifts | about 1 in 2 marketers have seen gifts regifted or resold | Modash 2026 [not found on Modash\'s 2026 survey pages; drop or re-source] |
 | Creators held back from taking part | 43.2% of marketers cite it | Modash |
 
 **What this means for one round:** contact 150 → about 30–45 replies → about 20–30 accept → about 10–18 post. Make that round with the cheap SKUs.
@@ -232,10 +230,10 @@ Sources: TikTok Ads help; Meta developer docs; Instagram help. [OFFICIAL]
 **Legal giveaway basics (US)**
 - A lottery has three parts: prize + chance + consideration. Private businesses must remove consideration, so: "No purchase necessary," plus a free way to enter (AMOE) with equal odds when buying gives an entry (Olshan; Baker McKenzie). [LAW FIRM]
 - Written official rules: sponsor, eligibility (18+ US), dates, how to enter, how winners are picked, prize and its value (ARV), odds statement, a link to the rules.
-- Florida and New York require **registration and a bond when total prizes exceed $5,000**. New York allows a trust account instead of a bond and has a lead time (reportedly 30 days). Registration is reportedly about $100 per state, and a bond about 2% of prize value (RallyUp, vendor). Keep prizes under $5,000.
+- Florida (§849.094) and New York (GBL §369-e) require **registration plus a trust account or surety bond equal to the full prize value when total prizes exceed $5,000** (NY: chance-based promotions). File at least 7 days ahead in FL and at least 30 days ahead in NY; the filing fee is $100 in each. FL also requires a winners list within 60 days. A bond typically costs about 2% of prize value in premium (RallyUp, vendor). Keep prizes under $5,000.
 - **Instagram:** the person running the promotion is responsible for running it lawfully. Required: official rules, eligibility, a **complete release of Instagram by each entrant**, and a statement that Instagram does not sponsor or run it. No inaccurate tagging, such as tagging people who are not in the photo. [OFFICIAL help.instagram.com/179379842258600 + Gleam summary]
 - **TikTok:** no separate promotions policy was found. Follow the Branded Content Policy, Community Guidelines and gambling ban. **TikTok Shop product giveaways must use the official LIVE Giveaway tool.** Some guides say random draws and lucky draws are restricted. [VENDOR; check current TikTok policy]
-- **Disclosure:** if entering requires posting about the brand, the entrant's post is an endorsement and needs **#contest or #sweepstakes**. The FTC says "#sweepstakes" works but "#sweeps" may not. (FTC FAQ; confirm.)
+- **Disclosure:** if entering requires posting about the brand, the entrant's post is an endorsement and needs a disclosure that names the brand, e.g. "#[Brand]Sweepstakes" or "#[Brand]Contest". The 2023 FAQ says "#sweepstakes" alone is not clear enough; "#sweeps" was already disfavored. (FTC FAQ via Manatt)
 
 ---
 
@@ -260,7 +258,7 @@ Takeaway: every success started with a few aligned creators and free product, th
 
 **Endorsement Guides (16 CFR 255)**
 - Revised June 29, 2023; published at 88 FR 48092, July 26, 2023. First full revision since 2009. [OFFICIAL Federal Register; law-firm summaries: Morgan Lewis, Crowell, Fenwick, Manatt]
-- **Material connection:** free products count when given with an expectation of promotion. So do payment, commission, family or employment ties. Repeated freebies suggest an expectation. [OFFICIAL FAQ]
+- **Material connection:** payment, commission, family/business ties, early access, a chance to win a prize, and free or discounted products all count, "regardless of whether the advertiser requires an endorsement in return" (16 CFR 255.5(a), 2023). [OFFICIAL eCFR]
 - **Affiliate links:**
   - "Affiliate link" alone, or a "buy now" button, is not adequate disclosure. "Paid link" is OK if clear.
   - "Commissionable link" is not clear.
@@ -291,7 +289,7 @@ Takeaway: every success started with a few aligned creators and free product, th
   - suppressing reviews
   - fake social-media indicators (bought followers or views)
 - **Allowed:** incentives for honest reviews that are not tied to sentiment. Disclosing them is the cautious approach.
-- **Penalty:** up to **$51,744 per violation at launch, $53,088 in the 2025 FTC warning template** (inflation-adjusted).
+- **Penalty:** up to **$51,744 per violation at launch (16 CFR 1.98, Jan 2024); $53,088 since 17 Jan 2025 (16 CFR 1.98(c)–(d); still current Dec 2026)**.
 
 **Brand checklist**
 1. A one-page "Creator rules" sheet sent with every gift or code:
@@ -303,7 +301,7 @@ Takeaway: every success started with a few aligned creators and free product, th
 2. Keep records: who got what, the date, their code, and post links.
 3. Check posts monthly. Ask for a fix within 48 h, and drop anyone who won't disclose.
 4. Never offer anything conditioned on positive reviews. Never review your own products. Make family and friends disclose.
-5. Contests: "#contest" or "#sweepstakes" in entrant posts, plus official rules.
+5. Contests: a brand-named tag such as "#[Brand]Contest" in entrant posts, plus official rules.
 
 ---
 
@@ -438,7 +436,7 @@ Weekly summary: contacted, reply %, accept %, post %, cost per post, revenue per
 - Days of the Dead vendor table: https://www.captureticketing.com/vendor/43
 
 **Gaps / to verify**
-- Exact FTC FAQ wording (ftc.gov could not be fetched in this session).
+- FTC FAQ wording checked via eCFR Part 255 and Manatt's quotes (ftc.gov still blocks automated fetches). Instagram Promotion Guidelines and Reddit sidebars are still unverified.
 - Shopify Collabs creator-signup pause and Basic-plan eligibility.
 - TikTok Shop free-sample eligibility rules and current commission and death-imagery policy (check Seller Center).
 - Reddit rules (checked via mirrors; read the live sidebars).

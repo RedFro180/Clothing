@@ -21,7 +21,7 @@ This builds on `docs/growth-playbook.md`: its budget, 90-day plan, gifting plan 
 | 4 | **Keep the account recommendable.** The profile picture, bio and pinned posts are the mildest things on the account. Lead with type-only and skull designs, and keep gore/morgue art on the website. Check Account Status every week. | $0 | Instagram does not recommend content that "depicts or trivialises themes around death or depression", so even mild death art can lose reach to non-followers. Accounts that "repeatedly and/or recently" put such content in the name, username, profile photo or bio are not recommended at all. TikTok's current rules (effective 24 Sep 2026) can keep "excessive blood" and "graphic fictional violence" out of For You, and it avoids "repeatedly recommending" sadness content (its 2024 rules also named close-ups of organs and insects, and gory makeup) [V5][C-B]. |
 | 5 | **Have a capture path before any spike:** waitlist, preorder button, an order cap, and a stated ship date. | $0 | Ava Gowns went from 500 to 30k followers overnight with no product to sell. Darc Sport's $0 sale broke checkout. In a UK survey, 91% of small businesses that took off on TikTok struggled to fulfil orders [C-A][C-cautionary]. |
 | 6 | **Weekly vote: "which caption do we print next?"** using the 207 sketches, then a video reply to the top comment. | $0 | A genuine question is allowed. "Like-for-like" bait makes a video ineligible for TikTok's For You. This also gives you real demand data before you print [V2]. |
-| 7 | **Moment drops** (section 3): 10 minutes a day watching trends, then a 24-hour loop and a 48–72 hour preorder window. | $0 + blanks | Moment merch sells fast when stock or a print path is ready: 1,680 shirts in 24 h (self), $1.88M in hats in days (self), Bluesky's shirt sold out in 30 min. The winners all had blanks staged [M1]. |
+| 7 | **Moment drops** (section 3): 10 minutes a day watching trends, then a 24-hour loop and a 48–72 hour preorder window. | $0 + blanks | Moment merch sells fast when stock or a print path is ready: 4,800+ shirts in 3 days (self), $1.88M in hats in days (self), Bluesky's shirt sold out in 30 min. The winners all had blanks staged [M1]. |
 | 8 | **Creator seeding with cheap items first:** socks, beanie, tee, Common hoodie. Natural hoodies only for people who have already posted. Commission code after the first post. | ~$15–30 per gift | Giving a $150 Natural hoodie costs about $82. At a 50% post rate that is about $164 per post, while nano creators quote $10–200 per post (vendor). Creators rate no-strings gifts 4.2/5 and "gift for a post" deals 2.4/5 (vendor, n=25) [CR]. |
 | 9 | **Niche partners who say yes for product:** powerlifting meet directors (prizes or goodie bags instead of a $250–1,000 cash sponsorship), gym owners (team code), tattoo artists (royalty co-design), death-care and mortician creators. | Product at cost | A mortician's TikTok in a gifted skirt got about 4M views, and she says it sold out. Gymreapers started with a tattoo artist's design sold from a car trunk [C-A15][CR]. |
 | 10 | **Register designs and the name before anything takes off:** a copyright group registration (up to 10 unpublished designs per filing), a class-25 trademark, and a monthly reverse-image search. | ~$85 per 10 designs (fee changes 5 Jan 2027, check) + TM | Print-on-demand clones list within hours (Pink Palm Puff knockoffs). Statutory damages require registering before infringement or within 3 months of launch (17 U.S.C. §412). Group registration of up to 10 unpublished works is checked [C-D]. |
@@ -76,10 +76,10 @@ Do not judge by raw views. Repeat what works: one viral video is not a strategy.
 
 **What worked (2016–2025):**
 - Ken Bone's sweater sold out in about 12 h.
-- "Bunch of Jerks" sold 1,680 tees in 24 h (self).
+- "Bunch of Jerks" sold 4,800+ tees in 3 days and 5,300+ in a week (team figures).
 - A Dayton printer made about 10,400 Bengals shirts overnight.
 - "Bernie mittens" raised $1.8M in 5 days (self).
-- The Harris-Walz camo hat: 3,000 sold in 30 min, then $1.88M on preorder (self).
+- The Harris-Walz camo hat: 3,000 sold in 30 min, then 47,028 hats ($1.88M) within 3 days, later shipped as preorders (self).
 - Bluesky's shirt went on sale 3 days after the moment and sold out in 30 min.
 - Duolingo's fake owl funeral reached 1.7B impressions.
 - The Grimace Shake fake-death trend got 2.9B views.
@@ -97,7 +97,7 @@ The unsafe ones:
 - tragedies with victims
 - mocking private people (the kiss-cam shirts)
 - sports, Olympic or league marks
-- viral catchphrases: strangers filed 22–30+ "Hawk Tuah" trademarks
+- viral catchphrases: 30+ "Hawk Tuah" trademark applications were filed, mostly by strangers
 
 **The 5-question gate** (skip the moment if any of questions 1–4 is a yes, or if question 5 is a no):
 1. Did anyone real die or get hurt?
@@ -121,7 +121,7 @@ The unsafe ones:
 - 2 prepared screens
 - a preorder product template
 
-Print-on-demand (Printful 2–5 days, Gildan hoodie base about $18) fits **only the Common line**: it uses poly blends and polymer inks [M2].
+Print-on-demand (Printful 2–5 days, Gildan hoodie base about $18 on Printify (unverified)) fits **only the Common line**: it uses poly blends and polymer inks [M2].
 
 **Watching for moments, 10 min a day:**
 - TikTok Creative Center → Trends ("New to Top 100")
@@ -180,7 +180,7 @@ Print-on-demand (Printful 2–5 days, Gildan hoodie base about $18) fits **only 
 **Offer stack, cheapest first:**
 1. **Repost with credit.** You need *written* permission; credit alone is not a license.
 2. **Affiliate code only.** GoAffPro's free plan: 15% commission, 10% off for their followers, rising to 20% after 10 sales.
-3. **TikTok Shop open collaboration (10–15%) with refundable samples.** The creator pays and is refunded after hitting a sales goal. Mild designs only.
+3. **TikTok Shop open collaboration (10–15%) with refundable samples.** The creator pays and is refunded once they make their first sale (TikTok's setting; guides say within 60 days). Mild designs only.
 4. **Customer referral codes:** "give $10, get $10" store credit.
 5. **Product prizes** for meets and team kits for gyms.
 6. **No-strings gift of a cheap item** (socks, beanie, tee, Common hoodie), then an affiliate invite. This is the main engine.
@@ -213,7 +213,7 @@ Print-on-demand (Printful 2–5 days, Gildan hoodie base about $18) fits **only 
 - disclosure compliance %
 
 **FTC rules (these apply even to free product):**
-- A free item is a "material connection", so every post needs "#ad" or "gifted" **at the start** of the caption and also said or shown in the video.
+- A free item is a "material connection" even if you don't ask for a post (16 CFR 255.5), so every post needs "#ad" or "gifted" **at the start** of the caption and also said or shown in the video.
 - "Affiliate link" on its own is not enough disclosure.
 - The brand must train, monitor and correct its creators. A one-page creator rules sheet goes in every package.
 - Never offer anything conditioned on positive reviews. The fake-review rule (16 CFR 465) carries fines up to $53,088 per violation.
@@ -222,12 +222,12 @@ Print-on-demand (Printful 2–5 days, Gildan hoodie base about $18) fits **only 
 - "No purchase necessary", with a free way to enter and written official rules.
 - Instagram requires each entrant to release Instagram from the promotion.
 - On TikTok Shop, use the official LIVE Giveaway tool.
-- Florida and New York require registration and a bond if total prizes are over $5,000, so stay under that [CR-4][CR-6].
+- Florida and New York require registration ($100 each; FL 7 days and NY 30 days ahead) and a trust account or bond equal to the full prize value if total prizes are over $5,000, so stay under that. Entrant posts need a brand-named tag such as "#[Brand]Sweepstakes"; "#sweepstakes" alone is not enough (FTC 2023 FAQ) [CR-4][CR-6].
 
 ## 5. Community and in person (near-zero cost)
 
 - **Reddit:** use your personal account, say you own the brand, and post only where the rules allow:
-  - r/powerlifting bans product promotion.
+  - r/powerlifting bans product promotion. (rules not re-checked; reddit.com blocks automated reads, so confirm the live sidebars by hand)
   - r/goth sends fashion to Fashion Friday and r/GothFashion.
   - "A Redditor with a website is fine; a website with a Reddit account is not."
 - **Gym pop-ups:** a table in exchange for a team discount for members. **Meets:** product prizes and goodie bags. **Horror conventions:** a table at Days of the Dead cost $355 in 2024, plus a temporary sales-tax permit.
@@ -251,7 +251,7 @@ Print-on-demand (Printful 2–5 days, Gildan hoodie base about $18) fits **only 
 - [ ] Disclosure language in every gift package and affiliate agreement (#ad or "gifted" at the start; said in the video).
 - [ ] Records: who got what, when, their code, links to their posts. Check monthly; drop anyone who won't disclose.
 - [ ] Written content rights for every repost or ad.
-- [ ] Giveaway rules template (no purchase necessary, free way to enter, 18+ US, prize value under $5,000).
+- [ ] Giveaway rules template (no purchase necessary, free way to enter, 18+ US, prize value under $5,000; brand-named entry hashtag ("#[Brand]Sweepstakes")).
 - [ ] Moment gate: no real people, no victims, no trademarks or catchphrases, no league or Olympic marks.
 - [ ] Copyright group registration before launch or within 3 months; class-25 trademark; monthly clone search; takedown portals (Etsy IP, TikTok Shop IPPC, Amazon Report Infringement, Temu IP).
 - [ ] Preorder ship dates stated (Mail Order Rule).
