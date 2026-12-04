@@ -104,6 +104,7 @@ Read this first. Not legal/tax advice. Prices are web research (Nov 2026); "est.
   - If made with an AI generator, the art isn't copyrightable (USCO Jan 2025 report; Thaler v. Perlmutter, D.C. Cir. 2025).
   - A skull at the centre hits Meta's "visible bones" ad rule.
   - Too detailed for 50×20 mm tags.
+- BMS set 2 (2026-12-04, owner: their 4 images were only reference; wants different art style, subjects, tone, layout): `tools/bms_set.py` → designs/bms-set/ (set2 cards, art/ vector-only, overview-set2.png, README.md). 12 carved block-print (linocut) pieces, 1–2 inks, NO skulls/bones/blood/religion: willow "Grief grows slow.", poppies "Rest is not giving up.", moth "drawn to the soft light", urn steaming "Keep warm.", poppies on barbell "Rest between sets.", cotton hourglass "Time, but softer.", candle "Low flame. Still lit.", memorial card "In loving memory of the old me.", wreath "Still here.", all-over moth/poppy/cotton repeat, cross-stitch sampler "Here rests a soft heart." (own 5x7 stitch alphabet), wordmark "bury me SOFTLY". Lines not TM/web-checked yet. Weak: stiff willow, cotton reads as hearts small.
 - Older Claude Docs from a prior session: main points https://claude.ai/artifact/7Ysk53stPEMhTXRDsbfSoN, playbook https://claude.ai/artifact/XxV8rHdC8MJtPCqZPeVC8u, factory kit https://claude.ai/artifact/QQZpmqMPCWcGb6fjaXoUHq (pre-restart; some content outdated).
 
 ## Storefront (2026-11-24)
