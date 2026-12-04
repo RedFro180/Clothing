@@ -22,10 +22,10 @@ Updated 2026-11-29. Full reports are linked below; read them only if you need th
 - **Connectors you can add free now:** Google Drive/Gmail/Calendar, Canva, Notion. **Add at launch:** Shopify, PostHog, Klaviyo. No Claude connector posts to TikTok or Instagram.
 
 ## Corrections from the fact-check (verification.md)
-- **Shopify will not file your sales tax** (filing closed to new stores, ends after 2026). You file Ohio returns, or pay ~$30/return.
+- **Shopify will not file sales tax for your own store's orders** (automated filing closed to new stores, ends after 2026 sales). You file Ohio returns, or pay ~$30/return. Exception: Shop-app (Shop marketplace) orders can be "managed by Shopify" (collected and remitted; early access).
 - **Ohio taxes shipping charges** on taxable goods.
 - **$9 shipping is probably too low** for a 1.5–1.8 lb hoodie (2 lb label tier). Weigh a packed sample first.
-- **Ohio 2027 sales-tax holiday:** 15 days from August 2027, items ≤ $500, so a $150 hoodie is tax-free for Ohio buyers. Time the fall drop around it.
+- **Ohio 2027 sales-tax holiday (HB 479):** 15 days starting in August 2027 (exact dates not yet published), items ≤ $500, so a $150 hoodie is tax-free for Ohio buyers. Time the fall drop around it.
 - Mileage 76¢ from July 1, 2026. CBP entry fees $2.77 / $34.58 from Oct 1, 2026.
 - Age band settled: core buyers 22–34, 18–21 for reach, no ads under 18.
 

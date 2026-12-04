@@ -23,15 +23,16 @@ Scope: this file covers **custom overseas production, fabric norms, waterproof p
 | Origin | Normal (MFN) duty | Section 301 "forced labor" (from Jul 24, 2026) | Old China 301 | Approx. total, cotton-majority hoodie/tee |
 |---|---|---|---|---|
 | Pakistan | 16.5% | +10% | – | **~26.5%** |
-| Bangladesh | 16.5% | +10% (some volume duty-free under a tariff-rate quota) | – | ~26.5% (less if in quota) |
+| Bangladesh | 16.5% | +10% (a tariff-rate quota for apparel made with US cotton is planned "when feasible"; until USTR sets it, 10% applies) | – | ~26.5% (less if in quota) |
 | India, Cambodia | 16.5% | +10% | – | ~26.5% |
 | Vietnam | 16.5% | +12.5% | – | ~29% |
 | Turkey | 16.5% | +12.5% (left out of the quota relief) | – | ~29% |
 | China | 16.5% | +12.5% | +7.5% | **~36.5%** |
-| Portugal (EU) | 16.5% | EU tier is capped (MFN + 301 ≤ 10%), so likely +0 | – | ~16.5% (verify) |
+| Portugal (EU) | 16.5% | EU tier is capped: 301 is zero when MFN ≥ 10% (FR 2026-15181), so +0 | – | ~16.5% |
 
 Normal duty rates by product (HTSUS, verify at hts.usitc.gov):
 - Cotton-majority knit sweatshirt/hoodie (6110.20): 16.5%. Synthetic-majority (6110.30): ~32%.
+- Hemp-majority knit tops (e.g. 55/45 hemp/cotton) likely fall under 6110.90.90 "other textile materials": 6% MFN (hts.usitc.gov, 2026-12-04). Get a CBP binding ruling before relying on it.
 - Exact 50/50: no fiber "predominates," so the tie-break rule (GRI 3(c), last heading) likely sends it to the **synthetic** line. A CBP ruling treated 60/40 cotton/poly as cotton.
 - Cotton tee (6109.10): 16.5%. Synthetic tee: ~32%.
 - Men's cotton knit trousers (6103.42): ~16.1%. Synthetic: ~28.2% (my knowledge; verify).
@@ -41,7 +42,7 @@ Normal duty rates by product (HTSUS, verify at hts.usitc.gov):
 Caveats: (1) secondary sources disagree on whether the 10% tier stacks on top of MFN or is capped; most law-firm summaries (Holland & Knight, Zonos, Voyager Textile) say it stacks. I used stacking (worse case). (2) IEEPA duties paid in 2025–Feb 2026 may be refundable; not relevant to you unless you imported then. (3) Rates change often; re-check before each order.
 
 ### 1b. De minimis and entry costs
-- The $800 duty-free de minimis is **suspended indefinitely** for all countries and all modes (CBP final rules, June 24, 2026; continued by EO 14388, Feb 20, 2026). Couriers now collect duty plus a fee on every parcel.
+- The $800 duty-free de minimis is **suspended indefinitely** for all countries and all modes (CBP interim final rules 2026-12670 and 2026-12669, effective June 24, 2026). Couriers now collect duty plus a fee on every parcel.
 - Shipments ≤ $2,500 can clear as **informal entry**: CBP fee **$2.77** (FY2027, from Oct 1 2026). Above $2,500 = formal entry: 0.3464% fee, min **$34.58** (corrected 2026-11-30, see verification.md), plus a customs bond and broker (est. $100–250 per entry with DHL/FedEx brokerage or a broker). Keep first orders under $2,500 per shipment where practical, or budget ~$150–300 per formal entry (est.).
 
 ### 1c. Freight

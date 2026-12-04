@@ -157,13 +157,13 @@ The parts you can't copy are celebrity owners or co-signs, venture money, and be
 ## Part 3. Platform data (2025–2026)
 
 **Teens (Pew, survey Sept–Oct 2025, n=1,458) [1].**
-- Reach: YouTube is the most used (about 9 in 10 in Pew's 2024 data). TikTok and Instagram are each used by about 6 in 10 or more; Snapchat 55%; Facebook 31%.
+- Reach: YouTube is the most used (about 9 in 10). TikTok and Instagram are each used by about 6 in 10 or more; Snapchat 55%; Facebook 31%.
 - "Almost constantly": TikTok 21% (up from 16% in 2022), YouTube about 20%, Instagram 12%, Snapchat 12%, Facebook 3%.
 
 **Adults 18–29 (Pew, Feb–June 2025, n=5,022) [2].**
 - 80% use Instagram.
 - About half open TikTok daily.
-- About half use Reddit.
+- Reddit: 26% of all adults; the 18–29 figure is only in Pew's chart (not checked).
 - Facebook is used by 71% of all adults, but most heavily by ages 30–49 (80%). I could not get a clean 18–29 Facebook figure.
 
 **Organic reach (Socialinsider, 2025) [3].**

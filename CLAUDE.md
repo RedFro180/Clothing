@@ -44,7 +44,7 @@ Read this first. Not legal/tax advice. Prices are web research (Nov 2026); "est.
 - Ohio LLC $99, no annual report; Florida $125 + $138.75/yr. Ohio CAT exclusion $6M.
 - Shopify Basic $39/mo ($29 yearly), 2.9% + 30¢. Insurance ~$350–750/yr.
 - FTC labels: fiber %, origin, name or RN, care label. Mail Order Rule for preorders.
-- Copyright fees change Jan 5, 2027 (Standard $65 → $85; Single App proposed retired — verify).
+- Copyright fees change Jan 5, 2027 (final rule Nov 18, 2026): Standard $65 → $85; Single Application kept, $45 → $55; group of 2-D artworks $85 → $130 (checked 2026-12-04).
 
 ## Files in repo
 - `docs/report.md` — full research report (also published: https://claude.ai/artifact/XFChP2Bmwv7JcoJgG426N4, slug f4edc7d6-b149-49b7-8038-e73fa9b21271; rebuild HTML from md files and republish).
