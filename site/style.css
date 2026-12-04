@@ -1638,3 +1638,59 @@ dialog:not([open]) { display: none !important; }
   #filters .chips.seg .chip { height: 52px; flex-direction: column; gap: 4px; border-radius: 16px; font-size: 14.5px; }
 }
 @media (max-width: 360px) { #filters .chips.seg .chip .tp { display: none; } #filters .chips.seg .chip { height: 46px; } }
+
+/* ===== NEON (2026-12-04, owner: background black, red lights under the spinning items, buttons light up neon red,
+   a soft glow around a product on hover). Black is the default (config BACKGROUND "black"); "room" adds html.bg-room
+   and brings back the old canvas, so the black-only rules below are scoped to html:not(.bg-room). ===== */
+:root { --neon: #ff2d2d; --neon-soft: rgba(255,45,45,.55); --neon-fill: #e0161e; }
+html:not(.bg-room), html:not(.bg-room) body { background: #000; }
+html:not(.bg-room) #space, html:not(.bg-room) #grain { display: none !important; }
+
+/* red lights under the ring: one wide floor glow + a pool under every spinning item */
+html:not(.bg-room) .ring-sec::after { left: 4%; right: 4%; bottom: 0; height: 38%; filter: blur(18px);
+  background: radial-gradient(48% 55% at 50% 78%, color-mix(in srgb, var(--neon) 34%, transparent), color-mix(in srgb, var(--neon) 10%, transparent) 55%, transparent 78%);
+  opacity: var(--glow-o, 1); }
+html:not(.bg-room) .ring-card .tile::before { background: radial-gradient(closest-side, rgba(236,229,216,.10), rgba(236,229,216,0)); }
+html:not(.bg-room) .ring-card.front .tile::before { background: radial-gradient(closest-side, rgba(236,229,216,.16), rgba(236,229,216,0)); }
+html:not(.bg-room) .ring-card .shadow { left: 10%; right: 10%; bottom: -6%; height: 12%; filter: blur(6px); opacity: calc(.7 * var(--glow-o, 1));
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--neon) 85%, #fff 15%), color-mix(in srgb, var(--neon) 35%, transparent) 45%, transparent); }
+html:not(.bg-room) .ring-card.front .shadow { opacity: var(--glow-o, 1); left: 4%; right: 4%; height: 15%; }
+html:not(.bg-room) .ring-card:not(.near) .shadow { opacity: 0; }
+html:not(.bg-room) .ring-card .shadow { transition: opacity .6s ease; }
+html:not(.bg-room) .ring-card .tile::after { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.bg-room) .ring-card .shadow { animation: neonBreath 5.2s ease-in-out infinite; }
+  html.float-on:not(.bg-room) .afloat.ring-card .shadow { animation: neonBreath 5.2s ease-in-out var(--bob-d, 0s) infinite; }
+}
+@keyframes neonBreath { 0%, 100% { scale: 1; filter: blur(6px) brightness(1); } 50% { scale: .92 .85; filter: blur(7px) brightness(.78); } }
+
+/* grid items on black: faint light behind (so black clothes stay visible), red pool instead of an invisible black shadow */
+html:not(.bg-room) .card .stage::before { background: radial-gradient(closest-side, rgba(236,229,216,.12), rgba(236,229,216,.04) 55%, rgba(236,229,216,0)); }
+html:not(.bg-room) .card .shadow { background: radial-gradient(closest-side, color-mix(in srgb, var(--neon) 30%, transparent), transparent); opacity: .5; transition: opacity .25s; }
+
+/* hover / keyboard focus / tap: a soft red glow that follows the garment's outline */
+.card .face, .ring-card img { transition: filter .25s ease; }
+.card:hover .face, .card:focus-visible .face, .card .stage:active .face,
+.ring-card:hover img, .ring-card:focus-visible img, .ring-card:active img {
+  filter: drop-shadow(0 0 1.2px rgba(236,229,216,.5)) drop-shadow(0 0 8px var(--neon-soft)) drop-shadow(0 0 24px color-mix(in srgb, var(--neon) 40%, transparent)); }
+.card:hover .stage::before, .card:focus-visible .stage::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--neon) 16%, transparent), transparent) !important; }
+.card:hover .shadow { opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .card .face, .ring-card img { transition: none; } }
+
+/* buttons: neon flash when pressed; the picked one stays neon red */
+.neon-on, .chip:active, .sizes button:active, .set-sizes button:active, .also:active, .mini-add:active, .save-heart:active, #pdAdd:active, .btn:active {
+  border-color: var(--neon) !important; box-shadow: 0 0 6px var(--neon), 0 0 18px var(--neon-soft) !important; }
+/* dark surfaces (filters on the page): dark fill, neon edge, light text */
+.chips:not(.seg) .chip[aria-checked="true"] { background: rgba(255,45,45,.12) !important; color: #fff !important; border-color: var(--neon) !important;
+  box-shadow: 0 0 6px var(--neon), 0 0 16px var(--neon-soft), inset 0 0 10px rgba(255,45,45,.25) !important; text-shadow: 0 0 8px var(--neon-soft); }
+.chips:not(.seg) .chip[aria-checked="true"] .tp, .chips:not(.seg) .chip[aria-checked="true"] .n { color: #ffd0cd !important; opacity: 1; }
+.chips.dots .chip[aria-checked="true"] { background: transparent !important; }
+#filters .chips.seg::before { background: var(--neon-fill); box-shadow: 0 0 8px var(--neon), 0 0 20px var(--neon-soft); }
+#filters .chips.seg .chip[aria-checked="true"], #filters .chips.seg .chip[aria-checked="true"] .tp { color: #fff; }
+.save-heart[aria-pressed="true"] { color: #fff; box-shadow: 0 0 6px var(--neon), 0 0 16px var(--neon-soft); }
+.save-heart[aria-pressed="true"] svg path { fill: var(--neon-fill); stroke: #ffd0cd; }
+/* light pop-up: solid red with white text (4.6:1) plus the glow, since a neon outline washes out on the light panel */
+.sizes button[aria-pressed="true"], .set-sizes button[aria-pressed="true"], .set-sizes button[aria-checked="true"], .notify-tabs button[aria-checked="true"] {
+  background: var(--neon-fill) !important; color: #fff !important; border-color: var(--neon-fill) !important; box-shadow: 0 0 6px var(--neon), 0 0 16px var(--neon-soft) !important; }
+.also[aria-checked="true"] { border-color: var(--neon-fill) !important; box-shadow: inset 0 0 0 1px var(--neon-fill), 0 0 6px var(--neon), 0 0 14px var(--neon-soft) !important; }
+#pdAdd:not(:disabled):active, .btn:not(:disabled):active { background: var(--neon-fill) !important; color: #fff !important; }

@@ -137,9 +137,11 @@
       <label class="check"><input type="checkbox" data-k="EASTER_EGGS" data-bool> Easter eggs <small>(a skeleton strolls by: ↑↑↓↓←→←→BA or hold the logo 1 s; grave drawing when a search finds nothing)</small></label>
       <label class="check"><input type="checkbox" data-k="MASCOT" data-bool> Sleeping cotton skeleton, bottom-left <small>(wakes with "Need a size?", "Dig one up", "Hush")</small></label>
       <label class="check"><input type="checkbox" data-k="COFFIN_ICON" data-bool> Coffin icon on the preorder list button fills as items are added</label>
+      <label>Background <select data-k="BACKGROUND"><option value="black">Black (sharp, fastest)</option><option value="room">Gallery room (smoke + lamps)</option></select></label>
+      <label>Neon color <small>(red lights under the spinning items, picked buttons, hover glow; #rrggbb)</small><input type="text" data-k="NEON_COLOR" maxlength="7" pattern="#[0-9a-fA-F]{6}"></label>
       <label class="check"><input type="checkbox" data-k="ROOM" data-bool> Gallery room background <small>(wall, floor and lamp reflections; off = plain smoke)</small></label>
       <label class="check"><input type="checkbox" data-k="FLOAT" data-bool> Floating clothes <small>(slow hover + floor shadow)</small></label>
-      <label>Background glow strength <small>(red lamp in the smoke: 0 = off, 1 = strongest)</small><input type="number" min="0" max="1" step="0.1" data-k="GLOW_STRENGTH" data-num></label>
+      <label>Glow strength <small>(red light under the spinning items, and the room lamp: 0 = off, 1 = strongest)</small><input type="number" min="0" max="1" step="0.1" data-k="GLOW_STRENGTH" data-num></label>
       <label>Background glow color <small>#rrggbb</small><input type="text" data-k="GLOW_COLOR" maxlength="7" pattern="#[0-9a-fA-F]{6}"></label>
       <label class="check"><input type="checkbox" data-k="NIGHT_SHIFT" data-bool> Night shift <small>(midnight–5 am: darker smoke, moon, line below; 5–7 am: warm tint)</small></label>
       <label>Night line <small>replaces the small line above the headline at night</small><input type="text" data-k="NIGHT_SHIFT_LINE" maxlength="60"></label>
@@ -334,6 +336,8 @@ ${(C.TICKER || []).map(t => "    " + q(t) + ",").join("\n")}
   EASTER_EGGS: ${C.EASTER_EGGS === false ? "false" : "true"},
   MASCOT: ${C.MASCOT === false ? "false" : "true"},
   COFFIN_ICON: ${C.COFFIN_ICON === false ? "false" : "true"},
+  BACKGROUND: ${q(C.BACKGROUND === "room" ? "room" : "black")},
+  NEON_COLOR: ${q(/^#[0-9a-f]{6}$/i.test(C.NEON_COLOR || "") ? C.NEON_COLOR : "#ff2d2d")},
   ROOM: ${C.ROOM === false ? "false" : "true"},
   FLOAT: ${C.FLOAT === false ? "false" : "true"},
   GLOW_STRENGTH: ${isNaN(parseFloat(C.GLOW_STRENGTH)) ? 0.8 : Math.max(0, Math.min(1, parseFloat(C.GLOW_STRENGTH)))},

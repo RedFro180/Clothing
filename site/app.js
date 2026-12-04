@@ -200,6 +200,7 @@
         put(i, "lit", ((z + 1) / 2).toFixed(2), v => lit[i].style.opacity = v);   // bright copy over the pre-dimmed copy
         put(i, "tab", z > 0.7 ? 0 : -1, v => it.tabIndex = v);
         put(i, "front", z > 0.97, v => it.classList.toggle("front", v));
+        put(i, "near", z > 0.3, v => it.classList.toggle("near", v));   // red floor light only under items facing the viewer
       });
     }
     function turn(dir) {   // step to the next/previous item
@@ -1765,4 +1766,15 @@
     const scan = () => document.querySelectorAll(".card-cell, .ring-card").forEach(prep);
     scan(); const g = $("#grid"); if (g) new MutationObserver(scan).observe(g, { childList: true });
   })();
+})();
+
+// NEON (2026-12-04): a pressed button flashes neon red long enough to be seen on a quick tap (CSS :active is too brief on phones).
+// Products themselves (grid cards, ring items) glow through CSS hover/active instead, so they are skipped here.
+(() => {
+  document.addEventListener("pointerdown", e => {
+    const b = e.target.closest && e.target.closest("button, .chip");
+    if (!b || b.disabled || b.closest(".card, .ring-card")) return;
+    b.classList.add("neon-on"); clearTimeout(b._neon);
+    b._neon = setTimeout(() => b.classList.remove("neon-on"), 380);
+  }, { passive: true });
 })();

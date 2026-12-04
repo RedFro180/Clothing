@@ -1,4 +1,6 @@
-// Background: a warm near-black "darkroom" with slow drifting smoke, film grain and a soft vignette.
+// Background. Default (2026-12-04, owner: the smoke looked cheap and grainy): plain BLACK, drawn by CSS, no canvas at all.
+// config BACKGROUND: "room" brings back the old gallery room below (smoke, lamps, grain).
+// Old notes: a warm near-black "darkroom" with slow drifting smoke, film grain and a soft vignette.
 // Colors come from the brand (bone, a hint of oxblood), not Halloween orange/green/purple.
 // Draws on <canvas id="space"> behind the page. Pauses when the tab is hidden or a pop-up is open;
 // one still frame if the visitor prefers reduced motion.
@@ -286,17 +288,28 @@
     }
     raf = requestAnimationFrame(loop);
   }
-  function wake() { if (!still && !raf && !frozen && !document.hidden && !covered()) { last = 0; raf = requestAnimationFrame(loop); } }
+  let active = false;   // true only when BACKGROUND is "room"
+  function wake() { if (!active) return; if (!still && !raf && !frozen && !document.hidden && !covered()) { last = 0; raf = requestAnimationFrame(loop); } }
 
-  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { setup(); if (frozen) frame(0); }, 150); });
-  window.addEventListener("scroll", () => { scrollY = window.scrollY || 0; if (still || frozen) frame(0); }, { passive: true });
+  let rt; window.addEventListener("resize", () => { if (!active) return; clearTimeout(rt); rt = setTimeout(() => { setup(); if (frozen) frame(0); }, 150); });
+  window.addEventListener("scroll", () => { scrollY = window.scrollY || 0; if (active && (still || frozen)) frame(0); }, { passive: true });
   document.addEventListener("visibilitychange", wake);
   // pop-ups are dialogs: watch their open attribute (dialogs exist before this runs only if the script is after them, so watch the body too)
   const mo = new MutationObserver(wake);
   const watch = () => document.querySelectorAll("dialog").forEach(d => mo.observe(d, { attributes: true, attributeFilter: ["open"] }));
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
-  window.fogMode = m => { m = m === "night" || m === "dawn" ? m : "day"; if (m === mode) return; mode = m; room = null; if (still || frozen || !raf) frame(0); };
-  window.fogRedraw = () => { cfgRead = false; frame(0); };
-  setup();
-  if (!still) wake();
+  window.fogMode = m => { if (!active) return; m = m === "night" || m === "dawn" ? m : "day"; if (m === mode) return; mode = m; room = null; if (still || frozen || !raf) frame(0); };
+  window.fogRedraw = () => { if (active) { cfgRead = false; frame(0); } };
+  // config.js loads after this file, so choose the background once the page has parsed
+  function start() {
+    const C = window.SITE_CONFIG || {}, root = document.documentElement;
+    const m = /^#[0-9a-f]{6}$/i.exec(String(C.NEON_COLOR || "").trim());
+    if (m) root.style.setProperty("--neon", m[0]);
+    const g = parseFloat(C.GLOW_STRENGTH); root.style.setProperty("--glow-o", String(isNaN(g) ? 1 : Math.max(0, Math.min(1, g / 0.8))));
+    if (C.BACKGROUND !== "room") { cv.style.display = "none"; return; }   // black: CSS does everything
+    active = true; root.classList.add("bg-room");
+    setup();
+    if (!still) wake();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
