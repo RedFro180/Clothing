@@ -106,9 +106,10 @@
     // accessible name = the visible text (WCAG 2.5.3); price stays for screen readers even when it's hidden on the card
     const c = el("button", { class: "card", type: "button", "aria-describedby": "spinHint", onclick: () => openProduct(p) },
       stage,
-      ONE_BY[p.type] != null && p.tier === "natural" ? el("span", { class: "sr", text: money(p.price) + "," }) : el("p", { class: "price", text: money(p.price) }),
-      TIERS.length > 1 ? el("span", { class: "tier-badge tier-" + p.tier, text: tierName(p) }) : null,
+      // every card: name, then price (same order on every card); only the cheaper line gets a badge
+      TIERS.length > 1 && p.tier === "basics" ? el("span", { class: "tier-badge tier-" + p.tier, text: tierName(p) }) : null,
       el("h3", { text: p.name }),
+      el("p", { class: "price", text: money(p.price) }),
       el("div", { class: "row" },
         el("span", {}, el("span", { class: "swatch", style: `background:${p.hex}` }), `${p.color} · ${p.baseLabel}`)));
     spinnable(stage, c);

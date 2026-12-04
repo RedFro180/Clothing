@@ -1639,58 +1639,93 @@ dialog:not([open]) { display: none !important; }
 }
 @media (max-width: 360px) { #filters .chips.seg .chip .tp { display: none; } #filters .chips.seg .chip { height: 46px; } }
 
-/* ===== NEON (2026-12-04, owner: background black, red lights under the spinning items, buttons light up neon red,
-   a soft glow around a product on hover). Black is the default (config BACKGROUND "black"); "room" adds html.bg-room
-   and brings back the old canvas, so the black-only rules below are scoped to html:not(.bg-room). ===== */
-:root { --neon: #ff2d2d; --neon-soft: rgba(255,45,45,.55); --neon-fill: #e0161e; }
-html:not(.bg-room), html:not(.bg-room) body { background: #000; }
+/* ===== CRYPT (2026-12-04, owner: black looked boring, the CSS red lights looked like a gimmick; sent a stone-crypt image).
+   Pro stores keep mood in the hero photo and put the grid on a flat colour; red is a signal colour, not a glow.
+   The crypt photo (img/bg/, tools/build_bg.py) sits behind the headline + spinning ring; its red comes from the window shaft.
+   Default look; config BACKGROUND "black" adds html.bg-black (plain), "room" adds html.bg-room (old canvas). ===== */
+@font-face { font-family: "Cinzel"; src: url(fonts/cinzel-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root { --neon: #b3121b; --neon-fill: #b3121b; --stone: #0c0a0a; }
+html:not(.bg-room), html:not(.bg-room) body { background: var(--stone); }
 html:not(.bg-room) #space, html:not(.bg-room) #grain { display: none !important; }
+html.bg-room .crypt, html.bg-black .crypt { display: none; }
+html.bg-black, html.bg-black body { background: #000; }
 
-/* red lights under the ring: one wide floor glow + a pool under every spinning item */
-html:not(.bg-room) .ring-sec::after { left: 4%; right: 4%; bottom: 0; height: 38%; filter: blur(18px);
-  background: radial-gradient(48% 55% at 50% 78%, color-mix(in srgb, var(--neon) 34%, transparent), color-mix(in srgb, var(--neon) 10%, transparent) 55%, transparent 78%);
-  opacity: var(--glow-o, 1); }
-html:not(.bg-room) .ring-card .tile::before { background: radial-gradient(closest-side, rgba(236,229,216,.10), rgba(236,229,216,0)); }
-html:not(.bg-room) .ring-card.front .tile::before { background: radial-gradient(closest-side, rgba(236,229,216,.16), rgba(236,229,216,0)); }
-html:not(.bg-room) .ring-card .shadow { left: 10%; right: 10%; bottom: -6%; height: 12%; filter: blur(6px); opacity: calc(.7 * var(--glow-o, 1));
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--neon) 85%, #fff 15%), color-mix(in srgb, var(--neon) 35%, transparent) 45%, transparent); }
-html:not(.bg-room) .ring-card.front .shadow { opacity: var(--glow-o, 1); left: 4%; right: 4%; height: 15%; }
-html:not(.bg-room) .ring-card:not(.near) .shadow { opacity: 0; }
-html:not(.bg-room) .ring-card .shadow { transition: opacity .6s ease; }
-html:not(.bg-room) .ring-card .tile::after { display: none !important; }
+/* the scene: headline + ring standing in the crypt */
+.scene { position: relative; isolation: isolate; overflow: hidden; }
+.crypt { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #0a0606; }
+.crypt picture, .crypt img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.crypt img { object-fit: cover; object-position: 50% 78%; }
+/* vignette + top darkening behind the text + fade into the page below */
+.crypt::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(0,0,0,.55) 100%),
+    linear-gradient(180deg, rgba(8,5,5,.55) 0%, rgba(8,5,5,.15) 38%, transparent 55%, transparent 82%, var(--stone) 100%); }
+/* drifting floor fog + dust in the window's light (the photo's own shaft is the light source) */
+.crypt .fog { position: absolute; left: -30%; width: 160%; height: 34%; bottom: 10%; opacity: .5; mix-blend-mode: screen; filter: blur(26px);
+  background: radial-gradient(30% 50% at 20% 60%, rgba(150,40,36,.35), transparent 70%), radial-gradient(28% 45% at 62% 55%, rgba(120,30,30,.3), transparent 70%),
+              radial-gradient(22% 40% at 88% 62%, rgba(160,50,45,.28), transparent 70%); }
+.crypt .fog.f2 { bottom: 2%; height: 26%; opacity: .38; scale: -1 1; }
+.crypt .mote { position: absolute; top: 20%; right: 22%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,190,180,.75); opacity: 0; filter: blur(.4px); }
+.crypt .mote:nth-of-type(2) { right: 18%; top: 30%; } .crypt .mote:nth-of-type(3) { right: 25%; top: 40%; width: 2px; height: 2px; }
+.crypt .mote:nth-of-type(4) { right: 15%; top: 26%; } .crypt .mote:nth-of-type(5) { right: 20%; top: 48%; width: 2px; height: 2px; }
+.crypt .mote:nth-of-type(6) { right: 13%; top: 38%; } .crypt .mote:nth-of-type(7) { right: 27%; top: 32%; width: 2px; height: 2px; } .crypt .mote:nth-of-type(8) { right: 17%; top: 55%; }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.bg-room) .ring-card .shadow { animation: neonBreath 5.2s ease-in-out infinite; }
-  html.float-on:not(.bg-room) .afloat.ring-card .shadow { animation: neonBreath 5.2s ease-in-out var(--bob-d, 0s) infinite; }
+    .crypt .fog.f1 { animation: fogDrift 52s linear infinite alternate; }
+  .crypt .fog.f2 { animation: fogDrift 41s linear -12s infinite alternate-reverse; }
+  .crypt .mote { animation: mote 9s ease-in-out infinite; }
+  .crypt .mote:nth-of-type(2n) { animation-duration: 12s; animation-delay: -4s; } .crypt .mote:nth-of-type(3n) { animation-duration: 14s; animation-delay: -7s; }
+  .crypt .mote:nth-of-type(4n+1) { animation-delay: -2s; }
+  html:has(dialog[open]) .crypt *, .crypt.sleep * { animation-play-state: paused !important; }
 }
-@keyframes neonBreath { 0%, 100% { scale: 1; filter: blur(6px) brightness(1); } 50% { scale: .92 .85; filter: blur(7px) brightness(.78); } }
+@keyframes fogDrift { from { translate: -6% 0 } to { translate: 6% -2% } }
+@keyframes mote { 0% { opacity: 0; translate: 0 0 } 20% { opacity: .8 } 80% { opacity: .55 } 100% { opacity: 0; translate: -26px 60px } }
+@media (max-aspect-ratio: 4/5) { .crypt img { object-position: 50% 70%; } .crypt .mote { right: 12% !important; } }
 
-/* grid items on black: faint light behind (so black clothes stay visible), red pool instead of an invisible black shadow */
-html:not(.bg-room) .card .stage::before { background: radial-gradient(closest-side, rgba(236,229,216,.12), rgba(236,229,216,.04) 55%, rgba(236,229,216,0)); }
-html:not(.bg-room) .card .shadow { background: radial-gradient(closest-side, color-mix(in srgb, var(--neon) 30%, transparent), transparent); opacity: .5; transition: opacity .25s; }
+/* type: wide-spaced serif caps for the headline, sans for the rest */
+.hero-head { position: relative; padding-top: clamp(48px, 7vw, 84px); }
+.hero-head .kicker:empty { display: none; }
+.hero-head h1 { font-family: "Cinzel", Georgia, serif; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; line-height: 1.15;
+  font-size: clamp(28px, 6.4vw, 46px); color: #efe7da; text-shadow: 0 2px 24px rgba(0,0,0,.85); margin: 0 auto 14px; max-width: none; }
+@media (min-width: 1100px) { .hero-head h1 { white-space: nowrap; font-size: min(3vw, 46px); } }
+.hero-head .lede { color: #d3c8b8; text-shadow: 0 1px 12px rgba(0,0,0,.95); }
+.hero-head .hero-ship { color: #b3a796; text-shadow: 0 1px 10px rgba(0,0,0,.95); }
+.sec-title, h2.sec-title { font-family: "Cinzel", Georgia, serif; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: clamp(22px, 2.6vw, 30px); }
 
-/* hover / keyboard focus / tap: a soft red glow that follows the garment's outline */
-.card .face, .ring-card img { transition: filter .25s ease; }
-.card:hover .face, .card:focus-visible .face, .card .stage:active .face,
-.ring-card:hover img, .ring-card:focus-visible img, .ring-card:active img {
-  filter: drop-shadow(0 0 1.2px rgba(236,229,216,.5)) drop-shadow(0 0 8px var(--neon-soft)) drop-shadow(0 0 24px color-mix(in srgb, var(--neon) 40%, transparent)); }
-.card:hover .stage::before, .card:focus-visible .stage::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--neon) 16%, transparent), transparent) !important; }
-.card:hover .shadow { opacity: .9; }
-@media (prefers-reduced-motion: reduce) { .card .face, .ring-card img { transition: none; } }
+/* header: solid, no blur (the blur picked up the red and smeared it) */
+html:not(.bg-room) .top { background: rgba(12,10,10,.94); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid rgba(236,229,216,.08); }
+html:not(.bg-room) .scene .ring-sec::after, html:not(.bg-room) .ring-sec::after { display: none; }
 
-/* buttons: neon flash when pressed; the picked one stays neon red */
-.neon-on, .chip:active, .sizes button:active, .set-sizes button:active, .also:active, .mini-add:active, .save-heart:active, #pdAdd:active, .btn:active {
-  border-color: var(--neon) !important; box-shadow: 0 0 6px var(--neon), 0 0 18px var(--neon-soft) !important; }
-/* dark surfaces (filters on the page): dark fill, neon edge, light text */
-.chips:not(.seg) .chip[aria-checked="true"] { background: rgba(255,45,45,.12) !important; color: #fff !important; border-color: var(--neon) !important;
-  box-shadow: 0 0 6px var(--neon), 0 0 16px var(--neon-soft), inset 0 0 10px rgba(255,45,45,.25) !important; text-shadow: 0 0 8px var(--neon-soft); }
-.chips:not(.seg) .chip[aria-checked="true"] .tp, .chips:not(.seg) .chip[aria-checked="true"] .n { color: #ffd0cd !important; opacity: 1; }
-.chips.dots .chip[aria-checked="true"] { background: transparent !important; }
-#filters .chips.seg::before { background: var(--neon-fill); box-shadow: 0 0 8px var(--neon), 0 0 20px var(--neon-soft); }
-#filters .chips.seg .chip[aria-checked="true"], #filters .chips.seg .chip[aria-checked="true"] .tp { color: #fff; }
-.save-heart[aria-pressed="true"] { color: #fff; box-shadow: 0 0 6px var(--neon), 0 0 16px var(--neon-soft); }
-.save-heart[aria-pressed="true"] svg path { fill: var(--neon-fill); stroke: #ffd0cd; }
-/* light pop-up: solid red with white text (4.6:1) plus the glow, since a neon outline washes out on the light panel */
+/* products stand on the wet floor: dark contact shadow + a faint reflection, no coloured pools */
+html:not(.bg-room) .ring-card .tile::after { display: none !important; }
+html:not(.bg-room) .ring-card .tile::before { background: radial-gradient(closest-side, rgba(236,229,216,.07), rgba(236,229,216,0)); }
+html:not(.bg-room) .ring-card .shadow { left: 14%; right: 14%; bottom: -4%; height: 7%; filter: blur(5px); opacity: .85; animation: none;
+  background: radial-gradient(closest-side, rgba(0,0,0,.9), rgba(0,0,0,0)); }
+html:not(.bg-room):not(.bg-black) .ring-card img { -webkit-box-reflect: below 4px linear-gradient(transparent 62%, rgba(255,255,255,.16)); }
+
+/* grid sits on flat dark stone; products get a quiet surface, hover = small lift + warm rim light */
+html:not(.bg-room) .card .stage::before { background: radial-gradient(closest-side, rgba(236,229,216,.09), rgba(236,229,216,.03) 55%, rgba(236,229,216,0)); }
+html:not(.bg-room) .card .shadow { background: radial-gradient(closest-side, rgba(0,0,0,.85), transparent); opacity: .8; }
+.card .face, .ring-card img { transition: filter .3s ease, translate .3s ease; }
+.card:hover .face, .card:focus-visible .face, .ring-card:hover img, .ring-card:focus-visible img {
+  filter: drop-shadow(0 0 1px rgba(236,229,216,.35)) drop-shadow(0 10px 18px rgba(0,0,0,.6)) brightness(1.06); }
+.card:hover .face, .card:focus-visible .face { translate: 0 -4px; }
+@media (prefers-reduced-motion: reduce) { .card .face, .ring-card img { transition: none; } .card:hover .face { translate: none; } }
+
+/* red as a signal colour: picked = solid red, pressed = slightly darker, no halos */
+.neon-on, .chip:active, .sizes button:active, .set-sizes button:active, .also:active, .mini-add:active, .save-heart:active { filter: brightness(.85); }
+.chips:not(.seg) .chip[aria-checked="true"] { background: var(--neon-fill) !important; color: #fff !important; border-color: var(--neon-fill) !important; box-shadow: none !important; }
+.chips:not(.seg) .chip[aria-checked="true"] .tp, .chips:not(.seg) .chip[aria-checked="true"] .n { color: #f6d9d6 !important; opacity: 1; }
+.chips.dots .chip[aria-checked="true"] { background: transparent !important; box-shadow: 0 0 0 2px var(--stone), 0 0 0 4px #efe7da !important; }
+#filters .chips.seg::before { background: #efe7da; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.sort .chip[aria-checked="true"], .sort button[aria-pressed="true"] { box-shadow: none !important; }
+.save-heart[aria-pressed="true"] svg path { fill: var(--neon-fill); stroke: #f6d9d6; }
 .sizes button[aria-pressed="true"], .set-sizes button[aria-pressed="true"], .set-sizes button[aria-checked="true"], .notify-tabs button[aria-checked="true"] {
-  background: var(--neon-fill) !important; color: #fff !important; border-color: var(--neon-fill) !important; box-shadow: 0 0 6px var(--neon), 0 0 16px var(--neon-soft) !important; }
-.also[aria-checked="true"] { border-color: var(--neon-fill) !important; box-shadow: inset 0 0 0 1px var(--neon-fill), 0 0 6px var(--neon), 0 0 14px var(--neon-soft) !important; }
-#pdAdd:not(:disabled):active, .btn:not(:disabled):active { background: var(--neon-fill) !important; color: #fff !important; }
+  background: var(--neon-fill) !important; color: #fff !important; border-color: var(--neon-fill) !important; box-shadow: none !important; }
+.also[aria-checked="true"] { border-color: var(--neon-fill) !important; box-shadow: inset 0 0 0 1px var(--neon-fill) !important; }
+#pdAdd:not(:disabled) { background: var(--neon-fill); border-color: var(--neon-fill); color: #fff; }
+#pdAdd:not(:disabled):hover { background: #8f0e16; }
+
+/* cards: name, price, colour · type — same rhythm on every card */
+.card h3 { margin: 10px 2px 2px !important; }
+.card .price { margin: 0 2px 2px !important; font-size: 15px; font-weight: 600; color: #efe7da !important; }
+html:not(.bg-room) .top { background: #0c0a0a; }

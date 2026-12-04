@@ -5,7 +5,7 @@ window.SITE_CONFIG = {
   // (FTC Green Guides). Keep those claims on the Natural line only.
   TAGLINE: "Dark humor. Natural or Common.",
   // Small line above the headline. {natural} and {basics} are replaced with the line names below.
-  KICKER: "Two lines: {natural} (no plastic) and {basics}",
+  KICKER: "",                                   // small line above the headline; blank = none. {natural}/{basics} = line names
   // The two lines (quality tiers). Rename here; the whole site and the policies page follow.
   //   natural = hemp/cotton/merino, natural dyes, no plastic.   basics = lower price, cotton/polyester, plastisol print (shown as "Common").
   TIER_NAMES: { natural: "Natural", basics: "Common" },
@@ -142,8 +142,8 @@ window.SITE_CONFIG = {
   EASTER_EGGS: true,                   // a skeleton strolls along the bottom (type ↑↑↓↓←→←→BA, or hold the logo 1 s); grave drawing when a search finds nothing
   MASCOT: true,                        // sleeping cotton skeleton, bottom-left: wakes on hover/tap with "Need a size?", "Dig one up", "Hush" (hides 7 days)
   COFFIN_ICON: true,                   // the preorder list button's coffin fills up as items are added (dirt puff on add)
-  BACKGROUND: "black",                 // "black" = plain black page (default, sharp, fastest); "room" = the old smoke + gallery room canvas
-  NEON_COLOR: "#ff2d2d",               // red lights under the spinning items, picked/pressed buttons and the hover glow (#rrggbb)
+  BACKGROUND: "crypt",                 // "crypt" = stone crypt photo behind the top of the page (default; image in img/bg/, built by tools/build_bg.py); "black" = plain black; "room" = the old smoke + gallery room canvas
+  NEON_COLOR: "#b3121b",               // accent red for picked buttons and the main button (#rrggbb)
   ROOM: true,                          // (only with BACKGROUND "room") background = a dark gallery room (wall, floor, lamp reflections); false = plain smoke
   FLOAT: true,                         // clothes hover above the floor with a slow bob and a floor shadow
   GLOW_STRENGTH: 0.8,                  // red light under the spinning items (and the lamp in the room background): 0 = off, 1 = strongest

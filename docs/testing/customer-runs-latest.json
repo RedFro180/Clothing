@@ -33,7 +33,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.2"
  },
  {
   "i": 2,
@@ -42,7 +42,7 @@
   "device": "desktop",
   "vh": 760,
   "firstScreen": {
-   "products": 4,
+   "products": 3,
    "priceVisible": true
   },
   "clicks": 10,
@@ -73,7 +73,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.9"
+  "secs": "5.3"
  },
  {
   "i": 3,
@@ -105,7 +105,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.2"
+  "secs": "2.1"
  },
  {
   "i": 4,
@@ -221,7 +221,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.4"
+  "secs": "5.3"
  },
  {
   "i": 7,
@@ -259,7 +259,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.4"
+  "secs": "5.2"
  },
  {
   "i": 8,
@@ -334,7 +334,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "4.8"
  },
  {
   "i": 10,
@@ -403,7 +403,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.4"
  },
  {
   "i": 12,
@@ -438,7 +438,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.1"
+  "secs": "4.0"
  },
  {
   "i": 13,
@@ -475,7 +475,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.2"
+  "secs": "4.1"
  },
  {
   "i": 14,
@@ -514,7 +514,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "4.8"
  },
  {
   "i": 15,
@@ -554,7 +554,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.6"
+  "secs": "4.5"
  },
  {
   "i": 16,
@@ -592,7 +592,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "4.9"
  },
  {
   "i": 17,
@@ -666,7 +666,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.4"
+  "secs": "2.3"
  },
  {
   "i": 19,
@@ -740,7 +740,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "4.9"
  },
  {
   "i": 21,
@@ -749,7 +749,7 @@
   "device": "desktop",
   "vh": 1000,
   "firstScreen": {
-   "products": 4,
+   "products": 3,
    "priceVisible": true
   },
   "clicks": 10,
@@ -778,7 +778,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.4"
+  "secs": "5.2"
  },
  {
   "i": 22,
@@ -815,7 +815,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.4"
+  "secs": "5.2"
  },
  {
   "i": 23,
@@ -824,7 +824,7 @@
   "device": "desktop",
   "vh": 1000,
   "firstScreen": {
-   "products": 4,
+   "products": 3,
    "priceVisible": true
   },
   "clicks": 8,
@@ -894,7 +894,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.4"
  },
  {
   "i": 25,
@@ -969,7 +969,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.3"
  },
  {
   "i": 27,
@@ -1008,7 +1008,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "4.7"
  },
  {
   "i": 28,
@@ -1017,7 +1017,7 @@
   "device": "desktop",
   "vh": 1000,
   "firstScreen": {
-   "products": 4,
+   "products": 3,
    "priceVisible": true
   },
   "clicks": 4,
@@ -1077,7 +1077,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.6"
+  "secs": "4.4"
  },
  {
   "i": 30,
@@ -1112,7 +1112,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.2"
+  "secs": "4.3"
  },
  {
   "i": 31,
@@ -1149,7 +1149,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.2"
+  "secs": "4.3"
  },
  {
   "i": 32,
@@ -1188,7 +1188,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.1"
+  "secs": "5.5"
  },
  {
   "i": 33,
@@ -1200,13 +1200,14 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 11,
+  "clicks": 12,
   "scrolls": 0,
-  "items": 3,
+  "items": 2,
   "submitted": true,
   "mailto": true,
   "dropSeen": false,
   "friction": [
+   "restock request opens email app (no form service)",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -1216,12 +1217,14 @@
    "pick sweatpants size in set",
    "add both",
    "set added",
-   "viewing: A heart is just meat.",
+   "viewing: The flies know something.",
    "pick size XL",
-   "add to preorder list",
-   "msg: Added 1 × XL. View list",
-   "tap \"View list\"",
-   "You've got free shipping.Subtotal$440ShippingFreeEstimated total$440Plus tax where it applies.",
+   "size sold out",
+   "enter email for restock",
+   "submit notify",
+   "6 other sizes available",
+   "open preorder list",
+   "You've got free shipping.Subtotal$290ShippingFreeEstimated total$290Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
@@ -1234,8 +1237,8 @@
   "i": 34,
   "persona": "budget",
   "desc": "On a budget: taps the Basics line, checks the fabric line, buys a Basics hoodie or tee",
-  "device": "phone",
-  "vh": 839,
+  "device": "desktop",
+  "vh": 1000,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1266,7 +1269,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "5.1"
  },
  {
   "i": 35,
@@ -1345,7 +1348,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "5.1"
  },
  {
   "i": 37,
@@ -1381,7 +1384,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.2"
+  "secs": "4.1"
  },
  {
   "i": 38,
@@ -1407,7 +1410,7 @@
    "search \"socks\"",
    "results: 6",
    "open first result",
-   "viewing: The flies know something.",
+   "viewing: A heart is just meat.",
    "pick size L/XL",
    "add to preorder list",
    "msg: Added 1 × L/XL. View list",
@@ -1419,7 +1422,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "5.1"
  },
  {
   "i": 39,
@@ -1456,7 +1459,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.1"
+  "secs": "5.0"
  },
  {
   "i": 40,
@@ -1494,7 +1497,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.5"
+  "secs": "5.4"
  },
  {
   "i": 41,
@@ -1503,7 +1506,7 @@
   "device": "desktop",
   "vh": 1000,
   "firstScreen": {
-   "products": 4,
+   "products": 3,
    "priceVisible": true
   },
   "clicks": 8,
@@ -1573,7 +1576,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.2"
  },
  {
   "i": 43,
@@ -1612,7 +1615,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.4"
  },
  {
   "i": 44,
@@ -1650,7 +1653,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.4"
  },
  {
   "i": 45,
@@ -1688,7 +1691,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.8"
+  "secs": "4.7"
  },
  {
   "i": 46,
@@ -1697,7 +1700,7 @@
   "device": "desktop",
   "vh": 1000,
   "firstScreen": {
-   "products": 4,
+   "products": 3,
    "priceVisible": true
   },
   "clicks": 4,
@@ -1719,7 +1722,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.5"
+  "secs": "1.4"
  },
  {
   "i": 47,
@@ -1757,7 +1760,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.3"
  },
  {
   "i": 48,

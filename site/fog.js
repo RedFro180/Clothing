@@ -1,5 +1,5 @@
-// Background. Default (2026-12-04, owner: the smoke looked cheap and grainy): plain BLACK, drawn by CSS, no canvas at all.
-// config BACKGROUND: "room" brings back the old gallery room below (smoke, lamps, grain).
+// Background. Default (2026-12-04): CRYPT = the stone-crypt photo behind the hero, all CSS (style.css CRYPT block), no canvas.
+// config BACKGROUND: "black" = plain black; "room" brings back the old gallery room below (smoke, lamps, grain).
 // Old notes: a warm near-black "darkroom" with slow drifting smoke, film grain and a soft vignette.
 // Colors come from the brand (bone, a hint of oxblood), not Halloween orange/green/purple.
 // Draws on <canvas id="space"> behind the page. Pauses when the tab is hidden or a pop-up is open;
@@ -306,7 +306,7 @@
     const m = /^#[0-9a-f]{6}$/i.exec(String(C.NEON_COLOR || "").trim());
     if (m) root.style.setProperty("--neon", m[0]);
     const g = parseFloat(C.GLOW_STRENGTH); root.style.setProperty("--glow-o", String(isNaN(g) ? 1 : Math.max(0, Math.min(1, g / 0.8))));
-    if (C.BACKGROUND !== "room") { cv.style.display = "none"; return; }   // black: CSS does everything
+    if (C.BACKGROUND !== "room") { cv.style.display = "none"; root.classList.add(C.BACKGROUND === "black" ? "bg-black" : "bg-crypt"); return; }   // black: CSS does everything
     active = true; root.classList.add("bg-room");
     setup();
     if (!still) wake();

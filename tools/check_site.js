@@ -60,8 +60,8 @@ if (C) {
   for (const k of ["EASTER_EGGS", "MASCOT", "COFFIN_ICON", "NIGHT_SHIFT", "EPITAPH_MAKER", "TOE_TAG", "FIELD_STORY", "FIT_SILHOUETTE", "ROOM", "FLOAT"])
     if (C[k] !== undefined && typeof C[k] !== "boolean") err(`config.js: ${k} must be true or false (no quotes).`);
   if (C.GLOW_STRENGTH !== undefined && !(typeof C.GLOW_STRENGTH === "number" && C.GLOW_STRENGTH >= 0 && C.GLOW_STRENGTH <= 1)) err("config.js: GLOW_STRENGTH must be a number from 0 to 1.");
-  if (C.BACKGROUND !== undefined && !["black", "room"].includes(C.BACKGROUND)) err('config.js: BACKGROUND must be "black" or "room".');
-  if (C.NEON_COLOR !== undefined && !/^#[0-9a-f]{6}$/i.test(C.NEON_COLOR)) err("config.js: NEON_COLOR must look like #ff2d2d.");
+  if (C.BACKGROUND !== undefined && !["crypt", "black", "room"].includes(C.BACKGROUND)) err('config.js: BACKGROUND must be "crypt", "black" or "room".');
+  if (C.NEON_COLOR !== undefined && !/^#[0-9a-f]{6}$/i.test(C.NEON_COLOR)) err("config.js: NEON_COLOR must look like #b3121b.");
   if (C.GLOW_COLOR !== undefined && !/^#[0-9a-f]{6}$/i.test(C.GLOW_COLOR)) err("config.js: GLOW_COLOR must look like #c4322a.");
   if (C.NIGHT_SHIFT_LINE !== undefined && typeof C.NIGHT_SHIFT_LINE !== "string") err("config.js: NIGHT_SHIFT_LINE must be text in quotes.");
   else if (/\b(die|dying|dead|kill|suicid|end it)/i.test(C.NIGHT_SHIFT_LINE || "")) err("config.js: NIGHT_SHIFT_LINE mentions dying or killing. Keep it about being awake (design line: no wish to die).");
