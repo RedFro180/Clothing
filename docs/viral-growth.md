@@ -18,7 +18,7 @@ This builds on `docs/growth-playbook.md`: its budget, 90-day plan, gifting plan 
 | 1 | **Make "sendable" videos the core format.** One deadpan caption in a gym or everyday situation, 7–15 s, punchline at the end so people rewatch. | $0 | On Instagram, sends per reach (DM shares) is one of Mosseri's three biggest ranking signals, and the one that matters most for reaching non-followers (I checked this). TikTok officially does not use follower count as a direct factor, so a new account can reach people [V1]. |
 | 2 | **A weekly founder process series:** dye vat → print pull → seam check → "this one ships". Unpolished, shot on a phone. | $0 | Mosseri (31 Dec 2025): "rawness is proof" that content is not AI. TikTok's 2026 trend report calls this "Reali-TEA". Founder-on-camera beat polish for Kōv and Feel Goods (vendor) [V2][C-A]. |
 | 3 | **Post 4–5 times a week, from one batch-shoot day.** Upload the clean file natively to TikTok, Reels and Shorts, with no watermarks. Judge only after 8–12 weeks (40–60 posts). | $0 | Buffer: 2–5 posts a week gives +17% views per post versus 1 a week (I checked this). Feel Goods' first 40 TikToks flopped (vendor). Instagram won't recommend Reels with a TikTok watermark [V3][C-A]. |
-| 4 | **Keep the account recommendable.** The profile picture, bio and pinned posts are the mildest things on the account. Lead with type-only and skull designs, and keep gore/morgue art on the website. Check Account Status every week. | $0 | Instagram does not recommend content that "trivialises themes around death or depression". One rule-breaking profile item can make **the whole account** non-recommendable. TikTok does not recommend close-ups of organs or gory makeup, and spreads out "sad quote" posts so they don't cluster [V5][C-B]. |
+| 4 | **Keep the account recommendable.** The profile picture, bio and pinned posts are the mildest things on the account. Lead with type-only and skull designs, and keep gore/morgue art on the website. Check Account Status every week. | $0 | Instagram does not recommend content that "depicts or trivialises themes around death or depression", so even mild death art can lose reach to non-followers. Accounts that "repeatedly and/or recently" put such content in the name, username, profile photo or bio are not recommended at all. TikTok's current rules (effective 24 Sep 2026) can keep "excessive blood" and "graphic fictional violence" out of For You, and it avoids "repeatedly recommending" sadness content (its 2024 rules also named close-ups of organs and insects, and gory makeup) [V5][C-B]. |
 | 5 | **Have a capture path before any spike:** waitlist, preorder button, an order cap, and a stated ship date. | $0 | Ava Gowns went from 500 to 30k followers overnight with no product to sell. Darc Sport's $0 sale broke checkout. In a UK survey, 91% of small businesses that took off on TikTok struggled to fulfil orders [C-A][C-cautionary]. |
 | 6 | **Weekly vote: "which caption do we print next?"** using the 207 sketches, then a video reply to the top comment. | $0 | A genuine question is allowed. "Like-for-like" bait makes a video ineligible for TikTok's For You. This also gives you real demand data before you print [V2]. |
 | 7 | **Moment drops** (section 3): 10 minutes a day watching trends, then a 24-hour loop and a 48–72 hour preorder window. | $0 + blanks | Moment merch sells fast when stock or a print path is ready: 1,680 shirts in 24 h (self), $1.88M in hats in days (self), Bluesky's shirt sold out in 30 min. The winners all had blanks staged [M1]. |
@@ -34,7 +34,7 @@ This builds on `docs/growth-playbook.md`: its budget, 90-day plan, gifting plan 
 
 | App | What pushes a video to new people | Source |
 |---|---|---|
-| **Instagram Reels** | Watch time, likes per reach, **sends per reach** (sends matter most for non-followers). Original content: since 30 Apr 2026, accounts that mostly repost are removed from recommendations. Small public creators get tested on non-followers. **Trial Reels** show a Reel to non-followers first. Public posts can show up in Google search. | Mosseri via Social Media Today (2024–25); Tubefilter/PetaPixel 30 Apr 2026; Meta 10 Dec 2024 [V1] |
+| **Instagram Reels** | Watch time, likes per reach, **sends per reach** (sends matter most for non-followers). Original content: Reels already pushed down reposts; on 30 Apr 2026 Instagram extended this to photos and carousels, so accounts that regularly repost others' work are no longer eligible for recommendations. Small public creators get tested on non-followers. **Trial Reels** show a Reel to non-followers first. Public posts can show up in Google search. | Mosseri via Social Media Today (2024–25); Tubefilter/PetaPixel 30 Apr 2026; Meta 10 Dec 2024 [V1] |
 | **TikTok** | Watching to the end, rewatches, shares, comments, follows. Captions, sounds and keywords (86% of Gen Z search TikTok weekly, a TikTok-funded study). **Follower count is not a direct factor.** Reused content without real changes, QR codes and engagement bait are not shown in For You, and repeated violations can make the whole account ineligible. | TikTok newsroom and Community Guidelines; Tubefilter/WARC Sep 2025 [V1] |
 | **YouTube Shorts** | Shown to a small test audience first, then wider only if they watch. Since 31 Mar 2025 every replay counts as a view, so judge by "engaged views" and the share who chose to watch rather than swipe away. Don't re-upload Shorts that flopped. | TechCrunch Aug 2023 and Mar 2025 [V1] |
 
@@ -241,7 +241,7 @@ Print-on-demand (Printful 2–5 days, Gildan hoodie base about $18) fits **only 
 | Buying followers or views | FTC rule 16 CFR 465.8, fines up to about $53k per violation. TikTok removed 207M fake followers. Fake audiences don't buy. |
 | Engagement pods, follow/unfollow, comment spam | Lost recommendations, spam flags, creators block you |
 | Reposting others' memes or using trending songs on a business account | Instagram stops recommending mostly-repost accounts (Apr 2026). TikTok business accounts are limited to the Commercial Music Library; other songs risk takedowns. |
-| Gore or morgue art in ads, TikTok Shop or profile images | Meta bans ads showing dead bodies. The TikTok Shop Tab excludes "decay" images. Instagram can stop recommending the whole account. |
+| Gore or morgue art in ads, TikTok Shop or profile images | Meta's ad policy bars "shocking, gruesome, or otherwise sensational" imagery and "visible innards, such as exposed organs, bones, or muscle tissue", and content "not recommended to users" can't run as an ad. TikTok Shop bans "content showing death" in shoppable videos, and the Shop Tab excludes "decay" images. Instagram can stop recommending the whole account. |
 | Going viral without stock | Wasted spike (Ava Gowns); fulfilment failures for 91% of UK small businesses that took off |
 | Joking about a real tragedy, or a caption that punches down | Brand-defining backlash (Praying; Gap and American Apparel during Hurricane Sandy; JetBlue's Hindenburg pun) |
 | Fake scarcity, or reviews tied to sentiment | FTC dark-pattern and fake-review rules |
@@ -261,12 +261,12 @@ Print-on-demand (Printful 2–5 days, Gildan hoodie base about $18) fits **only 
 | Brand | First move | Number |
 |---|---|---|
 | Corteiz | Private Instagram account, password drops, street stunts | 16 hoodies in the first drop; 50 → 10k followers in 18 months |
-| Unxpectd | Hand-dyed hoodies made in a basement; DMed creators with free custom pieces | A 600k-view TikTok; reported $1.7M in 2020 (unverified) |
-| Nice Shirt Thanks | TikToks of absurd customer requests; capped orders at 150 a day | Sold out in 8 h at launch |
+| Unxpectd | Hand-dyed hoodies made in a basement; DMed creators with free custom pieces | A 600k-view TikTok; $1.7M in 2020 sales (Herald-Leader via Yahoo; the brand's own figure) |
+| Nice Shirt Thanks | TikToks of absurd customer requests; capped orders at 150 a day | Sold out immediately at launch; 21,000+ orders by May 2021 (BuzzFeed) |
 | Kōv Essentials | One video shot by the founder's mom; viewers picked sizes | ~2M views; >$1M first year with no ads (vendor) |
-| Gymreapers | Tattoo artist's design, screen-printed, sold from a car trunk; reaper branding | Inc. 5000 in 2021 and 2022 |
+| Gymreapers | Tattoo artist's design, screen-printed, sold from a car trunk; reaper branding | Inc. 5000 in 2021 (#521) and 2023 (#266) |
 | David Kim parody sweatshirt (2026) | A deadpan mockumentary video plus TikToks | 342 sold to about 40 states (AJC); 600+ in 2 weeks (newsletter) |
-| A mortician creator in a gifted skirt | Product seeded to a death-care creator | ~4M views; she says it sold out |
+| A mortician creator in a gifted skirt | Product seeded to a death-care creator | ~4M views; she says it sold out (source not reachable on recheck) |
 | **Comfrt (don't copy)** | Paid affiliates and Spark Ads at huge scale | Not a $0 model (vendor numbers) |
 
 ---
@@ -284,5 +284,6 @@ All four were researched 2026-12-03. Page fetches were blocked for the research 
 - Mosseri's three ranking signals
 - copyright group registration (up to 10 works)
 - the calendar dates
+- 2026-12-04: a third pass opened the source pages; results are in docs/verification-2026-12-04/ (Instagram wording "depicts or trivialises", Meta ad wording, TikTok 2026 guidelines).
 
 Shopify Collabs' reported pause on new creator signups (from about Apr 2026) comes only from third-party sources. Check it in your Shopify admin.
