@@ -28,7 +28,7 @@ Labels:
 | TikTok Shop US sales | **$15.82B (2025)**, +108%; 18.2% of US social commerce | eMarketer, Dec 2025 [F] | |
 | TikTok Shop US 2026 | **$20B+** (Dec 2025 forecast), later raised to **$23.41B** (+48%); share 22.8% in 2026, 24.1% by 2027 | eMarketer "tiktok-shop-sales-growth-2026" [F] | The revision is the conflict: same firm, two vintages |
 | TikTok Shop US GMV (alternative) | **$15.1B (2025)**, +68% from **$9B (2024)** | Momentum Works + Tabcut report (early 2026) [V/F] | Built from scraped seller data. Growth rates conflict with eMarketer (+68% vs +108%) because the 2024 bases differ |
-| TikTok Shop channel mix | Video 50%, Shop tab 36%, LIVE 14% of GMV (2025) | Momentum Works/Tabcut [V] | |
+| TikTok Shop channel mix | Video 50%, Shop tab 36%, LIVE 14% of GMV (H1 2025); H1 2026: Shop tab 51.4%, video 40.4%, LIVE 8.2% | Momentum Works/Tabcut [V] | |
 | TikTok buyers | 53.2M (2025, +13.6%) → 57.7M (2026); **51% of US social buyers will shop on TikTok in 2026** | eMarketer US Social Commerce Forecast 2026 [F] | Counts TikTok broadly, not only Shop |
 | Facebook | Still the **largest number of social buyers** (≈63.5M in 2022) | eMarketer FAQ 2026; Statista 1334089 [F] | No 2025 count visible (paywall) |
 | Instagram | **37.2% of US adults say most likely to shop via Instagram**, vs TikTok 30.5% | Power Digital survey via eMarketer, n=1,483, June–Sept 2025, **77% female** [S] | Stated preference, not purchases. The sample skews female |
@@ -39,7 +39,7 @@ Labels:
 ### Apparel share of social commerce
 | Metric | Value | Source | Notes |
 |---|---|---|---|
-| Fashion share of TikTok Shop US GMV | Womenswear & underwear **≈12.5–13.4%** (≈$1.4–1.8B), #2 after beauty (≈19–22%); all fashion (women + men + footwear) **≈24.3%** | Momentum Works/Tabcut, Charm.io/AfterShip, Kalodata (Jan 2025: womenswear 12.58%, beauty 18.62%) via blogs [V][2nd] | Dollar figures differ by tool |
+| Fashion share of TikTok Shop US GMV | Womenswear & underwear **≈12.5–13.4%** (≈$1.4–1.8B), #2 after beauty (≈19–22%); all fashion (women + men + footwear) **≈24.3% of Charm.io-tracked GMV ($11.06B)** | Momentum Works/Tabcut, Charm.io/AfterShip, Kalodata (Jan 2025: womenswear 12.58%, beauty 18.62%) via blogs [V][2nd] | Dollar figures differ by tool |
 | Apparel share of social commerce (global) | 23.6% of revenue (2023) | Precedence Research via blog [F][2nd][U for US] | |
 | Clothing as top social purchase | **62%** of US social shoppers bought clothing/accessories (beauty 41%) | YouGov, n=1,000 US adults 18–44, 13 Mar 2025 [S] | |
 | TikTok Shop purchases | Fashion (clothing/shoes) the most common item, 38% of TikTok Shop buyers | YouGov, May 2025, **only 111 buyers** among 415 TikTok users [S] | Small sample |
@@ -62,7 +62,7 @@ Labels:
 | Gen Z who buy more clothing because of social | 49% | SurveyMonkey/Curiosity | [S], date unclear |
 | Gen Z: social important for brand discovery / purchase decision | 23% found a new brand via social (boomers 7%); 34% call social important for choosing (boomers 16%) | McKinsey State of the Consumer 2026, n≈4,863 across 5 countries | [S], not fashion-only, not US-only |
 | Millennials who bought on TikTok Shop | 37% (64% use TikTok) | Morning Consult (2025 social shopping study: 113,491 responses, Apr 2024–Apr 2025) | [S] |
-| Gen Z who **stopped** buying through TikTok Shop | **63%**; but 62% still discover products on TikTok | Harris Poll "TikTok Troubles", fielded Feb/Mar 2026, via eMarketer (11 May 2026); sample size not visible | [S]. The wording differs across sources ("TikTok Shop" vs "on TikTok") |
+| Gen Z who **stopped** buying through TikTok Shop | **63%**; but 62% still discover products on TikTok | Harris Poll "TikTok Troubles", via eMarketer (May 2026; Shopifreaks 13 May 2026); field dates and sample size not published in accessible sources | [S]. The wording differs across sources ("TikTok Shop" vs "on TikTok") |
 | Teens' favorite app | TikTok 46%, Instagram 31%, Snapchat 14% | Piper Sandler Taking Stock With Teens, Fall 2025, n=10,969 | [S]. Teens are under the owner's 22–34 buyer range. Fall 2026 (annual format): teen spending +6%, apparel +7% |
 | Gen Z products discovered through influencers | 35% (≈2× older adults); 64% research on social | YouGov, Feb 2025–Feb 2026 | [S] |
 | Gen Z most likely to shop via | Instagram 37.2% / TikTok 30.5% (all adults) | Power Digital (see §1) | [S], skews female |
@@ -85,7 +85,7 @@ Labels:
 | Direct share of US ecommerce traffic (all categories) | Branded + direct 71.7% | Similarweb US benchmark | [V][2nd] |
 | All-industry session share | Paid search 36%, organic search 27%, direct 19%, **social 12%**, email 4.6%, other 1.7% | Grips Intelligence channel market share (all categories); apparel cut gated | [V panel] |
 | Fashion revenue, holiday | Direct ≈25% of revenue, the top channel | Grips, undated article | [V], dated |
-| Retailer revenue by channel (2025) | **Paid search 36%**, organic search 23% (was 35% in 2019), **email 6.4%** | Wolfgang Digital 2026 Online Retail Report (mostly Irish/UK mid-to-large retailers, GA data) | [V], not US, not fashion-only |
+| Retailer revenue by channel (2025) | **Paid search 36%**, organic search 23% (was 35% in 2019), **email 6.4%** | Wolfgang Digital 2026 Online Retail Report (Irish retailers, €0.52B online revenue, GA last-click data; email only, not SMS) | [V], not US, not fashion-only |
 | Organic search share, apparel DTC | **20–30%** (estimated band) | Eightx 2026, triangulated from 10-Ks | [F][V] — for established brands |
 | Email + SMS share of revenue | **42%** of revenue across Klaviyo customers in BFCM 2025 (43% peak days) | Klaviyo BFCM 2025 | [V], **attribution-inflated** (Klaviyo counts opens/clicks within its window; double-counts with ads) |
 | Email + SMS share, typical store | Median **18%**, top performers 25–35% | Claimed "Klaviyo 2025 benchmark, 265k Shopify stores" via a blog | [2nd][U] |
@@ -101,11 +101,11 @@ Labels:
 | Fashion store average | **1.9%**; top 20% >4.3%, top 10% >6.1% | Littledata 2023 Shopify data, via blog [V][2nd] |
 | Fashion typical | 1–3% | True Fit guide [V] |
 | Email | 4.2–5.1% (blogs) [U]; Unbounce landing-page median 28.6% (not store-level) | Conflicting definitions |
-| Paid search vs organic social | 2.8% vs **0.7%** | Contentsquare 2025 benchmark via blog [V][2nd] |
+| Paid search vs organic social | 2.8% vs **0.7%** | Contentsquare 2026 Benchmark Report (Q4 2025 data, all industries) [V][2nd] |
 | Google Ads / Meta Ads / organic search | 3.95% / 3.87% / 2.02% | ThoughtMetric Q3 2025, cross-industry, attributed [V] |
-| Organic social | 0.9% | OptiMonk 2025 [V]; another 2026 guide also gives 0.9% [U] |
+| Organic social | 0.91% (OptiMonk); 1.42% (ThoughtMetric Q3 2025) | [V] |
 | Klaviyo clothing email order rate | Campaigns 0.97%, flows 1.62% per recipient | Klaviyo benchmarks page, year unclear [V] |
-| Klaviyo clothing SMS revenue per recipient | Campaigns $0.32, flows $2.82 | Klaviyo [V] |
+| Klaviyo clothing SMS revenue per recipient | Campaigns $0.32, flows $2.31 (Klaviyo 2026) | Klaviyo [V] |
 | TikTok ads → site, apparel | 2.08% (−11.6% YoY) | Triple Whale [V] |
 | TikTok Shop on-platform | 3.2–5% (LIVE 9–30%) | Blogs [U] |
 
@@ -120,7 +120,7 @@ Consistent pattern across sources: **owned and returning traffic (email, direct)
 | TikTok median CPA, apparel | **$20.64** | Triple Whale [V] |
 | Google Ads median ROAS, apparel | **3.88** (vs Meta 2.26 in the same table) | Triple Whale "what's a good ROAS" [V]; Ryze AI via Shopify blog: Google 4.8 / Meta 2.9 [V] |
 | Varos apparel (Jun 2024) | Meta CPM $10.10, ROAS 2.89 | Varos [V], dated |
-| Fashion CAC trend | CAC up 45% since 2023 | Triple Whale 2025 Apparel report [V] |
+| Fashion CAC trend | CAC up 45% since 2023 | Triple Whale 2025 Apparel report [V] [page 403 on 2026-12-04; unverified] |
 | Fashion 2025 full year | Median spend +7%, revenue +6%, MER −2%, first-time MER −5%, **first-time CAC +9%** | Northbeam 2025 Year in Review [V] |
 | DTC ad spend mix (Q1 2026) | **Meta ≈59–61%**, Google ≈33%, **TikTok 2.3%**; brands spending under $50k per quarter split ~50/50 Meta/Google with almost no TikTok | Common Thread Collective, 299 brands, $231M spend [V] |
 | CTC DTC Index Q1 2026 | Meta spend +25%, ROAS −3%; Google ROAS +12% | CTC, 200–300 stores [V] |

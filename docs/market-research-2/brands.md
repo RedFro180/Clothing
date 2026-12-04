@@ -21,12 +21,12 @@ These rates are for employer establishments, so they leave out most solo online 
 |---|---|---|
 | 1-year survival, March 2024 cohort | ~77.9% (22.1% closed in year 1) | Secondary copies of BLS BED tables (cufinder.io, workspace369.com; 2026). Not checked on bls.gov |
 | 1-year survival, 1994–2024 cohort average | ~78.7% | startupwerx.com / workspace369.com, citing BLS (2026) |
-| 5-year survival, cohort born to March 2020 | ~48.6–51.4% (sites disagree, roughly 3-point spread) | thebrokershopinc.com, manishkumarsingh.com (2026) |
+| 5-year survival, cohort born to March 2020 | ~51.4% (secondary sites; not readable on bls.gov, which blocks automated access) | thebrokershopinc.com, manishkumarsingh.com (2026) |
 | 5-year survival, 1994–2022 average | ~49.2% | startupwerx.com (2026) |
 | 10-year survival, all industries, 2013 cohort (to 2023) | **34.7%** | BLS TED, 2024: https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm |
 | 10-year survival range by industry, 2013 cohort | 50.5% agriculture (highest) to ~24.5% mining | Same BLS TED, 2024 |
-| 10-year survival, retail trade, 2013 cohort | ~41.7% (other sites: 42%, 43.5% in a later release, 39.9% multi-cohort average) | Secondary sites citing BLS (2026). The SCORE blog also gives retail 84.2% at year 1: https://www.score.org/greaterphoenix/resource/blog-post/small-business-failure-rates-2024-summary |
-| 10-year survival, manufacturing, 2013 cohort | ~43.6–43.7%; one site gives 82.6% at 1 year and 57.7% at 5 years | Secondary sites citing BLS (2026) |
+| 10-year survival, retail trade, 2013 cohort | 41.7% at 10 years; 84.2% at 1 year and 58.3% at 5 years (2013 cohort) | BLS TED 2024 chart data (checked 2026-12-04); all industries 2013 cohort: 79.6% / 50.6% / 34.7% |
+| 10-year survival, manufacturing, 2013 cohort | 43.6% at 10 years; 82.6% at 1 year, 57.7% at 5 years (2013 cohort) | BLS TED 2024 chart data (checked 2026-12-04) |
 | Long run | 18% of establishments opened in March 1994 were still open in March 2017; 1-year survival for that cohort was 79.6% | BLS TED, 2018: https://www.bls.gov/opub/ted/2018/18-percent-of-businesses-opening-in-march-1994-remained-open-as-of-march-2017.htm |
 
 - **No BLS figure exists for apparel brands.** Apparel manufacturing (NAICS 315) and online retail (NAICS 4541/455) appear only in the detailed industry tables, which I could not open. The tables are at https://www.bls.gov/bdm/bdmage.htm.
@@ -46,16 +46,16 @@ These rates are for employer establishments, so they leave out most solo online 
   - Folio3 says the top 1% of stores take about 80% of platform revenue [Est].
 - **TikTok Shop US 2025 [analyst data]:**
   - 803,500 stores and 15.4M affiliates.
-  - **More than half of stores recorded no sales**; just over 2,000 stores passed $1M GMV.
+  - **More than half of stores recorded no sales**; 2,143 stores passed $1M GMV (135 over $10M).
   - US GMV was $15.1B, up 68%.
   - Sources: Momentum Works/Tabcut (https://thelowdown.momentum.asia/new-report-tiktok-shop-u-s-gmv-grew-68-to-reach-us15-1b-in-2025/, early 2026) and DealStreetAsia (https://www.dealstreetasia.com/stories/tiktok-shop-gmv-2025-472662). Demandsage gives $15.8B instead.
   - Womenswear & Underwear is the #2 category after Beauty.
-  - GMV share by format: video 50%, Shop tab 36%, live 14%.
+  - GMV share by format, H1 2025: video 50%, Shop tab 36%, live 14%. H1 2026: Shop tab 51.4%, video 40.4%, live 8.2% (Momentum Works via KrASIA). H1 2026 update: 1.35M US stores, more than three-quarters with sales; ~5,700 over $1M; US H1 GMV $11.8B (+103%).
 
 ### Why startups say they failed
-- CB Insights post-mortems [founder-reported]: ran out of cash or failed to raise 38%, no market need 35%, outcompeted 20% (via SmartCompany; https://cbinsights.com/research/startup-failure-reasons-top).
+- CB Insights post-mortems [founder-reported]: ran out of cash or failed to raise 38%, no market need 35%, outcompeted 20% (2021 analysis of 111 post-mortems, mostly VC-backed tech startups; via SmartCompany; https://cbinsights.com/research/startup-failure-reasons-top).
 - A newer CB Insights set covers 431 VC-backed shutdowns since 2023; I could not see its percentages.
-- **Cash cushion:** the median small business holds **27 cash buffer days**, and the median retail or restaurant business holds 19 [JPMorgan Chase Institute, 2016]. A 2025 snapshot put the typical firm at **17.6 days** (https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/report-cash-flows-balances-and-buffer-days).
+- **Cash cushion:** the median small business holds **27 cash buffer days**, and the median retail business holds 19 and the median restaurant 16 [JPMorgan Chase Institute, 2016, 2015 data]. The Institute's 2025 metro snapshots put the median firm at **17.6 days** (https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/denver-small-business-snapshot).
 
 ### Apparel and DTC shutdowns, 2023–2026 [Press]
 
@@ -86,7 +86,7 @@ These rates are for employer establishments, so they leave out most solo online 
 | **Conversion rate, apparel** | 1.9% (Polar, over 4,000 Shopify brands); 1.9% with top 10% above 6.1% (Littledata 2023); 1.53% (IRP Commerce, fashion, May 2026); typical 1–3% (TrueFit, May 2026) | polaranalytics.com/ecommerce-benchmarks; size.ly/blog/fashion-ecommerce-benchmarks; truefit.com (all Vendor) | Shopify blog: men's clothing ~0.8%, women's ~3.6% (no method given). Littledata's all-Shopify average is 1.4% (2,800 stores, 2023) |
 | **Mobile vs desktop** | Desktop ~3.4%, mobile ~2.0%, all categories (Contentsquare 2026 via Shopify); retail/fashion mobile ~1.9% (Opensend 2025); fashion apps 2.6% | https://www.shopify.com/blog/mobile-vs-desktop-conversion-rates ; opensend.com (Vendor) | Mobile is about 70–77% of ecommerce visits (Shopify 2025 cites 77%) |
 | **Average order value, apparel** | $82.50 (Polar); "$80+" (Triple Whale 2025 apparel report); $100–150 (Attribuly); $179 for 2024 (MediaPost, inexact) | triplewhale.com/reports-guides/fashion-industry-benchmarks-2025; mediapost.com (Vendor) | At $150 per hoodie, the brand's AOV starts above the apparel median |
-| **Customer acquisition cost, apparel** | $35–65 average, $25–40 top performers, $75–150 high-end (ATTN 2026); ~$66 (LoyaltyLion); ~$72 (Envive); $97.51 (WordStream data, Apr 2025–Mar 2026); $129 (blog) | attnagency.com/blog/cac-benchmarks; loyaltylion.com; clickpost.ai (Vendor) | Amp DTC Mega Report 2025 (US$10.1B in sales): median DTC CAC $54; over a third of DTC brands' first orders do not cover CAC; apparel contribution margin 60.5%. Blended DTC CAC rose ~25–40% from 2021 to 2025 (Eightx) |
+| **Customer acquisition cost, apparel** | $35–65 average, $25–40 top performers, $75–150 high-end (ATTN 2026); ~$66 (LoyaltyLion); ~$72 (Envive); $97.51 (WordStream data, Apr 2025–Mar 2026); $129 (blog) | attnagency.com/blog/cac-benchmarks; loyaltylion.com; clickpost.ai (Vendor) | Amp DTC Mega Report 2025 (US$10.1B in sales): median DTC CAC $54; 37% of DTC brands don't recover CAC on the first order (52% are underwater after order one on profit); apparel contribution margin 60.5%. Blended DTC CAC rose ~25–40% from 2021 to 2025 (Eightx) |
 | **Repeat purchase rate** | Apparel ~20% (Bluecore) to 25–32%; Shopify average 25%, median 22.5% (Little Stream Software, over 1,500 stores, 2024); "25–30% is strong" for apparel | rivo.io; eightx.co; useamp.com (Vendor) | Sport apparel runs about 7 points above general apparel (one source). Definitions differ by window |
 | **Returns** | All retail 15.8% in 2025 (16.9% in 2024), $849.9B; **online 19.3%** | NRF/Happy Returns, Oct 2025: https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025 | No primary apparel-only rate found. The often-quoted 20–30% (sometimes up to 40%) for online clothing has no named source. Statista: 25% of shoppers returned online clothing in the past 12 months (a share of people, not of sales) |
 | **Gross margin** | Apparel store median 62% (Amp); 60–70% "gold zone" (TrueProfit, over 600 clothing stores); Shopify DTC brands under $5M average ~67% (Eightx); Triple Whale 60–70% for established brands (over 33,000 stores); public apparel companies median 55.3% | useamp.com/benchmarks/apparel; trueprofit.io/blog/apparel-profit-margin; eightx.co (Vendor; 10-K data for public companies) | The 50%+ target in the margin model sits at or below the DTC median, which is fine for a small, high-price brand |
@@ -106,24 +106,24 @@ These rates are for employer establishments, so they leave out most solo online 
 
 | Brand (founded) | Niche | First channel | Revenue (type) | Channel mix / growth engine |
 |---|---|---|---|---|
-| **Gymshark** (2012, UK) | Gym | Own Shopify site (sold dropshipped supplements first; ~6 weeks to first sale) | 2013: £250k [Self/Press]. 2015: ~£9M [Press]. FY24: £607M; **FY25: £646M (+6%, 13th straight year of growth)** [Filed, via FashionUnited Mar 2026] | Sent free clothes to fitness YouTubers, later paid athletes. One 2013 expo moved sales from ~£300/day to £30k/day [Self]. Black Friday 2015 site crash cost ~£100k of orders. First US stores Oct/Dec 2025. Its ecommerce site is estimated at ~$548M of 2025 sales [Est ECDB], implying most revenue is online. No official split |
-| **YoungLA** (2014, LA; $5k start) | Gym/streetwear | eBay resale, then Instagram (bought the @YoungLA handle for $800) | $1M in 2017; $6M+ in 2020; ~$90M in 2022; over $100M in 2023; **$176M in 2024** (CNBC saw documents; some copies say $167M) [Press]. Growjo's $18M is wrong [Est] | Instagram plus paid athletes, influencers and affiliate codes; **drops every 2 weeks**; bootstrapped, brothers own 50/50; first store Oct 2025 (Topanga). Not "no ads": Entrepreneur mentions sponsored athletes. No % split |
+| **Gymshark** (2012, UK) | Gym | Own Shopify site (sold dropshipped supplements first; ~6 weeks to first sale) | 2013: £250k [Self/Press]. 2015: ~£9M [Press]. FY24: £603M; **FY25: £646M (+7%, year to 31 Jul 2025; PBT £7.0M, down from £11.9M;, 13th straight year of growth)** [Filed, via FashionUnited Mar 2026] | Sent free clothes to fitness YouTubers, later paid athletes. After the Luxe Tracksuit debuted at BodyPower 2013, gymshark.com went "from £300 per day to £30,000 in 30 minutes" [Self]. Black Friday 2015 site crash cost ~£100k of orders. First US stores Oct/Dec 2025. Its ecommerce site is estimated at ~$548M of 2025 sales [Est ECDB], implying most revenue is online. No official split |
+| **YoungLA** (2014, LA; $5k start) | Gym/streetwear | eBay resale, then Instagram (bought the @YoungLA handle for $800) | $1M in 2017; $6M+ in 2020; ~$90M in 2022; $35M in 2021; $150M in 2023 (Forbes); **$176M in 2024** (CNBC saw documents; $167M was an error CNBC later corrected) [Press]. Growjo's $18M is wrong [Est] | Instagram plus paid athletes, influencers and affiliate codes; **drops every 2 weeks**; bootstrapped, brothers own 50/50; first store Oct 2025 (Topanga). Not "no ads": Entrepreneur mentions sponsored athletes. No % split |
 | **DFYNE** (2021, Glasgow) | Women's gym | Own site plus Instagram/TikTok | **£1.88M to £13.57M** (year to Jan 2024), pre-tax profit £3.83M [Filed, via FashionNetwork]; **£66.8M**, +517% (Sunday Times Hundred 2025) [Press] | Creator/social led; Particl's ~$39M/month is inconsistent with filings [Est] |
 | **Gymreapers** (~2015, Idaho) | Lifting gear + apparel | Lifting accessories (straps, wraps); big on Amazon (company claims 30,000+ five-star reviews) | Inc. 5000 #521 (2021, +940% over 3 years) and #291 (2022) [Press/Self]; ~$71M per 6 months, $5.1M in Apr 2025 [Est Particl, likely high] | Founder kept a full-time job for years (Shopify Masters). Accessories first, apparel second; Amazon + own site + Walmart. No published % |
-| **Alphalete** (~2015, Texas) | Gym | Founder's YouTube channel (Christian Guzman) | "Over $100M" [Self]; ECDB $22M site GMV in 2025 [Est]; Particl $12M per 6 months [Est] | Founder-led content; women's ~40% of product sales [Self]; Alphaland gym/retail campus. Large gap between claimed and estimated figures |
+| **Alphalete** (~2015, Texas) | Gym | Founder's YouTube channel (Christian Guzman) | "Over $100M" [Self]; ECDB $9M site GMV in 2025, −22% [Est]; Particl $12M per 6 months [Est] | Founder-led content; women's ~40% of product sales [Self]; Alphaland gym/retail campus. Large gap between claimed and estimated figures |
 | **Darc Sport** (2015, SoCal) | Gym/bodybuilding | Instagram drops (~2.5M followers) | ~$11–16M per 6 months [Est Particl, two conflicting snapshots] | Limited online drops, licensed collabs (Star Wars, Marvel), giveaways; a $0 "free merch" sale broke checkout and drew backlash |
 | **Buffbunny** (2016) | Women's gym | Founder Heidi Somers' social following | No figure found | Creator-owned, limited drops, XXS–3XL |
-| **Killstar** (2010, UK) | Goth | Own site | US$82M GMV 2025 [Est ECDB] vs $23.3M "down sharply" [Est Grips] vs $28.7M [Est Growjo] | Mostly DTC online; widely stocked by alt retailers (not quantified). The 2024 Brighton relocation (staff told to move or quit) signals strain [blog]. Filed UK accounts not checked |
+| **Killstar** (2010, UK) | Goth | Own site | US$88M GMV 2025, +12% [Est ECDB] vs $23.3M "down sharply" [Est Grips] vs $28.7M [Est Growjo] | Mostly DTC online; widely stocked by alt retailers (not quantified). The 2024 Brighton relocation (staff told to move or quit) signals strain [blog]. Filed UK accounts not checked |
 | **Dolls Kill** (2011/12, SF) | Alt/goth/rave | Founder DJ Shoddy Lynn's scene + Instagram | Estimates $33M to $241M [Est; unusable]; raised ~$63M incl. $40M Series B led by Sequoia (2019) | Inc. fastest-growing retailer 2014; stores later; 245 workers in WARN notices incl. Apr 2023. Shows how VC money and store expansion add risk |
-| **Blackcraft Cult** (2012, Orange County) | Occult/goth | Heavy-metal tee drops online | $2M in FY2015 [Est Craft]; $5–20M [Est] | Expanded into shoes, home, kids, pets; DTC plus events. Closest comparable to this brand (dark humor, alt) |
+| **Blackcraft Cult** (2012, Orange County) | Occult/goth | Heavy-metal tee drops online | $2M in FY2015 [Est Craft, not re-checked: craft.co blocks access]; no source found for $5–20M | Expanded into shoes, home, kids, pets; DTC plus events. Closest comparable to this brand (dark humor, alt) |
 | **Cavity Colors** (2012, Atlanta) | Horror | Own site, limited horror drops | ~$1.4–2.4M per 6 months; $83k in Apr 2025 [Est Particl]; $4M GMV 2025 [Est ECDB] | Licensed horror drops, Halloween peaks, conventions. A realistic ceiling example for a small dark niche brand |
-| **Disturbia** (2003, Newcastle UK) | Alt/goth | Own site + band merch | Just under £1M turnover (2014) [Press] | Example of a long-lived small alt brand, now under Harper & Willow Ltd |
+| **Disturbia** (2003, Newcastle UK) | Alt/goth | Own site + band merch | Just under £1M turnover (2014) [Press]; **£35.1M sales, +86%, #54 on the Sunday Times Hundred 2025** [Press] | Long-lived alt brand that scaled after 20 years: evidence that a dark/alt niche can pass £30M, now under Harper & Willow Ltd |
 | **Corteiz** (2017, London; first sales 2018) | Streetwear | Private Instagram + password-protected site | **$58M (2024)** per NYT via Complex [Press]; £30–45M [Est] | "No sponsored ads, no free clothes" [Self, 2020]; GPS-coordinate street drops; site open only a few days at a time; Nike collab 2023 after a 2021 lawsuit |
 | **Represent** (2011, Manchester) | Streetwear/gym (247 line) | Screen-printed tees to friends/skaters; Shopify since 2013 | £80.8M (2023) to **£93.9M (2024)** [Filed]; by region UK £56.8M / Europe £19.2M / rest of world £17.8M | Online + wholesale + stores (Manchester, LA). No published online/wholesale split |
 | **Broken Planet** (2020, London) | Streetwear | Instagram/TikTok during lockdown | Turnover not disclosed (small-company exemption); £2.04M cash in bank (FY to Sep 2024) [Filed via Endole] | Recycled materials, slow shipping, viral TikTok (1.3M views in 24 h on one campaign) |
 | **Sp5der** (~2019) | Streetwear | Young Thug's celebrity reach | No credible figure | Celebrity-led; does not transfer to a brand without a famous founder |
 | **Praying** (2020, LA) | Meme/slogan | Instagram | No figure | Slogan tees, then collabs with Gucci Vault and Adidas, stocked by SSENSE/HBX |
-| **Comfrt** (~2021) | Hoodies (TikTok-native) | TikTok Shop affiliates | "$500M/yr" [Est teardown]; $250M cumulative (early 2025) [Self]; $62.2M TikTok Shop GMV in 2024 (#3 US seller) [analyst data] | **86% of revenue from affiliate creators** [newsletter, unverified]; 4,000+ active affiliates in a 30-day snapshot. **WorkMagic case: TikTok Shop ads lifted total orders 14.7%, and 68% of the extra orders landed on Shopify, 32% on TikTok Shop** [Vendor] |
+| **Comfrt** (~2021) | Hoodies (TikTok-native) | TikTok Shop affiliates | "$500M+ run-rate" [Self, founder claim relayed by a teardown]; $250M cumulative (early 2025) [Self]; $62.23M TikTok Shop GMV, period not stated, "#1 clothing brand on TikTok Shop" [newsletter] | **86% of revenue from affiliate creators** [newsletter, unverified]; 4,000+ active affiliates in a 30-day snapshot. **WorkMagic case: TikTok Shop ads lifted total orders 14.7%, and 68% of the extra orders landed on Shopify, 32% on TikTok Shop** [Vendor] |
 | **Halara** (2020, China-backed) | Women's activewear | TikTok + own site | $62.2M TikTok Shop GMV in 2024 (#2 US seller); over $113M across 4 US TikTok shops in 2024 [Est/Chinese press] | Company says the "large majority" of sales are on its own site, not TikTok [Self]. VC-funded |
 | **Pink Palm Puff** (2023, Toronto; founder aged 15) | Teen sweatsuits | TikTok | No revenue found | 3M followers, limited pastel drops (~$89), Pottery Barn Teen collab, pop-ups |
 
@@ -152,7 +152,7 @@ Other examples found:
    - VC-backed Dolls Kill, Outdoor Voices and Allbirds hit trouble when they scaled into stores.
    - Represent took nearly 13 years to reach about £94M.
 4. **Profitable early.** DFYNE made £3.8M pre-tax profit on £13.6M sales in about year 3. Winners show margin, not just growth.
-5. **Cash buffer.** The median small business holds about 17–27 days of cash; retail holds 19. CB Insights' top founder-cited cause of failure is running out of cash (38%).
+5. **Cash buffer.** The median small business held 27 days of cash in 2015 and 17.6 days in 2025; retail held 19 (2015). CB Insights' top founder-cited cause of failure is running out of cash (38%).
 6. **A community identity, not just a product.**
    - Examples: bodybuilding (Darc Sport), goth/occult (Blackcraft, Killstar), horror fans (Cavity Colors), London youth culture (Corteiz).
    - The niche sets the ceiling: horror brand Cavity Colors is estimated at ~$4M a year, while the gym brands reach $100M+.
@@ -169,11 +169,11 @@ Other examples found:
 ---
 
 ## Conflicting numbers to note
-- **YoungLA 2024:** $176M vs $167M in CNBC copies; Growjo $18M.
-- **Killstar:** $23M vs $82M (estimates only).
+- **YoungLA 2024:** $176M (CNBC, corrected from $167M); Growjo $18M is wrong.
+- **Killstar:** $23M vs $88M (estimates only).
 - **Dolls Kill:** $33M to $241M.
-- **Gymshark FY24:** £607.3M vs £603M.
-- **Comfrt:** $62M TikTok GMV vs "$500M/yr."
+- **Gymshark FY24:** £603M (FashionUnited, FY25 results).
+- **Comfrt:** $62M TikTok Shop GMV (period unclear) vs founder's "$500M+ run-rate".
 - **Halara:** TikTok-led per third parties vs "large majority on own site" per the company.
 - **BLS 5-year survival:** 48.6% vs 51.4% for the 2020 cohort.
 - **Apparel CAC:** $35 to $129 depending on source.
