@@ -88,7 +88,7 @@ Read this first. Not legal/tax advice. Prices are web research (Nov 2026); "est.
     - 31 ideas are "format fit" (item test = 1).
     - Ad risk: L 130, M 10.
     - Trademark checks were web-only; the owner must run USPTO class 25.
-  - Gallery artifact "Item design ideas": NOT yet published (publish_files needed the owner's approval click and was refused twice).
+  - Gallery artifact "Item design ideas" (private): https://claude.ai/artifact/7WqJkCPHfc4F93FF6TvVza (slug 34c12bbf-2b8f-4b48-8fa9-f569a81ec383, version 1796401458-a3fb).
   - Weekly feed:
     - SCAN.md step 3 now uses the rubric: meme mechanic, draft 3, keep 1 at ≥ 9, fields idea_mechanic/idea_score.
     - Each week adds 5 item ideas to `docs/intel/data/item-ideas.json` (dataset `itemideas`, seeded week 2026-11-29).
@@ -104,7 +104,7 @@ Read this first. Not legal/tax advice. Prices are web research (Nov 2026); "est.
   - If made with an AI generator, the art isn't copyrightable (USCO Jan 2025 report; Thaler v. Perlmutter, D.C. Cir. 2025).
   - A skull at the centre hits Meta's "visible bones" ad rule.
   - Too detailed for 50×20 mm tags.
-- BMS set 2 (2026-12-04, owner: their 4 images were only reference; wants different art style, subjects, tone, layout): `tools/bms_set.py` → designs/bms-set/ (set2 cards, art/ vector-only, overview-set2.png, README.md). 12 carved block-print (linocut) pieces, 1–2 inks, NO skulls/bones/blood/religion: willow "Grief grows slow.", poppies "Rest is not giving up.", moth "drawn to the soft light", urn steaming "Keep warm.", poppies on barbell "Rest between sets.", cotton hourglass "Time, but softer.", candle "Low flame. Still lit.", memorial card "In loving memory of the old me.", wreath "Still here.", all-over moth/poppy/cotton repeat, cross-stitch sampler "Here rests a soft heart." (own 5x7 stitch alphabet), wordmark "bury me SOFTLY". Lines not TM/web-checked yet. Weak: stiff willow, cotton reads as hearts small.
+- BMS set 2 (2026-12-04, owner: their 4 images were only reference; wants different art style, subjects, tone, layout): `tools/bms_set.py` → designs/bms-set/ (set2 cards, art/ vector-only, overview-set2.png, README.md). 12 carved block-print (linocut) pieces, 1–2 inks, NO skulls/bones/blood/religion: willow "Grief grows slow.", poppies "Rest is not giving up.", moth "drawn to the soft light", urn steaming "Keep warm.", poppies on barbell "Rest between sets.", cotton hourglass "Time, but softer.", candle "Low flame. Still lit.", memorial card "In loving memory of the old me.", wreath "Still here.", all-over moth/poppy/cotton repeat, cross-stitch sampler "Here rests a soft heart." (own 5x7 stitch alphabet), wordmark "bury me SOFTLY". Lines not TM/web-checked yet. Weak: stiff willow, cotton reads as hearts small. Private artifact 'Bury Me Softly: set 2' https://claude.ai/artifact/EcK2yetdWWw3qFJk4wMcjx (slug 6e34f2cc-2df4-4875-94c2-89af70261847, from designs/bms-set/gallery/).
 - Older Claude Docs from a prior session: main points https://claude.ai/artifact/7Ysk53stPEMhTXRDsbfSoN, playbook https://claude.ai/artifact/XxV8rHdC8MJtPCqZPeVC8u, factory kit https://claude.ai/artifact/QQZpmqMPCWcGb6fjaXoUHq (pre-restart; some content outdated).
 
 ## Storefront (2026-11-24)
