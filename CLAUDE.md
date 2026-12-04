@@ -76,6 +76,34 @@ Read this first. Not legal/tax advice. Prices are web research (Nov 2026); "est.
 - Viral growth (2026-12-03, owner: deep search on going viral, free influencer promotion, viral moment merch, 'make something spontaneous'): `docs/viral-growth.md` (top-10 ranked, algorithms, 30-day series plan, moment drops = 5-question gate + 24-h loop + moment kit + Dec 2026–Jun 2027 calendar (dates checked; next Fri 13th = 13 Aug 2027; skip Blue Monday = MLK Day), free-creator offer stack (cheap SKUs first; $150 hoodie gift ≈ $164/post at 50% post rate), FTC/giveaway checklist, cases). Full agent notes with sources: docs/viral-research/{viral,creators,cases,moments}.md (page fetches were blocked; figures from search summaries; I re-checked Buffer 17/29/34%, Mosseri signals, GRUW ≤10 works, dates). Key risk (re-checked 2026-12-04): Instagram won't recommend content that 'depicts or trivialises themes around death or depression' (so even mild death art can lose non-follower reach); accounts that repeatedly/recently put such content in name, username, profile photo or bio get no recommendations. Meta ads now ban 'visible innards, such as exposed organs, bones, or muscle tissue' and anything non-recommendable. Moment sketches 301–306 by `tools/moments.py` → designs/moments/ (+ overview-301-306.png): Quitters Day, DST, doom clock, asteroid, Tax Day, solstice. Calendar rows added to docs/intel/data/calendar.json (Quitters Day, DST) — uploaded to the dashboard on the next weekly scan.
 - Market data (2026-12-03, owner: deep research on new apparel brands + best platforms by % of sales for this style): `docs/market-data.md` (no source measures small-brand channel splits → my ESTIMATE year-1 organic: own site via TikTok/IG 30%, TikTok Shop 18% (5–30%, biggest swing), email/SMS 14%, Instagram 12%, in-person 12%, search/WOM 6%, Etsy/Depop 4%, Pinterest 2%, Reddit 2%; with ads Meta becomes #1). Checked ✓: US social commerce $87.02B 2025 = 6.9% of ecommerce, TikTok Shop US $15.82B (18.2%), Pew 18–29 TikTok 63% (2026: 65%) vs 30–49 44%, IG 80/62%, TikTok Shop 803.5k stores >half zero sales, BLS 10-yr survival 34.7%, NRF Halloween 2026 $13.5B, NRF online returns 19.3%. Most dark-only brands stay in the low $M (Cavity Colors ~$4M est), but Disturbia (goth/alt) hit £35.1M in 2025; gym side is still the bigger lever. Plan changes: Instagram equal to TikTok (30–34 buyers), email/SMS up, UTMs + 'how did you hear' survey, TikTok Shop as a 60-day test, events Sep–Oct + Jan. Agent notes: docs/market-research-2/{channels,brands,style}.md.
 - Full-network fact-check (2026-12-04, owner: network set to unrestricted on the Default personal env; 're-check everything'): 5 agents opened sources directly; ~250 claims checked, ~150 edits applied across market-data, viral-growth, docs/market-research-2, docs/viral-research, intel README/business-setup, value-line-manufacturing, growth-playbook. Index + reports: docs/verification-2026-12-04/. Biggest changes: Instagram non-recommends content that 'depicts OR trivialises' death/depression; Meta ads ban visible innards; Disturbia £35.1M (dark/alt can scale); hemp-majority knits maybe 6% duty; giveaway tag must name the brand; copyright Single App kept ($55). Sites still blocking bots: bls.gov, reddit, similarweb, emarketer, ftc.gov, Instagram help.
+- Item-specific design ideas 401–540 (2026-12-04, owner: each item gets its own designs, not hoodie art; 20 per item; ideas + sketches; NOT on the website):
+  - Data and output:
+    - `tools/item_ideas_data.py`: IDEAS, with fields id, kind, slug, cap, place, art, why, sc (6 scores), risk, tm, c, and v (draw ops per view). It also holds the CUT list.
+    - `tools/svgs_items.py` draws each idea on the real item from `items.py` as a 2-panel card (main view + second view, or an automatic close-up, or "One sock" for pairs). New art lives in its local CUSTOM dict, not svgs_dark.ICONS.
+    - Output: `designs/items/<kind>/NNN-slug.svg`.
+    - `node tools/svg_sheet.js designs/items` writes the PNGs (gitignored, png/) and `overview-<kind>.png`.
+    - `tools/build_item_gallery.py` writes `designs/item-ideas.md` (tables, cut list, review log) and `designs/items/gallery/` (index.html + 140 JPGs, private viewer).
+  - Rubric: `designs/humor-rubric.md`. Six tests scored 0–2 (reads in 2 s, twist, uses THIS item, specific, original, reach risk); keep at ≥ 9.
+  - Results:
+    - 31 ideas are "format fit" (item test = 1).
+    - Ad risk: L 130, M 10.
+    - Trademark checks were web-only; the owner must run USPTO class 25.
+  - Gallery artifact "Item design ideas": NOT yet published (publish_files needed the owner's approval click and was refused twice).
+  - Weekly feed:
+    - SCAN.md step 3 now uses the rubric: meme mechanic, draft 3, keep 1 at ≥ 9, fields idea_mechanic/idea_score.
+    - Each week adds 5 item ideas to `docs/intel/data/item-ideas.json` (dataset `itemideas`, seeded week 2026-11-29).
+    - The dashboard local file has a "New item ideas" row; it is not live (same approval as v5).
+    - Week 2026-11-29 meme ideas were rewritten against the rubric.
+- Owner's own designs (2026-12-04): `designs/owner/bms-*.png` (4 "Bury Me Softly" pieces: cotton boll + skull blackletter, cotton boll + skull serif, crown of thorns + blood, half face + peonies).
+  - My review, ranked 2 > 1 > 4 > 3:
+    - #2 is cleanest and most on-brand.
+    - #1 has dark text that only works on light fabric, plus red background-removal speckles.
+    - #3 shows crucifixion imagery and blood: not usable in ads, needs 3+ colors.
+    - #4 uses the cliché half-face/skull look and hard-to-read blackletter.
+  - All four are ~1,200 px, about 100 dpi at 12 in: they need a redraw or vector before printing.
+  - If made with an AI generator, the art isn't copyrightable (USCO Jan 2025 report; Thaler v. Perlmutter, D.C. Cir. 2025).
+  - A skull at the centre hits Meta's "visible bones" ad rule.
+  - Too detailed for 50×20 mm tags.
 - Older Claude Docs from a prior session: main points https://claude.ai/artifact/7Ysk53stPEMhTXRDsbfSoN, playbook https://claude.ai/artifact/XxV8rHdC8MJtPCqZPeVC8u, factory kit https://claude.ai/artifact/QQZpmqMPCWcGb6fjaXoUHq (pre-restart; some content outdated).
 
 ## Storefront (2026-11-24)

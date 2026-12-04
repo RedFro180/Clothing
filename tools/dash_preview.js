@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const d3p = process.argv[2], out = process.argv[3] || '/tmp';
 const page = fs.readFileSync(path.join(root, 'docs/intel/dashboard/index.html'), 'utf8');
 const data = {};
-for (const [id, f] of Object.entries({ items: 'items', topics: 'topics', insights: 'insights', niches: 'niches', edges: 'edges', calendar: 'calendar', facts: 'facts', competitors: 'competitors', memes: 'memes-engagement', checklist: 'checklist' })) {
+for (const [id, f] of Object.entries({ items: 'items', topics: 'topics', insights: 'insights', niches: 'niches', edges: 'edges', calendar: 'calendar', facts: 'facts', competitors: 'competitors', memes: 'memes-engagement', checklist: 'checklist', itemideas: 'item-ideas' })) {
   const p = path.join(root, 'docs/intel/data', f + '.json');
   if (fs.existsSync(p)) data[id] = JSON.parse(fs.readFileSync(p, 'utf8'));
 }

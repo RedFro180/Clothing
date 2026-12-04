@@ -140,6 +140,9 @@
   <h2 id="hIdeas">Make this now <small>reach × brand fit · original wording; check trademarks first</small></h2>
   <div class="b-ideas" data-draw="ideas" data-source="memes items"></div>
 
+  <section id="sItems"><h2 id="hItems">New item ideas <small>made for one item (sock, cap, beanie, tee, sweats) · sketch before printing</small></h2>
+  <div class="b-ideas" data-draw="itemIdeas" data-source="itemideas"></div></section>
+
   <h2 id="hTrends">Trend lines <small>0–5 buzz, last 13 weeks · hollow dots are estimates</small></h2>
   <div class="b-spark" data-draw="spark" data-source="topics"></div>
 
@@ -202,7 +205,7 @@ B.memeRows = () => {
   return B.pick('meme').map((r) => Object.assign({}, r, { engagement: '' }));
 };
 B.upcoming = () => B.rows('calendar').filter((r) => (r.end || r.date) >= B.today()).sort((a, b) => a.date.localeCompare(b.date));
-B.redraw = () => ['kMeme', 'kMemeName', 'do', 'plan', 'memes', 'memeNote', 'ideas', 'rest'].forEach((n) => dash.draw(n));
+B.redraw = () => ['kMeme', 'kMemeName', 'do', 'plan', 'memes', 'memeNote', 'ideas', 'itemIdeas', 'rest'].forEach((n) => dash.draw(n));
 B.dash = (el) => { el.textContent = '—'; };
 
 dash.calc('moves', {
@@ -272,6 +275,19 @@ dash.draw('ideas', (el) => {
   el.replaceChildren();
   list.slice(0, 4).forEach((r) => { const c = B.el('div', 'b-card b-idea', r.idea); const bar = B.el('div', 'b-bar'), f = document.createElement('i'); f.style.width = Math.max(4, r._s * 100) + '%'; f.style.background = 'var(--color-ok)'; bar.append(f); c.append(bar, B.el('small', '', 'from: ' + r.title + (B.num(r.engagement) ? ' · ' + B.fmt(B.num(r.engagement)) + ' reach' : ''))); el.append(c); });
   if (!list.length) el.append(B.el('p', 'b-m', 'No ideas this week.'));
+});
+
+B.KIND = { tee: 'Tee', underwear: 'Boxers', socks: 'Crew socks', 'socks-ankle': 'Ankle socks', 'hats-beanie': 'Beanie', 'hats-cap': 'Dad cap', sweatpants: 'Sweatpants', hoodie: 'Hoodie' };
+dash.draw('itemIdeas', (el) => {
+  const sec = el.closest('section'); el.replaceChildren();
+  if (!B.ok('itemideas')) { if (sec) sec.hidden = true; return; }
+  const all = B.rows('itemideas'); const weeks = Array.from(new Set(all.map((r) => String(r.week)))).sort();
+  const w = weeks.includes(B.wk()) ? B.wk() : weeks.filter((x) => x <= B.wk()).pop();
+  const rows = all.filter((r) => String(r.week) === w).sort((a, b) => Number(b.score) - Number(a.score));
+  if (sec) sec.hidden = !rows.length;
+  rows.slice(0, 5).forEach((r) => { const c = B.el('div', 'b-card b-idea', r.caption);
+    c.append(B.el('small', '', (B.KIND[r.kind] || r.kind) + ' · ' + r.placement + ' · ' + r.score + '/12'), B.el('small', 'b-m', r.art));
+    c.title = 'From: ' + (r.source_meme || '—'); el.append(c); });
 });
 
 dash.draw('spark', (el) => {

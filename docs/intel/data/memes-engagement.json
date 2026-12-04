@@ -12,8 +12,10 @@
   "engagement": "120000000",
   "metric_note": "#jupiterincident: 4,300+ TikTok videos and 120M views on Nov 25 (single less-established fan/aggregator site, est.); biggest post @horsiemyhorse 7.8M views in 2 days; origin @twxx5 Nov 21 1.5-1.6M views (Know Your Meme). KYM Meme of the Month nominee Nov 25",
   "in_genre": "maybe",
-  "idea": "Mission log: crew lost. Leg day still on schedule.",
-  "link": "https://knowyourmeme.com/editorials/guides/what-is-the-jupiter-incident-2011-meme-the-viral-memes-about-ishowspeed-caseoh-and-joe-bartolozzis-disastrous-trip-to-space-explained"
+  "idea": "LAST TRANSMISSION RECEIVED: “one more set.”",
+  "link": "https://knowyourmeme.com/editorials/guides/what-is-the-jupiter-incident-2011-meme-the-viral-memes-about-ishowspeed-caseoh-and-joe-bartolozzis-disastrous-trip-to-space-explained",
+  "idea_mechanic": "recovered-log / final-transmission format",
+  "idea_score": 11
  },
  {
   "week": "2026-11-29",
@@ -28,8 +30,10 @@
   "engagement": "70000000",
   "metric_note": "Original @larpniverse clip (posted Nov 13) ~70M views as of Nov 24 per GenZ Decoded via secondary blogs (unverified, est.); KYM-attributed 36M views in 6 days; #inthistown 72,000 videos / 839.8M views (cumulative, overlaps older use); KYM Meme of the Month nominee",
   "in_genre": "maybe",
-  "idea": "Everyone went out. I went under the bar.",
-  "link": "https://husshusshuss.org/origin"
+  "idea": "Everybody in this town goes out. Eventually feet first.",
+  "link": "https://husshusshuss.org/origin",
+  "idea_mechanic": "the 'everyone in this town goes out' complaint",
+  "idea_score": 10
  },
  {
   "week": "2026-11-29",
@@ -44,8 +48,10 @@
   "engagement": "62600000",
   "metric_note": "Top example @nataliireynoldss 62.6M views as of Nov 25 (Virlo); 234 creators in the week, +172% vs prior week (Virlo); sound 238.4K videos all time as of Nov 23 (Postdom)",
   "in_genre": "maybe",
-  "idea": "Forty takes to look alive. The grave takes one.",
-  "link": "https://virlo.ai/trends"
+  "idea": "Take 1 of 1. No retakes on this one.",
+  "link": "https://virlo.ai/trends",
+  "idea_mechanic": "behind-the-scenes retake count",
+  "idea_score": 11
  },
  {
   "week": "2026-11-29",
@@ -60,8 +66,10 @@
   "engagement": "30000000",
   "metric_note": "Viewed 30M+ times within 24 hours (NY Post via GSM Global News, Nov 27). Viral post, not a reusable meme format",
   "in_genre": "no",
-  "idea": "Grateful for the leftovers. The worms say the same.",
-  "link": "https://gsmglobalnews.com/article/d20261127-netflixpost1.html"
+  "idea": "Grateful for every customer this year. Especially the quiet ones. —Your local funeral home",
+  "link": "https://gsmglobalnews.com/article/d20261127-netflixpost1.html",
+  "idea_mechanic": "deadpan corporate holiday post",
+  "idea_score": 11
  },
  {
   "week": "2026-11-29",
@@ -76,8 +84,10 @@
   "engagement": "28100000",
   "metric_note": "Most-viewed post @mangucuppppp (Nov 20) 28.1M views as of Nov 25; creator DunPig demos 22.7M and 14.5M (third-party trend sites makeviral/remakethetrend)",
   "in_genre": "maybe",
-  "idea": "Took every hit. The swelling goes down. So will I.",
-  "link": "https://www.makeviral.ai/templates/glove-knock-ai-trend"
+  "idea": "Round 12 of 12. The bell is a church bell.",
+  "link": "https://www.makeviral.ai/templates/glove-knock-ai-trend",
+  "idea_mechanic": "every hit lands, round after round",
+  "idea_score": 10
  },
  {
   "week": "2026-11-29",
@@ -92,8 +102,10 @@
   "engagement": "12700000",
   "metric_note": "Top examples 12.7M and 12.2M views as of Nov 25 (Virlo); FINNEAS cover sound ~943.9K videos as of Nov 23 (Postdom); creators down 35% week over week (fading)",
   "in_genre": "maybe",
-  "idea": "Till death. Then the worms get a turn.",
-  "link": "https://knowyourmeme.com/memes/my-moon-my-man-trend"
+  "idea": "TILL DEATH / (AND A BIT AFTER) — split across two matching pieces",
+  "link": "https://knowyourmeme.com/memes/my-moon-my-man-trend",
+  "idea_mechanic": "one lyric stretched across two photos → a couples pair",
+  "idea_score": 11
  },
  {
   "week": "2026-11-29",
@@ -108,8 +120,10 @@
   "engagement": "6000000",
   "metric_note": "More than 6M views and thousands of comments (NBC Los Angeles, Thanksgiving week). Same 'family Thanksgiving' genre the owner called weak; included only because the number is real",
   "in_genre": "no",
-  "idea": "Seat me by the urn. It doesn't talk politics.",
-  "link": "https://www.nbclosangeles.com/news/national-international/fictional-thanksgiving-email-viral-relatable-family-dynamics/3974671/"
+  "idea": "Per Grandma's email: no politics at the wake.",
+  "link": "https://www.nbclosangeles.com/news/national-international/fictional-thanksgiving-email-viral-relatable-family-dynamics/3974671/",
+  "idea_mechanic": "the formal family-rules email",
+  "idea_score": 11
  },
  {
   "week": "2026-11-29",
@@ -124,8 +138,10 @@
   "engagement": "4500000",
   "metric_note": "Top example 4.5M views as of Nov 25; 447 creators this week, +1763% vs last week (Virlo, Nov 28); original sound 54.9K videos as of Nov 23 (Postdom)",
   "in_genre": "maybe",
-  "idea": "Paid full price for time. No refunds at the end.",
-  "link": "https://virlo.ai/trends/he-wanna-pay-full-price-snl"
+  "idea": "Paid full price for the casket. Didn't even haggle.",
+  "link": "https://virlo.ai/trends/he-wanna-pay-full-price-snl",
+  "idea_mechanic": "pointing out someone who pays full price",
+  "idea_score": 10
  },
  {
   "week": "2026-11-29",
@@ -140,8 +156,10 @@
   "engagement": "2800000",
   "metric_note": "Origin X post @slinkybox Nov 26 ~2.8M views (search snippet of the post); a repost claims 2.4M views / 87K likes in a day (unverified)",
   "in_genre": "maybe",
-  "idea": "Hot. Cold. Room temperature, eventually.",
-  "link": "https://x.com/slinkybox/status/2125971517137932585"
+  "idea": "HOT. COLD. ROOM TEMPERATURE (EVENTUALLY).",
+  "link": "https://x.com/slinkybox/status/2125971517137932585",
+  "idea_mechanic": "invented third temperature on a diagram",
+  "idea_score": 10
  },
  {
   "week": "2026-11-29",
@@ -156,8 +174,10 @@
   "engagement": "29400",
   "metric_note": "Repost Nov 23: 25,000+ likes and 4,400 comments in a day (Know Your Meme); covered by the Washington Post Nov 23. Views not reported (likely millions)",
   "in_genre": "no",
-  "idea": "Some secrets go to the grave. Most go to the group chat.",
-  "link": "https://www.washingtonpost.com/politics/2026/11/23/trump-shares-meme-defiant-bloodied-huang-raising-red-bra-air/"
+  "idea": "",
+  "link": "https://www.washingtonpost.com/politics/2026/11/23/trump-shares-meme-defiant-bloodied-huang-raising-red-bra-air/",
+  "idea_mechanic": "no idea passed the rubric (real person + scandal: skip)",
+  "idea_score": 0
  },
  {
   "week": "2026-11-22",
