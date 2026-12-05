@@ -23,6 +23,14 @@
 </head>
 <body>
 <canvas id="space" aria-hidden="true"></canvas>
+<div class="crypt" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/bg/crypt-phone.webp">
+      <img src="img/bg/crypt-1920.webp" srcset="img/bg/crypt-1920.webp 1920w, img/bg/crypt-2880.webp 2880w" sizes="100vw" alt="" decoding="async" fetchpriority="high">
+    </picture>
+    <i class="dim"></i><i class="fog f1"></i><i class="fog f2"></i>
+    <i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i>
+  </div>
 <a class="skip" href="#shop">Skip to products</a>
 <div class="ticker" id="ticker" role="region" aria-label="Shop news" hidden>
   <p class="tk-line" id="tkLine"></p>
@@ -92,14 +100,6 @@
 <!-- seo:noscript:end -->
 <main>
  <div class="scene" id="scene">
-  <div class="crypt" aria-hidden="true">
-    <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcset="img/bg/crypt-phone.webp">
-      <img src="img/bg/crypt-1920.webp" srcset="img/bg/crypt-1920.webp 1920w, img/bg/crypt-2880.webp 2880w" sizes="100vw" alt="" decoding="async" fetchpriority="high">
-    </picture>
-    <i class="fog f1"></i><i class="fog f2"></i>
-    <i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i><i class="mote"></i>
-  </div>
   <section class="hero-head">
     <svg class="night-moon" id="nightMoon" viewBox="0 0 60 60" aria-hidden="true" focusable="false" hidden><path d="M38 8a24 24 0 1 0 14 38A20 20 0 0 1 38 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M47 12l1.2 2.6 2.6 1.2-2.6 1.2L47 19.6l-1.2-2.6-2.6-1.2 2.6-1.2zM14 6l.8 1.6 1.6.8-1.6.8L14 10.8l-.8-1.6-1.6-.8 1.6-.8z" fill="currentColor" opacity=".7"/></svg>
     <p class="kicker" data-kicker></p>

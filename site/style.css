@@ -1725,3 +1725,14 @@ html:not(.bg-room) .card .shadow { background: radial-gradient(closest-side, rgb
 .card h3 { margin: 10px 2px 2px !important; }
 .card .price { margin: 0 2px 2px !important; font-size: 15px; font-weight: 600; color: #efe7da !important; }
 html:not(.bg-room) .top { background: #0c0a0a; }
+
+/* ===== CRYPT FULL PAGE (2026-12-05, owner: the crypt should cover the whole background, not just the top).
+   .crypt is now a fixed layer behind the entire page. Past the hero a dark veil (.dim) fades in so product text stays readable. ===== */
+html:not(.bg-room):not(.bg-black) body { background: transparent; }
+html:not(.bg-room):not(.bg-black) { background: #0a0606; }
+.crypt { position: fixed; inset: 0; z-index: -1; }
+.crypt::after { background: radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(0,0,0,.55) 100%), linear-gradient(180deg, rgba(8,5,5,.5) 0%, rgba(8,5,5,.1) 40%, transparent 60%); }
+.crypt .dim { position: absolute; inset: 0; background: rgba(8,5,5,.55); opacity: 0; transition: opacity .6s ease; }
+html.past-hero .crypt .dim { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .crypt .dim { transition: none; } }
+.scene { overflow: visible; isolation: auto; }

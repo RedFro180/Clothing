@@ -306,7 +306,11 @@
     const m = /^#[0-9a-f]{6}$/i.exec(String(C.NEON_COLOR || "").trim());
     if (m) root.style.setProperty("--neon", m[0]);
     const g = parseFloat(C.GLOW_STRENGTH); root.style.setProperty("--glow-o", String(isNaN(g) ? 1 : Math.max(0, Math.min(1, g / 0.8))));
-    if (C.BACKGROUND !== "room") { cv.style.display = "none"; root.classList.add(C.BACKGROUND === "black" ? "bg-black" : "bg-crypt"); return; }   // black: CSS does everything
+    if (C.BACKGROUND !== "room") { cv.style.display = "none"; root.classList.add(C.BACKGROUND === "black" ? "bg-black" : "bg-crypt");
+      // crypt covers the whole page: darken it a little once the hero has scrolled away, so product text stays readable
+      const sc = document.getElementById("scene");
+      if (sc && "IntersectionObserver" in window) new IntersectionObserver(([e]) => root.classList.toggle("past-hero", e.intersectionRatio < 0.35), { threshold: [0, 0.35, 1] }).observe(sc);
+      return; }   // black: CSS does everything
     active = true; root.classList.add("bg-room");
     setup();
     if (!still) wake();
