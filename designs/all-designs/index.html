@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All designs</title>
+<style>
+:root { --bg:#141211; --panel:#1f1c1a; --line:#35302c; --fg:#efe7da; --mute:#a69c8f; --acc:#b3121b; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+header { position:sticky; top:0; z-index:5; background:rgba(20,18,17,.96); border-bottom:1px solid var(--line); padding:12px 16px 10px; }
+h1 { margin:0 0 2px; font-size:20px; font-weight:650; letter-spacing:.2px; }
+.sub { color:var(--mute); font-size:13px; margin:0 0 10px; }
+.sub a { color:var(--fg); }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+.chips { display:flex; gap:6px; flex-wrap:wrap; }
+.chip { font:inherit; font-size:13px; padding:7px 12px; min-height:36px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--fg); cursor:pointer; }
+.chip[aria-pressed="true"] { background:var(--acc); border-color:var(--acc); color:#fff; }
+.chip small { opacity:.75; margin-left:4px; }
+#q { font:inherit; flex:1 1 220px; min-width:0; padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--fg); min-height:38px; }
+#count { color:var(--mute); font-size:13px; margin:10px 16px 0; }
+main { padding:10px 16px 40px; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; text-align:left; padding:0; color:inherit; font:inherit; }
+.card:focus-visible { outline:2px solid var(--fg); outline-offset:2px; }
+.card .pic { background:#181615; aspect-ratio:5/6; display:grid; place-items:center; }
+.card.wide .pic { aspect-ratio:3/2; }
+.card img { width:100%; height:100%; object-fit:contain; display:block; }
+.card .t { padding:8px 10px 10px; }
+.card .n { font-size:12px; color:var(--mute); display:flex; justify-content:space-between; gap:6px; }
+.card .c { font-size:14px; margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.risk { font-size:11px; border:1px solid var(--line); border-radius:999px; padding:0 6px; }
+.risk.L { color:#7fb77e; border-color:#4b6d4a; } .risk.M { color:#d9b35f; border-color:#6d5a30; } .risk.H { color:#e06a5f; border-color:#7a3530; }
+.empty { grid-column:1/-1; color:var(--mute); text-align:center; padding:40px 0; }
+dialog { border:0; padding:0; background:var(--bg); color:var(--fg); width:min(1100px,100vw); max-width:100vw; max-height:100dvh; height:100dvh; }
+@media (min-width:700px) { dialog { height:auto; max-height:94vh; border-radius:14px; border:1px solid var(--line); } }
+dialog::backdrop { background:rgba(0,0,0,.75); }
+.big { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); height:100%; }
+@media (max-width:699px) { .big { grid-template-columns:1fr; grid-template-rows:minmax(0,1fr) auto; } }
+.big .pic { background:#181615; display:grid; place-items:center; min-height:0; position:relative; touch-action:pan-y; }
+.big .pic img { max-width:100%; max-height:min(86vh,100%); object-fit:contain; display:block; }
+.big .info { padding:16px; overflow:auto; border-left:1px solid var(--line); }
+@media (max-width:699px) { .big .info { border-left:0; border-top:1px solid var(--line); } .big .pic img { max-height:58dvh; } .big { overflow:auto; display:block; } }
+.big h2 { margin:4px 0 8px; font-size:20px; font-weight:600; }
+.big dl { margin:0; font-size:14px; } .big dt { color:var(--mute); font-size:12px; margin-top:10px; } .big dd { margin:2px 0 0; }
+.nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:rgba(20,18,17,.8); color:var(--fg); font-size:20px; cursor:pointer; }
+.nav.prev { left:8px; } .nav.next { right:8px; }
+.close { position:absolute; top:8px; right:8px; z-index:2; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:rgba(20,18,17,.85); color:var(--fg); font-size:20px; cursor:pointer; }
+.acts { display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+.btn { font:inherit; font-size:14px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--fg); cursor:pointer; }
+.msg { color:var(--mute); font-size:13px; margin-top:8px; min-height:1em; }
+@media (max-width:600px) { header { position:static; } .sub { font-size:12px; margin-bottom:4px; } .row { flex-wrap:nowrap; margin-top:6px; } .row:last-child { flex-wrap:wrap; } .chips { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; } .chips::-webkit-scrollbar { display:none; } .chip { white-space:nowrap; flex:0 0 auto; font-size:13px; padding:6px 11px; } #q { flex-basis:100%; } main { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:10px; } header { padding:10px; } .card .c { font-size:13px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>All designs</h1>
+  <p class="sub">Latest version of every design in one place. Old filled-icon versions of 01–219 are on the <a href="https://claude.ai/artifact/LQVJFCKk9qrJzZjbyE6JxV" target="_blank" rel="noopener">Sketch review</a> page.</p>
+  <div class="row"><div class="chips" id="sets" role="group" aria-label="Set"></div></div>
+  <div class="row"><div class="chips" id="items" role="group" aria-label="Item"></div></div>
+  <div class="row"><div class="chips" id="risks" role="group" aria-label="Ad risk"></div><input id="q" type="search" placeholder="Search captions, numbers, art…" aria-label="Search designs"></div>
+</header>
+<p id="count" aria-live="polite"></p>
+<main id="grid"></main>
+<dialog id="dlg" aria-label="Design">
+  <button class="close" id="x" aria-label="Close">×</button>
+  <div class="big">
+    <div class="pic" id="bpic"><button class="nav prev" id="prev" aria-label="Previous design">‹</button><img id="bimg" alt=""><button class="nav next" id="next" aria-label="Next design">›</button></div>
+    <div class="info">
+      <div class="b-m" id="bnum" style="color:var(--mute);font-size:13px"></div>
+      <h2 id="bcap"></h2>
+      <dl id="bdl"></dl>
+      <div class="acts"><button class="btn" id="save">Save picture</button></div>
+      <p class="msg" id="msg"></p>
+    </div>
+  </div>
+</dialog>
+<script>
+(async () => {
+  const SETS = [["all", "Everything"], ["hoodie", "Hoodie sketches"], ["night", "Night"], ["moments", "Moment drops"], ["items", "Item ideas"], ["set2", "Set 2"], ["yours", "Yours"]];
+  const RISK = { L: "Low ad risk", M: "Medium ad risk", H: "High ad risk" };
+  const data = await (await fetch("data.json")).json();
+  const st = { set: "all", item: "", risk: "", q: "" };
+  const $ = (s) => document.querySelector(s);
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const ITEMS = Array.from(new Set(data.map((r) => r.item)));
+  ITEMS.sort((a, b) => (a === "Hoodie" ? -1 : b === "Hoodie" ? 1 : a.localeCompare(b)));
+
+  function chipRow(box, list, key, toggle) {
+    box.replaceChildren(...list.map(([v, label]) => {
+      const b = el("button", "chip"); b.type = "button"; b.dataset.v = v; b.append(label);
+      const n = data.filter((r) => match(r, Object.assign({}, st, { [key]: v }), key)).length;
+      b.append(el("small", "", String(n)));
+      b.setAttribute("aria-pressed", String(st[key] === v));
+      b.onclick = () => { st[key] = toggle && st[key] === v ? "" : v; draw(); };
+      return b;
+    }));
+  }
+  const norm = (s) => String(s || "").toLowerCase();
+  function match(r, s, skip) {
+    if (s.set !== "all" && r.set !== s.set) return false;
+    if (s.item && r.item !== s.item) return false;
+    if (s.risk && r.risk !== s.risk) return false;
+    if (s.q) { const hay = norm([r.id, r.cap, r.note, r.group, r.item, r.place].join(" ")); if (!norm(s.q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w))) return false; }
+    return true;
+  }
+  let shown = [];
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const i = e.target; i.src = i.dataset.src; io.unobserve(i); } }), { rootMargin: "600px" }) : null;
+  function draw() {
+    chipRow($("#sets"), SETS, "set", false);
+    chipRow($("#items"), ITEMS.map((i) => [i, i]), "item", true);
+    chipRow($("#risks"), Object.entries(RISK), "risk", true);
+    shown = data.filter((r) => match(r, st));
+    const g = $("#grid"); g.replaceChildren();
+    shown.forEach((r, i) => {
+      const c = el("button", "card" + (r.set === "items" || r.set === "set2" ? " wide" : "")); c.type = "button";
+      c.setAttribute("aria-label", "#" + r.id + ": " + r.cap);
+      const p = el("div", "pic"), img = el("img"); img.alt = ""; img.decoding = "async";
+      if (io) { img.dataset.src = r.img; io.observe(img); } else img.src = r.img;
+      p.append(img);
+      const t = el("div", "t"), n = el("div", "n"); n.append(el("span", "", "#" + r.id + " · " + (r.set === "items" ? r.item : r.group)));
+      if (r.risk) n.append(el("span", "risk " + r.risk, r.risk));
+      t.append(n, el("div", "c", r.cap)); c.append(p, t);
+      c.onclick = () => open(i);
+      g.append(c);
+    });
+    if (!shown.length) g.append(el("p", "empty", "No designs match. Clear a filter or the search."));
+    const items = shown.filter((r) => r.set === "items").length;
+    $("#count").textContent = shown.length + (shown.length === 1 ? " design" : " designs") + (items && items !== shown.length ? " · " + items + " item ideas" : "");
+  }
+  let cur = 0;
+  const dlg = $("#dlg");
+  function open(i) {
+    cur = (i + shown.length) % shown.length; const r = shown[cur];
+    $("#bimg").src = r.img; $("#bimg").alt = r.cap;
+    $("#bnum").textContent = "#" + r.id + " · " + (cur + 1) + " of " + shown.length;
+    $("#bcap").textContent = r.cap; $("#msg").textContent = "";
+    const dl = $("#bdl"); dl.replaceChildren();
+    [["Set", (SETS.find((s) => s[0] === r.set) || [, r.set])[1] + (r.group && r.set !== "items" ? " · " + r.group : "")], ["Item", r.item], ["Placement", r.place],
+     ["Ad risk", RISK[r.risk] || ""], ["Score", r.score ? r.score + " / 12 (humor rubric)" : ""], ["Notes", r.note]].forEach(([k, v]) => { if (v) dl.append(el("dt", "", k), el("dd", "", v)); });
+    if (!dlg.open) dlg.showModal();
+    document.querySelector(".info").scrollTop = 0; document.querySelector(".big").scrollTop = 0;
+  }
+  $("#prev").onclick = () => open(cur - 1); $("#next").onclick = () => open(cur + 1); $("#x").onclick = () => dlg.close();
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") open(cur - 1); if (e.key === "ArrowRight") open(cur + 1); });
+  let sx = null; const bp = $("#bpic");
+  bp.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+  bp.addEventListener("pointerup", (e) => { if (sx == null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) open(cur + (d < 0 ? 1 : -1)); });
+
+  const dlP = window.claude && window.claude.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null);
+  $("#save").onclick = async () => {
+    const r = shown[cur], msg = $("#msg");
+    try {
+      const blob = await (await fetch(r.img)).blob(), name = "design-" + r.id + "-" + norm(r.cap).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) + ".jpg";
+      const dl = await dlP;
+      if (dl) { try { await dl.save({ filename: name, data: blob }); msg.textContent = "Saved."; return; } catch (e) { if (e && e.code === "declined") { msg.textContent = "Not saved."; return; } throw e; } }
+      const a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+      msg.textContent = "Saved.";
+    } catch (e) { msg.textContent = "Could not save here. Press and hold the picture to save it."; }
+  };
+  let qt; $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim(); draw(); }, 150); });
+  draw();
+})();
+</script>
+</body>
+</html>
