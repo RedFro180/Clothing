@@ -1530,7 +1530,7 @@
     // brand mark + site name
     const site = (() => { try { const u = cfg("SITE_URL"); if (u) return new URL(u).host.replace(/^www\./, ""); } catch {} return /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.host.replace(/^www\./, "") : ""; })();
     const by = H - (post ? 70 : 120) * k;
-    x.font = `400 ${46 * k}px "Pirata One", Georgia, serif`; x.globalAlpha = 0.9; x.fillText(C.BRAND, cx, by);
+    x.font = `400 ${52 * k}px Satisfy, "Pirata One", cursive`; x.globalAlpha = 0.9; x.fillText(C.BRAND, cx, by);
     if (site) { x.font = `700 ${24 * k}px Oswald, "Arial Narrow", sans-serif`; x.globalAlpha = 0.55; x.fillText(site.toUpperCase().split("").join(" "), cx, by + 40 * k); }
     x.globalAlpha = 1;
   }
@@ -1557,8 +1557,8 @@
     }
     const later = () => { if (!raf) raf = requestAnimationFrame(draw); };
     sec.addEventListener("input", later); sec.addEventListener("change", later);
-    // draw once fonts are in (Pirata One, Oswald), only when the section gets near the screen
-    const first = () => { if (fontsReady) return; fontsReady = true; Promise.all([document.fonts.load('400 40px "Pirata One"'), document.fonts.load('700 40px Oswald')]).catch(() => {}).then(draw); };
+    // draw once fonts are in (Pirata One, Satisfy, Oswald), only when the section gets near the screen
+    const first = () => { if (fontsReady) return; fontsReady = true; Promise.all([document.fonts.load('400 40px "Pirata One"'), document.fonts.load('400 40px Satisfy'), document.fonts.load('700 40px Oswald')]).catch(() => {}).then(draw); };
     if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); first(); } }, { rootMargin: "400px" }); io.observe(sec); } else first();
     sec.addEventListener("focusin", first);
     async function png() {

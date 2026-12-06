@@ -322,8 +322,8 @@ def main():
     dedupe(products)
     fonts = os.path.join(SITE, "fonts")
     os.makedirs(fonts, exist_ok=True)
-    for f in os.listdir(S.FD):   # the site uses Pirata One (logo) and Oswald (buttons, labels)
-        if f.split("-")[0] in ("pirata", "oswald") or f in ("LICENSE-pirata-one.txt", "LICENSE-oswald.txt"):
+    for f in os.listdir(S.FD):   # the site uses Satisfy (brand signature), Pirata One (headlines) and Oswald (buttons, labels)
+        if (f.split("-")[0] in ("pirata", "oswald", "satisfy") and f.endswith(".woff2")) or f in ("LICENSE-pirata-one.txt", "LICENSE-oswald.txt", "LICENSE-satisfy.txt"):
             shutil.copy(os.path.join(S.FD, f), fonts)
     used = {p["theme"] for p in products}
     data = {"products": products, "themes": {k: v for k, v in THEMES.items() if k in used},

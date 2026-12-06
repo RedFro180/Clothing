@@ -1,5 +1,6 @@
 @font-face { font-family: "Pirata One"; src: url(fonts/pirata-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Oswald"; src: url(fonts/oswald-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Satisfy"; src: url(fonts/satisfy-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 
 :root {
   --bg: #0f0e0d; --panel: #1a1816; --line: #34302b; --bone: #ece4d0; --dim: #a39a88;
@@ -1736,3 +1737,17 @@ html:not(.bg-room):not(.bg-black) { background: #0a0606; }
 html.past-hero .crypt .dim { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .crypt .dim { transition: none; } }
 .scene { overflow: visible; isolation: auto; }
+
+/* ===== BRAND SIGNATURE (2026-12-06, owner: brand name in the same hand as the "Bury Me Softly" signature on the art) =====
+   Satisfy (Apache 2.0, fonts/LICENSE-satisfy.txt) is the closest open font to that brush signature: slanted, mostly
+   unjoined letters, tall S, looped y. A little stroke adds the brush weight; the swoosh under it matches the art. */
+.brand {
+  font-family: "Satisfy", "Pirata One", cursive; font-weight: 400; letter-spacing: 0; line-height: 1.05;
+  position: relative; display: inline-block; padding: 0 .12em .06em .04em; white-space: nowrap;
+  -webkit-text-stroke: .03em currentColor; rotate: -3deg;
+}
+.brand::after { content: none; }
+.top .brand { font-size: 36px; }
+.foot .brand { font-size: 36px; }
+@media (max-width: 860px) { .top .brand { font-size: 30px; } }
+@media (max-width: 380px) { .top .brand { font-size: 24px; white-space: normal; line-height: 1.02; max-width: 4.6em; padding-bottom: .1em; } }
