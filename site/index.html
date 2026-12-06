@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bury Me Softly | Dark-humor clothing in two lines: Natural and Common</title>
+<title>Bury Me Softly | Hoodies, tees, sweats, hats, socks and boxers</title>
 <meta name="description" content="Dark-humor hoodies, tees, sweats, hats, socks and boxers in two lines: Natural (hemp, cotton and merino, no plastic) and Common (lower-price cotton and cotton/polyester).">
 <meta name="theme-color" content="#0f0d0c">
 <meta name="robots" content="index, follow, noai, noimageai">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bury Me Softly | Dark-humor clothing in two lines">
-<meta property="og:description" content="Dark-humor clothing in two lines, Natural (no plastic) and Common (lower price), for people carrying more than the bar.">
+<meta property="og:title" content="Bury Me Softly">
+<meta property="og:description" content="Hoodies, tees, sweats, hats, socks and boxers for people carrying more than the bar.">
 <meta property="og:image" content="share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -127,7 +127,20 @@
   <section class="hero-head">
     <svg class="night-moon" id="nightMoon" viewBox="0 0 60 60" aria-hidden="true" focusable="false" hidden><path d="M38 8a24 24 0 1 0 14 38A20 20 0 0 1 38 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M47 12l1.2 2.6 2.6 1.2-2.6 1.2L47 19.6l-1.2-2.6-2.6-1.2 2.6-1.2zM14 6l.8 1.6 1.6.8-1.6.8L14 10.8l-.8-1.6-1.6-.8 1.6-.8z" fill="currentColor" opacity=".7"/></svg>
     <p class="kicker" data-kicker></p>
-    <h1 data-tagline>Dark humor. Natural or Common.</h1>
+    <h1 class="hero-brand" id="heroBrand"><span class="brand-sig" data-brand>Bury Me Softly</span></h1>
+    <div class="rev-hero" id="revHero" hidden>
+      <div class="rev-slide" id="revSlide" aria-live="off">
+        <button type="button" class="rev-quote" id="revQuote">
+          <span class="rev-stars" id="revStars" role="img"></span>
+          <span class="rev-text" id="revText"></span>
+          <span class="rev-who" id="revWho"></span>
+        </button>
+      </div>
+      <div class="rev-bar">
+        <button type="button" class="rev-all" id="revAll"></button>
+        <button type="button" class="rev-pause" id="revPause" aria-label="Pause reviews" aria-pressed="false">&#10074;&#10074;</button>
+      </div>
+    </div>
     <p class="lede">For people carrying more than the bar.</p>
     <p class="hero-ship" id="heroShip"></p>
     <p class="drop-count" id="dropCount" hidden></p>
@@ -303,7 +316,7 @@
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="brand" href="#" data-brand>Brand</a>
-      <p data-tagline>Dark humor. Natural or Common.</p>
+      <p data-tagline hidden></p>
       <p class="foot-voice" id="footVoice" hidden></p>
       <p class="social" id="social"></p>
     </div>
@@ -336,6 +349,7 @@
     <div class="pd-info">
       <p class="pd-meta" id="pdMeta"></p>
       <h2 id="pdName" tabindex="-1"></h2>
+      <button type="button" class="pd-rating" id="pdRating" hidden></button>
       <p class="pd-sub" id="pdSub"></p>
       <p class="pd-price" id="pdPrice"></p>
       <p class="pd-line" id="pdLine" hidden></p>
@@ -429,6 +443,33 @@
 </button>
 
 <!-- preorder list drawer -->
+<dialog id="revs" class="rv revs" aria-labelledby="revsTitle">
+  <div class="bag-head"><h2 id="revsTitle">Reviews</h2><button class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="revs-sum" id="revsSum"></div>
+  <div class="revs-tools">
+    <p class="revs-filter" id="revsFilter" hidden></p>
+    <label class="revs-sort">Sort <select id="revsSort"><option value="new">Newest</option><option value="high">Highest rating</option><option value="low">Lowest rating</option></select></label>
+  </div>
+  <div class="revs-list" id="revsList"></div>
+  <p class="note revs-policy" id="revsPolicy">We post every review we get, good or bad. We only leave out spam, slurs, threats and personal details. Reviews are from people who ordered; we never pay for or write them.</p>
+  <div class="revs-write">
+    <button type="button" class="btn" id="revWriteBtn" aria-expanded="false" aria-controls="revForm">Write a review</button>
+    <form id="revForm" class="rev-form" hidden novalidate>
+      <fieldset class="rev-rate"><legend>Your rating</legend>
+        <label><input type="radio" name="rating" value="5"> 5 ★</label><label><input type="radio" name="rating" value="4"> 4 ★</label><label><input type="radio" name="rating" value="3"> 3 ★</label><label><input type="radio" name="rating" value="2"> 2 ★</label><label><input type="radio" name="rating" value="1"> 1 ★</label>
+      </fieldset>
+      <label>What did you buy? <select id="revProduct"></select></label>
+      <label>Your review <textarea id="revBody" rows="4" maxlength="800" required></textarea></label>
+      <div class="rev-row2"><label>First name (shown) <input id="revName" maxlength="30" autocomplete="given-name" required></label>
+      <label>Order number <input id="revOrder" maxlength="20" placeholder="PO-…" autocomplete="off"></label></div>
+      <label>Email (not shown) <input id="revEmail" type="email" maxlength="120" autocomplete="email" required></label>
+      <input type="text" name="website" id="revTrap" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <label class="check"><input type="checkbox" id="revOk" required> You can post my first name and review on this site.</label>
+      <button class="btn primary" type="submit" id="revSend">Send review</button>
+      <p class="pd-msg" id="revMsg" role="status"></p>
+    </form>
+  </div>
+</dialog>
 <dialog id="bag" class="bag" aria-labelledby="bagTitle">
   <div class="bag-head">
     <h2 id="bagTitle">Preorder list</h2>

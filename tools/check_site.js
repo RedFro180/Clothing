@@ -133,6 +133,27 @@ if (CAT) {
       if (bad) err(`products.js: Basics #${p.id} says "${bad[0]}". Basics may not claim natural, eco, sustainable, organic or plastic-free.`);
     }
   }
+  // reviews (2026-12-06): real ones only (FTC 16 CFR 465); every review counts toward the average shown
+  for (const k of ["REVIEWS_ON", "REVIEW_FORM"]) if (C[k] !== undefined && typeof C[k] !== "boolean") err(`config.js: ${k} must be true or false (no quotes).`);
+  if (C.REVIEWS !== undefined && !Array.isArray(C.REVIEWS)) err("config.js: REVIEWS must be a list [ ... ].");
+  else if (Array.isArray(C.REVIEWS)) {
+    const slugs = new Set((CAT.products || []).map(p => p.slug));
+    C.REVIEWS.forEach((r, i) => {
+      const at = `config.js: REVIEWS #${i + 1}${r && r.name ? ` (${r.name})` : ""}`;
+      if (!r || typeof r !== "object") { err(`${at} must look like { name: "Sam", rating: 5, text: "...", date: "2027-01-20", verified: true }.`); return; }
+      if (!Number.isInteger(r.rating) || r.rating < 1 || r.rating > 5) err(`${at}: rating must be a whole number 1 to 5 (no quotes).`);
+      if (typeof r.text !== "string" || !r.text.trim()) err(`${at}: text is empty.`);
+      else if (r.text.length > 1000) warn(`${at}: text is over 1000 characters; the site cuts it.`);
+      if (!r.name || typeof r.name !== "string") warn(`${at}: no name; it shows as "Customer".`);
+      if (r.product && !slugs.has(r.product)) err(`${at}: product "${r.product}" isn't in the shop (use the part after # in a product link).`);
+      if (r.date && !(Date.parse(r.date) > 0)) err(`${at}: date isn't a date (e.g. 2027-01-20).`);
+      else if (r.date && Date.parse(r.date) > Date.now() + 864e5) err(`${at}: date is in the future.`);
+      if (!r.date) warn(`${at}: no date; add the date it was written.`);
+      if (/@|https?:|\b\d{3}[\s.-]?\d{3}[\s.-]?\d{4}\b/.test(r.text || "")) warn(`${at}: text has an email, link or phone number; remove personal details before posting.`);
+    });
+    const n = C.REVIEWS.length, fives = C.REVIEWS.filter(r => r && r.rating === 5).length;
+    if (n >= 10 && fives === n) warn("config.js: every review is 5 stars. That's fine only if it's true: post every review you get, including bad ones (FTC rule on review suppression).");
+  }
   if ((CAT.products || []).some(p => !p.imgs || p.imgs.length < 4)) err("products.js: some products have fewer than 4 pictures.");
   if (!CAT.products.some(p => p.featured)) warn("No featured items: the spinning ring will be empty.");
   if (C && C.SOLD_OUT) {

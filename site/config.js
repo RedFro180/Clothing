@@ -3,7 +3,7 @@ window.SITE_CONFIG = {
   BRAND: "Bury Me Softly",             // brand name (owner decision 2026-12-06); trademark not yet filed
   // Headline. Don't claim "no plastic" or "natural" for the whole shop: the Basics line has polyester and plastisol
   // (FTC Green Guides). Keep those claims on the Natural line only.
-  TAGLINE: "Dark humor. Natural or Common.",
+  TAGLINE: "",                         // line under the brand in the footer; blank = none (the top of the page shows the brand name, then reviews)
   // Small line above the headline. {natural} and {basics} are replaced with the line names below.
   KICKER: "",                                   // small line above the headline; blank = none. {natural}/{basics} = line names
   // The two lines (quality tiers). Rename here; the whole site and the policies page follow.
@@ -128,6 +128,15 @@ window.SITE_CONFIG = {
     "Free shipping on orders {free_ship_over}+",
     "Preorders open. Nothing is charged until we confirm a ship date.",
     "If it's more than a joke tonight: call or text 988.",
+  ],
+  // Customer reviews. They cycle at the top of the page (4-5 stars, newest first) and "Read all" shows EVERY review with the average.
+  // Rules (FTC 16 CFR Part 465, Consumer Review Fairness Act): only real reviews from real buyers; never write, buy or edit
+  // the meaning of a review; post the bad ones too (leave out only spam, slurs, threats, personal details); a free product
+  // given for a review must be disclosed (set gifted: true). Blank list = the top shows just the brand name.
+  // One review: { name: "Sam R.", rating: 5, text: "Heavy and soft.", product: "slug-from-the-shop", date: "2027-01-20", verified: true }
+  REVIEWS_ON: true,
+  REVIEW_FORM: true,                   // "Write a review" form in the reviews panel (sends to you like a preorder; you add it here)
+  REVIEWS: [
   ],
   SEARCH_SUGGEST: true,                // up to 6 matching products with pictures under the search box while typing
   DIG_BUTTON: true,                    // "Dig one up" button: opens a random product

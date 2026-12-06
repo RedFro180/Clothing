@@ -73,6 +73,17 @@
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
 
   const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
+  // ---------- reviews data (real reviews only, from config; every one counts toward the average) ----------
+  const REVS = (C.REVIEWS_ON !== false && Array.isArray(C.REVIEWS) ? C.REVIEWS : [])
+    .filter(r => r && typeof r.text === "string" && r.text.trim() && Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5)
+    .map((r, i) => ({ i, name: String(r.name || "Customer").trim().slice(0, 40), rating: r.rating, text: r.text.trim().slice(0, 1000),
+      product: typeof r.product === "string" && bySlug[r.product] ? r.product : "", date: Date.parse(r.date) > 0 ? r.date : "",
+      verified: r.verified === true, gifted: r.gifted === true }));
+  const revAvg = list => list.length ? list.reduce((a, r) => a + r.rating, 0) / list.length : 0;
+  const starText = n => { n = Math.max(0, Math.min(5, Math.round(n - 0.01))); return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); };   // 4.5 shows 4 stars, never rounds up
+  const revDesign = slug => (bySlug[slug] || {}).design;
+  // reviews for a product: the exact item first, else every item of the same design
+  const revsFor = p => { const a = REVS.filter(r => r.product === p.slug); return a.length ? a : REVS.filter(r => r.product && revDesign(r.product) === p.design); };
   // ---------- feature switches (config.js; missing = on) ----------
   const on = k => C[k] !== false;
   const VOICE = on("VOICE"), MOTION = on("MOTION_REVEAL"), SHARE_SAVED = on("SHARE_SAVED");
@@ -88,7 +99,7 @@
   document.querySelectorAll("[data-origin]").forEach(n => { const v = n.dataset.origin === "basics" ? ORIGIN_B : ORIGIN; n.textContent = v || "Shown on the label (to be confirmed)"; });
   document.querySelectorAll("[data-brand]").forEach(n => n.textContent = C.BRAND);
   document.querySelectorAll("[data-contact]").forEach(a => { a.href = "mailto:" + C.CONTACT_EMAIL; a.textContent = C.CONTACT_EMAIL; });
-  document.querySelectorAll("[data-tagline]").forEach(n => { n.textContent = C.TAGLINE; });
+  document.querySelectorAll("[data-tagline]").forEach(n => { n.textContent = cfg("TAGLINE"); n.hidden = !cfg("TAGLINE"); });
   const kick = $("[data-kicker]"); if (kick && cfg("KICKER")) kick.textContent = cfg("KICKER").replace(/\{natural\}/g, TIER.natural).replace(/\{basics\}/g, TIER.basics);
   $("[data-featured-label]").textContent = C.FEATURED_LABEL;
   $("#year").textContent = new Date().getFullYear();
@@ -459,6 +470,9 @@
     $("#sizeGuide").hidden = true; $("#sgBtn").setAttribute("aria-expanded", "false");
     $("#pdMeta").textContent = [p.featured ? C.FEATURED_LABEL : "", CAT.themes[p.theme], p.placement].filter(Boolean).join(" · ");
     $("#pdName").textContent = p.name; $("#pdSub").textContent = p.sub || "";
+    { const rl = revsFor(p), b = $("#pdRating"); b.hidden = !rl.length;
+      if (rl.length) { const a = revAvg(rl); b.replaceChildren(el("span", { class: "rev-stars", "aria-hidden": "true", text: starText(a) }), ` ${a.toFixed(1)} · ${rl.length} review${rl.length > 1 ? "s" : ""}`);
+        b.setAttribute("aria-label", `Rated ${a.toFixed(1)} out of 5 from ${rl.length} review${rl.length > 1 ? "s" : ""}. Read them.`); b.onclick = () => { pd.close(); openRevs(p.slug); }; } }
     const tp = typeOf(p.type);
     const kindWord = ONE_BY[p.type] != null ? (p.type === "hats" ? "hat" : p.type === "underwear" ? "pair of boxers" : p.type === "socks" ? "pair of socks" : tp.one)
       : (p.type === "socks" ? `pair of ${p.typeLabel.toLowerCase()}` : bothTiers(p.type) ? `${tierName(p)} ${p.baseLabel.toLowerCase()}` : p.typeLabel.toLowerCase());
@@ -1128,6 +1142,98 @@
     box.addEventListener("pointerenter", () => { hold = true; }); box.addEventListener("pointerleave", () => { hold = false; });
     box.addEventListener("focusin", () => { hold = true; }); box.addEventListener("focusout", () => { hold = false; });
     setInterval(() => { if (paused || hold || document.hidden) return; i = (i + 1) % lines.length; showLine(); }, 6000);
+  })();
+
+  // ---------- reviews: cycling quotes at the top (where the headline was) + panel with every review ----------
+  const revs = $("#revs");
+  let revFilter = "";   // product slug or "" = all
+  function fmtDate(d) { try { return new Intl.DateTimeFormat(undefined, { month: "short", year: "numeric" }).format(new Date(d)); } catch { return ""; } }
+  function revCard(r) {
+    const p = r.product ? bySlug[r.product] : null;
+    return el("article", { class: "rev-card" },
+      el("p", { class: "rev-stars", role: "img", "aria-label": `${r.rating} out of 5 stars`, text: starText(r.rating) }),
+      el("p", { class: "rev-body", text: r.text }),
+      el("p", { class: "rev-meta" }, el("span", { class: "rev-name", text: r.name }),
+        r.verified ? el("span", { class: "rev-ver", text: "Verified buyer" }) : null,
+        r.gifted ? el("span", { class: "rev-ver", text: "Got this item free" }) : null,
+        r.date ? el("span", { text: fmtDate(r.date) }) : null),
+      p ? el("button", { type: "button", class: "link rev-prod", text: `${p.name} · ${p.typeLabel}`, onclick: () => { revs.close(); openProduct(p); } }) : null);
+  }
+  function drawRevs() {
+    const list = revFilter ? REVS.filter(r => r.product && revDesign(r.product) === revDesign(revFilter)) : REVS;
+    const avg = revAvg(list), n = list.length;
+    const counts = [5, 4, 3, 2, 1].map(k => [k, list.filter(r => r.rating === k).length]);
+    $("#revsSum").replaceChildren(!n ? el("p", { class: "note", text: "No reviews yet. Be the first once your order arrives." }) :
+      el("div", { class: "revs-avg" }, el("strong", { text: avg.toFixed(1) }),
+        el("span", { class: "rev-stars", role: "img", "aria-label": `Average ${avg.toFixed(1)} out of 5 stars`, text: starText(avg) }),
+        el("span", { class: "note", text: `${n} review${n > 1 ? "s" : ""}` })),
+      n ? el("ul", { class: "revs-dist", "aria-label": "Reviews by star rating" }, counts.map(([k, c]) => el("li", {},
+        el("span", { text: `${k} ★` }), el("span", { class: "bar" }, el("i", { style: `width:${n ? (c / n) * 100 : 0}%` })), el("span", { text: String(c) })))) : "");
+    const f = $("#revsFilter"); f.hidden = !revFilter;
+    if (revFilter) f.replaceChildren(`Showing reviews for ${bySlug[revFilter].name}. `, el("button", { type: "button", class: "link", text: "Show all reviews", onclick: () => { revFilter = ""; drawRevs(); } }));
+    const sort = $("#revsSort").value, by = { new: (a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || b.i - a.i, high: (a, b) => b.rating - a.rating || b.i - a.i, low: (a, b) => a.rating - b.rating || b.i - a.i }[sort];
+    $("#revsList").replaceChildren(...[...list].sort(by).map(revCard));
+  }
+  $("#revsSort").addEventListener("change", drawRevs);
+  function openRevs(slug = "") { revFilter = slug; $("#revsSort").value = "new"; drawRevs(); revs.showModal(); $("#revsTitle").focus?.(); track("reviews_opened", { filtered: !!slug, count: REVS.length }); }
+  // write a review: goes to the owner like a preorder request; nothing is posted automatically
+  (function reviewForm() {
+    const btn = $("#revWriteBtn"), form = $("#revForm"); if (!btn) return;
+    if (C.REVIEW_FORM === false) { btn.hidden = true; return; }
+    const sel = $("#revProduct"); sel.append(el("option", { value: "", text: "Choose the item" }), ...P.map(p => el("option", { value: p.slug, text: `${p.name} · ${p.typeLabel}` })));
+    let opened = 0;
+    btn.addEventListener("click", () => { form.hidden = !form.hidden; btn.setAttribute("aria-expanded", String(!form.hidden)); if (!form.hidden) { opened = Date.now(); if (revFilter) sel.value = revFilter; form.querySelector("input[name=rating]").focus(); } });
+    form.addEventListener("submit", e => {
+      e.preventDefault(); const msg = $("#revMsg");
+      const rating = Number((form.querySelector("input[name=rating]:checked") || {}).value || 0), text = $("#revBody").value.trim(), name = $("#revName").value.trim(), email = $("#revEmail").value.trim();
+      if ($("#revTrap").value || Date.now() - opened < 2500) { msg.textContent = "Couldn't send. Try again in a moment."; return; }
+      if (!rating) { msg.textContent = "Pick a star rating."; return; }
+      if (text.length < 10) { msg.textContent = "Write a few words about it."; $("#revBody").focus(); return; }
+      if (!name) { msg.textContent = "Add your first name."; $("#revName").focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Add a valid email (it isn't shown)."; $("#revEmail").focus(); return; }
+      if (!$("#revOk").checked) { msg.textContent = "Tick the box so we can post it."; return; }
+      const last = store.get("review-sent") || 0; if (Date.now() - last < 10 * 60e3) { msg.textContent = "Thanks, we already got a review from this device. Try again later."; return; }
+      store.set("review-sent", Date.now());
+      send({ type: "review", rating, review: text, name, email, order_id: $("#revOrder").value.trim() || "not given", product: sel.value || "not given",
+        consent: "Customer agreed: post first name and review on the site.", sent_at: new Date().toISOString(), _subject: `Review ${rating}/5 from ${name}` }, msg,
+        () => { form.reset(); msg.textContent = "Thanks. We read every review and post it once we match it to an order."; });
+      track("review_sent", { rating });
+    });
+  })();
+  // the cycling quotes at the top
+  (function revHero() {
+    const box = $("#revHero"); if (!box) return;
+    const show = REVS.filter(r => r.rating >= 4 && r.text.length <= 220).sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || b.i - a.i).slice(0, 12);
+    if (!show.length) return;   // no reviews yet: the brand name stays as the headline
+    box.hidden = false; document.documentElement.classList.add("has-reviews");
+    const avg = revAvg(REVS);
+    $("#revAll").replaceChildren(el("span", { class: "rev-stars", "aria-hidden": "true", text: "★" }), ` ${avg.toFixed(1)} out of 5 · ${REVS.length} review${REVS.length > 1 ? "s" : ""} · Read all`);
+    $("#revAll").addEventListener("click", () => openRevs());
+    let i = 0, paused = false, hold = false;
+    const slide = $("#revSlide");
+    const paint = () => {
+      const r = show[i], p = r.product ? bySlug[r.product] : null;
+      $("#revStars").textContent = starText(r.rating); $("#revStars").setAttribute("aria-label", `${r.rating} out of 5 stars`);
+      $("#revText").textContent = `“${r.text}”`;
+      $("#revWho").textContent = [r.name, r.verified ? "verified buyer" : "", p ? (p.name.length <= 26 ? `${p.name.replace(/\.$/, "")} ${p.typeLabel.toLowerCase()}` : `${tierName(p)} ${(p.baseLabel || p.typeLabel).toLowerCase()}`) : ""].filter(Boolean).join(" · ");
+      $("#revQuote").setAttribute("aria-label", `Review ${i + 1} of ${show.length}: ${r.rating} stars. ${r.text} ${r.name}. Open all reviews.`);
+      slide.classList.remove("in"); void slide.offsetWidth; slide.classList.add("in");
+    };
+    paint();
+    $("#revQuote").addEventListener("click", () => openRevs());
+    const pb = $("#revPause");
+    if (show.length < 2) { pb.hidden = true; return; }
+    if (STILL) {   // reduced motion: nothing changes on its own; the button steps to the next review
+      pb.textContent = "›"; pb.setAttribute("aria-label", "Next review"); pb.removeAttribute("aria-pressed");
+      pb.addEventListener("click", () => { i = (i + 1) % show.length; paint(); }); return;
+    }
+    pb.addEventListener("click", () => { paused = !paused; pb.setAttribute("aria-pressed", String(paused)); pb.textContent = paused ? "▶" : "❚❚"; pb.setAttribute("aria-label", paused ? "Play reviews" : "Pause reviews"); });
+    box.addEventListener("pointerenter", () => { hold = true; }); box.addEventListener("pointerleave", () => { hold = false; });
+    box.addEventListener("focusin", () => { hold = true; }); box.addEventListener("focusout", () => { hold = false; });
+    // swipe to the next / previous review on phones
+    let sx = null; slide.addEventListener("pointerdown", e => { sx = e.clientX; }); slide.addEventListener("pointerup", e => { if (sx == null) return; const dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) { i = (i + (dx < 0 ? 1 : show.length - 1)) % show.length; paint(); } });
+    setInterval(() => { if (paused || hold || document.hidden || anyOpen()) return; i = (i + 1) % show.length; paint(); }, 7000);
   })();
 
   // ---------- honest drop countdown: a real future date from config, gone once it passes, never resets ----------

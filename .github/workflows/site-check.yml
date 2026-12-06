@@ -23,6 +23,8 @@ jobs:
         run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - name: Abuse tests (bots, spam, tampering, huge orders)
         run: node tools/abuse_tests.js
+      - name: Reviews (all shown, true average, pause, reduced motion, form)
+        run: node tools/reviews_test.js
       - name: Phone Back button closes pop-ups
         run: node tools/back_test.js
       - name: Scrolling on 7 screen types (pop-ups, lists, ring, chips)

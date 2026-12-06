@@ -22,6 +22,10 @@
   button.alt { background: #fff; color: #1a1714; }
   header button.alt { border-color: #f4f0e8; }
   table { border-collapse: collapse; width: 100%; } td, th { padding: 4px; text-align: left; } td input { width: 90px; }
+  .rev-rows { display: grid; gap: 10px; margin: 10px 0; }
+  .rev-row { display: grid; grid-template-columns: 1fr 90px 1.4fr 140px; gap: 6px 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+  .rev-row textarea { grid-column: 1 / -1; width: 100%; }
+  .rev-row .rv-foot { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; }
   .so-list { display: grid; gap: 6px; max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
   .so-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 4px; border-radius: 10px; }
   .so-row.has { background: #fbefe9; }
@@ -56,7 +60,7 @@
   <section><h2>Brand &amp; contact</h2><p class="hint">Shown in the header, footer, share preview text and emails.</p>
     <div class="grid">
       <label>Brand name <input type="text" data-k="BRAND" maxlength="40"></label>
-      <label>Tagline <small>Don't claim "no plastic" for the whole shop (Basics has polyester + plastisol)</small><input type="text" data-k="TAGLINE" maxlength="80"></label>
+      <label>Footer line under the brand <small>Blank = none. Don't claim "no plastic" for the whole shop (Common has polyester + plastisol)</small><input type="text" data-k="TAGLINE" maxlength="80"></label>
       <label>Line above the tagline <small>{natural} / {basics} = the line names</small><input type="text" data-k="KICKER" maxlength="80"></label>
       <label>Main line name <small>hemp/cotton, no plastic (default Natural)</small><input type="text" data-obj="TIER_NAMES" data-sub="natural" maxlength="24"></label>
       <label>Lower-price line name <small>default Common; never "natural", "eco" or "plastic-free"</small><input type="text" data-obj="TIER_NAMES" data-sub="basics" maxlength="24"></label>
@@ -108,6 +112,14 @@
     </div>
     <label style="display:block;margin-top:8px">About text <small>Blank hides the section. Who you are, why natural fibers, why the dark humor.</small><textarea data-obj="ABOUT" data-sub="text" rows="5" maxlength="1200" style="width:100%"></textarea></label>
   </section>
+
+  <section><h2>Reviews</h2><p class="hint">Real reviews only, from people who ordered. Add every one you get, good or bad; leave out only spam, slurs, threats or personal details. Never write, buy or reword reviews (FTC fake-review rule, 16 CFR 465). Reviews rated 4–5 cycle at the top of the shop; "Read all" shows every one and the true average.</p>
+    <div class="grid">
+      <label class="check"><input type="checkbox" data-k="REVIEWS_ON" data-bool> Show reviews</label>
+      <label class="check"><input type="checkbox" data-k="REVIEW_FORM" data-bool> "Write a review" form (sends to you; you add it here)</label>
+    </div>
+    <div id="revRows" class="rev-rows"></div>
+    <button type="button" id="revAdd">+ Add a review</button></section>
 
   <section><h2>Sold-out sizes</h2><p class="hint">Tick sizes that are out. Shoppers see them crossed out and can ask to be told when they're back.</p>
     <input type="search" id="soFind" placeholder="Find a design (name or number)" style="width:100%;margin-bottom:8px">
@@ -195,6 +207,29 @@
   C.TICKER = Array.isArray(C.TICKER) ? C.TICKER : [];
   $("#tickerText").value = C.TICKER.join("\n");
   $("#tickerText").addEventListener("input", () => { C.TICKER = $("#tickerText").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 8); build(); });
+  // reviews editor
+  C.REVIEWS = Array.isArray(C.REVIEWS) ? C.REVIEWS : [];
+  function drawRevRows() {
+    const box = $("#revRows"); box.replaceChildren();
+    C.REVIEWS.forEach((r, n) => {
+      const row = document.createElement("div"); row.className = "rev-row";
+      const inp = (type, val, ph, on, attrs = {}) => { const i = document.createElement(type === "textarea" ? "textarea" : "input"); if (type !== "textarea") i.type = type; i.value = val ?? ""; i.placeholder = ph; Object.assign(i, attrs); i.setAttribute("aria-label", ph); i.addEventListener("input", () => { on(i); build(); }); return i; };
+      const stars = document.createElement("select"); stars.setAttribute("aria-label", "Stars"); [5, 4, 3, 2, 1].forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = k + " ★"; stars.append(o); });
+      stars.value = String(r.rating || 5); stars.addEventListener("input", () => { r.rating = Number(stars.value); build(); });
+      const prod = document.createElement("select"); prod.setAttribute("aria-label", "Product");
+      [["", "Product (optional)"], ...P.map(p => [p.slug, `${p.name} · ${p.typeLabel}`])].forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; prod.append(o); });
+      prod.value = r.product || ""; prod.addEventListener("input", () => { r.product = prod.value; build(); });
+      const foot = document.createElement("div"); foot.className = "rv-foot";
+      const chk = (label, key) => { const l = document.createElement("label"); l.className = "check"; const c = document.createElement("input"); c.type = "checkbox"; c.checked = !!r[key]; c.addEventListener("input", () => { r[key] = c.checked; build(); }); l.append(c, " " + label); return l; };
+      const del = document.createElement("button"); del.type = "button"; del.textContent = "Remove"; del.addEventListener("click", () => { C.REVIEWS.splice(n, 1); drawRevRows(); build(); });
+      foot.append(chk("Verified buyer (matched to an order)", "verified"), chk("Got the item free", "gifted"), del);
+      row.append(inp("text", r.name, "First name", i => { r.name = i.value.trim(); }, { maxLength: 40 }), stars, prod,
+        inp("date", r.date, "Date written", i => { r.date = i.value; }), inp("textarea", r.text, "Review text, exactly as written", i => { r.text = i.value.trim(); }, { rows: 3, maxLength: 1000 }), foot);
+      box.append(row);
+    });
+  }
+  $("#revAdd").addEventListener("click", () => { C.REVIEWS.unshift({ name: "", rating: 5, text: "", product: "", date: new Date().toISOString().slice(0, 10), verified: true }); drawRevRows(); build(); });
+  drawRevRows();
   // size chart
   const sizes = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
   sizes.forEach(s => { if (!C.SIZE_CHART.find(r => r.size === s)) C.SIZE_CHART.push({ size: s, chest: "", length: "", sleeve: "" }); });
@@ -324,6 +359,12 @@ ${Object.entries(C.SIZE_CHARTS).map(([t, rows]) => `    ${/^[A-Za-z_]\w*$/.test(
   TICKER: [
 ${(C.TICKER || []).map(t => "    " + q(t) + ",").join("\n")}
   ],
+  // Customer reviews: real ones only (FTC 16 CFR 465). Post bad ones too; every review counts toward the average.
+  REVIEWS_ON: ${C.REVIEWS_ON === false ? "false" : "true"},
+  REVIEW_FORM: ${C.REVIEW_FORM === false ? "false" : "true"},
+  REVIEWS: [
+${C.REVIEWS.filter(r => r.text).map(r => "    { " + [`name: ${q(r.name || "")}`, `rating: ${Number(r.rating) || 5}`, `text: ${q(r.text)}`, r.product ? `product: ${q(r.product)}` : "", `date: ${q(r.date || "")}`, `verified: ${!!r.verified}`, r.gifted ? "gifted: true" : ""].filter(Boolean).join(", ") + " },").join("\n")}
+  ],
   SEARCH_SUGGEST: ${C.SEARCH_SUGGEST === false ? "false" : "true"},
   DIG_BUTTON: ${C.DIG_BUTTON === false ? "false" : "true"},
   MOTION_REVEAL: ${C.MOTION_REVEAL === false ? "false" : "true"},
@@ -374,6 +415,8 @@ ${(C.TICKER || []).map(t => "    " + q(t) + ",").join("\n")}
     if (/best ?sell/i.test(C.FEATURED_LABEL || "")) W.push("Only say best seller once real sales back it up.");
     for (const k of Object.keys(C.SOLD_OUT)) if (!ids.has(Number(k))) E.push(`Sold-out design ${k} doesn't exist.`);
     if (!C.SIZE_CHART.some(r => r.chest || r.length || r.sleeve)) W.push("Size guide has no measurements yet.");
+    C.REVIEWS.forEach((r, n) => { if (!r.text) W.push(`Review ${n + 1} has no text, so it isn't saved.`); if (r.date && Date.parse(r.date) > Date.now() + 864e5) E.push(`Review ${n + 1} is dated in the future.`); });
+    if (C.REVIEWS.length >= 10 && C.REVIEWS.every(r => r.rating === 5)) W.push("Every review is 5 stars. Fine only if true: post the bad ones too.");
     for (const t of C.TICKER || []) {
       if (/only \d+ left|selling fast|almost gone|\d+ (people|others) (are )?(viewing|looking|watching)|ends (soon|tonight)|hurry|last chance/i.test(t)) E.push(`News line "${t}" reads as fake urgency. Only real facts.`);
       const bad = (t.match(/\{(\w+)\}/g) || []).filter(x => !["{ship_window}", "{free_ship_over}", "{shipping}"].includes(x)); if (bad.length) E.push(`News line uses unknown ${bad.join(", ")}.`);
