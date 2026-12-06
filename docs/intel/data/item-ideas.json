@@ -48,5 +48,55 @@
   "score": 10,
   "risk": "L",
   "source_meme": "He Wanna Pay Full Price"
+ },
+ {
+  "week": "2026-12-06",
+  "kind": "socks-ankle",
+  "caption": "PLOT 14A / PLOT 14B",
+  "art": "Matched pair: left sock PLOT 14A, right sock PLOT 14B, each with a tiny headstone; sold as a couple's pair",
+  "placement": "Pair, one plot per sock (outer ankle)",
+  "score": 10,
+  "risk": "L",
+  "source_meme": "Couple edits / #duo (matched-pair format)"
+ },
+ {
+  "week": "2026-12-06",
+  "kind": "hats-cap",
+  "caption": "IF FOUND, RETURN TO PLOT 14B.",
+  "art": "Lost-pet tag line printed above the back strap, small bone-shaped tag icon",
+  "placement": "Back, above the strap opening",
+  "score": 11,
+  "risk": "L",
+  "source_meme": "Patrick Rabbit (calling a pet that won't come)"
+ },
+ {
+  "week": "2026-12-06",
+  "kind": "sweatpants",
+  "caption": "Confetti on the way up. Dirt on the way down.",
+  "art": "Confetti burst at the hip that turns into falling dirt clods by the ankle",
+  "placement": "Down the left leg",
+  "score": 10,
+  "risk": "L",
+  "source_meme": "Boom Clap confetti pop"
+ },
+ {
+  "week": "2026-12-06",
+  "kind": "tee",
+  "caption": "GYMMAXXER · DOD: PENDING",
+  "art": "Hospital ID wristband printed around the sleeve hem",
+  "placement": "Left sleeve hem, wrapped",
+  "score": 11,
+  "risk": "L",
+  "source_meme": "'Maxxing' (reported 2026 Word of the Year)"
+ },
+ {
+  "week": "2026-12-06",
+  "kind": "hats-beanie",
+  "caption": "Can't hear you. Six feet of dirt.",
+  "art": "Small patch with a hand-cupped ear and a dirt line, placed where the cuff covers the ear",
+  "placement": "Cuff, over the left ear",
+  "score": 11,
+  "risk": "L",
+  "source_meme": "Patrick Rabbit (ignoring the caller)"
  }
 ]

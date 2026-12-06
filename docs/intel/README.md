@@ -34,11 +34,11 @@ Updated 2026-11-29. Full reports are linked below; read them only if you need th
 - **Weekly trend scan:** Sundays at 6:42 pm ET (steps in SCAN.md). It writes to `weekly/` and updates the section below. Pause or delete it in your Claude scheduled tasks list.
 
 ## Latest weekly scan
-**2026-11-29**: [weekly/2026-11-29.md](weekly/2026-11-29.md)
-- Post a "year in grief" recap on Wrapped day (predicted Wed Dec 2): "Your top genre this year: Grief."
-- Write product pages for AI shopping agents (fabric %, GSM, fit, "no plastic"); AI retail traffic is forecast at +130% this season.
-- Open a gift notice + January preorder before Dec 15 (Black Friday online set a record of $13.1B).
-- Keep one gym-skeleton template ready: "5 minutes a day. 6 feet down." Big push Jan 1–15.
+**2026-12-06**: [weekly/2026-12-06.md](weekly/2026-12-06.md)
+- Fill the size chart before TikTok Shop. Wrong-size returns reportedly cost the seller both ways from Dec 7.
+- Write the store facts AI agents read. Cyber Monday AI traffic was +91% and converted 72% better.
+- Post the ignored-call grave visit: "Visiting hours: I talk, he ignores me. Same as always."
+- Gift notice by Dec 15; batch 6 gym posts for Jan 1–15: "Bonemaxxing. 206 out of 206."
 
 ## Full reports
 - [../market-data.md](../market-data.md): market data, estimated sales share by platform for this brand, benchmarks, new-brand cases (2026-12-03)
