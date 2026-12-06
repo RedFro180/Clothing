@@ -471,7 +471,7 @@
     $("#pdMeta").textContent = [p.featured ? C.FEATURED_LABEL : "", CAT.themes[p.theme], p.placement].filter(Boolean).join(" · ");
     $("#pdName").textContent = p.name; $("#pdSub").textContent = p.sub || "";
     { const rl = revsFor(p), b = $("#pdRating"); b.hidden = !rl.length;
-      if (rl.length) { const a = revAvg(rl); b.replaceChildren(el("span", { class: "rev-stars", "aria-hidden": "true", text: starText(a) }), ` ${a.toFixed(1)} · ${rl.length} review${rl.length > 1 ? "s" : ""}`);
+      if (rl.length) { const a = revAvg(rl); b.replaceChildren(el("span", { class: "rev-stars", "aria-hidden": "true", text: starText(a) }), el("span", { class: "rev-n", text: `${a.toFixed(1)} · ${rl.length} review${rl.length > 1 ? "s" : ""}` }));
         b.setAttribute("aria-label", `Rated ${a.toFixed(1)} out of 5 from ${rl.length} review${rl.length > 1 ? "s" : ""}. Read them.`); b.onclick = () => { pd.close(); openRevs(p.slug); }; } }
     const tp = typeOf(p.type);
     const kindWord = ONE_BY[p.type] != null ? (p.type === "hats" ? "hat" : p.type === "underwear" ? "pair of boxers" : p.type === "socks" ? "pair of socks" : tp.one)
@@ -1170,19 +1170,19 @@
       n ? el("ul", { class: "revs-dist", "aria-label": "Reviews by star rating" }, counts.map(([k, c]) => el("li", {},
         el("span", { text: `${k} ★` }), el("span", { class: "bar" }, el("i", { style: `width:${n ? (c / n) * 100 : 0}%` })), el("span", { text: String(c) })))) : "");
     const f = $("#revsFilter"); f.hidden = !revFilter;
-    if (revFilter) f.replaceChildren(`Showing reviews for ${bySlug[revFilter].name}. `, el("button", { type: "button", class: "link", text: "Show all reviews", onclick: () => { revFilter = ""; drawRevs(); } }));
+    if (revFilter) f.replaceChildren(`Showing reviews for ${bySlug[revFilter].name.replace(/[.!?]+$/, "")}. `, el("button", { type: "button", class: "link", text: "Show all reviews", onclick: () => { revFilter = ""; drawRevs(); } }));
     const sort = $("#revsSort").value, by = { new: (a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0) || b.i - a.i, high: (a, b) => b.rating - a.rating || b.i - a.i, low: (a, b) => a.rating - b.rating || b.i - a.i }[sort];
     $("#revsList").replaceChildren(...[...list].sort(by).map(revCard));
   }
   $("#revsSort").addEventListener("change", drawRevs);
-  function openRevs(slug = "") { revFilter = slug; $("#revsSort").value = "new"; drawRevs(); revs.showModal(); $("#revsTitle").focus?.(); track("reviews_opened", { filtered: !!slug, count: REVS.length }); }
+  function openRevs(slug = "") { revFilter = slug; $("#revsSort").value = "new"; drawRevs(); $("#revForm").hidden = true; $("#revWriteBtn").setAttribute("aria-expanded", "false"); $("#revMsg").textContent = ""; revs.showModal(); revs.scrollTop = 0; $("#revsTitle").focus?.(); track("reviews_opened", { filtered: !!slug, count: REVS.length }); }
   // write a review: goes to the owner like a preorder request; nothing is posted automatically
   (function reviewForm() {
     const btn = $("#revWriteBtn"), form = $("#revForm"); if (!btn) return;
     if (C.REVIEW_FORM === false) { btn.hidden = true; return; }
     const sel = $("#revProduct"); sel.append(el("option", { value: "", text: "Choose the item" }), ...P.map(p => el("option", { value: p.slug, text: `${p.name} · ${p.typeLabel}` })));
     let opened = 0;
-    btn.addEventListener("click", () => { form.hidden = !form.hidden; btn.setAttribute("aria-expanded", String(!form.hidden)); if (!form.hidden) { opened = Date.now(); if (revFilter) sel.value = revFilter; form.querySelector("input[name=rating]").focus(); } });
+    btn.addEventListener("click", () => { form.hidden = !form.hidden; btn.setAttribute("aria-expanded", String(!form.hidden)); if (!form.hidden) { opened = Date.now(); if (revFilter) sel.value = revFilter; form.querySelector("input[name=rating]").focus({ preventScroll: true }); form.scrollIntoView({ block: "start", behavior: STILL ? "auto" : "smooth" }); } });
     form.addEventListener("submit", e => {
       e.preventDefault(); const msg = $("#revMsg");
       const rating = Number((form.querySelector("input[name=rating]:checked") || {}).value || 0), text = $("#revBody").value.trim(), name = $("#revName").value.trim(), email = $("#revEmail").value.trim();
