@@ -1,6 +1,6 @@
 // Site settings. Change these, no code knowledge needed.
 window.SITE_CONFIG = {
-  BRAND: "Brand Name",                 // placeholder until you pick a name
+  BRAND: "Bury Me Softly",             // brand name (owner decision 2026-12-06); trademark not yet filed
   // Headline. Don't claim "no plastic" or "natural" for the whole shop: the Basics line has polyester and plastisol
   // (FTC Green Guides). Keep those claims on the Natural line only.
   TAGLINE: "Dark humor. Natural or Common.",
