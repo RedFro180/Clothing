@@ -33,7 +33,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.2"
  },
  {
   "i": 2,
@@ -45,35 +45,33 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 10,
+  "clicks": 9,
   "scrolls": 2,
   "items": 1,
   "submitted": true,
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "search \"sad\" found nothing",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
   "log": [
    "search \"sad\"",
-   "results: 0",
-   "clear filters",
+   "results: 3",
    "open first result",
-   "viewing: You are a skeleton wearing meat.",
+   "viewing: I'm not arguing, I'm just explaining why I'm right.",
    "pick size XL",
    "add to preorder list",
    "msg: Added 1 × XL. View list",
    "tap \"View list\"",
-   "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
+   "Add $145 more for free shipping.Subtotal$55Shipping$9Estimated total$64Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.5"
+  "secs": "5.2"
  },
  {
   "i": 3,
@@ -105,7 +103,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.2"
+  "secs": "2.1"
  },
  {
   "i": 4,
@@ -142,7 +140,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.8"
+  "secs": "5.2"
  },
  {
   "i": 5,
@@ -166,12 +164,12 @@
   "errs": [],
   "log": [
    "scroll to product #21",
-   "viewing: The flies know something.",
-   "pick size L/XL",
+   "viewing: I'm not arguing, I'm just explaining why I'm right.",
+   "pick size 2XL",
    "add to preorder list",
-   "msg: Added 1 × L/XL. View list",
+   "msg: Added 1 × 2XL. View list",
    "tap \"View list\"",
-   "Add $184 more for free shipping.Subtotal$16Shipping$9Estimated total$25Plus tax where it applies.",
+   "Add $145 more for free shipping.Subtotal$55Shipping$9Estimated total$64Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
@@ -190,7 +188,7 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 15,
+  "clicks": 16,
   "scrolls": 3,
   "items": 3,
   "submitted": true,
@@ -211,17 +209,18 @@
    "add",
    "close",
    "open another",
+   "pick size",
    "add",
    "close",
    "open preorder list",
-   "Add $40 more for free shipping.Subtotal$160Shipping$9Estimated total$169Plus tax where it applies.",
+   "Add $25 more for free shipping.Subtotal$175Shipping$9Estimated total$184Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.4"
+  "secs": "5.5"
  },
  {
   "i": 7,
@@ -296,7 +295,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.6"
  },
  {
   "i": 9,
@@ -334,7 +333,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "4.9"
  },
  {
   "i": 10,
@@ -365,7 +364,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.5"
+  "secs": "1.4"
  },
  {
   "i": 11,
@@ -377,40 +376,39 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 9,
+  "clicks": 7,
   "scrolls": 1,
   "items": 1,
   "submitted": true,
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "size guide has no measurements",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
   "log": [
    "open product",
    "viewing: You are a skeleton wearing meat.",
-   "open size guide",
-   "pick size L/XL",
+   "one-size item: no size guide needed",
+   "one size: nothing to pick",
    "add to preorder list",
-   "msg: Added 1 × L/XL. View list",
+   "msg: Added 1 × One size. View list",
    "tap \"View list\"",
-   "Add $176 more for free shipping.Subtotal$24Shipping$9Estimated total$33Plus tax where it applies.",
+   "Add $160 more for free shipping.Subtotal$40Shipping$9Estimated total$49Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.6"
+  "secs": "4.4"
  },
  {
   "i": 12,
   "persona": "shared-link",
   "desc": "Arrives from a shared product link",
   "device": "phone",
-  "vh": 568,
+  "vh": 664,
   "firstScreen": {
    "products": 3,
    "priceVisible": true
@@ -427,9 +425,9 @@
   "errs": [],
   "log": [
    "viewing: The flies know something.",
-   "pick size L",
+   "pick size M",
    "add to preorder list",
-   "msg: Added 1 × L. View list",
+   "msg: Added 1 × M. View list",
    "tap \"View list\"",
    "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
@@ -445,7 +443,7 @@
   "persona": "returning",
   "desc": "Comes back later, uses recently viewed",
   "device": "phone",
-  "vh": 568,
+  "vh": 664,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -464,9 +462,9 @@
    "open recently viewed",
    "pick from recent",
    "viewing: A heart is just meat.",
-   "pick size XL",
+   "pick size L",
    "add to preorder list",
-   "msg: Added 1 × XL. View list",
+   "msg: Added 1 × L. View list",
    "tap \"View list\"",
    "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
@@ -475,14 +473,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.4"
  },
  {
   "i": 14,
   "persona": "saver",
   "desc": "Hearts two products, opens Saved, buys one of them",
-  "device": "desktop",
-  "vh": 1000,
+  "device": "phone",
+  "vh": 839,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -503,9 +501,9 @@
    "open Saved list",
    "open a saved item",
    "viewing: The flies know something.",
-   "pick size XL",
+   "pick size L",
    "add to preorder list",
-   "msg: Added 1 × XL. View list",
+   "msg: Added 1 × L. View list",
    "tap \"View list\"",
    "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
    "type name",
@@ -514,7 +512,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "4.8"
  },
  {
   "i": 15,
@@ -526,14 +524,13 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 12,
+  "clicks": 11,
   "scrolls": 0,
-  "items": 2,
+  "items": 3,
   "submitted": true,
   "mailto": true,
   "dropSeen": false,
   "friction": [
-   "restock request opens email app (no form service)",
    "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
@@ -543,14 +540,12 @@
    "pick sweatpants size in set",
    "add both",
    "set added",
-   "viewing: The flies know something.",
-   "pick size XL",
-   "size sold out",
-   "enter email for restock",
-   "submit notify",
-   "6 other sizes available",
-   "open preorder list",
-   "You've got free shipping.Subtotal$290ShippingFreeEstimated total$290Plus tax where it applies.",
+   "viewing: A heart is just meat.",
+   "pick size L",
+   "add to preorder list",
+   "msg: Added 1 × L. View list",
+   "tap \"View list\"",
+   "You've got free shipping.Subtotal$440ShippingFreeEstimated total$440Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
@@ -563,8 +558,8 @@
   "i": 16,
   "persona": "budget",
   "desc": "On a budget: taps the Basics line, checks the fabric line, buys a Basics hoodie or tee",
-  "device": "desktop",
-  "vh": 1000,
+  "device": "phone",
+  "vh": 839,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -581,12 +576,12 @@
   "errs": [],
   "log": [
    "tap Common line",
-   "Basics: 6 items",
+   "Basics: 19 items",
    "open a Basics item",
    "viewing: The flies know something.",
-   "pick size M",
+   "pick size L",
    "add to preorder list",
-   "msg: Added 1 × M. View list",
+   "msg: Added 1 × L. View list",
    "tap \"View list\"",
    "Add $145 more for free shipping.Subtotal$55Shipping$9Estimated total$64Plus tax where it applies.",
    "type name",
@@ -595,7 +590,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.0"
  },
  {
   "i": 17,
@@ -622,9 +617,9 @@
    "tap \"Need a size?\"",
    "read the size guide, then close it",
    "viewing: You are a skeleton wearing meat.",
-   "pick size XL",
+   "pick size L",
    "add to preorder list",
-   "msg: Added 1 × XL. View list",
+   "msg: Added 1 × L. View list",
    "tap \"View list\"",
    "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
@@ -633,14 +628,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.5"
  },
  {
   "i": 18,
   "persona": "epitaph",
   "desc": "Writes an epitaph, downloads the picture (and tries a blocked line), then buys something",
-  "device": "phone",
-  "vh": 839,
+  "device": "desktop",
+  "vh": 760,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -662,21 +657,21 @@
    "download the picture",
    "try a blocked line",
    "open a product",
-   "viewing: You are a skeleton wearing meat.",
-   "pick size S",
+   "viewing: The flies know something.",
+   "pick size XL",
    "size sold out",
    "enter email for restock",
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "2.3"
+  "secs": "2.8"
  },
  {
   "i": 19,
   "persona": "ring-impulse",
   "desc": "Sees the spinning ring, taps a hoodie, buys",
   "device": "phone",
-  "vh": 839,
+  "vh": 664,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -694,9 +689,9 @@
   "log": [
    "tap front hoodie in ring",
    "viewing: You are a skeleton wearing meat.",
-   "pick size M",
+   "pick size 2XL",
    "add to preorder list",
-   "msg: Added 1 × M. View list",
+   "msg: Added 1 × 2XL. View list",
    "tap \"View list\"",
    "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
@@ -705,52 +700,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.1"
+  "secs": "4.2"
  },
  {
   "i": 20,
   "persona": "search",
   "desc": "Knows a vibe, types a search",
   "device": "phone",
-  "vh": 568,
-  "firstScreen": {
-   "products": 4,
-   "priceVisible": true
-  },
-  "clicks": 9,
-  "scrolls": 2,
-  "items": 1,
-  "submitted": true,
-  "mailto": true,
-  "dropSeen": false,
-  "friction": [
-   "preorder request opens email app; buyer must press send there"
-  ],
-  "errs": [],
-  "log": [
-   "search \"heart\"",
-   "results: 10",
-   "open first result",
-   "viewing: A heart is just meat.",
-   "pick size L/XL",
-   "add to preorder list",
-   "msg: Added 1 × L/XL. View list",
-   "tap \"View list\"",
-   "Add $176 more for free shipping.Subtotal$24Shipping$9Estimated total$33Plus tax where it applies.",
-   "type name",
-   "type email",
-   "tick final-sale checkbox",
-   "send preorder request",
-   "form fields: 5"
-  ],
-  "secs": "4.9"
- },
- {
-  "i": 21,
-  "persona": "theme",
-  "desc": "Looks for a theme by typing it in search (theme buttons were removed)",
-  "device": "desktop",
-  "vh": 1000,
+  "vh": 664,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -766,15 +723,53 @@
   ],
   "errs": [],
   "log": [
+   "search \"tee\"",
+   "results: 6",
+   "open first result",
+   "viewing: You are a skeleton wearing meat.",
+   "pick size L",
+   "tap Add without size (mistake)",
+   "add to preorder list",
+   "msg: Added 1 × L. View list",
+   "tap \"View list\"",
+   "Add $170 more for free shipping.Subtotal$30Shipping$9Estimated total$39Plus tax where it applies.",
+   "type name",
+   "type email",
+   "tick final-sale checkbox",
+   "send preorder request",
+   "form fields: 5"
+  ],
+  "secs": "5.0"
+ },
+ {
+  "i": 21,
+  "persona": "theme",
+  "desc": "Looks for a theme by typing it in search (theme buttons were removed)",
+  "device": "desktop",
+  "vh": 1000,
+  "firstScreen": {
+   "products": 3,
+   "priceVisible": true
+  },
+  "clicks": 9,
+  "scrolls": 2,
+  "items": 1,
+  "submitted": true,
+  "mailto": true,
+  "dropSeen": false,
+  "friction": [
+   "preorder request opens email app; buyer must press send there"
+  ],
+  "errs": [],
+  "log": [
    "search theme \"organs\"",
    "open a result",
    "viewing: A heart is just meat.",
    "pick size 2XL",
-   "tap Add without size (mistake)",
    "add to preorder list",
    "msg: Added 1 × 2XL. View list",
    "tap \"View list\"",
-   "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
+   "Add $145 more for free shipping.Subtotal$55Shipping$9Estimated total$64Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
@@ -793,45 +788,40 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 9,
+  "clicks": 5,
   "scrolls": 2,
-  "items": 1,
-  "submitted": true,
-  "mailto": true,
+  "items": 0,
+  "submitted": false,
+  "mailto": false,
   "dropSeen": false,
   "friction": [
-   "preorder request opens email app; buyer must press send there"
+   "restock request opens email app (no form service)"
   ],
   "errs": [],
   "log": [
-   "color chip Oxblood",
+   "color chip Dusty rose",
    "open a result",
-   "viewing: A heart is just meat.",
+   "viewing: You are a skeleton wearing meat.",
    "pick size S",
-   "add to preorder list",
-   "msg: Added 1 × S. View list",
-   "tap \"View list\"",
-   "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
-   "type name",
-   "type email",
-   "tick final-sale checkbox",
-   "send preorder request",
-   "form fields: 5"
+   "size sold out",
+   "enter email for restock",
+   "submit notify",
+   "6 other sizes available"
   ],
-  "secs": "5.4"
+  "secs": "2.4"
  },
  {
   "i": 23,
   "persona": "scroll",
   "desc": "Scrolls the grid and picks something",
-  "device": "desktop",
-  "vh": 1000,
+  "device": "phone",
+  "vh": 664,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
   },
   "clicks": 8,
-  "scrolls": 7,
+  "scrolls": 9,
   "items": 1,
   "submitted": true,
   "mailto": true,
@@ -841,20 +831,20 @@
   ],
   "errs": [],
   "log": [
-   "scroll to product #26",
-   "viewing: The flies know something.",
-   "pick size M",
+   "scroll to product #16",
+   "viewing: You are a skeleton wearing meat.",
+   "pick size L/XL",
    "add to preorder list",
-   "msg: Added 1 × M. View list",
+   "msg: Added 1 × L/XL. View list",
    "tap \"View list\"",
-   "Add $145 more for free shipping.Subtotal$55Shipping$9Estimated total$64Plus tax where it applies.",
+   "Add $176 more for free shipping.Subtotal$24Shipping$9Estimated total$33Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.8"
+  "secs": "4.4"
  },
  {
   "i": 24,
@@ -866,7 +856,7 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 15,
+  "clicks": 16,
   "scrolls": 3,
   "items": 3,
   "submitted": true,
@@ -879,32 +869,33 @@
   "log": [
    "open product",
    "viewing: A heart is just meat.",
-   "pick size S",
+   "pick size M",
    "add to preorder list",
-   "msg: Added 1 × S. View list",
+   "msg: Added 1 × M. View list",
    "close",
    "open another",
    "add",
    "close",
    "open another",
+   "pick size",
    "add",
    "close",
    "open preorder list",
-   "Add $40 more for free shipping.Subtotal$160Shipping$9Estimated total$169Plus tax where it applies.",
+   "Add $25 more for free shipping.Subtotal$175Shipping$9Estimated total$184Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.4"
  },
  {
   "i": 25,
   "persona": "category",
   "desc": "Taps a type chip (tees, hats, underwear, socks, sweatpants) and buys one",
-  "device": "phone",
-  "vh": 839,
+  "device": "desktop",
+  "vh": 860,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -923,10 +914,10 @@
    "type chip Sweatpants",
    "Sweatpants: 3 items",
    "open a result",
-   "viewing: You are a skeleton wearing meat.",
-   "pick size XL",
+   "viewing: A heart is just meat.",
+   "pick size S",
    "add to preorder list",
-   "msg: Added 1 × XL. View list",
+   "msg: Added 1 × S. View list",
    "tap \"View list\"",
    "Add $60 more for free shipping.Subtotal$140Shipping$9Estimated total$149Plus tax where it applies.",
    "type name",
@@ -935,7 +926,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.4"
+  "secs": "5.1"
  },
  {
   "i": 26,
@@ -960,9 +951,9 @@
   "log": [
    "open hoodie",
    "viewing: You are a skeleton wearing meat.",
-   "pick size L",
+   "pick size M",
    "add to preorder list",
-   "msg: Added 1 × L. View list",
+   "msg: Added 1 × M. View list",
    "add a hat from \"Buy it with\"",
    "tap \"View list\"",
    "Add $10 more for free shipping.Subtotal$190Shipping$9Estimated total$199Plus tax where it applies.",
@@ -972,19 +963,19 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.4"
+  "secs": "4.5"
  },
  {
   "i": 27,
   "persona": "variant",
   "desc": "Likes a hoodie design, switches to the same design on another item (\"Also in this design\") and buys that",
   "device": "phone",
-  "vh": 664,
+  "vh": 839,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 10,
+  "clicks": 8,
   "scrolls": 1,
   "items": 1,
   "submitted": true,
@@ -996,29 +987,28 @@
   "errs": [],
   "log": [
    "open hoodie",
-   "switch to Boxers",
-   "switched to Boxers",
+   "switch to Beanie",
+   "switched to Beanie",
    "viewing: You are a skeleton wearing meat.",
-   "pick size M",
-   "tap Add without size (mistake)",
+   "one size: nothing to pick",
    "add to preorder list",
-   "msg: Added 1 × M. View list",
+   "msg: Added 1 × One size. View list",
    "tap \"View list\"",
-   "Add $162 more for free shipping.Subtotal$38Shipping$9Estimated total$47Plus tax where it applies.",
+   "Add $160 more for free shipping.Subtotal$40Shipping$9Estimated total$49Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.8"
+  "secs": "4.7"
  },
  {
   "i": 28,
   "persona": "soldout",
   "desc": "Wants a size that is sold out",
-  "device": "desktop",
-  "vh": 1000,
+  "device": "phone",
+  "vh": 568,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1042,19 +1032,19 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.4"
+  "secs": "1.3"
  },
  {
   "i": 29,
   "persona": "sizeunsure",
   "desc": "Unsure of size, opens size guide",
-  "device": "phone",
-  "vh": 664,
+  "device": "desktop",
+  "vh": 1000,
   "firstScreen": {
-   "products": 4,
+   "products": 3,
    "priceVisible": true
   },
-  "clicks": 9,
+  "clicks": 10,
   "scrolls": 1,
   "items": 1,
   "submitted": true,
@@ -1067,20 +1057,21 @@
   "errs": [],
   "log": [
    "open product",
-   "viewing: A heart is just meat.",
+   "viewing: You are a skeleton wearing meat.",
    "open size guide",
-   "pick size 2XL",
+   "pick size L",
+   "tap Add without size (mistake)",
    "add to preorder list",
-   "msg: Added 1 × 2XL. View list",
+   "msg: Added 1 × L. View list",
    "tap \"View list\"",
-   "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
+   "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.7"
  },
  {
   "i": 30,
@@ -1104,9 +1095,9 @@
   "errs": [],
   "log": [
    "viewing: The flies know something.",
-   "pick size 2XL",
+   "pick size S",
    "add to preorder list",
-   "msg: Added 1 × 2XL. View list",
+   "msg: Added 1 × S. View list",
    "tap \"View list\"",
    "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
    "type name",
@@ -1115,14 +1106,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.2"
  },
  {
   "i": 31,
   "persona": "returning",
   "desc": "Comes back later, uses recently viewed",
   "device": "desktop",
-  "vh": 760,
+  "vh": 1000,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1152,14 +1143,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.5"
  },
  {
   "i": 32,
   "persona": "saver",
   "desc": "Hearts two products, opens Saved, buys one of them",
   "device": "phone",
-  "vh": 664,
+  "vh": 839,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1180,9 +1171,9 @@
    "open Saved list",
    "open a saved item",
    "viewing: The flies know something.",
-   "pick size L",
+   "pick size 2XL",
    "add to preorder list",
-   "msg: Added 1 × L. View list",
+   "msg: Added 1 × 2XL. View list",
    "tap \"View list\"",
    "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
    "type name",
@@ -1191,7 +1182,7 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "6.1"
+  "secs": "4.8"
  },
  {
   "i": 33,
@@ -1220,9 +1211,9 @@
    "add both",
    "set added",
    "viewing: A heart is just meat.",
-   "pick size XL",
+   "pick size 2XL",
    "add to preorder list",
-   "msg: Added 1 × XL. View list",
+   "msg: Added 1 × 2XL. View list",
    "tap \"View list\"",
    "You've got free shipping.Subtotal$440ShippingFreeEstimated total$440Plus tax where it applies.",
    "type name",
@@ -1231,14 +1222,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.5"
+  "secs": "4.6"
  },
  {
   "i": 34,
   "persona": "budget",
   "desc": "On a budget: taps the Basics line, checks the fabric line, buys a Basics hoodie or tee",
   "device": "phone",
-  "vh": 839,
+  "vh": 568,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1255,12 +1246,12 @@
   "errs": [],
   "log": [
    "tap Common line",
-   "Basics: 6 items",
+   "Basics: 19 items",
    "open a Basics item",
-   "viewing: You are a skeleton wearing meat.",
-   "pick size L",
+   "viewing: A heart is just meat.",
+   "pick size XL",
    "add to preorder list",
-   "msg: Added 1 × L. View list",
+   "msg: Added 1 × XL. View list",
    "tap \"View list\"",
    "Add $145 more for free shipping.Subtotal$55Shipping$9Estimated total$64Plus tax where it applies.",
    "type name",
@@ -1269,14 +1260,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "5.0"
  },
  {
   "i": 35,
   "persona": "mascot-helper",
   "desc": "Taps the sleeping skeleton in the corner, picks \"Need a size?\", lands in a size guide and buys",
-  "device": "desktop",
-  "vh": 860,
+  "device": "phone",
+  "vh": 664,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1296,9 +1287,9 @@
    "tap \"Need a size?\"",
    "read the size guide, then close it",
    "viewing: You are a skeleton wearing meat.",
-   "pick size 2XL",
+   "pick size L",
    "add to preorder list",
-   "msg: Added 1 × 2XL. View list",
+   "msg: Added 1 × L. View list",
    "tap \"View list\"",
    "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
@@ -1307,19 +1298,19 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.6"
+  "secs": "5.5"
  },
  {
   "i": 36,
   "persona": "epitaph",
   "desc": "Writes an epitaph, downloads the picture (and tries a blocked line), then buys something",
-  "device": "phone",
-  "vh": 568,
+  "device": "desktop",
+  "vh": 1000,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 13,
+  "clicks": 14,
   "scrolls": 4,
   "items": 1,
   "submitted": true,
@@ -1337,9 +1328,10 @@
    "try a blocked line",
    "open a product",
    "viewing: You are a skeleton wearing meat.",
-   "pick size S",
+   "pick size 2XL",
+   "tap Add without size (mistake)",
    "add to preorder list",
-   "msg: Added 1 × S. View list",
+   "msg: Added 1 × 2XL. View list",
    "tap \"View list\"",
    "Add $60 more for free shipping.Subtotal$140Shipping$9Estimated total$149Plus tax where it applies.",
    "type name",
@@ -1348,14 +1340,14 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.1"
+  "secs": "5.6"
  },
  {
   "i": 37,
   "persona": "ring-impulse",
   "desc": "Sees the spinning ring, taps a hoodie, buys",
-  "device": "desktop",
-  "vh": 760,
+  "device": "phone",
+  "vh": 568,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1373,9 +1365,9 @@
   "log": [
    "tap front hoodie in ring",
    "viewing: You are a skeleton wearing meat.",
-   "pick size L",
+   "pick size XL",
    "add to preorder list",
-   "msg: Added 1 × L. View list",
+   "msg: Added 1 × XL. View list",
    "tap \"View list\"",
    "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
@@ -1384,12 +1376,50 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.3"
+  "secs": "4.1"
  },
  {
   "i": 38,
   "persona": "search",
   "desc": "Knows a vibe, types a search",
+  "device": "phone",
+  "vh": 664,
+  "firstScreen": {
+   "products": 4,
+   "priceVisible": true
+  },
+  "clicks": 8,
+  "scrolls": 2,
+  "items": 1,
+  "submitted": true,
+  "mailto": true,
+  "dropSeen": false,
+  "friction": [
+   "preorder request opens email app; buyer must press send there"
+  ],
+  "errs": [],
+  "log": [
+   "search \"flies\"",
+   "results: 10",
+   "open first result",
+   "viewing: The flies know something.",
+   "one size: nothing to pick",
+   "add to preorder list",
+   "msg: Added 1 × One size. View list",
+   "tap \"View list\"",
+   "Add $160 more for free shipping.Subtotal$40Shipping$9Estimated total$49Plus tax where it applies.",
+   "type name",
+   "type email",
+   "tick final-sale checkbox",
+   "send preorder request",
+   "form fields: 5"
+  ],
+  "secs": "5.0"
+ },
+ {
+  "i": 39,
+  "persona": "theme",
+  "desc": "Looks for a theme by typing it in search (theme buttons were removed)",
   "device": "phone",
   "vh": 568,
   "firstScreen": {
@@ -1407,29 +1437,28 @@
   ],
   "errs": [],
   "log": [
-   "search \"socks\"",
-   "results: 6",
-   "open first result",
-   "viewing: A heart is just meat.",
-   "pick size L/XL",
+   "search theme \"decay\"",
+   "open a result",
+   "viewing: The flies know something.",
+   "pick size L",
    "add to preorder list",
-   "msg: Added 1 × L/XL. View list",
+   "msg: Added 1 × L. View list",
    "tap \"View list\"",
-   "Add $184 more for free shipping.Subtotal$16Shipping$9Estimated total$25Plus tax where it applies.",
+   "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.9"
+  "secs": "5.6"
  },
  {
-  "i": 39,
-  "persona": "theme",
-  "desc": "Looks for a theme by typing it in search (theme buttons were removed)",
-  "device": "phone",
-  "vh": 839,
+  "i": 40,
+  "persona": "color",
+  "desc": "Wants a specific color",
+  "device": "desktop",
+  "vh": 760,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1445,34 +1474,34 @@
   ],
   "errs": [],
   "log": [
-   "search theme \"anatomy\"",
+   "color chip Dusty rose",
    "open a result",
-   "viewing: A heart is just meat.",
-   "pick size S",
+   "viewing: You are a skeleton wearing meat.",
+   "pick size L",
    "add to preorder list",
-   "msg: Added 1 × S. View list",
+   "msg: Added 1 × L. View list",
    "tap \"View list\"",
-   "Add $60 more for free shipping.Subtotal$140Shipping$9Estimated total$149Plus tax where it applies.",
+   "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.1"
+  "secs": "5.5"
  },
  {
-  "i": 40,
-  "persona": "color",
-  "desc": "Wants a specific color",
-  "device": "desktop",
-  "vh": 760,
+  "i": 41,
+  "persona": "scroll",
+  "desc": "Scrolls the grid and picks something",
+  "device": "phone",
+  "vh": 664,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 10,
-  "scrolls": 2,
+  "clicks": 9,
+  "scrolls": 8,
   "items": 1,
   "submitted": true,
   "mailto": true,
@@ -1482,70 +1511,33 @@
   ],
   "errs": [],
   "log": [
-   "color chip Oxblood",
-   "open a result",
-   "viewing: A heart is just meat.",
+   "scroll to product #15",
+   "viewing: Something is watching.",
    "pick size XL",
    "tap Add without size (mistake)",
    "add to preorder list",
    "msg: Added 1 × XL. View list",
    "tap \"View list\"",
-   "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
+   "Add $145 more for free shipping.Subtotal$55Shipping$9Estimated total$64Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.0"
+  "secs": "4.5"
  },
  {
-  "i": 41,
-  "persona": "scroll",
-  "desc": "Scrolls the grid and picks something",
+  "i": 42,
+  "persona": "multi",
+  "desc": "Adds 2–3 items",
   "device": "desktop",
   "vh": 1000,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 8,
-  "scrolls": 6,
-  "items": 1,
-  "submitted": true,
-  "mailto": true,
-  "dropSeen": false,
-  "friction": [
-   "preorder request opens email app; buyer must press send there"
-  ],
-  "errs": [],
-  "log": [
-   "scroll to product #21",
-   "viewing: The flies know something.",
-   "pick size L/XL",
-   "add to preorder list",
-   "msg: Added 1 × L/XL. View list",
-   "tap \"View list\"",
-   "Add $184 more for free shipping.Subtotal$16Shipping$9Estimated total$25Plus tax where it applies.",
-   "type name",
-   "type email",
-   "tick final-sale checkbox",
-   "send preorder request",
-   "form fields: 5"
-  ],
-  "secs": "4.7"
- },
- {
-  "i": 42,
-  "persona": "multi",
-  "desc": "Adds 2–3 items",
-  "device": "phone",
-  "vh": 839,
-  "firstScreen": {
-   "products": 4,
-   "priceVisible": true
-  },
-  "clicks": 15,
+  "clicks": 16,
   "scrolls": 3,
   "items": 3,
   "submitted": true,
@@ -1558,32 +1550,33 @@
   "log": [
    "open product",
    "viewing: A heart is just meat.",
-   "pick size XL",
+   "pick size 2XL",
    "add to preorder list",
-   "msg: Added 1 × XL. View list",
+   "msg: Added 1 × 2XL. View list",
    "close",
    "open another",
    "add",
    "close",
    "open another",
+   "pick size",
    "add",
    "close",
    "open preorder list",
-   "Add $40 more for free shipping.Subtotal$160Shipping$9Estimated total$169Plus tax where it applies.",
+   "Add $25 more for free shipping.Subtotal$175Shipping$9Estimated total$184Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.3"
+  "secs": "5.9"
  },
  {
   "i": 43,
   "persona": "category",
   "desc": "Taps a type chip (tees, hats, underwear, socks, sweatpants) and buys one",
   "device": "desktop",
-  "vh": 760,
+  "vh": 1000,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1599,73 +1592,66 @@
   ],
   "errs": [],
   "log": [
-   "type chip Tees",
-   "Tees: 6 items",
+   "type chip Socks",
+   "Socks: 6 items",
    "open a result",
-   "viewing: A heart is just meat.",
-   "pick size S",
+   "viewing: The flies know something.",
+   "pick size L/XL",
    "tap Add without size (mistake)",
    "add to preorder list",
-   "msg: Added 1 × S. View list",
+   "msg: Added 1 × L/XL. View list",
    "tap \"View list\"",
-   "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
+   "Add $176 more for free shipping.Subtotal$24Shipping$9Estimated total$33Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "5.2"
+  "secs": "4.8"
  },
  {
   "i": 44,
   "persona": "addon",
   "desc": "Buys a hoodie, adds a one-size add-on from \"Buy it with\"",
   "device": "phone",
-  "vh": 839,
+  "vh": 664,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 10,
+  "clicks": 4,
   "scrolls": 1,
-  "items": 2,
-  "submitted": true,
-  "mailto": true,
+  "items": 0,
+  "submitted": false,
+  "mailto": false,
   "dropSeen": false,
   "friction": [
-   "preorder request opens email app; buyer must press send there"
+   "restock request opens email app (no form service)"
   ],
   "errs": [],
   "log": [
    "open hoodie",
    "viewing: You are a skeleton wearing meat.",
-   "pick size M",
-   "tap Add without size (mistake)",
-   "add to preorder list",
-   "msg: Added 1 × M. View list",
-   "add a hat from \"Buy it with\"",
-   "tap \"View list\"",
-   "Add $10 more for free shipping.Subtotal$190Shipping$9Estimated total$199Plus tax where it applies.",
-   "type name",
-   "type email",
-   "tick final-sale checkbox",
-   "send preorder request",
-   "form fields: 5"
+   "pick size S",
+   "size sold out",
+   "enter email for restock",
+   "submit notify",
+   "6 other sizes available"
   ],
-  "secs": "4.5"
+  "secs": "1.5"
  },
  {
   "i": 45,
   "persona": "variant",
   "desc": "Likes a hoodie design, switches to the same design on another item (\"Also in this design\") and buys that",
   "device": "phone",
-  "vh": 839,
+  "vh": 664,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 8,
+  "clicks": 9,
   "scrolls": 1,
   "items": 1,
   "submitted": true,
@@ -1677,28 +1663,28 @@
   "errs": [],
   "log": [
    "open hoodie",
-   "switch to Dad cap",
-   "switched to Dad cap",
+   "switch to Sweatpants",
+   "switched to Sweatpants",
    "viewing: You are a skeleton wearing meat.",
-   "one size: nothing to pick",
+   "pick size XL",
    "add to preorder list",
-   "msg: Added 1 × One size. View list",
+   "msg: Added 1 × XL. View list",
    "tap \"View list\"",
-   "Add $160 more for free shipping.Subtotal$40Shipping$9Estimated total$49Plus tax where it applies.",
+   "Add $60 more for free shipping.Subtotal$140Shipping$9Estimated total$149Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.9"
  },
  {
   "i": 46,
   "persona": "soldout",
   "desc": "Wants a size that is sold out",
-  "device": "desktop",
-  "vh": 1000,
+  "device": "phone",
+  "vh": 664,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1722,7 +1708,7 @@
    "submit notify",
    "6 other sizes available"
   ],
-  "secs": "1.5"
+  "secs": "1.4"
  },
  {
   "i": 47,
@@ -1749,11 +1735,11 @@
    "open product",
    "viewing: The flies know something.",
    "open size guide",
-   "pick size S",
+   "pick size 2XL",
    "add to preorder list",
-   "msg: Added 1 × S. View list",
+   "msg: Added 1 × 2XL. View list",
    "tap \"View list\"",
-   "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
+   "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
    "type name",
    "type email",
    "tick final-sale checkbox",
@@ -1767,37 +1753,42 @@
   "persona": "shared-link",
   "desc": "Arrives from a shared product link",
   "device": "desktop",
-  "vh": 1000,
+  "vh": 860,
   "firstScreen": {
    "products": 3,
    "priceVisible": true
   },
-  "clicks": 3,
+  "clicks": 7,
   "scrolls": 0,
-  "items": 0,
-  "submitted": false,
-  "mailto": false,
+  "items": 1,
+  "submitted": true,
+  "mailto": true,
   "dropSeen": false,
   "friction": [
-   "restock request opens email app (no form service)"
+   "preorder request opens email app; buyer must press send there"
   ],
   "errs": [],
   "log": [
-   "viewing: You are a skeleton wearing meat.",
-   "pick size S",
-   "size sold out",
-   "enter email for restock",
-   "submit notify",
-   "6 other sizes available"
+   "viewing: A heart is just meat.",
+   "pick size M",
+   "add to preorder list",
+   "msg: Added 1 × M. View list",
+   "tap \"View list\"",
+   "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
+   "type name",
+   "type email",
+   "tick final-sale checkbox",
+   "send preorder request",
+   "form fields: 5"
   ],
-  "secs": "1.3"
+  "secs": "4.1"
  },
  {
   "i": 49,
   "persona": "returning",
   "desc": "Comes back later, uses recently viewed",
-  "device": "phone",
-  "vh": 568,
+  "device": "desktop",
+  "vh": 1000,
   "firstScreen": {
    "products": 4,
    "priceVisible": true
@@ -1816,10 +1807,10 @@
    "open recently viewed",
    "pick from recent",
    "viewing: A heart is just meat.",
-   "pick size M",
+   "pick size L",
    "tap Add without size (mistake)",
    "add to preorder list",
-   "msg: Added 1 × M. View list",
+   "msg: Added 1 × L. View list",
    "tap \"View list\"",
    "Add $50 more for free shipping.Subtotal$150Shipping$9Estimated total$159Plus tax where it applies.",
    "type name",
@@ -1840,7 +1831,7 @@
    "products": 4,
    "priceVisible": true
   },
-  "clicks": 11,
+  "clicks": 12,
   "scrolls": 1,
   "items": 1,
   "submitted": true,
@@ -1856,9 +1847,10 @@
    "open Saved list",
    "open a saved item",
    "viewing: The flies know something.",
-   "pick size L",
+   "pick size M",
+   "tap Add without size (mistake)",
    "add to preorder list",
-   "msg: Added 1 × L. View list",
+   "msg: Added 1 × M. View list",
    "tap \"View list\"",
    "Add $140 more for free shipping.Subtotal$60Shipping$9Estimated total$69Plus tax where it applies.",
    "type name",
@@ -1867,6 +1859,6 @@
    "send preorder request",
    "form fields: 5"
   ],
-  "secs": "4.7"
+  "secs": "4.9"
  }
 ]
