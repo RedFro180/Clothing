@@ -469,7 +469,7 @@
     const fab = (p.fabric || "").replace(/^Fabric:\s*/, "").replace(/\s*\(.*?\)\s*/g, " ").trim();
     $("#pdLine").hidden = TIERS.length < 2;
     $("#pdLine").replaceChildren(el("span", { class: "tier-badge tier-" + p.tier, text: `${tierName(p)} line` }),
-      el("span", { class: "pd-line-fab", text: fab + (p.tier === "natural" ? " · no plastic" : " · plastisol print") }),
+      el("span", { class: "pd-line-fab", text: fab + (p.tier === "natural" ? " · no plastic" : (p.details || []).some(d => /DTF|DTG/.test(d)) ? " · full-color print" : " · plastisol print") }),
       el("button", { type: "button", class: "link", text: "Compare lines", onclick: () => { pd.close(); setTimeout(() => $("#lines").scrollIntoView(), 60); } }));
     const ft = fitText(p); $("#pdFit").textContent = ft; $("#pdFit").hidden = !ft;
     syncSave();

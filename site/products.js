@@ -1806,11 +1806,834 @@ window.CATALOG = {
    "notes": [
     "All sales final: check the size guide"
    ]
+  },
+  {
+   "id": 11001,
+   "design": 1001,
+   "slug": "everyone-gets-a-toe-tag",
+   "name": "Everyone gets a toe tag.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "morgue",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "toe tag morgue feet corpse dead body morgue corpse dead body coroner black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-01-everyone-gets-a-toe-tag.webp",
+   "imgs": [
+    {
+     "src": "img/owner-01-everyone-gets-a-toe-tag.webp",
+     "alt": "Black hoodie, front, with print: feet with a toe tag on a morgue table"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-01-everyone-gets-a-toe-tag-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11002,
+   "design": 1002,
+   "slug": "something-is-watching-campfire",
+   "name": "Something is watching.",
+   "sub": "Campfire",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grave",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "camping campfire tent forest woods skull moon creepy outdoors grave funeral burial cemetery buried dead death black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-02-something-is-watching-campfire.webp",
+   "imgs": [
+    {
+     "src": "img/owner-02-something-is-watching-campfire.webp",
+     "alt": "Black hoodie, front, with print: a tent and campfire under a skull in the clouds and a red moon"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-02-something-is-watching-campfire-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11003,
+   "design": 1003,
+   "slug": "something-is-watching-hiker",
+   "name": "Something is watching.",
+   "sub": "Hiker",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grave",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "hiking hiker forest woods skull moon creepy outdoors grave funeral burial cemetery buried dead death black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-03-something-is-watching-hiker.webp",
+   "imgs": [
+    {
+     "src": "img/owner-03-something-is-watching-hiker.webp",
+     "alt": "Black hoodie, front, with print: a hiker looking at a forest shaped like a skull under the moon"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-03-something-is-watching-hiker-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11004,
+   "design": 1004,
+   "slug": "we-all-break-the-same-way",
+   "name": "We all break the same way.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "anatomy",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "skull cracked bones cotton moss leaves anatomy body organs blood black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-04-we-all-break-the-same-way.webp",
+   "imgs": [
+    {
+     "src": "img/owner-04-we-all-break-the-same-way.webp",
+     "alt": "Black hoodie, front, with print: a cracked skull with moss, leaves and cotton bolls"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-04-we-all-break-the-same-way-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11005,
+   "design": 1005,
+   "slug": "ashes-to-ashes",
+   "name": "Ashes to ashes. Dust to dust.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grave",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "hourglass time sand skull cotton funeral grave funeral burial cemetery buried dead death black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-05-ashes-to-ashes.webp",
+   "imgs": [
+    {
+     "src": "img/owner-05-ashes-to-ashes.webp",
+     "alt": "Black hoodie, front, with print: an hourglass with a skull in the sand, cotton bolls around it"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-05-ashes-to-ashes-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11006,
+   "design": 1006,
+   "slug": "running-on-whats-left",
+   "name": "Running on what's left.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "iron",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "running runner trail run cardio skeleton mountains gym lift lifting workout fitness weights training black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-06-running-on-whats-left.webp",
+   "imgs": [
+    {
+     "src": "img/owner-06-running-on-whats-left.webp",
+     "alt": "Black hoodie, front, with print: a skeleton running a mountain trail under a red sun"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-06-running-on-whats-left-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11007,
+   "design": 1007,
+   "slug": "im-not-arguing",
+   "name": "I'm not arguing, I'm just explaining why I'm right.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grief",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "funny argue argument right sarcastic grief sad depression mental health anxiety loss lonely tired black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-07-im-not-arguing.webp",
+   "imgs": [
+    {
+     "src": "img/owner-07-im-not-arguing.webp",
+     "alt": "Black hoodie, front, with print: two cartoon figures at a desk, one pointing at a board of proof"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-07-im-not-arguing-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11008,
+   "design": 1008,
+   "slug": "lift-heavy-things",
+   "name": "Lift heavy things. Carry heavy thoughts. Put both down sometimes.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "iron",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "gym lift barbell rest mental health anxiety overthinking skeleton gym lift lifting workout fitness weights training black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-08-lift-heavy-things.webp",
+   "imgs": [
+    {
+     "src": "img/owner-08-lift-heavy-things.webp",
+     "alt": "Black hoodie, front, with print: a hooded skeleton resting on a barbell beside a bag of worries"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-08-lift-heavy-things-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11009,
+   "design": 1009,
+   "slug": "load-bearing",
+   "name": "Load-bearing.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "iron",
+   "color": "Sand",
+   "colorNote": "Sand",
+   "tags": "gym lift overhead press teddy bears skeleton load bearing gym lift lifting workout fitness weights training beige tan khaki hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#cdbf9e",
+   "light": true,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-09-load-bearing.webp",
+   "imgs": [
+    {
+     "src": "img/owner-09-load-bearing.webp",
+     "alt": "Sand hoodie, front, with print: a skeleton pressing a log overhead with a teddy bear on each end"
+    },
+    {
+     "src": "img/owner-sand-back.svg",
+     "alt": "Sand hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-09-load-bearing-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-sand-fabric.svg",
+     "alt": "Fabric color: Sand"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Sand",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11010,
+   "design": 1010,
+   "slug": "nothing-goes-to-waste",
+   "name": "Nothing goes to waste.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "rot",
+   "color": "Dusty rose",
+   "colorNote": "Dusty rose",
+   "tags": "crow raven dead tree skull mountains decay rot decay decompose worms pink rose hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#cfa39b",
+   "light": true,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-10-nothing-goes-to-waste.webp",
+   "imgs": [
+    {
+     "src": "img/owner-10-nothing-goes-to-waste.webp",
+     "alt": "Dusty rose hoodie, front, with print: a dead tree with a crow, a skull in the ground and mountains"
+    },
+    {
+     "src": "img/owner-dusty-rose-back.svg",
+     "alt": "Dusty rose hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-10-nothing-goes-to-waste-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-dusty-rose-fabric.svg",
+     "alt": "Fabric color: Dusty rose"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Dusty rose",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11011,
+   "design": 1011,
+   "slug": "nothing-left-to-hide",
+   "name": "Nothing left to hide.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "anatomy",
+   "color": "Dusty rose",
+   "colorNote": "Dusty rose",
+   "tags": "skeleton freedom sun forest mountains anatomy body organs blood pink rose hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#cfa39b",
+   "light": true,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-11-nothing-left-to-hide.webp",
+   "imgs": [
+    {
+     "src": "img/owner-11-nothing-left-to-hide.webp",
+     "alt": "Dusty rose hoodie, front, with print: a skeleton with arms raised in a pine forest under the sun"
+    },
+    {
+     "src": "img/owner-dusty-rose-back.svg",
+     "alt": "Dusty rose hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-11-nothing-left-to-hide-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-dusty-rose-fabric.svg",
+     "alt": "Fabric color: Dusty rose"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Dusty rose",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11012,
+   "design": 1012,
+   "slug": "bury-me-softly-peonies",
+   "name": "Bury me softly.",
+   "sub": "Peonies",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grief",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "half face skull peonies flowers grief sad depression mental health anxiety loss lonely tired black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-12-bury-me-softly-peonies.webp",
+   "imgs": [
+    {
+     "src": "img/owner-12-bury-me-softly-peonies.webp",
+     "alt": "Black hoodie, front, with print: a half face and skull with peonies"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-12-bury-me-softly-peonies-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 11013,
+   "design": 1013,
+   "slug": "bury-me-softly-thorns",
+   "name": "Bury me softly.",
+   "sub": "Thorns",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grief",
+   "color": "Black",
+   "colorNote": "Black",
+   "tags": "thorns crown blood grief sad depression mental health anxiety loss lonely tired black hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
+   "hex": "#151515",
+   "light": false,
+   "placement": "Front print",
+   "price": 55,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "img": "img/owner-13-bury-me-softly-thorns.webp",
+   "imgs": [
+    {
+     "src": "img/owner-13-bury-me-softly-thorns.webp",
+     "alt": "Black hoodie, front, with print: a crown of thorns with blood"
+    },
+    {
+     "src": "img/owner-black-back.svg",
+     "alt": "Black hoodie, back (plain)"
+    },
+    {
+     "src": "img/owner-13-bury-me-softly-thorns-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/owner-black-fabric.svg",
+     "alt": "Fabric color: Black"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hoodie-basics",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Black",
+    "Brushed fleece, midweight (~300\u2013330 GSM)",
+    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
+    "Print: full-color DTF or DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
   }
  ],
  "themes": {
+  "morgue": "Morgue & autopsy",
   "rot": "Rot & decay",
-  "anatomy": "Anatomy"
+  "anatomy": "Anatomy",
+  "grave": "Graves & funerals",
+  "grief": "Grief & the mind",
+  "iron": "Iron & sweat"
  },
  "types": [
   {

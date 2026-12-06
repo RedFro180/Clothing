@@ -84,6 +84,7 @@ BASICS_HOODIES = DESIGNS
 BASICS_TEES = DESIGNS
 BASICS_PRICE = {"hoodie": 55, "tee": 30}
 BASICS_SIZES = ["S", "M", "L", "XL", "2XL", "3XL"]
+FULL_COLOR = "Print: full-color DTF or DTG print (plastic-based ink)"
 PLASTISOL = "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)"
 BASICS_HOODIE_DETAILS = ["Brushed fleece, midweight (~300–330 GSM)",
     "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)", PLASTISOL,
@@ -172,6 +173,8 @@ def dedupe(products):
     import hashlib
     first = {}
     for f in sorted(os.listdir(IMG)):
+        if not f.endswith(".svg"):
+            continue
         h = hashlib.sha1(open(os.path.join(IMG, f), "rb").read()).hexdigest()[:10]
         first.setdefault(h, []).append(f)
     rename = {}
@@ -191,7 +194,8 @@ def dedupe(products):
 def main():
     os.makedirs(IMG, exist_ok=True)
     for f in os.listdir(IMG):
-        os.remove(os.path.join(IMG, f))
+        if os.path.isfile(os.path.join(IMG, f)):    # keep sub-folders (img/bg = crypt background from build_bg.py)
+            os.remove(os.path.join(IMG, f))
     products = []
     for i, d in enumerate(S.all_designs(), 1):
         if i not in DESIGNS:
@@ -277,6 +281,22 @@ def main():
             "hex": fab_of(num), "light": lum(fab_of(num)) > 450, "placement": PLACE[d["place"]], "price": BASICS_PRICE["tee"], "sizes": BASICS_SIZES,
             "img": t["img"], "imgs": imgs, "featured": None, "tier": "basics", "chart": "tee-basics", "fabric": "Fabric: 100% Cotton",
             "details": ["Fabric: 100% Cotton", f"Color: {color}"] + BASICS_TEE_DETAILS + [PREORDER, "All sales final: check the size guide"],
+            "notes": ["All sales final: check the size guide"],
+        })
+    # The owner's own finished art: Common-line hoodies only (full-colour DTF/DTG print, not part of the no-plastic line)
+    import owner_hoodies as OH
+    pics = OH.site_files(IMG)
+    for n, slug, cap, color, theme, alt, tags, risk in OH.OWNER_HOODIES:
+        fab = OH.COLOR_HEX[color]
+        main_name, _, sub = cap.partition(" (")
+        products.append({
+            "id": 11000 + n, "design": 1000 + n, "slug": slug, "name": main_name, "sub": sub.rstrip(")").capitalize(),
+            "type": "hoodie", "typeLabel": "Hoodie", "word": "hoodie", "theme": theme, "color": color, "colorNote": color,
+            "tags": " ".join([tags, THEME_TAGS.get(theme, ""), COLOR_TAGS.get(color, "")]) + " hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece " + BASICS_TAGS,
+            "hex": fab, "light": lum(fab) > 450, "placement": "Front print", "price": BASICS_PRICE["hoodie"], "sizes": BASICS_SIZES,
+            "img": pics[n][0]["src"], "imgs": pics[n], "featured": None, "tier": "basics", "chart": "hoodie-basics",
+            "fabric": "Fabric: 80% Cotton, 20% Polyester",
+            "details": ["Fabric: 80% Cotton, 20% Polyester", f"Color: {color}"] + [FULL_COLOR if x == PLASTISOL else x for x in BASICS_HOODIE_DETAILS] + [PREORDER, "All sales final: check the size guide"],
             "notes": ["All sales final: check the size guide"],
         })
     dedupe(products)
