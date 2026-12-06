@@ -2625,6 +2625,699 @@ window.CATALOG = {
    "notes": [
     "All sales final: check the size guide"
    ]
+  },
+  {
+   "id": 12001,
+   "design": 1101,
+   "slug": "cotton-skull-emblem-natural",
+   "name": "Bury Me Softly.",
+   "sub": "Cotton skull emblem",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grave",
+   "color": "Raw hemp",
+   "colorNote": "Raw hemp (undyed)",
+   "tags": "emblem logo wordmark cotton boll skull flower grave funeral burial cemetery buried dead death beige tan natural undyed hemp hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#e1d2b8",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-01-cotton-skull-emblem.webp",
+   "imgs": [
+    {
+     "src": "img/natural-01-cotton-skull-emblem.webp",
+     "alt": "Raw hemp hoodie, front, with print: a skull inside an open cotton boll above the BURY ME SOFTLY wordmark"
+    },
+    {
+     "src": "img/natural-raw-hemp-back.svg",
+     "alt": "Raw hemp hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-01-cotton-skull-emblem-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-raw-hemp-fabric.svg",
+     "alt": "Fabric color: Raw hemp"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Raw hemp (undyed)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 1 ink",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12002,
+   "design": 1102,
+   "slug": "nothing-goes-to-waste-natural",
+   "name": "Nothing goes to waste.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "rot",
+   "color": "Madder rose",
+   "colorNote": "Madder rose (madder root dye)",
+   "tags": "crow raven dead tree skull mountains decay rot decay decompose worms pink rose dusty madder hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#c7928c",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-02-nothing-goes-to-waste.webp",
+   "imgs": [
+    {
+     "src": "img/natural-02-nothing-goes-to-waste.webp",
+     "alt": "Madder rose hoodie, front, with print: a dead tree with a crow, a skull in the ground and mountains"
+    },
+    {
+     "src": "img/natural-madder-rose-back.svg",
+     "alt": "Madder rose hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-02-nothing-goes-to-waste-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-madder-rose-fabric.svg",
+     "alt": "Fabric color: Madder rose"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Madder rose (madder root dye)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 1 ink",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12003,
+   "design": 1103,
+   "slug": "load-bearing-natural",
+   "name": "Load-bearing.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "iron",
+   "color": "Unbleached cotton",
+   "colorNote": "Unbleached cotton (undyed)",
+   "tags": "gym lift overhead press teddy bears skeleton load bearing gym lift lifting workout fitness weights training cream off-white ivory natural undyed hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#eee1c9",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-03-load-bearing.webp",
+   "imgs": [
+    {
+     "src": "img/natural-03-load-bearing.webp",
+     "alt": "Unbleached cotton hoodie, front, with print: a skeleton pressing a log overhead with a teddy bear on each end, red sun"
+    },
+    {
+     "src": "img/natural-unbleached-cotton-back.svg",
+     "alt": "Unbleached cotton hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-03-load-bearing-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-unbleached-cotton-fabric.svg",
+     "alt": "Fabric color: Unbleached cotton"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Unbleached cotton (undyed)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 2 inks (dark + madder red)",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12004,
+   "design": 1104,
+   "slug": "running-on-whats-left-natural",
+   "name": "Running on what's left.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "iron",
+   "color": "Raw hemp",
+   "colorNote": "Raw hemp (undyed)",
+   "tags": "running runner trail run cardio skeleton mountains gym lift lifting workout fitness weights training beige tan natural undyed hemp hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#e1d2b8",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-04-running-on-whats-left.webp",
+   "imgs": [
+    {
+     "src": "img/natural-04-running-on-whats-left.webp",
+     "alt": "Raw hemp hoodie, front, with print: a skeleton running a mountain trail under a red sun"
+    },
+    {
+     "src": "img/natural-raw-hemp-back.svg",
+     "alt": "Raw hemp hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-04-running-on-whats-left-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-raw-hemp-fabric.svg",
+     "alt": "Fabric color: Raw hemp"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Raw hemp (undyed)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 2 inks (dark + madder red)",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12005,
+   "design": 1105,
+   "slug": "we-all-break-the-same-way-natural",
+   "name": "We all break the same way.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "anatomy",
+   "color": "Warm flax",
+   "colorNote": "Warm flax (undyed)",
+   "tags": "skull skulls cracked bones cotton anatomy body organs blood beige cream tan natural undyed flax hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#e9d6b9",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-05-we-all-break-the-same-way.webp",
+   "imgs": [
+    {
+     "src": "img/natural-05-we-all-break-the-same-way.webp",
+     "alt": "Warm flax hoodie, front, with print: two cracked skulls with cotton bolls inside a red ring"
+    },
+    {
+     "src": "img/natural-warm-flax-back.svg",
+     "alt": "Warm flax hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-05-we-all-break-the-same-way-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-warm-flax-fabric.svg",
+     "alt": "Fabric color: Warm flax"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Warm flax (undyed)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 2 inks (dark + madder red)",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12006,
+   "design": 1106,
+   "slug": "something-is-watching-natural",
+   "name": "Something is watching.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grave",
+   "color": "Unbleached cotton",
+   "colorNote": "Unbleached cotton (undyed)",
+   "tags": "hiking hiker forest woods skull moon creepy outdoors grave funeral burial cemetery buried dead death cream off-white ivory natural undyed hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#eee1c9",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-06-something-is-watching.webp",
+   "imgs": [
+    {
+     "src": "img/natural-06-something-is-watching.webp",
+     "alt": "Unbleached cotton hoodie, front, with print: a hiker looking at a forest shaped like a skull under the moon"
+    },
+    {
+     "src": "img/natural-unbleached-cotton-back.svg",
+     "alt": "Unbleached cotton hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-06-something-is-watching-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-unbleached-cotton-fabric.svg",
+     "alt": "Fabric color: Unbleached cotton"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Unbleached cotton (undyed)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 1 ink",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12007,
+   "design": 1107,
+   "slug": "ashes-to-ashes-natural",
+   "name": "Ashes to ashes. Dust to dust.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grave",
+   "color": "Raw hemp",
+   "colorNote": "Raw hemp (undyed)",
+   "tags": "hourglass time sand skull cotton funeral grave funeral burial cemetery buried dead death beige tan natural undyed hemp hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#e1d2b8",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-07-ashes-to-ashes.webp",
+   "imgs": [
+    {
+     "src": "img/natural-07-ashes-to-ashes.webp",
+     "alt": "Raw hemp hoodie, front, with print: an hourglass with a skull in the sand, cotton bolls around it"
+    },
+    {
+     "src": "img/natural-raw-hemp-back.svg",
+     "alt": "Raw hemp hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-07-ashes-to-ashes-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-raw-hemp-fabric.svg",
+     "alt": "Fabric color: Raw hemp"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Raw hemp (undyed)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 1 ink",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12008,
+   "design": 1108,
+   "slug": "nothing-left-to-hide-natural",
+   "name": "Nothing left to hide.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "anatomy",
+   "color": "Madder rose",
+   "colorNote": "Madder rose (madder root dye)",
+   "tags": "skeleton freedom sun forest mountains anatomy body organs blood pink rose dusty madder hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#c7928c",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-08-nothing-left-to-hide.webp",
+   "imgs": [
+    {
+     "src": "img/natural-08-nothing-left-to-hide.webp",
+     "alt": "Madder rose hoodie, front, with print: a skeleton with arms raised in a pine forest under the sun"
+    },
+    {
+     "src": "img/natural-madder-rose-back.svg",
+     "alt": "Madder rose hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-08-nothing-left-to-hide-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-madder-rose-fabric.svg",
+     "alt": "Fabric color: Madder rose"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Madder rose (madder root dye)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 1 ink",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12009,
+   "design": 1109,
+   "slug": "everyone-gets-a-toe-tag-natural",
+   "name": "Everyone gets a toe tag.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "morgue",
+   "color": "Warm flax",
+   "colorNote": "Warm flax (undyed)",
+   "tags": "toe tag morgue feet corpse dead body morgue corpse dead body coroner beige cream tan natural undyed flax hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#e9d6b9",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-09-everyone-gets-a-toe-tag.webp",
+   "imgs": [
+    {
+     "src": "img/natural-09-everyone-gets-a-toe-tag.webp",
+     "alt": "Warm flax hoodie, front, with print: feet with a toe tag on a morgue table"
+    },
+    {
+     "src": "img/natural-warm-flax-back.svg",
+     "alt": "Warm flax hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-09-everyone-gets-a-toe-tag-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-warm-flax-fabric.svg",
+     "alt": "Fabric color: Warm flax"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Warm flax (undyed)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 1 ink",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12010,
+   "design": 1110,
+   "slug": "lift-heavy-things-natural",
+   "name": "Lift heavy things. Carry heavy thoughts. Put both down sometimes.",
+   "sub": "",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "iron",
+   "color": "Unbleached cotton",
+   "colorNote": "Unbleached cotton (undyed)",
+   "tags": "gym lift barbell rest mental health overthinking skeleton gym lift lifting workout fitness weights training cream off-white ivory natural undyed hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#eee1c9",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-10-lift-heavy-things.webp",
+   "imgs": [
+    {
+     "src": "img/natural-10-lift-heavy-things.webp",
+     "alt": "Unbleached cotton hoodie, front, with print: a hooded skeleton resting on a barbell beside a bag tagged heavy thoughts"
+    },
+    {
+     "src": "img/natural-unbleached-cotton-back.svg",
+     "alt": "Unbleached cotton hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-10-lift-heavy-things-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-unbleached-cotton-fabric.svg",
+     "alt": "Fabric color: Unbleached cotton"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Unbleached cotton (undyed)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 1 ink",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "id": 12012,
+   "design": 1112,
+   "slug": "bury-me-softly-landscape-natural",
+   "name": "Bury Me Softly.",
+   "sub": "Quiet landscape",
+   "type": "hoodie",
+   "typeLabel": "Hoodie",
+   "word": "hoodie",
+   "theme": "grief",
+   "color": "Raw hemp",
+   "colorNote": "Raw hemp (undyed)",
+   "tags": "landscape moon mountains river pine calm wordmark grief sad depression mental health anxiety loss lonely tired beige tan natural undyed hemp hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
+   "hex": "#e1d2b8",
+   "light": true,
+   "placement": "Front print",
+   "price": 150,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "img": "img/natural-12-bury-me-softly-landscape.webp",
+   "imgs": [
+    {
+     "src": "img/natural-12-bury-me-softly-landscape.webp",
+     "alt": "Raw hemp hoodie, front, with print: a figure sitting on a grassy hill under a pine, moon over mountains and a river"
+    },
+    {
+     "src": "img/natural-raw-hemp-back.svg",
+     "alt": "Raw hemp hoodie, back (plain)"
+    },
+    {
+     "src": "img/natural-12-bury-me-softly-landscape-c.webp",
+     "alt": "Print close-up"
+    },
+    {
+     "src": "img/natural-raw-hemp-fabric.svg",
+     "alt": "Fabric color: Raw hemp"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hoodie",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Raw hemp (undyed)",
+    "~30% hemp / 70% cotton brushed fleece, heavyweight",
+    "Cotton rib, thread, drawcord and labels. No plastic.",
+    "Front print, natural-dye screen print: 1 ink",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date",
+    "All sales final: check the size guide"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
   }
  ],
  "themes": {

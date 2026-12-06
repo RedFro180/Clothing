@@ -142,7 +142,9 @@ ICON_TAGS = {
 THEME_TAGS = {"morgue": "morgue corpse dead body coroner", "rot": "rot decay decompose worms", "anatomy": "anatomy body organs blood",
               "grave": "grave funeral burial cemetery buried dead death", "grief": "grief sad depression mental health anxiety loss lonely tired",
               "iron": "gym lift lifting workout fitness weights training"}
-COLOR_TAGS = {"Dusty rose": "pink rose", "Undyed oatmeal": "cream white beige natural off-white", "Sand": "beige tan khaki",
+COLOR_TAGS = {"Raw hemp": "beige tan natural undyed hemp", "Unbleached cotton": "cream off-white ivory natural undyed",
+              "Warm flax": "beige cream tan natural undyed flax", "Madder rose": "pink rose dusty madder",
+              "Dusty rose": "pink rose", "Undyed oatmeal": "cream white beige natural off-white", "Sand": "beige tan khaki",
               "Heather grey": "gray grey", "Charcoal": "gray grey dark", "Indigo": "blue navy", "Oxblood": "red maroon burgundy wine",
               "Olive": "green army", "Plum": "purple", "Black": "black"}
 
@@ -150,6 +152,7 @@ TYPE_TAGS = {"tee": "tee tees t-shirt tshirt shirt hemp cotton jersey", "hats-be
              "hats-cap": "hat hats cap dad cap baseball cotton twill", "underwear": "underwear boxers boxer shorts cotton woven",
              "socks": "sock socks crew cotton merino wool", "socks-ankle": "sock socks ankle quarter low short cotton merino wool",
              "sweatpants": "sweatpants sweats joggers pants trackpants bottoms hemp cotton fleece"}
+NAT_NOTE = {"Raw hemp": "undyed", "Unbleached cotton": "undyed", "Warm flax": "undyed", "Madder rose": "madder root dye"}
 HOODIE_TAGS = "hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight"
 def fab_of(num): return S.color_for(num)[1]
 
@@ -297,6 +300,23 @@ def main():
             "img": pics[n][0]["src"], "imgs": pics[n], "featured": None, "tier": "basics", "chart": "hoodie-basics",
             "fabric": "Fabric: 80% Cotton, 20% Polyester",
             "details": ["Fabric: 80% Cotton, 20% Polyester", f"Color: {color}"] + [FULL_COLOR if x == PLASTISOL else x for x in BASICS_HOODIE_DETAILS] + [PREORDER, "All sales final: check the size guide"],
+            "notes": ["All sales final: check the size guide"],
+        })
+    # The owner's "Natural Print Collection": same art redrawn for 1-2 natural-dye inks on undyed / madder fabric
+    npics = OH.site_files(IMG, "natural")
+    for n, slug, cap, color, theme, alt, tags, risk, red in OH.NATURAL_PRINTS:
+        fab = OH.NAT_HEX[color]
+        main_name, _, sub = cap.partition(" (")
+        note = NAT_NOTE[color]
+        products.append({
+            "id": 12000 + n, "design": 1100 + n, "slug": slug + "-natural", "name": main_name, "sub": sub.rstrip(")").capitalize(),
+            "type": "hoodie", "typeLabel": "Hoodie", "word": "hoodie", "theme": theme, "color": color, "colorNote": f"{color} ({note})",
+            "tags": " ".join([tags, THEME_TAGS.get(theme, ""), COLOR_TAGS.get(color, "")]) + " " + HOODIE_TAGS,
+            "hex": fab, "light": lum(fab) > 450, "placement": "Front print", "price": PRICE, "sizes": SIZES,
+            "img": npics[n][0]["src"], "imgs": npics[n], "featured": None, "tier": "natural", "chart": "hoodie", "fabric": FABRIC["hoodie"],
+            "details": [FABRIC["hoodie"], f"Color: {color} ({note})"] + HOODIE_DETAILS
+                       + ["Front print, natural-dye screen print" + (": 2 inks (dark + madder red)" if red else ": 1 ink"),
+                          NATURAL_DYE, PREORDER, "All sales final: check the size guide"],
             "notes": ["All sales final: check the size guide"],
         })
     dedupe(products)

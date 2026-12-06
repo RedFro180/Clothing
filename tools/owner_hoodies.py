@@ -10,7 +10,11 @@
    -> designs/owner-hoodies/web/NN-slug.webp (front) and NN-slug-c.webp (print close-up)
    build_site.py copies these into site/img and adds the plain back + fabric swatch SVGs per colour.
 
-Run:  python3 tools/owner_hoodies.py      (then python3 tools/build_site.py)
+Natural line (2026-12-06): the owner's "Natural Print Collection" PDF (designs/owner-natural/natural-print-previews.pdf).
+   Its embedded images already carry a soft mask, so the masters in designs/owner-natural/src are transparent:
+   no background removal, only trim + resize. Same mockup + render -> designs/owner-natural/web/.
+
+Run:  python3 tools/owner_hoodies.py [common|natural]   (default both; then python3 tools/build_site.py)
 """
 import os, sys, io, json, base64, subprocess, tempfile
 import numpy as np
@@ -51,6 +55,44 @@ OWNER_HOODIES = [
      "a crown of thorns with blood", "thorns crown blood", "H"),
 ]
 COLOR_HEX = {"Black": "#151515", "Dusty rose": "#cfa39b", "Sand": "#cdbf9e"}
+
+# Natural line: (PDF page, slug, caption, colour name as on the owner's page, theme, alt, tags, ad risk, red 2nd ink?)
+NSRC = os.path.join(ROOT, "designs", "owner-natural", "src")
+NWEB = os.path.join(ROOT, "designs", "owner-natural", "web")
+NATURAL_PRINTS = [
+    (1, "cotton-skull-emblem", "Bury Me Softly. (cotton skull emblem)", "Raw hemp", "grave",
+     "a skull inside an open cotton boll above the BURY ME SOFTLY wordmark", "emblem logo wordmark cotton boll skull flower", "M", False),
+    (2, "nothing-goes-to-waste", "Nothing goes to waste.", "Madder rose", "rot",
+     "a dead tree with a crow, a skull in the ground and mountains", "crow raven dead tree skull mountains decay", "M", False),
+    (3, "load-bearing", "Load-bearing.", "Unbleached cotton", "iron",
+     "a skeleton pressing a log overhead with a teddy bear on each end, red sun", "gym lift overhead press teddy bears skeleton load bearing", "M", True),
+    (4, "running-on-whats-left", "Running on what's left.", "Raw hemp", "iron",
+     "a skeleton running a mountain trail under a red sun", "running runner trail run cardio skeleton mountains", "M", True),
+    (5, "we-all-break-the-same-way", "We all break the same way.", "Warm flax", "anatomy",
+     "two cracked skulls with cotton bolls inside a red ring", "skull skulls cracked bones cotton", "M", True),
+    (6, "something-is-watching", "Something is watching.", "Unbleached cotton", "grave",
+     "a hiker looking at a forest shaped like a skull under the moon", "hiking hiker forest woods skull moon creepy outdoors", "M", False),
+    (7, "ashes-to-ashes", "Ashes to ashes. Dust to dust.", "Raw hemp", "grave",
+     "an hourglass with a skull in the sand, cotton bolls around it", "hourglass time sand skull cotton funeral", "M", False),
+    (8, "nothing-left-to-hide", "Nothing left to hide.", "Madder rose", "anatomy",
+     "a skeleton with arms raised in a pine forest under the sun", "skeleton freedom sun forest mountains", "M", False),
+    (9, "everyone-gets-a-toe-tag", "Everyone gets a toe tag.", "Warm flax", "morgue",
+     "feet with a toe tag on a morgue table", "toe tag morgue feet corpse dead body", "H", False),
+    (10, "lift-heavy-things", "Lift heavy things. Carry heavy thoughts. Put both down sometimes.", "Unbleached cotton", "iron",
+     "a hooded skeleton resting on a barbell beside a bag tagged heavy thoughts", "gym lift barbell rest mental health overthinking skeleton", "M", False),
+    (12, "bury-me-softly-landscape", "Bury Me Softly. (quiet landscape)", "Raw hemp", "grief",
+     "a figure sitting on a grassy hill under a pine, moon over mountains and a river", "landscape moon mountains river pine calm wordmark", "L", False),
+]
+NAT_HEX = {"Raw hemp": "#e1d2b8", "Madder rose": "#c7928c", "Unbleached cotton": "#eee1c9", "Warm flax": "#e9d6b9"}
+
+def trim(path):
+    """PDF art already has its alpha: crop to the inked area and cap at 1000 px."""
+    out = Image.open(path).convert("RGBA")
+    m = out.split()[3].point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(5))
+    bb = m.getbbox()
+    if bb: out = out.crop(bb)
+    out.thumbnail((1000, 1000), Image.LANCZOS)
+    return out
 BOX = (300, 210, 222)    # front print: centre x, top y, max width/height (fits above the pocket, under the hood)
 
 def name(n, slug): return f"{n:02d}-{slug}"
@@ -106,19 +148,21 @@ def svg_for(art_png, fab, closeup=False):
             f'{body}{cords}<image href="{href}" x="{x:.1f}" y="{y:.1f}" width="{aw:.1f}" height="{ah:.1f}" '
             f'preserveAspectRatio="xMidYMid meet" opacity=".96"/></svg>')
 
-def site_files(out):
+def site_files(out, which="common"):
     """Copy the pictures into site/img and write one plain back + one fabric swatch per colour.
     Returns {number: [{"src","alt"}...]} for build_site.py (front, back, close-up, fabric)."""
     import shutil, svgs_dark as S
+    pre, hexes, rows, web = (("owner-", COLOR_HEX, OWNER_HOODIES, WEB) if which == "common"
+                             else ("natural-", NAT_HEX, NATURAL_PRINTS, NWEB))
     shared = {}
-    for color, fab in COLOR_HEX.items():
+    for color, fab in hexes.items():
         S.FAB = fab
-        back = f"owner-{color.lower().replace(' ', '-')}-back.svg"
+        back = f"{pre}{color.lower().replace(' ', '-')}-back.svg"
         open(os.path.join(out, back), "w").write(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 36 560 570" width="560" height="570">'
             f'<title>{color}, back (plain)</title>{S.hoodie("back")}</svg>')
         knit = S.shade(fab, 0.86) if sum(int(fab[i:i+2], 16) for i in (1, 3, 5)) > 300 else S.shade(fab, 1.18)
-        sw = f"owner-{color.lower().replace(' ', '-')}-fabric.svg"
+        sw = f"{pre}{color.lower().replace(' ', '-')}-fabric.svg"
         open(os.path.join(out, sw), "w").write(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 570" width="560" height="570"><title>{color} fabric</title>'
             f'<defs><pattern id="k" width="8" height="8" patternUnits="userSpaceOnUse">'
@@ -129,14 +173,15 @@ def site_files(out):
             f'<rect width="560" height="570" fill="url(#v)"/></svg>')
         shared[color] = (back, sw)
     res = {}
-    for n, slug, cap, color, theme, alt, tags, risk in OWNER_HOODIES:
+    for row in rows:
+        n, slug, color, alt = row[0], row[1], row[3], row[5]
         nm = name(n, slug)
         for k in ("", "-c"):
-            shutil.copy(os.path.join(WEB, nm + k + ".webp"), os.path.join(out, f"owner-{nm}{k}.webp"))
+            shutil.copy(os.path.join(web, nm + k + ".webp"), os.path.join(out, f"{pre}{nm}{k}.webp"))
         back, sw = shared[color]
-        res[n] = [{"src": f"img/owner-{nm}.webp", "alt": f"{color} hoodie, front, with print: {alt}"},
+        res[n] = [{"src": f"img/{pre}{nm}.webp", "alt": f"{color} hoodie, front, with print: {alt}"},
                   {"src": "img/" + back, "alt": f"{color} hoodie, back (plain)"},
-                  {"src": f"img/owner-{nm}-c.webp", "alt": "Print close-up"},
+                  {"src": f"img/{pre}{nm}-c.webp", "alt": "Print close-up"},
                   {"src": "img/" + sw, "alt": f"Fabric color: {color}"}]
     return res
 
@@ -158,27 +203,41 @@ const {chromium} = require('playwright'); const fs = require('fs');
 })();
 """
 
-def main():
-    os.makedirs(ART, exist_ok=True); os.makedirs(WEB, exist_ok=True)
-    tmp = tempfile.mkdtemp()
-    jobs = []
-    for n, slug, cap, color, theme, alt, tags, risk in OWNER_HOODIES:
-        nm = name(n, slug)
-        art, bg = color_to_alpha(os.path.join(SRC, nm + ".png"))
-        art.save(os.path.join(ART, nm + ".png"))
-        for k, close in (("", False), ("-c", True)):
-            sp = os.path.join(tmp, nm + k + ".svg")
-            open(sp, "w").write(svg_for(art, COLOR_HEX[color], close))
-            jobs.append([sp, os.path.join(tmp, nm + k + ".png"), 900])
-        print(nm, "background", bg, "art", art.size)
+def render_all(jobs, web):
+    tmp = os.path.dirname(jobs[0][0])
     jf = os.path.join(tmp, "jobs.json"); json.dump(jobs, open(jf, "w"))
     js = os.path.join(tmp, "render.js"); open(js, "w").write(RENDER_JS)
     subprocess.run(["node", js, jf], check=True, cwd=ROOT)
     for sp, png, _ in jobs:
-        im = Image.open(png); out = os.path.join(WEB, os.path.basename(png)[:-4] + ".webp")
-        im.save(out, "WEBP", quality=82, method=6)
-    total = sum(os.path.getsize(os.path.join(WEB, f)) for f in os.listdir(WEB))
-    print(len(jobs), "pictures,", total // 1024, "KB")
+        Image.open(png).save(os.path.join(web, os.path.basename(png)[:-4] + ".webp"), "WEBP", quality=82, method=6)
+    total = sum(os.path.getsize(os.path.join(web, f)) for f in os.listdir(web))
+    print(len(jobs), "pictures,", total // 1024, "KB in", os.path.relpath(web, ROOT))
+
+def main(which=("common", "natural")):
+    if "common" in which:
+        os.makedirs(ART, exist_ok=True); os.makedirs(WEB, exist_ok=True)
+        tmp = tempfile.mkdtemp(); jobs = []
+        for n, slug, cap, color, theme, alt, tags, risk in OWNER_HOODIES:
+            nm = name(n, slug)
+            art, bg = color_to_alpha(os.path.join(SRC, nm + ".png"))
+            art.save(os.path.join(ART, nm + ".png"))
+            for k, close in (("", False), ("-c", True)):
+                sp = os.path.join(tmp, nm + k + ".svg")
+                open(sp, "w").write(svg_for(art, COLOR_HEX[color], close))
+                jobs.append([sp, os.path.join(tmp, nm + k + ".png"), 900])
+            print(nm, "background", bg, "art", art.size)
+        render_all(jobs, WEB)
+    if "natural" in which:
+        os.makedirs(NWEB, exist_ok=True)
+        tmp = tempfile.mkdtemp(); jobs = []
+        for row in NATURAL_PRINTS:
+            nm = name(row[0], row[1]); art = trim(os.path.join(NSRC, nm + ".png"))
+            for k, close in (("", False), ("-c", True)):
+                sp = os.path.join(tmp, nm + k + ".svg")
+                open(sp, "w").write(svg_for(art, NAT_HEX[row[3]], close))
+                jobs.append([sp, os.path.join(tmp, nm + k + ".png"), 900])
+            print(nm, "art", art.size)
+        render_all(jobs, NWEB)
 
 if __name__ == "__main__":
-    main()
+    main(tuple(sys.argv[1:]) or ("common", "natural"))
