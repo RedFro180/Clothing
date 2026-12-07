@@ -35,6 +35,17 @@ const OTHER = "file://" + path.join(__dirname, "..", "site", "policies.html");
     ok("× closes only full screen", (await open()) === "pd", await open());
     await p.evaluate(() => document.querySelector("#pdImgWrap").click()); await p.waitForTimeout(300);
     await p.keyboard.press("Escape"); await p.waitForTimeout(400); ok("Esc closes only full screen", (await open()) === "pd", await open());
+    // Forward after Back brings the full-screen view back over the product (not: closes the product)
+    await p.evaluate(() => document.querySelector("#gFull").click()); await p.waitForTimeout(300);
+    await back(); await p.goForward(); await p.waitForTimeout(350);
+    ok("Forward reopens full screen", (await open()) === "pd,zoom", await open());
+    // zoom is done on the picture, and closing resets it (the shop is never left magnified)
+    await p.evaluate(() => { const i = document.querySelector("#zoomImg"), r = i.getBoundingClientRect(), o = { bubbles: true, pointerType: "touch", pointerId: 7, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 };
+      for (let k = 0; k < 2; k++) { i.dispatchEvent(new PointerEvent("pointerdown", o)); i.dispatchEvent(new PointerEvent("pointerup", o)); } }); await p.waitForTimeout(350);
+    ok("double-tap zooms the picture", await p.evaluate(() => /scale\(2\.5\)/.test(document.querySelector("#zoomImg").style.transform)), await p.evaluate(() => document.querySelector("#zoomImg").style.transform));
+    ok("page itself is not zoomed", await p.evaluate(() => !window.visualViewport || visualViewport.scale === 1));
+    await back(); ok("Back closes zoomed full screen", (await open()) === "pd", await open());
+    ok("zoom is reset after closing", await p.evaluate(() => document.querySelector("#zoomImg").style.transform === ""));
     await back(); ok("then Back closes the product", (await open()) === "-", await open());
     await back(); ok("Back with nothing open leaves the shop", /policies\.html/.test(p.url()), p.url());
     await p.goto(URL0 + "#flies-know-something"); await p.waitForTimeout(600); ok("shared link opens product", (await open()) === "pd");

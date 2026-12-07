@@ -701,25 +701,44 @@
   });
   let sx = null, swiped = false;
   $("#pdImgWrap").addEventListener("pointerdown", e => { sx = e.clientX; swiped = false; });
-  $("#pdImgWrap").addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) { swiped = true; show(gi + (e.clientX < sx ? 1 : -1)); } sx = null; });
+  $("#pdImgWrap").addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) { swiped = true; setTimeout(() => { swiped = false; }, 400); show(gi + (e.clientX < sx ? 1 : -1)); } sx = null; });
 
   // ---------- full-screen picture: tap the picture (or the corner button) ----------
   // Own history step so phone Back closes only the full-screen view and leaves the product open.
+  // Zoom and pan are done here on the image (not the browser's page zoom), so closing always resets them.
   const zm = $("#zoom"), zImg = $("#zoomImg");
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const ZMAX = 4, ZCLICK = 2.2;
+  let zs = 1, ztx = 0, zty = 0;                       // scale and offset of the picture
+  const zPts = new Map(); let zStart = null, zMoved = false, zLastTap = 0, zTouchAt = 0;
+  const zHint = () => { $("#zHint").textContent = fine.matches ? (zs > 1 ? "Click to zoom out" : "Click to zoom in") : (zs > 1 ? "Drag to move · double-tap to reset" : "Pinch or double-tap to zoom"); };
+  function zApply(anim) {
+    zs = Math.min(ZMAX, Math.max(1, zs));
+    const mx = zm.clientWidth * (zs - 1) / 2, my = zm.clientHeight * (zs - 1) / 2;
+    ztx = Math.min(mx, Math.max(-mx, ztx)); zty = Math.min(my, Math.max(-my, zty));
+    zImg.style.transition = anim ? "" : "none";
+    zImg.style.transform = zs === 1 ? "" : `translate(${ztx}px, ${zty}px) scale(${zs})`;
+    zm.classList.toggle("zin", zs > 1); zHint();
+  }
+  const zReset = anim => { zs = 1; ztx = zty = 0; zPts.clear(); zStart = null; zApply(anim); };
+  // zoom to scale k keeping the screen point (x, y) under the finger / pointer
+  function zAt(k, x, y, anim) {
+    const r = zm.getBoundingClientRect(), cx = x - r.left - r.width / 2, cy = y - r.top - r.height / 2;
+    k = Math.min(ZMAX, Math.max(1, k));
+    ztx = cx - (cx - ztx) * (k / zs); zty = cy - (cy - zty) * (k / zs); zs = k; zApply(anim);
+  }
   function zShow() {
-    zImg.classList.remove("zin"); zImg.style.transformOrigin = "";
+    zReset(false);
     zImg.src = pics[gi].src; zImg.alt = $("#pdImg").alt;
     $("#zCount").textContent = `${gi + 1} / ${pics.length}`;
     $("#zPrev").hidden = $("#zNext").hidden = $("#zCount").hidden = pics.length < 2;
-    $("#zHint").textContent = fine.matches ? "Click to zoom in" : "Pinch to zoom";
   }
-  function openZoom() {
-    if (zm.open || !pics.length) return;
-    zShow(); zm.showModal();
-    try { history.pushState({ dlg: 1, zoom: 1 }, "", location.href); } catch {}
-    track("picture_fullscreen", { product: cur && cur.slug, picture: gi + 1 });
+  function openZoom(push = true) {
+    if (zm.open || !pics.length || !pd.open) return;
+    zm.showModal(); zShow();
+    if (push) { try { history.pushState({ dlg: 1, zoom: 1 }, "", location.href); } catch {} track("picture_fullscreen", { product: cur && cur.slug, picture: gi + 1 }); }
   }
+  $("#gFull").addEventListener("click", e => { e.stopPropagation(); swiped = false; openZoom(); });
   $("#pdImgWrap").addEventListener("click", e => {
     if (e.target.closest(".g-nav")) return;
     if (swiped) { swiped = false; return; }
@@ -731,19 +750,45 @@
     if (e.key === "ArrowLeft") { show(gi - 1); e.preventDefault(); }
     if (e.key === "ArrowRight") { show(gi + 1); e.preventDefault(); }
   });
-  // mouse: click toggles a 2.2x close-up that follows the pointer; touch: the browser's own pinch zoom
-  const zOrigin = e => { const r = zImg.getBoundingClientRect(); zImg.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; };
-  zImg.addEventListener("click", e => { if (!fine.matches) return; zOrigin(e); const z = zImg.classList.toggle("zin"); $("#zHint").textContent = z ? "Click to zoom out" : "Click to zoom in"; });
-  zImg.addEventListener("mousemove", e => { if (zImg.classList.contains("zin")) zOrigin(e); });
-  let zx = null, zn = 0;
-  zm.addEventListener("pointerdown", e => { zn++; zx = zn === 1 && e.pointerType !== "mouse" ? e.clientX : null; });
-  zm.addEventListener("pointercancel", () => { zn = Math.max(0, zn - 1); zx = null; });
-  zm.addEventListener("pointerup", e => {
-    zn = Math.max(0, zn - 1);
-    const zoomed = window.visualViewport && visualViewport.scale > 1.05;
-    if (zx !== null && !zoomed && Math.abs(e.clientX - zx) > 40) show(gi + (e.clientX < zx ? 1 : -1));
-    zx = null;
+  // mouse: click toggles a close-up; moving the mouse moves the close-up so the point under the pointer stays in view
+  const zFollow = e => { const r = zm.getBoundingClientRect(); ztx = (0.5 - (e.clientX - r.left) / r.width) * r.width * (zs - 1); zty = (0.5 - (e.clientY - r.top) / r.height) * r.height * (zs - 1); zApply(false); };
+  zImg.addEventListener("click", e => { if ((e.pointerType && e.pointerType !== "mouse") || Date.now() - zTouchAt < 700) return; if (zs > 1) zReset(true); else { zs = ZCLICK; zFollow(e); zApply(true); } });
+  zImg.addEventListener("mousemove", e => { if (zs > 1 && !zPts.size) zFollow(e); });
+  // touch / pen: pinch to zoom, drag to move when zoomed, swipe to change picture when not, double-tap to toggle
+  const zDist = () => { const [a, b] = [...zPts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  zImg.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") return;
+    try { zImg.setPointerCapture(e.pointerId); } catch {}
+    zPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (zPts.size === 1) { zStart = { x: e.clientX, y: e.clientY, tx: ztx, ty: zty }; zMoved = false; }
+    else if (zPts.size === 2) { const g = zDist(); zStart = { d: g.d, s: zs }; zMoved = true; }
   });
+  zImg.addEventListener("pointermove", e => {
+    if (!zPts.has(e.pointerId)) return;
+    zPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (zPts.size === 2 && zStart && zStart.d) { const g = zDist(); zAt(zStart.s * g.d / zStart.d, g.x, g.y, false); }
+    else if (zPts.size === 1 && zStart && zStart.tx !== undefined) {
+      const dx = e.clientX - zStart.x, dy = e.clientY - zStart.y;
+      if (Math.abs(dx) + Math.abs(dy) > 8) zMoved = true;
+      if (zs > 1) { ztx = zStart.tx + dx; zty = zStart.ty + dy; zApply(false); }
+    }
+  });
+  const zEnd = e => {
+    if (!zPts.has(e.pointerId)) return;
+    zTouchAt = Date.now();
+    const had = zPts.size; zPts.delete(e.pointerId);
+    if (had === 2) {   // one finger left after a pinch: carry on as a drag from where it is
+      const [q] = [...zPts.values()]; zStart = q ? { x: q.x, y: q.y, tx: ztx, ty: zty } : null; if (zs < 1.05) zReset(true); return;
+    }
+    if (e.type === "pointerup" && zStart && zStart.tx !== undefined) {
+      const dx = e.clientX - zStart.x;
+      if (zs === 1 && Math.abs(dx) > 40 && pics.length > 1) show(gi + (dx < 0 ? 1 : -1));
+      else if (!zMoved) { const now = Date.now(); if (now - zLastTap < 320) { if (zs > 1) zReset(true); else zAt(2.5, e.clientX, e.clientY, true); zLastTap = 0; } else zLastTap = now; }
+    }
+    zStart = null;
+  };
+  zImg.addEventListener("pointerup", zEnd); zImg.addEventListener("pointercancel", zEnd); zImg.addEventListener("lostpointercapture", zEnd);
+  addEventListener("resize", () => { if (zm.open) zApply(false); });
 
   // ---------- size guide (per item type; numbers come from config.js) ----------
   const GUIDE = {
@@ -809,7 +854,7 @@
   const holdY = y => { const f = () => { if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: "instant" }); }; f(); requestAnimationFrame(f); };
   const anyOpen = () => !!document.querySelector("dialog[open]");
   zm.addEventListener("close", () => {   // closed by ×, Esc or tap outside the picture: drop its history step
-    zImg.classList.remove("zin");
+    zReset(false);
     if (!backClosing && history.state && history.state.zoom) { skipPop = true; keepY = scrollY; history.back(); }
   });
   document.querySelectorAll("dialog:not([data-nohist])").forEach(d => {
@@ -821,7 +866,10 @@
       setTimeout(() => { if (!anyOpen() && history.state && history.state.dlg) { skipPop = true; keepY = scrollY; history.back(); } }, 0);
     });
   });
+  if (history.state && history.state.zoom) history.back();   // reloaded while full screen was open: step off its leftover history entry
   window.addEventListener("popstate", () => {
+    // Forward (or a stale entry after a reload) lands on the full-screen step while it is closed: reopen it over the product, else step past it
+    if (history.state && history.state.zoom && !zm.open && !skipPop) { if (pd.open) openZoom(false); else history.back(); return; }
     if (zm.open && !skipPop) { backClosing = true; zm.close(); backClosing = false; return; }   // Back from full screen: product stays open
     if (skipPop || anyOpen()) { backNav = true; setTimeout(() => { backNav = false; }, 50); }   // only when Back is closing a pop-up, not for a new #product link
     setTimeout(() => { try { if (!(history.state && history.state.dlg)) history.scrollRestoration = "auto"; } catch {} }, 0);   // normal restore for real page visits

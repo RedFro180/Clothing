@@ -105,17 +105,18 @@ async function popupFits(p, ok, tag = "") {
     ["Fold half-folded (fold line)", 859, 845, { orientation: "horizontal", offset: 410, maskLength: 1 }, "y"]];
   for (const [label, w, h, feat, axis] of hinges) {
     const mine = [], ok = (l, c, e = "") => { if (!c) mine.push(`${l} ${e}`); return c; };
-    for (const which of ["#pd", "#bag"]) {
+    for (const which of ["#pd", "#bag", "#zoom"]) {
       const ctx = await b.newContext(fold(w, h)); await ctx.addInitScript(() => { try { localStorage.setItem("drop-prompt", JSON.stringify({ until: 9e15 })); localStorage.setItem("mascot-hush", "9e15"); } catch (e) {} }); const p = await ctx.newPage(), cdp = await ctx.newCDPSession(p);
       p.on("pageerror", e => errs.push(`${label}: ${e.message}`));
       await p.goto(URL0); await p.waitForTimeout(400);
       // (set after loading: Playwright resets this override on some actions, so only script clicks below)
       await cdp.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2.625, mobile: true, displayFeature: feat }); await p.waitForTimeout(200);
-      await p.evaluate(s => s === "#pd" ? document.querySelector("#grid .card").click() : document.querySelector("#bagBtn").click(), which); await p.waitForTimeout(400);
+      await p.evaluate(s => s === "#bag" ? document.querySelector("#bagBtn").click() : document.querySelector("#grid .card").click(), which); await p.waitForTimeout(400);
+      if (which === "#zoom") { await p.evaluate(() => document.querySelector("#gFull").click()); await p.waitForTimeout(400); }
       const r = await p.evaluate(s => { const q = document.querySelector(s).getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; }, which);
       const a = feat.offset, z = feat.offset + feat.maskLength;
       const clear = axis === "x" ? (r[2] <= a + 1 || r[0] >= z - 1) : (r[3] <= a + 1 || r[1] >= z - 1);
-      ok(`${which === "#pd" ? "product pop-up" : "preorder list"} stays off the fold`, clear, `(${r.map(Math.round).join(",")})`);
+      ok(`${which === "#pd" ? "product pop-up" : which === "#zoom" ? "full-screen picture" : "preorder list"} stays off the fold`, clear, `(${r.map(Math.round).join(",")})`);
       await p.screenshot({ path: path.join(SHOTS, "hinge-" + label.replace(/\W+/g, "-") + which.slice(1) + ".png") }); await ctx.close();
     }
     console.log(`${label.padEnd(28)} ${mine.length ? "FAILED" : "all passed"}`); for (const m of mine) console.log("    " + m);
