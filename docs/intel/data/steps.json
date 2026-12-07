@@ -1,0 +1,50 @@
+[
+ {
+  "order": 1,
+  "step": "Before any orders: prepare blanks in batches",
+  "detail": "Wash (scour) new blanks hot with soda ash and dyer's detergent, then soak in tannin, then in alum. Dry and store them. Mordanted blanks keep for months, so an order only needs dyeing and printing.",
+  "time": "half a day per 10 pieces"
+ },
+ {
+  "order": 2,
+  "step": "Order comes in",
+  "detail": "Check size and colour, pull a prepared blank of that size, weigh it dry. All amounts are a percent of that weight.",
+  "time": "5 min"
+ },
+ {
+  "order": 3,
+  "step": "Dye",
+  "detail": "Wet the blank through. Heat it slowly in the dye pot and hold it there, stirring so it dyes evenly. For black, charcoal, olive and plum, finish with a short iron bath. For indigo, dip and air several times instead.",
+  "time": "1.5–3 hours, mostly waiting"
+ },
+ {
+  "order": 4,
+  "step": "Rinse and dry",
+  "detail": "Rinse until the water runs clear, wash once with mild detergent, then line-dry out of direct sun.",
+  "time": "overnight"
+ },
+ {
+  "order": 5,
+  "step": "Print",
+  "detail": "Screen-print or block-print the design with thickened natural-dye paste (guar gum). On dark colours the print must be a darker ink or a light area left undyed: natural dye cannot print light on dark.",
+  "time": "20–30 min"
+ },
+ {
+  "order": 6,
+  "step": "Fix the print",
+  "detail": "Let the paste dry, then steam the piece (a stock pot with a rack works), wrapped in cloth so it does not touch water. Rinse out the thickener and dry again.",
+  "time": "1–2 hours plus drying"
+ },
+ {
+  "order": 7,
+  "step": "Check, label, pack",
+  "detail": "Rub a white cloth on the print and fabric to check nothing comes off. Sew in the label (fiber, origin, care, your name or RN). Pack in paper.",
+  "time": "15 min"
+ },
+ {
+  "order": 8,
+  "step": "Honest timing",
+  "detail": "One order takes about 2 days from order to ready-to-ship, with roughly 1.5 hours of hands-on work. Tell buyers the real ship window. Dyeing several orders of one colour together saves most of the time.",
+  "time": ""
+ }
+]

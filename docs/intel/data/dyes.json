@@ -1,0 +1,58 @@
+[
+ {
+  "colour": "Black",
+  "hex": "#2b2a2c",
+  "cost_hoodie": "$10.80",
+  "cost_tee": "about $2.70",
+  "recipe": "Tannin 8% → alum 15% + soda ash 2% → logwood extract 2% → iron 2% (percent of the garment's dry weight)",
+  "caution": "Fades in sunlight faster than other natural dyes (suppliers say so); iron improves it. Tell buyers."
+ },
+ {
+  "colour": "Charcoal",
+  "hex": "#55565a",
+  "cost_hoodie": "$2.45",
+  "cost_tee": "about $0.60",
+  "recipe": "Tannin 8%, then iron 2%. No dye needed.",
+  "caution": "Never use more than 4% iron: it weakens cotton."
+ },
+ {
+  "colour": "Oxblood / rose",
+  "hex": "#8a3b35",
+  "cost_hoodie": "$12.80",
+  "cost_tee": "about $3.20",
+  "recipe": "Tannin 8% → alum 15% + soda ash 2% → madder extract 8%",
+  "caution": "Assumes the cheaper extract is full strength: test first. With ground madder root instead, about $31."
+ },
+ {
+  "colour": "Indigo",
+  "hex": "#2f456e",
+  "cost_hoodie": "$9.90",
+  "cost_tee": "about $2.50",
+  "recipe": "Indigo vat: 30 g indigo, 60 g lime, 90 g fructose for a dark shade; several dips",
+  "caution": "A vat is reused, so the real cost per piece is lower. Medium blue about $5. Indigo rubs off (crocks) until well washed."
+ },
+ {
+  "colour": "Olive",
+  "hex": "#6b6a3c",
+  "cost_hoodie": "$5.40",
+  "cost_tee": "about $1.35",
+  "recipe": "Alum 15% + soda ash 2% → pomegranate extract 6% → iron 2%",
+  "caution": ""
+ },
+ {
+  "colour": "Plum",
+  "hex": "#5a3a55",
+  "cost_hoodie": "$10.70",
+  "cost_tee": "about $2.70",
+  "recipe": "Tannin 8% → alum → logwood extract 2% → iron 0.5%",
+  "caution": "Fades in sunlight faster than other natural dyes (suppliers say so); iron improves it. Tell buyers."
+ },
+ {
+  "colour": "Brown / sand",
+  "hex": "#8a6a4a",
+  "cost_hoodie": "about $9",
+  "cost_tee": "about $2.25",
+  "recipe": "Tannin 8% → alum → cutch extract 15–30%",
+  "caution": "My estimate from the kilo price; rated good for light and wash."
+ }
+]
