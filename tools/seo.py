@@ -116,7 +116,7 @@ def ship_window(C):
     return cfg(C, "SHIP_WINDOW") or "We ship within 30 days of payment"     # policies.html fallback (FTC Mail Order Rule)
 
 RETURNS_TEXT = ("All sales are final: no returns or exchanges for fit, color or change of mind. If we send the wrong item, "
-                "or it arrives damaged or never arrives, email us within 7 days and we'll replace it or refund you.")
+                "or it arrives damaged, faulty or never arrives, email us within 7 days and we'll replace it or refund you.")
 
 def window_days(text):
     """'Ships 4–6 weeks after payment' -> (28, 42). None if the text has no clear range."""

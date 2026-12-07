@@ -34,7 +34,7 @@ window.SITE_CONFIG = {
   //  [cancer / birth defects or other reproductive harm]. For more information go to www.P65Warnings.ca.gov."
   PROP65_SHOW: false,
   PROP65_WARNING: "",
-  POLICY_UPDATED: "",                  // date the policies were last updated, e.g. "2026-12-01"
+  POLICY_UPDATED: "2026-12-07",                  // date the policies were last updated, e.g. "2026-12-01"
   CURRENCY: "USD",
   // Shipping shown on products and in the preorder list. PLACEHOLDERS: set your real numbers.
   SHIPPING_FLAT: 9,                    // dollars per order
@@ -149,7 +149,7 @@ window.SITE_CONFIG = {
   NEXT_DROP_LABEL: "Next drop",
   // ---------- stand-out extras (true = on, false = off). All work by keyboard and screen reader and follow "reduce motion". ----------
   EASTER_EGGS: true,                   // a skeleton strolls along the bottom (type ↑↑↓↓←→←→BA, or hold the logo 1 s); grave drawing when a search finds nothing
-  MASCOT: true,                        // sleeping cotton skeleton, bottom-left: wakes on hover/tap with "Need a size?", "Dig one up", "Hush" (hides 7 days)
+  MASCOT: false,                        // sleeping cotton skeleton, bottom-left: wakes on hover/tap with "Need a size?", "Dig one up", "Hush" (hides 7 days)
   COFFIN_ICON: true,                   // the preorder list button's coffin fills up as items are added (dirt puff on add)
   BACKGROUND: "crypt",                 // "crypt" = stone crypt photo behind the top of the page (default; image in img/bg/, built by tools/build_bg.py); "black" = plain black; "room" = the old smoke + gallery room canvas
   NEON_COLOR: "#b3121b",               // accent red for picked buttons and the main button (#rrggbb)
@@ -161,7 +161,7 @@ window.SITE_CONFIG = {
   NIGHT_SHIFT_LINE: "Still up? Same.",  // replaces the small line above the headline at night
   EPITAPH_MAKER: true,                 // "Write your epitaph": makes a headstone picture (story or post size). Nothing typed is saved or sent.
   TOE_TAG: true,                       // after a preorder request: the order summary as a toe tag (Save tag / Print)
-  FIELD_STORY: true,                   // "Field to grave": 4 steps of how a Natural-line piece is made (Natural line claims only)
+  FIELD_STORY: false,                   // "Field to grave": 4 steps of how a Natural-line piece is made (Natural line claims only)
   // Real photos for the 4 story steps (cotton, dye, print, you), e.g. "photos/story-1.jpg". "" = use the drawing.
   STORY_PHOTOS: ["", "", "", ""],
   FIT_SILHOUETTE: true,                // body outline + hoodie/tee at a chosen size, in the size guide. Hidden until the chart has chest + length numbers.

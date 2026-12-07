@@ -268,12 +268,16 @@
     ...Object.entries(CAT.themes).map(([k, v]) => el("option", { value: k, text: `${v} (${P.filter(p => p.theme === k).length})` })));
   fTier.append(el("option", { value: "", text: "All lines" }), ...TIERS.map(t => el("option", { value: t, text: TIER[t] })));
   if (TIERS.length < 2) fTier.closest(".linebar").hidden = true;
-  const colors = [...new Set(P.map(p => p.color))].sort();
+  // color dots are color families: the near-identical creams and roses of the two lines share one dot (exact names stay on the product)
+  const FAM = { "Unbleached cotton": "Cream", "Warm flax": "Cream", "Raw hemp": "Cream", "Sand": "Cream", "Undyed oatmeal": "Cream", "Madder rose": "Rose", "Dusty rose": "Rose" };
+  const FAM_HEX = { Cream: "#e6d9c2", Rose: "#cfa39b" };
+  P.forEach(p => { p.shade = FAM[p.color] || p.color; });
+  const colors = [...new Set(P.map(p => p.shade))].sort();
   fColor.append(el("option", { value: "", text: "All colors" }), ...colors.map(c => el("option", { value: c, text: c })));
 
   // ---------- one-tap chips on top of the hidden native selects (selects stay the source of truth) ----------
   const menus = [];
-  const colorHex = Object.fromEntries(P.map(p => [p.color, p.hex]));
+  const colorHex = Object.assign(Object.fromEntries(P.map(p => [p.shade, p.hex])), FAM_HEX);
   function chips(sel) {
     const box = document.querySelector(`.chips[data-for="${sel.id}"]`);
     box.setAttribute("role", "radiogroup"); box.setAttribute("aria-labelledby", sel.id + "Lbl");
@@ -317,7 +321,7 @@
         box.style.setProperty("--seg-i", i); box.style.setProperty("--seg-n", items.length);
         const n = $("#tierNoteText"); if (n) n.textContent = lineNote(sel.value).replace(/(\$\d+)–(\$\d+)/g, "$1\u2060–\u2060$2");   // keep "$16–$150" on one line
       }
-      if (sel.id === "fColor") items.forEach(b => { b.hidden = !!fTier.value && sel.value !== b.dataset.v && !P.some(p => p.tier === fTier.value && p.color === b.dataset.v); });
+      if (sel.id === "fColor") items.forEach(b => { b.hidden = !!fTier.value && sel.value !== b.dataset.v && !P.some(p => p.tier === fTier.value && p.shade === b.dataset.v); });
       items.forEach(b => { const on = b.dataset.v === sel.value; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
       const first = items.find(b => !b.hidden);
       if (!items.some(b => b.dataset.v === sel.value) && first) first.tabIndex = 0;   // nothing picked: first button is the way in
@@ -384,7 +388,7 @@
     const words = searchWords(fSearch.value);
     let list = P.filter(p =>
       (!fCat.value || p.type === fCat.value) && (!fTheme.value || p.theme === fTheme.value) &&
-      (!fColor.value || p.color === fColor.value) && (!fTier.value || p.tier === fTier.value) &&
+      (!fColor.value || p.shade === fColor.value) && (!fTier.value || p.tier === fTier.value) &&
       words.every(w => haystack(p).includes(w)));
     if (fSort.value === "az") list.sort((a, b) => a.name.localeCompare(b.name) || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type)
       || (a.tier === b.tier ? 0 : a.tier === "natural" ? -1 : 1) || b.price - a.price || a.typeLabel.localeCompare(b.typeLabel));   // same caption: grouped by item type
@@ -951,7 +955,7 @@
   // ---------- preorder request: anti-spam, limits, order id, evidence for disputes ----------
   let formOpenedAt = 0;
   // What the buyer agrees to with the tick box (recorded with each request, with the terms date, as proof of agreement)
-  const POLICY = `I agree to the Terms of Sale dated ${cfg("POLICY_UPDATED") || "(undated)"} (policies page), including the warranty disclaimer and limit of liability. All sales are final. Check the size chart before ordering. If we send the wrong item or it's lost or damaged in shipping, email us within 7 days and we'll fix it.`;
+  const POLICY = `I agree to the Terms of Sale dated ${cfg("POLICY_UPDATED") || "(undated)"} (policies page), including the warranty disclaimer and limit of liability. All sales are final. Check the size chart before ordering. If we send the wrong item, or it arrives faulty, or it's lost or damaged in shipping, email us within 7 days and we'll fix it.`;
   function catalogStamp() {   // short fingerprint of prices so you can spot an edited order
     let h = 0; const s = P.map(p => p.id + ":" + p.price).join("|");
     for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;

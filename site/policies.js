@@ -5,7 +5,9 @@
   const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: C.CURRENCY || "USD", maximumFractionDigits: 0 }).format(n);
   document.querySelectorAll("[data-brand]").forEach(e => { e.textContent = C.BRAND || "Brand"; });
   document.title = `Policies | ${C.BRAND || "Brand"}`;
-  document.querySelectorAll("[data-c]").forEach(e => { e.textContent = val(e.dataset.c) || e.dataset.fallback || ""; });
+  document.querySelectorAll("[data-c]").forEach(e => { const v = val(e.dataset.c) || (e.dataset.c === "BUSINESS_NAME" ? val("BRAND") : "");
+    if (!v && e.dataset.c === "BUSINESS_ADDRESS") { e.hidden = true; return; }   // no placeholder text in front of shoppers
+    e.textContent = v || e.dataset.fallback || ""; });
   const email = val("CONTACT_EMAIL");
   document.querySelectorAll("[data-contact]").forEach(a => {
     a.textContent = email || "(email to be set)";
