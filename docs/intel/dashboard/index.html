@@ -86,6 +86,12 @@
 .b-row details summary{cursor:pointer;font-size:11px}
 .b-memes>details>summary{cursor:pointer;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);padding:4px 0}
 .b-memes>details[open]{display:flex;flex-direction:column;gap:10px}
+.b-keep td,.b-keep th{white-space:nowrap;text-align:right;vertical-align:middle}
+.b-keep td:first-child,.b-keep th:first-child{text-align:left;position:sticky;left:0;background:var(--color-panel)}
+.b-keep .p{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums;display:block}
+.b-keep .d{font-size:11px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.b-keep tr.grp td{font-weight:var(--cds-font-weight-medium);background:var(--color-bg);text-align:left}
+.b-keep-top{display:flex;gap:var(--cds-gap-md);align-items:center;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
 </style>
 
 <div class="b">
@@ -153,12 +159,13 @@
   <div class="b-grid2">
     <div class="b-card" id="calcMargin"><h3>Profit per item</h3>
       <div class="b-form">
+        <label>Product<select id="cProd" class="dash-select" data-draw="cProd" data-source="products"></select></label>
         <label>Price ($)<input id="cPrice" type="number" min="0" value="150"></label>
         <label>Cost to make ($)<input id="cCost" type="number" min="0" value="72"></label>
-        <label>Sold on<select id="cChan" class="dash-select"><option value="site">Your site (Shopify)</option><option value="tiktok">TikTok Shop + creator</option></select></label>
+        <label>Sold on<select id="cChan" class="dash-select" data-draw="cChan" data-source="channels"></select></label>
       </div>
       <p class="b-calc" data-draw="cOut">—</p>
-      <p class="b-m">Shopify: 2.9% + 30¢. TikTok Shop: 8% fee + 15% creator + $9 shipping you cover.</p>
+      <p class="b-m" data-draw="cNote">—</p>
     </div>
     <div class="b-card" id="calcBreak"><h3>Waitlist needed to break even</h3>
       <div class="b-form">
@@ -170,6 +177,16 @@
     </div>
   </div>
 
+  <h2 id="hKeep">What you keep <small>per item, after cost and selling fees · estimates until you have real quotes</small></h2>
+  <div class="b-card">
+    <div class="b-keep-top">
+      <select class="dash-select" id="kLine" aria-label="Line"><option value="">Both lines</option><option>Natural</option><option>Common</option></select>
+      <span class="b-m">Green = 50% or more. Red = you lose money on each sale.</span>
+    </div>
+    <div class="b-scroll"><table class="b-table b-keep" data-source="keep" data-row-key="product,channel"><thead data-draw="keepHead" data-source="channels"></thead><tbody data-draw="keep" data-source="keep"></tbody></table></div>
+    <details class="b-log"><summary>How each selling place is counted</summary><ul class="b-list" data-draw="chanNotes" data-source="channels"></ul></details>
+  </div>
+
   <h2 id="hMore">Go deeper</h2>
   <div class="b-more">
     <details id="mDots"><summary>Connected dots <small>patterns across the weeks</small></summary><ul class="b-list" data-draw="dots" data-source="insights"></ul></details>
@@ -179,6 +196,7 @@
     <details id="mNumbers"><summary>Key numbers <small>prices, fees, taxes, rules</small></summary><div data-draw="numbers" data-source="facts"></div></details>
     <details id="mWeek"><summary>Everything else this week <small>events, trends, regions, watch list</small></summary><ul class="b-list" data-draw="rest" data-source="items"></ul></details>
     <details id="mStore"><summary>Store numbers <small>appears after launch</small></summary><p class="b-m">Once Shopify, PostHog and Klaviyo are connected, this shows visits, conversion (apparel is usually 1–3%), average order, orders, top designs, sold-out sizes, email revenue and cost per order. Nothing shows until real data exists.</p></details>
+    <details id="mSales"><summary>Sales <small>appears when a store is connected</small></summary><p class="b-m">Nothing is counted yet. When Shopify, TikTok Shop or another store is connected, this shows units sold per product, where each sold, revenue, and what you kept, using the same costs and fees as the "What you keep" table.</p></details>
     <details id="mAll"><summary>All saved weeks <small>full table</small></summary><div class="b-scroll"><table class="b-table" data-source="items" data-row-key="week,section,rank"><thead><tr><th data-field="week">Week</th><th data-field="section">Type</th><th data-field="rank">#</th><th data-field="title">Title</th><th data-field="scale">Size</th></tr></thead><tbody data-draw="all"></tbody></table></div></details>
   </div>
   <p class="b-m" id="about">Updated every Sunday evening by the weekly scan. Engagement numbers come from articles and trackers that report them, not from the platforms directly, so treat them as approximate.</p>
@@ -444,12 +462,49 @@ dash.draw('checks', (el) => {
   });
 });
 
-dash.draw('cOut', (el) => {
-  const p = B.val('cPrice', 150), c = B.val('cCost', 72), chSel = document.getElementById('cChan'), ch = chSel ? chSel.value : 'site';
-  const fees = ch === 'site' ? p * 0.029 + 0.3 : p * 0.08 + p * 0.15 + 9, profit = p - c - fees, pct = p ? Math.round((profit / p) * 100) : 0;
-  el.textContent = (profit < 0 ? '−$' : '$') + Math.abs(profit).toFixed(2) + ' profit per item · ' + pct + '% margin';
-  el.className = 'b-calc ' + (pct >= 50 ? 'b-up' : profit < 0 ? 'b-dn' : '');
+B.chan = () => { const s = document.getElementById('cChan'); return B.rows('channels').find((c) => c.id === (s && s.value)) || B.rows('channels')[0] || { id: 'site', channel: 'Your site', pct: 2.9, fixed: 0.3, commission: 0, seller_ships: 'no' }; };
+B.prod = () => { const s = document.getElementById('cProd'); return B.rows('products').find((r) => r.id === (s && s.value)); };
+B.keepOf = (price, cost, ship, c) => { const fees = price * (Number(c.pct) + Number(c.commission || 0)) / 100 + Number(c.fixed || 0), sh = c.seller_ships === 'yes' ? Number(ship || 0) : 0, profit = price - cost - fees - sh; return { fees: Math.round(fees * 100) / 100, ship: sh, profit: Math.round(profit * 100) / 100, pct: price ? Math.round((profit / price) * 100) : 0 }; };
+dash.calc('keep', {
+  inputs: ['products', 'channels'], title: 'What you keep per item', description: 'Price minus cost to make, selling fees and any shipping you pay, per product and selling place. One item per order.',
+  fn: (products, channels) => { const out = []; products.forEach((p) => channels.forEach((c) => { const k = B.keepOf(Number(p.price), Number(p.cost), Number(p.ship_cost), c); out.push({ product: p.id, line: p.line, item: p.item, channel: c.id, price: Number(p.price), cost: Number(p.cost), fees: k.fees, shipping: k.ship, profit: k.profit, pct: k.pct }); })); return out; }
 });
+dash.draw('cProd', (sel) => {
+  const keep = sel.value; sel.replaceChildren(new Option('Type your own', ''));
+  B.rows('products').forEach((r) => sel.append(new Option(r.line + ' ' + r.item.toLowerCase() + ' · $' + r.price, r.id)));
+  sel.value = keep && B.rows('products').some((r) => r.id === keep) ? keep : (B.rows('products')[0] || { id: '' }).id;
+  if (!sel.dataset.on) { sel.dataset.on = '1'; sel.addEventListener('change', () => B.fillProd()); }
+  B.fillProd();
+});
+B.fillProd = () => { const p = B.prod(); if (p) { document.getElementById('cPrice').value = p.price; document.getElementById('cCost').value = p.cost; } dash.draw('cOut'); dash.draw('cNote'); };
+dash.draw('cChan', (sel) => {
+  const keep = sel.value; sel.replaceChildren(...B.rows('channels').map((c) => new Option(c.channel, c.id)));
+  if (!sel.options.length) sel.append(new Option('Your site', 'site'));
+  if (keep) sel.value = keep; dash.draw('cOut'); dash.draw('cNote');
+});
+dash.draw('cOut', (el) => {
+  const p = B.val('cPrice', 150), c = B.val('cCost', 72), pr = B.prod(), k = B.keepOf(p, c, pr ? pr.ship_cost : 9, B.chan());
+  el.textContent = (k.profit < 0 ? '−$' : '$') + Math.abs(k.profit).toFixed(2) + ' kept per item · ' + k.pct + '%';
+  el.className = 'b-calc ' + (k.pct >= 50 ? 'b-up' : k.profit < 0 ? 'b-dn' : '');
+});
+dash.draw('cNote', (el) => { const c = B.chan(), pr = B.prod(); el.textContent = (c.note || '') + (c.seller_ships === 'yes' ? ' Shipping you pay: $' + Number(pr ? pr.ship_cost : 9).toFixed(2) + '.' : ''); });
+dash.draw('keepHead', (th) => {
+  const tr = document.createElement('tr'); ['Item', 'Price', 'Cost'].forEach((h) => tr.append(B.el('th', '', h)));
+  B.rows('channels').forEach((c) => tr.append(B.el('th', '', c.short || c.channel))); th.replaceChildren(tr);
+});
+dash.draw('keep', (tb) => {
+  const d = dash.data('keep'); tb.replaceChildren(); if (d.status !== 'ok') return;
+  const sel = document.getElementById('kLine'), line = sel ? sel.value : '', ch = B.rows('channels'), n = (x) => (x < 0 ? '−$' : '$') + Math.abs(x).toFixed(2);
+  let last = '';
+  B.rows('products').filter((p) => !line || p.line === line).forEach((p) => {
+    if (p.line !== last) { last = p.line; const g = document.createElement('tr'); g.className = 'grp'; const td = B.el('td', '', p.line + ' line'); td.colSpan = 3 + ch.length; g.append(td); tb.append(g); }
+    const tr = document.createElement('tr'), first = B.el('td', '', p.item); first.title = p.cost_basis || '';
+    tr.append(first, B.el('td', '', '$' + p.price, 'products', 'price', B.enc({ id: p.id })), B.el('td', '', '$' + Number(p.cost).toFixed(2), 'products', 'cost', B.enc({ id: p.id })));
+    ch.forEach((c) => { const r = (d.data || []).find((x) => x.product === p.id && x.channel === c.id), td = document.createElement('td'); if (r) td.append(B.el('span', 'p ' + (r.pct >= 50 ? 'b-up' : r.profit < 0 ? 'b-dn' : ''), r.pct + '%', 'keep', 'pct', B.enc({ product: p.id, channel: c.id })), B.el('span', 'd', n(r.profit))); tr.append(td); });
+    tb.append(tr);
+  });
+});
+dash.draw('chanNotes', (el) => { el.replaceChildren(); B.rows('channels').forEach((c) => { const li = B.el('li'); li.append(B.el('b', '', c.channel, 'channels', 'channel', B.enc({ id: c.id })), B.el('div', 'b-m', c.note || '')); el.append(li); }); const li = B.el('li'); li.append(B.el('div', 'b-m', 'Counted as one item per order. Hover or press an item name to see where its cost comes from. Sales tax, ads and your own launch costs are not included.')); el.append(li); });
 dash.draw('bOut', (el) => {
   const fixed = B.val('bFixed', 6000), prof = B.val('bProfit', 74);
   if (prof <= 0) { el.textContent = 'Profit per sale must be above $0.'; return; }
@@ -538,7 +593,8 @@ dash.draw('plan', (el) => {
   }
 });
 document.querySelectorAll('#cPrice, #cCost, #cChan').forEach((e) => e.addEventListener('input', () => dash.draw('cOut')));
-document.querySelectorAll('#cChan').forEach((e) => e.addEventListener('change', () => dash.draw('cOut')));
+document.querySelectorAll('#cChan').forEach((e) => e.addEventListener('change', () => { dash.draw('cOut'); dash.draw('cNote'); }));
+document.querySelectorAll('#kLine').forEach((e) => e.addEventListener('change', () => dash.draw('keep')));
 document.querySelectorAll('#bFixed, #bProfit').forEach((e) => e.addEventListener('input', () => dash.draw('bOut')));
 document.querySelectorAll('#bLog').forEach((f) => f.addEventListener('submit', async (e) => {
   e.preventDefault();

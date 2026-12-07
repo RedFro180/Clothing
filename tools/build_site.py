@@ -33,7 +33,7 @@ SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"]
 TYPES = [
     ("hoodie", "Hoodies", "hoodie", "hoodies", PRICE, True),
     ("tee", "Tees", "tee", "tees", 60, True),
-    ("hats", "Hats", "hat", "hats", 40, True),
+    ("hats", "Hats", "hat", "hats", 60, True),
     ("underwear", "Underwear", "pair of boxers", "boxers", 38, True),
     ("socks", "Socks", "pair of socks", "socks", 24, True),
     ("sweatpants", "Sweatpants", "pair of sweatpants", "sweatpants", 140, True),
@@ -85,7 +85,7 @@ FABRIC = {"hoodie": "Fabric: 70% Cotton, 30% Hemp" + TARGET, "tee": "Fabric: 70%
 # Same 3 designs as the Natural line; Basics reuse the Natural pictures of the same design (no new files).
 BASICS_HOODIES = DESIGNS
 BASICS_TEES = DESIGNS
-BASICS_PRICE = {"hoodie": 55, "tee": 30}
+BASICS_PRICE = {"hoodie": 70, "tee": 35}
 BASICS_SIZES = ["S", "M", "L", "XL", "2XL", "3XL"]
 FULL_COLOR = "Print: full-color DTF or DTG print (plastic-based ink)"
 PLASTISOL = "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)"
@@ -102,21 +102,21 @@ COMMON_PRINT = "Print: plastisol screen print or full-color DTF/DTG print (plast
 CARE = "Care: wash cold inside out, tumble low or hang dry. Don't iron the print."
 # kind: (label, price, sizes, chart, fabric line, details, notes, search words)
 COMMON_ITEMS = {
-    "tee": ("Tee", 30, BASICS_SIZES, "tee-basics", "Fabric: 100% Cotton",
+    "tee": ("Tee", 35, BASICS_SIZES, "tee-basics", "Fabric: 100% Cotton",
             ["Ringspun cotton jersey, ~200–220 GSM, relaxed fit", COMMON_PRINT, CARE],
             ["All sales final: check the size guide"], "tee tees t-shirt tshirt shirt cotton jersey"),
-    "underwear": ("Boxer briefs", 18, ["S", "M", "L", "XL", "2XL"], "underwear", "Fabric: 95% Cotton, 5% Spandex",
+    "underwear": ("Boxer briefs", 20, ["S", "M", "L", "XL", "2XL"], "underwear", "Fabric: 95% Cotton, 5% Spandex",
             ["Fitted knit boxer briefs with a pouch front", "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
              COMMON_PRINT, "Care: wash cold inside out, tumble low. Don't iron the print."],
             ["Final sale (hygiene)"], "underwear boxers boxer briefs trunks cotton stretch"),
-    "socks": ("Crew socks", 12, ["S/M", "L/XL"], "socks", "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+    "socks": ("Crew socks", 15, ["S/M", "L/XL"], "socks", "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
             ["Cushioned crew sock, design knitted in", "Stretch from spandex; reinforced heel and toe", "Care: wash warm, tumble low"],
             ["Final sale (hygiene)"], "sock socks crew cotton blend"),
-    "hats-cap": ("Dad cap", 28, ["One size"], "hats", "Fabric: 100% Cotton twill",
+    "hats-cap": ("Dad cap", 30, ["One size"], "hats", "Fabric: 100% Cotton twill",
             ["Washed cotton twill, unstructured, curved brim", "Embroidered front (polyester thread), woven side label",
              "Plastic brim insert, metal buckle strap. Fits most heads", "Care: spot clean"],
             ["All sales final"], "hat hats cap dad cap baseball cotton twill"),
-    "hats-beanie": ("Beanie", 26, ["One size"], "hats", "Fabric: 100% Acrylic",
+    "hats-beanie": ("Beanie", 30, ["One size"], "hats", "Fabric: 100% Acrylic",
             ["Rib knit, cuffed, stretches to fit most heads", "Embroidered cuff (polyester thread)", "Care: hand wash cold, lay flat to dry"],
             ["All sales final"], "hat hats beanie toque knit acrylic"),
     "sweatpants": ("Sweatpants", 60, BASICS_SIZES, "sweatpants", "Fabric: 80% Cotton, 20% Polyester",

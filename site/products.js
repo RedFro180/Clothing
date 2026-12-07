@@ -17,7 +17,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -80,7 +80,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -143,7 +143,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -206,7 +206,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -269,7 +269,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -332,7 +332,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -395,7 +395,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -458,7 +458,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -521,7 +521,7 @@ window.CATALOG = {
    "hex": "#cdbf9e",
    "light": true,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -584,7 +584,7 @@ window.CATALOG = {
    "hex": "#cfa39b",
    "light": true,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -647,7 +647,7 @@ window.CATALOG = {
    "hex": "#cfa39b",
    "light": true,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -710,7 +710,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -773,7 +773,7 @@ window.CATALOG = {
    "hex": "#151515",
    "light": false,
    "placement": "Front print",
-   "price": 55,
+   "price": 70,
    "sizes": [
     "S",
     "M",
@@ -1530,7 +1530,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "mushrooms laundry socks fungi all-over pattern rot decay decompose worms gray grey dark underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -1638,7 +1638,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "ghost ghosts bed sleep quilt all-over pattern grief sad depression mental health anxiety loss lonely tired blue navy underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -1746,7 +1746,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton abacus accountant bones counting anatomy body organs blood taupe grey gray beige tan underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -1854,7 +1854,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton usher museum bone rope exhibit anatomy body organs blood black underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -1962,7 +1962,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton inspector magnifying glass bone enlarged anatomy body organs blood black underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -2078,7 +2078,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton skeletons union picket strike hard hat anatomy body organs blood gray grey dark underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -2186,7 +2186,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "ghost fart back print funny grief sad depression mental health anxiety loss lonely tired green army underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -2294,7 +2294,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton washing machine laundry dignity anatomy body organs blood red maroon burgundy wine underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -2402,7 +2402,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton skeletons confused question marks all-over pattern anatomy body organs blood cream off-white ivory beige underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -2510,7 +2510,7 @@ window.CATALOG = {
    "typeLabel": "Dad cap",
    "word": "dad cap",
    "tags": "skull scaffolding construction head office anatomy body organs blood black hat hats cap dad cap baseball cotton twill basics budget cheap value lower price",
-   "price": 28,
+   "price": 30,
    "sizes": [
     "One size"
    ],
@@ -2559,7 +2559,7 @@ window.CATALOG = {
    "typeLabel": "Dad cap",
    "word": "dad cap",
    "tags": "skull scaffolding construction head office anatomy body organs blood black hat hats cap dad cap baseball cotton twill",
-   "price": 40,
+   "price": 60,
    "sizes": [
     "One size"
    ],
@@ -2609,7 +2609,7 @@ window.CATALOG = {
    "typeLabel": "Dad cap",
    "word": "dad cap",
    "tags": "skeleton beach umbrella deck chair shade summer anatomy body organs blood blue navy hat hats cap dad cap baseball cotton twill basics budget cheap value lower price",
-   "price": 28,
+   "price": 30,
    "sizes": [
     "One size"
    ],
@@ -2658,7 +2658,7 @@ window.CATALOG = {
    "typeLabel": "Dad cap",
    "word": "dad cap",
    "tags": "skeleton beach umbrella deck chair shade summer anatomy body organs blood blue navy hat hats cap dad cap baseball cotton twill",
-   "price": 40,
+   "price": 60,
    "sizes": [
     "One size"
    ],
@@ -2708,7 +2708,7 @@ window.CATALOG = {
    "typeLabel": "Dad cap",
    "word": "dad cap",
    "tags": "skull rejected stamp thoughts inspection grief sad depression mental health anxiety loss lonely tired brown tan chocolate hat hats cap dad cap baseball cotton twill basics budget cheap value lower price",
-   "price": 28,
+   "price": 30,
    "sizes": [
     "One size"
    ],
@@ -2757,7 +2757,7 @@ window.CATALOG = {
    "typeLabel": "Dad cap",
    "word": "dad cap",
    "tags": "skull rejected stamp thoughts inspection grief sad depression mental health anxiety loss lonely tired brown tan chocolate hat hats cap dad cap baseball cotton twill",
-   "price": 40,
+   "price": 60,
    "sizes": [
     "One size"
    ],
@@ -2807,7 +2807,7 @@ window.CATALOG = {
    "typeLabel": "Dad cap",
    "word": "dad cap",
    "tags": "bird nest skull bird brain rent anatomy body organs blood green army hat hats cap dad cap baseball cotton twill basics budget cheap value lower price",
-   "price": 28,
+   "price": 30,
    "sizes": [
     "One size"
    ],
@@ -2856,7 +2856,7 @@ window.CATALOG = {
    "typeLabel": "Dad cap",
    "word": "dad cap",
    "tags": "bird nest skull bird brain rent anatomy body organs blood green army hat hats cap dad cap baseball cotton twill",
-   "price": 40,
+   "price": 60,
    "sizes": [
     "One size"
    ],
@@ -2906,7 +2906,7 @@ window.CATALOG = {
    "typeLabel": "Beanie",
    "word": "beanie",
    "tags": "skeleton scarf ghost soul winter cold grief sad depression mental health anxiety loss lonely tired gray grey dark hat hats beanie toque knit acrylic basics budget cheap value lower price",
-   "price": 26,
+   "price": 30,
    "sizes": [
     "One size"
    ],
@@ -2954,7 +2954,7 @@ window.CATALOG = {
    "typeLabel": "Beanie",
    "word": "beanie",
    "tags": "skeleton scarf ghost soul winter cold grief sad depression mental health anxiety loss lonely tired gray grey dark hat hats beanie toque knit cotton merino wool",
-   "price": 40,
+   "price": 60,
    "sizes": [
     "One size"
    ],
@@ -3004,7 +3004,7 @@ window.CATALOG = {
    "typeLabel": "Beanie",
    "word": "beanie",
    "tags": "skull earmuffs advice winter grief sad depression mental health anxiety loss lonely tired red maroon burgundy wine hat hats beanie toque knit acrylic basics budget cheap value lower price",
-   "price": 26,
+   "price": 30,
    "sizes": [
     "One size"
    ],
@@ -3052,7 +3052,7 @@ window.CATALOG = {
    "typeLabel": "Beanie",
    "word": "beanie",
    "tags": "skull earmuffs advice winter grief sad depression mental health anxiety loss lonely tired red maroon burgundy wine hat hats beanie toque knit cotton merino wool",
-   "price": 40,
+   "price": 60,
    "sizes": [
     "One size"
    ],
@@ -3102,7 +3102,7 @@ window.CATALOG = {
    "typeLabel": "Beanie",
    "word": "beanie",
    "tags": "skull tornado storm chaos mind grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige hat hats beanie toque knit acrylic basics budget cheap value lower price",
-   "price": 26,
+   "price": 30,
    "sizes": [
     "One size"
    ],
@@ -3150,7 +3150,7 @@ window.CATALOG = {
    "typeLabel": "Beanie",
    "word": "beanie",
    "tags": "skull tornado storm chaos mind grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige hat hats beanie toque knit cotton merino wool",
-   "price": 40,
+   "price": 60,
    "sizes": [
     "One size"
    ],
@@ -3200,7 +3200,7 @@ window.CATALOG = {
    "typeLabel": "Beanie",
    "word": "beanie",
    "tags": "brain bobble hat snowflake winter thoughts grief sad depression mental health anxiety loss lonely tired green army hat hats beanie toque knit acrylic basics budget cheap value lower price",
-   "price": 26,
+   "price": 30,
    "sizes": [
     "One size"
    ],
@@ -3248,7 +3248,7 @@ window.CATALOG = {
    "typeLabel": "Beanie",
    "word": "beanie",
    "tags": "brain bobble hat snowflake winter thoughts grief sad depression mental health anxiety loss lonely tired green army hat hats beanie toque knit cotton merino wool",
-   "price": 40,
+   "price": 60,
    "sizes": [
     "One size"
    ],
@@ -3750,7 +3750,7 @@ window.CATALOG = {
    "typeLabel": "Crew socks",
    "word": "pair of socks",
    "tags": "toe tag morgue string morgue corpse dead body coroner gray grey dark sock socks crew cotton blend basics budget cheap value lower price",
-   "price": 12,
+   "price": 15,
    "sizes": [
     "S/M",
     "L/XL"
@@ -3850,7 +3850,7 @@ window.CATALOG = {
    "typeLabel": "Crew socks",
    "word": "pair of socks",
    "tags": "foot bones skeleton sole anatomy footnotes anatomy body organs blood cream off-white ivory beige sock socks crew cotton blend basics budget cheap value lower price",
-   "price": 12,
+   "price": 15,
    "sizes": [
     "S/M",
     "L/XL"
@@ -3950,7 +3950,7 @@ window.CATALOG = {
    "typeLabel": "Crew socks",
    "word": "pair of socks",
    "tags": "skeleton walking shadow walk it off grief sad depression mental health anxiety loss lonely tired blue navy sock socks crew cotton blend basics budget cheap value lower price",
-   "price": 12,
+   "price": 15,
    "sizes": [
     "S/M",
     "L/XL"
@@ -4050,7 +4050,7 @@ window.CATALOG = {
    "typeLabel": "Crew socks",
    "word": "pair of socks",
    "tags": "foot bones feet skeleton all-over pattern anatomy body organs blood red maroon burgundy wine sock socks crew cotton blend basics budget cheap value lower price",
-   "price": 12,
+   "price": 15,
    "sizes": [
     "S/M",
     "L/XL"
@@ -4150,7 +4150,7 @@ window.CATALOG = {
    "typeLabel": "Tee",
    "word": "tee",
    "tags": "nerve neuron pocket tee last nerve stress grief sad depression mental health anxiety loss lonely tired gray grey dark tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "price": 30,
+   "price": 35,
    "sizes": [
     "S",
     "M",
@@ -4259,7 +4259,7 @@ window.CATALOG = {
    "typeLabel": "Tee",
    "word": "tee",
    "tags": "devil ghost seam chaos cotton grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "price": 30,
+   "price": 35,
    "sizes": [
     "S",
     "M",
@@ -4368,7 +4368,7 @@ window.CATALOG = {
    "typeLabel": "Tee",
    "word": "tee",
    "tags": "ghost anxiety relaxed fit oversized grief sad depression mental health anxiety loss lonely tired blue navy tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "price": 30,
+   "price": 35,
    "sizes": [
     "S",
     "M",
@@ -4477,7 +4477,7 @@ window.CATALOG = {
    "typeLabel": "Tee",
    "word": "tee",
    "tags": "gym bench press chest day skeleton heart lift gym lift lifting workout fitness weights training red maroon burgundy wine tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "price": 30,
+   "price": 35,
    "sizes": [
     "S",
     "M",
@@ -4586,7 +4586,7 @@ window.CATALOG = {
    "typeLabel": "Tee",
    "word": "tee",
    "tags": "skull worries union picket anxiety grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "price": 30,
+   "price": 35,
    "sizes": [
     "S",
     "M",
@@ -4695,7 +4695,7 @@ window.CATALOG = {
    "typeLabel": "Tee",
    "word": "tee",
    "tags": "skeleton spine books back pain backstory gym gym lift lifting workout fitness weights training brown tan chocolate tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "price": 30,
+   "price": 35,
    "sizes": [
     "S",
     "M",
@@ -4804,7 +4804,7 @@ window.CATALOG = {
    "typeLabel": "Tee",
    "word": "tee",
    "tags": "rib cage ribs ghost anatomy diagram sad grief sad depression mental health anxiety loss lonely tired gray grey dark tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "price": 30,
+   "price": 35,
    "sizes": [
     "S",
     "M",
@@ -4913,7 +4913,7 @@ window.CATALOG = {
    "typeLabel": "Tee",
    "word": "tee",
    "tags": "skeleton bottle soda fizz ghosts bottled up feelings grief sad depression mental health anxiety loss lonely tired pink rose tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "price": 30,
+   "price": 35,
    "sizes": [
     "S",
     "M",
@@ -5022,7 +5022,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton guards safe diamonds family jewels security anatomy body organs blood gray grey dark underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -5130,7 +5130,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "plant seedling pot growth grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -5238,7 +5238,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton inspector hard hat brick wall crack back print anatomy body organs blood blue navy underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -5346,7 +5346,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "acorns nuts chess confused grief sad depression mental health anxiety loss lonely tired brown tan chocolate underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -5454,7 +5454,7 @@ window.CATALOG = {
    "typeLabel": "Boyshorts",
    "word": "pair of boxers",
    "tags": "hormones group chat phone mood period grief sad depression mental health anxiety loss lonely tired black underwear boxers boxer briefs trunks cotton stretch boyshorts boy shorts women basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -5562,7 +5562,7 @@ window.CATALOG = {
    "typeLabel": "Boyshorts",
    "word": "pair of boxers",
    "tags": "cramps period parkour lightning pelvis bone anatomy body organs blood purple underwear boxers boxer briefs trunks cotton stretch boyshorts boy shorts women basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -5670,7 +5670,7 @@ window.CATALOG = {
    "typeLabel": "Boyshorts",
    "word": "pair of boxers",
    "tags": "peach sunglasses deck chair off duty back print grief sad depression mental health anxiety loss lonely tired rust orange terracotta red underwear boxers boxer briefs trunks cotton stretch boyshorts boy shorts women basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -5778,7 +5778,7 @@ window.CATALOG = {
    "typeLabel": "Boyshorts",
    "word": "pair of boxers",
    "tags": "cotton witch hat coven moon stars all-over pattern grief sad depression mental health anxiety loss lonely tired sage green light green underwear boxers boxer briefs trunks cotton stretch boyshorts boy shorts women basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -5886,7 +5886,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "ghosts tissues cotton plant adult humor back print grief sad depression mental health anxiety loss lonely tired black underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -5994,7 +5994,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton archaeologist dig bones adult humor back print anatomy body organs blood red maroon burgundy wine underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -6102,7 +6102,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "ghost top hat door do not disturb adult humor back print grief sad depression mental health anxiety loss lonely tired gray grey dark underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -6210,7 +6210,7 @@ window.CATALOG = {
    "typeLabel": "Boxer briefs",
    "word": "pair of boxers",
    "tags": "skeleton skeletons revolving door adult humor back print anatomy body organs blood green army underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
-   "price": 18,
+   "price": 20,
    "sizes": [
     "S",
     "M",
@@ -6333,7 +6333,7 @@ window.CATALOG = {
    "one": "hat",
    "many": "hats",
    "live": true,
-   "price": 40
+   "price": 60
   },
   {
    "id": "underwear",
