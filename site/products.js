@@ -875,7 +875,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 1 ink",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -938,7 +938,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 1 ink",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1001,7 +1001,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 2 inks (dark + madder red)",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1064,7 +1064,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 2 inks (dark + madder red)",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1127,7 +1127,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 2 inks (dark + madder red)",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1190,7 +1190,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 1 ink",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1253,7 +1253,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 1 ink",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1316,7 +1316,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 1 ink",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1379,7 +1379,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 1 ink",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1442,7 +1442,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 1 ink",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1505,7 +1505,7 @@ window.CATALOG = {
     "~30% hemp / 70% cotton brushed fleece, heavyweight",
     "Cotton rib, thread, drawcord and labels. No plastic.",
     "Front print, natural-dye screen print: 1 ink",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date",
     "All sales final: check the size guide"
    ],
@@ -1612,7 +1612,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -1720,7 +1720,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -1828,7 +1828,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -1936,7 +1936,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2052,7 +2052,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2160,7 +2160,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2268,7 +2268,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the back, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2376,7 +2376,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2484,7 +2484,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2584,7 +2584,7 @@ window.CATALOG = {
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
     "Adjustable strap, fits most heads",
     "Embroidered front",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2683,7 +2683,7 @@ window.CATALOG = {
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
     "Adjustable strap, fits most heads",
     "Embroidered front",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2782,7 +2782,7 @@ window.CATALOG = {
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
     "Adjustable strap, fits most heads",
     "Embroidered front",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2881,7 +2881,7 @@ window.CATALOG = {
     "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
     "Adjustable strap, fits most heads",
     "Embroidered front",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -2979,7 +2979,7 @@ window.CATALOG = {
     "Cotton patch, cotton thread and label. No plastic.",
     "Stretches to fit most heads",
     "Embroidered cuff",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -3077,7 +3077,7 @@ window.CATALOG = {
     "Cotton patch, cotton thread and label. No plastic.",
     "Stretches to fit most heads",
     "Embroidered cuff",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -3175,7 +3175,7 @@ window.CATALOG = {
     "Cotton patch, cotton thread and label. No plastic.",
     "Stretches to fit most heads",
     "Embroidered cuff",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -3273,7 +3273,7 @@ window.CATALOG = {
     "Cotton patch, cotton thread and label. No plastic.",
     "Stretches to fit most heads",
     "Embroidered cuff",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -3385,7 +3385,7 @@ window.CATALOG = {
     "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the leg, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -3498,7 +3498,7 @@ window.CATALOG = {
     "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the leg, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -3611,7 +3611,7 @@ window.CATALOG = {
     "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the leg, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -3724,7 +3724,7 @@ window.CATALOG = {
     "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the back, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -3824,7 +3824,7 @@ window.CATALOG = {
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
     "Design knitted in",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -3924,7 +3924,7 @@ window.CATALOG = {
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
     "Design knitted in",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4024,7 +4024,7 @@ window.CATALOG = {
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
     "Design knitted in",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4124,7 +4124,7 @@ window.CATALOG = {
     "Cotton or merino crew sock, knitted with the design in it",
     "No nylon or spandex. No plastic.",
     "Design knitted in",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4234,7 +4234,7 @@ window.CATALOG = {
     "Cotton rib collar, cotton thread and labels. No plastic.",
     "The collar has no spandex, so it can relax over time",
     "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4343,7 +4343,7 @@ window.CATALOG = {
     "Cotton rib collar, cotton thread and labels. No plastic.",
     "The collar has no spandex, so it can relax over time",
     "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4452,7 +4452,7 @@ window.CATALOG = {
     "Cotton rib collar, cotton thread and labels. No plastic.",
     "The collar has no spandex, so it can relax over time",
     "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4561,7 +4561,7 @@ window.CATALOG = {
     "Cotton rib collar, cotton thread and labels. No plastic.",
     "The collar has no spandex, so it can relax over time",
     "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4670,7 +4670,7 @@ window.CATALOG = {
     "Cotton rib collar, cotton thread and labels. No plastic.",
     "The collar has no spandex, so it can relax over time",
     "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4779,7 +4779,7 @@ window.CATALOG = {
     "Cotton rib collar, cotton thread and labels. No plastic.",
     "The collar has no spandex, so it can relax over time",
     "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4888,7 +4888,7 @@ window.CATALOG = {
     "Cotton rib collar, cotton thread and labels. No plastic.",
     "The collar has no spandex, so it can relax over time",
     "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -4997,7 +4997,7 @@ window.CATALOG = {
     "Cotton rib collar, cotton thread and labels. No plastic.",
     "The collar has no spandex, so it can relax over time",
     "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -5104,7 +5104,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -5212,7 +5212,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -5320,7 +5320,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the back, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -5428,7 +5428,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -5536,7 +5536,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -5644,7 +5644,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -5752,7 +5752,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the back, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -5860,7 +5860,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the front, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -5968,7 +5968,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the back, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -6076,7 +6076,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the back, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -6184,7 +6184,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the back, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [
@@ -6292,7 +6292,7 @@ window.CATALOG = {
     "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
     "Line dry or tumble low: heat wears out natural rubber faster",
     "Print on the back, natural dye",
-    "Natural dyes fade gradually with sun and washing",
+    "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing",
     "Preorder: no charge until we confirm a ship date"
    ],
    "notes": [

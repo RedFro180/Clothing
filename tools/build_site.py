@@ -39,7 +39,7 @@ TYPES = [
     ("sweatpants", "Sweatpants", "pair of sweatpants", "sweatpants", 140, True),
 ]
 TPRICE = {t[0]: t[4] for t in TYPES}
-NATURAL_DYE = "Natural dyes fade gradually with sun and washing"
+NATURAL_DYE = "Natural-dye prints and colors are softer and less sharp than plastic-based prints, vary from piece to piece, and fade gradually with sun and washing"
 PREORDER = "Preorder: no charge until we confirm a ship date"
 HOODIE_DETAILS = ["~30% hemp / 70% cotton brushed fleece, heavyweight", "Cotton rib, thread, drawcord and labels. No plastic."]
 # Non-hoodie items: picture kind (tools/items.py), product type, name suffix, sizes, placement, details, notes[, price if not the type's price]

@@ -1,0 +1,1054 @@
+[
+ {
+  "caption": "Everyone gets a toe tag.",
+  "item": "hoodie",
+  "phrase": "Everyone gets a toe tag",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Something is watching.",
+  "item": "hoodie",
+  "phrase": "Something is watching",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "We all break the same way.",
+  "item": "hoodie",
+  "phrase": "We all break the same way",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Ashes to ashes. Dust to dust.",
+  "item": "hoodie",
+  "phrase": "Ashes to ashes. Dust to dust",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Ashes to ashes. Dust to dust.",
+  "item": "hoodie",
+  "phrase": "Ashes to ashes",
+  "total": 14,
+  "live": 2,
+  "live_class25": [],
+  "live_exact_any_class": [
+   [
+    "ASHES TO ASHES",
+    [
+     "IC 003"
+    ],
+    [
+     "Unearthly Cosmetics (CORPORATION; FLORIDA, USA)"
+    ]
+   ],
+   [
+    "ASHES TO ASHES",
+    [
+     "IC 033"
+    ],
+    [
+     "Cutter Wine, LLC (LIMITED LIABILITY COMPANY; OREGON, USA)"
+    ]
+   ]
+  ]
+ },
+ {
+  "caption": "Ashes to ashes. Dust to dust.",
+  "item": "hoodie",
+  "phrase": "Dust to dust",
+  "total": 7,
+  "live": 3,
+  "live_class25": [],
+  "live_exact_any_class": [
+   [
+    "DUST TO DUST",
+    [
+     "IC 005"
+    ],
+    [
+     "Dr. Killigan's, Inc. (CORPORATION; CALIFORNIA, USA)"
+    ]
+   ],
+   [
+    "DUST TO DUST",
+    [
+     "IC 013"
+    ],
+    [
+     "SinterFire, Inc. (CORPORATION; PENNSYLVANIA, USA)"
+    ]
+   ]
+  ]
+ },
+ {
+  "caption": "Running on what's left.",
+  "item": "hoodie",
+  "phrase": "Running on what's left",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "I'm not arguing, I'm just explaining why I'm right.",
+  "item": "hoodie",
+  "phrase": "I'm not arguing, I'm just explaining why I'm right",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Lift heavy things. Carry heavy thoughts. Put both down sometimes.",
+  "item": "hoodie",
+  "phrase": "Lift heavy things. Carry heavy thoughts. Put both down sometimes",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Lift heavy things. Carry heavy thoughts. Put both down sometimes.",
+  "item": "hoodie",
+  "phrase": "Lift heavy things",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Lift heavy things. Carry heavy thoughts. Put both down sometimes.",
+  "item": "hoodie",
+  "phrase": "Carry heavy thoughts",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Lift heavy things. Carry heavy thoughts. Put both down sometimes.",
+  "item": "hoodie",
+  "phrase": "Put both down sometimes",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Load-bearing.",
+  "item": "hoodie",
+  "phrase": "Load-bearing",
+  "total": 5,
+  "live": 4,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Nothing goes to waste.",
+  "item": "hoodie",
+  "phrase": "Nothing goes to waste",
+  "total": 3,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Nothing left to hide.",
+  "item": "hoodie",
+  "phrase": "Nothing left to hide",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Bury me softly.",
+  "item": "hoodie",
+  "phrase": "Bury me softly",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Decomposition postponed until laundry day.",
+  "item": "boxers",
+  "phrase": "Decomposition postponed until laundry day",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Everyone here is under cover.",
+  "item": "boxers",
+  "phrase": "Everyone here is under cover",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Official bone count: pending.",
+  "item": "boxers",
+  "phrase": "Official bone count: pending",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Official bone count: pending.",
+  "item": "boxers",
+  "phrase": "Official bone count:",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Official bone count: pending.",
+  "item": "boxers",
+  "phrase": "pending",
+  "total": 130,
+  "live": 17,
+  "live_class25": [
+   [
+    "SOUND PENDING",
+    [
+     "Sarah Eileen Cary (INDIVIDUAL; USA)"
+    ],
+    "2026-09-10",
+    null
+   ],
+   [
+    "PATENT PENDING",
+    [
+     "Consciousness Incorporated (CORPORATION; DELAWARE, USA)"
+    ],
+    "2023-10-12",
+    "7656040"
+   ],
+   [
+    "PENDING MILLIONAIRE COLLECTION",
+    [
+     "Michael Warner (INDIVIDUAL; USA)"
+    ],
+    "2023-10-23",
+    "7521115"
+   ]
+  ],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Private exhibit. Admission by invitation.",
+  "item": "boxers",
+  "phrase": "Private exhibit. Admission by invitation",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Private exhibit. Admission by invitation.",
+  "item": "boxers",
+  "phrase": "Private exhibit",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Private exhibit. Admission by invitation.",
+  "item": "boxers",
+  "phrase": "Admission by invitation",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Under all this: bones.",
+  "item": "boxers",
+  "phrase": "Under all this: bones",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Under all this: bones.",
+  "item": "boxers",
+  "phrase": "Under all this:",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Under all this: bones.",
+  "item": "boxers",
+  "phrase": "bones",
+  "total": 1595,
+  "live": 21,
+  "live_class25": [
+   [
+    "BONES",
+    [
+     "POWELL CORPORATION, THE (CORPORATION; CALIFORNIA, USA)",
+     "POWELL, GEORGE A. (INDIVIDUAL; USA)"
+    ],
+    "1987-12-23",
+    "1559066"
+   ],
+   [
+    "BONES",
+    [
+     "Powell, George A. (INDIVIDUAL; USA)"
+    ],
+    "2001-11-16",
+    "3061458"
+   ],
+   [
+    "BONES",
+    [
+     "Powell, George A. (INDIVIDUAL; USA)"
+    ],
+    "2014-03-14",
+    "5459269"
+   ],
+   [
+    "BONES OWENS",
+    [
+     "Owens, Caleb (INDIVIDUAL; USA)"
+    ],
+    "2020-04-13",
+    "6285106"
+   ]
+  ],
+  "live_exact_any_class": [
+   [
+    "BONES",
+    [
+     "IC 012"
+    ],
+    [
+     "GRABER Products, Inc. (CORPORATION; WISCONSIN, USA)",
+     "SARIS EQUIPMENT LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA)"
+    ]
+   ],
+   [
+    "BONES",
+    [
+     "IC 042"
+    ],
+    [
+     "Lettuce Entertain You Enterprises, Inc. (CORPORATION; ILLINOIS, USA)",
+     "LIBERTY HOUSE RESTAURANT CORPORATION (CORPORATION; GEORGIA, USA)"
+    ]
+   ],
+   [
+    "BONES",
+    [
+     "IC 025"
+    ],
+    [
+     "POWELL CORPORATION, THE (CORPORATION; CALIFORNIA, USA)",
+     "POWELL, GEORGE A. (INDIVIDUAL; USA)"
+    ]
+   ],
+   [
+    "BONES",
+    [
+     "IC 020"
+    ],
+    [
+     "PRODUCTS UNLIMITED, Inc. (CORPORATION; NEBRASKA, USA)"
+    ]
+   ],
+   [
+    "BONES",
+    [
+     "IC 028"
+    ],
+    [
+     "POWELL CORPORATION, THE (CORPORATION; CALIFORNIA, USA)",
+     "George A. Powell (INDIVIDUAL; USA)"
+    ]
+   ],
+   [
+    "BONES",
+    [
+     "IC 025"
+    ],
+    [
+     "Powell, George A. (INDIVIDUAL; USA)"
+    ]
+   ],
+   [
+    "BONES",
+    [
+     "IC 021"
+    ],
+    [
+     "Rule Marketing, LLC (LIMITED LIABILITY COMPANY; FLORIDA, USA)",
+     "BONES BRANDS LLC (LIMITED LIABILITY COMPANY; FLORIDA, USA)"
+    ]
+   ],
+   [
+    "BONES",
+    [
+     "IC 028"
+    ],
+    [
+     "Pro Equine Group, Inc. (CORPORATION; DELAWARE, USA)",
+     "SMARTY RODEO, LLC (LIMITED LIABILITY COMPANY; TEXAS, USA)"
+    ]
+   ]
+  ]
+ },
+ {
+  "caption": "The pouch has a union.",
+  "item": "boxers",
+  "phrase": "The pouch has a union",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Afterlife emissions department.",
+  "item": "boxers",
+  "phrase": "Afterlife emissions department",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "My dignity is machine washable.",
+  "item": "boxers",
+  "phrase": "My dignity is machine washable",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The bones were not briefed.",
+  "item": "boxers",
+  "phrase": "The bones were not briefed",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Head office: structurally questionable.",
+  "item": "dad cap",
+  "phrase": "Head office: structurally questionable",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Head office: structurally questionable.",
+  "item": "dad cap",
+  "phrase": "Head office:",
+  "total": 14,
+  "live": 9,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Head office: structurally questionable.",
+  "item": "dad cap",
+  "phrase": "structurally questionable",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Bad ideas. Good shade.",
+  "item": "dad cap",
+  "phrase": "Bad ideas. Good shade",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Bad ideas. Good shade.",
+  "item": "dad cap",
+  "phrase": "Bad ideas",
+  "total": 14,
+  "live": 4,
+  "live_class25": [
+   [
+    "NO BAD IDEAS",
+    [
+     "No Bad Ideas, Inc (CORPORATION; INDIANA, USA)"
+    ],
+    "2017-08-16",
+    "5423214"
+   ]
+  ],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Bad ideas. Good shade.",
+  "item": "dad cap",
+  "phrase": "Good shade",
+  "total": 7,
+  "live": 2,
+  "live_class25": [
+   [
+    "GOOD SHADE ONLY",
+    [
+     "KAI LASSEN, LLC (LIMITED LIABILITY COMPANY; FLORIDA, USA)"
+    ],
+    "2023-08-04",
+    "7462015"
+   ]
+  ],
+  "live_exact_any_class": [
+   [
+    "GOOD SHADE",
+    [
+     "IC 010"
+    ],
+    [
+     "Luz Data, Inc. (CORPORATION; Delaware, USA)"
+    ]
+   ]
+  ]
+ },
+ {
+  "caption": "The thoughts did not pass inspection.",
+  "item": "dad cap",
+  "phrase": "The thoughts did not pass inspection",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Bird brain. Rent controlled.",
+  "item": "dad cap",
+  "phrase": "Bird brain. Rent controlled",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Bird brain. Rent controlled.",
+  "item": "dad cap",
+  "phrase": "Bird brain",
+  "total": 14,
+  "live": 2,
+  "live_class25": [],
+  "live_exact_any_class": [
+   [
+    "BIRD BRAIN",
+    [
+     "IC 041"
+    ],
+    [
+     "Bird Brain Productions Inc. (CORPORATION; NEW YORK, USA)"
+    ]
+   ]
+  ]
+ },
+ {
+  "caption": "Bird brain. Rent controlled.",
+  "item": "dad cap",
+  "phrase": "Rent controlled",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Warm skull. Drafty soul.",
+  "item": "beanie",
+  "phrase": "Warm skull. Drafty soul",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Warm skull. Drafty soul.",
+  "item": "beanie",
+  "phrase": "Warm skull",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Warm skull. Drafty soul.",
+  "item": "beanie",
+  "phrase": "Drafty soul",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Insulated against good advice.",
+  "item": "beanie",
+  "phrase": "Insulated against good advice",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The chaos is thermally protected.",
+  "item": "beanie",
+  "phrase": "The chaos is thermally protected",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Thoughts have been winterized.",
+  "item": "beanie",
+  "phrase": "Thoughts have been winterized",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Mental baggage. Actual pockets.",
+  "item": "sweatpants",
+  "phrase": "Mental baggage. Actual pockets",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Mental baggage. Actual pockets.",
+  "item": "sweatpants",
+  "phrase": "Mental baggage",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Mental baggage. Actual pockets.",
+  "item": "sweatpants",
+  "phrase": "Actual pockets",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The knees are in negotiations.",
+  "item": "sweatpants",
+  "phrase": "The knees are in negotiations",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Executive function: lower management.",
+  "item": "sweatpants",
+  "phrase": "Executive function: lower management",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Executive function: lower management.",
+  "item": "sweatpants",
+  "phrase": "Executive function:",
+  "total": 13,
+  "live": 9,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Executive function: lower management.",
+  "item": "sweatpants",
+  "phrase": "lower management",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The past is in my back pocket.",
+  "item": "sweatpants",
+  "phrase": "The past is in my back pocket",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Toe tag: not yet issued.",
+  "item": "crew socks",
+  "phrase": "Toe tag: not yet issued",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Toe tag: not yet issued.",
+  "item": "crew socks",
+  "phrase": "Toe tag:",
+  "total": 11,
+  "live": 2,
+  "live_class25": [
+   [
+    "TOE TAG ATHLETICS",
+    [
+     "Douglas Howard Hydorn Jr. (INDIVIDUAL; USA)"
+    ],
+    "2026-09-04",
+    null
+   ]
+  ],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Toe tag: not yet issued.",
+  "item": "crew socks",
+  "phrase": "not yet issued",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The footnotes are mostly bones.",
+  "item": "crew socks",
+  "phrase": "The footnotes are mostly bones",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "I walked it off. It came with me.",
+  "item": "crew socks",
+  "phrase": "I walked it off. It came with me",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "I walked it off. It came with me.",
+  "item": "crew socks",
+  "phrase": "I walked it off",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "I walked it off. It came with me.",
+  "item": "crew socks",
+  "phrase": "It came with me",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The feet are unsupervised.",
+  "item": "crew socks",
+  "phrase": "The feet are unsupervised",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "This pocket is where I keep my last nerve.",
+  "item": "tee",
+  "phrase": "This pocket is where I keep my last nerve",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Cotton outside. Chaos in the seams.",
+  "item": "tee",
+  "phrase": "Cotton outside. Chaos in the seams",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Cotton outside. Chaos in the seams.",
+  "item": "tee",
+  "phrase": "Cotton outside",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Cotton outside. Chaos in the seams.",
+  "item": "tee",
+  "phrase": "Chaos in the seams",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "My anxiety has a relaxed fit.",
+  "item": "tee",
+  "phrase": "My anxiety has a relaxed fit",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Chest day. The heart was not consulted.",
+  "item": "tee",
+  "phrase": "Chest day. The heart was not consulted",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Chest day. The heart was not consulted.",
+  "item": "tee",
+  "phrase": "Chest day",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Chest day. The heart was not consulted.",
+  "item": "tee",
+  "phrase": "The heart was not consulted",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "My worries have unionized.",
+  "item": "tee",
+  "phrase": "My worries have unionized",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "My back has a backstory.",
+  "item": "tee",
+  "phrase": "My back has a backstory",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The bones are fine. It's the occupant.",
+  "item": "tee",
+  "phrase": "The bones are fine. It's the occupant",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The bones are fine. It's the occupant.",
+  "item": "tee",
+  "phrase": "The bones are fine",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The bones are fine. It's the occupant.",
+  "item": "tee",
+  "phrase": "It's the occupant",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Everything I bottled up is carbonated.",
+  "item": "tee",
+  "phrase": "Everything I bottled up is carbonated",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The family jewels have security.",
+  "item": "boxers",
+  "phrase": "The family jewels have security",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Room for growth.",
+  "item": "boxers",
+  "phrase": "Room for growth",
+  "total": 2,
+  "live": 1,
+  "live_class25": [],
+  "live_exact_any_class": [
+   [
+    "ROOM FOR GROWTH",
+    [
+     "IC 041"
+    ],
+    [
+     "WillowTree LLC (LIMITED LIABILITY COMPANY; VIRGINIA, USA)"
+    ]
+   ]
+  ]
+ },
+ {
+  "caption": "The crack is structural.",
+  "item": "boxers",
+  "phrase": "The crack is structural",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Two nuts. Zero strategy.",
+  "item": "boxers",
+  "phrase": "Two nuts. Zero strategy",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Two nuts. Zero strategy.",
+  "item": "boxers",
+  "phrase": "Two nuts",
+  "total": 2,
+  "live": 1,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Two nuts. Zero strategy.",
+  "item": "boxers",
+  "phrase": "Zero strategy",
+  "total": 2,
+  "live": 2,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "My hormones have a group chat.",
+  "item": "boxers",
+  "phrase": "My hormones have a group chat",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "My cramps are doing parkour.",
+  "item": "boxers",
+  "phrase": "My cramps are doing parkour",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "This peach is off duty.",
+  "item": "boxers",
+  "phrase": "This peach is off duty",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "The cotton coven.",
+  "item": "boxers",
+  "phrase": "The cotton coven",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Potential souls wiped on these.",
+  "item": "boxers",
+  "phrase": "Potential souls wiped on these",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Many bones have been here.",
+  "item": "boxers",
+  "phrase": "Many bones have been here",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "Someone was just here.",
+  "item": "boxers",
+  "phrase": "Someone was just here",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ },
+ {
+  "caption": "How they cum and go.",
+  "item": "boxers",
+  "phrase": "How they cum and go",
+  "total": 0,
+  "live": 0,
+  "live_class25": [],
+  "live_exact_any_class": []
+ }
+]
