@@ -690,6 +690,7 @@
     $("#pdImg").src = pics[gi].src; $("#pdImg").alt = `${cur.color} ${cur.typeLabel.toLowerCase()}, ${cur.name}: ${pics[gi].alt}`;
     $("#gCount").textContent = `${gi + 1} / ${pics.length}`;
     $("#gThumbs").querySelectorAll(".g-thumb").forEach((b, k) => b.setAttribute("aria-current", k === gi));
+    if (zm.open) zShow();
   }
   $("#gPrev").addEventListener("click", () => show(gi - 1));
   $("#gNext").addEventListener("click", () => show(gi + 1));
@@ -698,9 +699,51 @@
     if (e.key === "ArrowLeft") { show(gi - 1); e.preventDefault(); }
     if (e.key === "ArrowRight") { show(gi + 1); e.preventDefault(); }
   });
-  let sx = null;
-  $("#pdImgWrap").addEventListener("pointerdown", e => { sx = e.clientX; });
-  $("#pdImgWrap").addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) show(gi + (e.clientX < sx ? 1 : -1)); sx = null; });
+  let sx = null, swiped = false;
+  $("#pdImgWrap").addEventListener("pointerdown", e => { sx = e.clientX; swiped = false; });
+  $("#pdImgWrap").addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) { swiped = true; show(gi + (e.clientX < sx ? 1 : -1)); } sx = null; });
+
+  // ---------- full-screen picture: tap the picture (or the corner button) ----------
+  // Own history step so phone Back closes only the full-screen view and leaves the product open.
+  const zm = $("#zoom"), zImg = $("#zoomImg");
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  function zShow() {
+    zImg.classList.remove("zin"); zImg.style.transformOrigin = "";
+    zImg.src = pics[gi].src; zImg.alt = $("#pdImg").alt;
+    $("#zCount").textContent = `${gi + 1} / ${pics.length}`;
+    $("#zPrev").hidden = $("#zNext").hidden = $("#zCount").hidden = pics.length < 2;
+    $("#zHint").textContent = fine.matches ? "Click to zoom in" : "Pinch to zoom";
+  }
+  function openZoom() {
+    if (zm.open || !pics.length) return;
+    zShow(); zm.showModal();
+    try { history.pushState({ dlg: 1, zoom: 1 }, "", location.href); } catch {}
+    track("picture_fullscreen", { product: cur && cur.slug, picture: gi + 1 });
+  }
+  $("#pdImgWrap").addEventListener("click", e => {
+    if (e.target.closest(".g-nav")) return;
+    if (swiped) { swiped = false; return; }
+    openZoom();
+  });
+  $("#zPrev").addEventListener("click", () => show(gi - 1));
+  $("#zNext").addEventListener("click", () => show(gi + 1));
+  zm.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { show(gi - 1); e.preventDefault(); }
+    if (e.key === "ArrowRight") { show(gi + 1); e.preventDefault(); }
+  });
+  // mouse: click toggles a 2.2x close-up that follows the pointer; touch: the browser's own pinch zoom
+  const zOrigin = e => { const r = zImg.getBoundingClientRect(); zImg.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; };
+  zImg.addEventListener("click", e => { if (!fine.matches) return; zOrigin(e); const z = zImg.classList.toggle("zin"); $("#zHint").textContent = z ? "Click to zoom out" : "Click to zoom in"; });
+  zImg.addEventListener("mousemove", e => { if (zImg.classList.contains("zin")) zOrigin(e); });
+  let zx = null, zn = 0;
+  zm.addEventListener("pointerdown", e => { zn++; zx = zn === 1 && e.pointerType !== "mouse" ? e.clientX : null; });
+  zm.addEventListener("pointercancel", () => { zn = Math.max(0, zn - 1); zx = null; });
+  zm.addEventListener("pointerup", e => {
+    zn = Math.max(0, zn - 1);
+    const zoomed = window.visualViewport && visualViewport.scale > 1.05;
+    if (zx !== null && !zoomed && Math.abs(e.clientX - zx) > 40) show(gi + (e.clientX < zx ? 1 : -1));
+    zx = null;
+  });
 
   // ---------- size guide (per item type; numbers come from config.js) ----------
   const GUIDE = {
@@ -765,7 +808,11 @@
   // the browser restores an old scroll position when we step history back; hold the page where it is instead
   const holdY = y => { const f = () => { if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: "instant" }); }; f(); requestAnimationFrame(f); };
   const anyOpen = () => !!document.querySelector("dialog[open]");
-  document.querySelectorAll("dialog").forEach(d => {
+  zm.addEventListener("close", () => {   // closed by ×, Esc or tap outside the picture: drop its history step
+    zImg.classList.remove("zin");
+    if (!backClosing && history.state && history.state.zoom) { skipPop = true; keepY = scrollY; history.back(); }
+  });
+  document.querySelectorAll("dialog:not([data-nohist])").forEach(d => {
     const show = d.showModal.bind(d);
     // scrollRestoration is stored per history entry and used when returning TO it: set it on the page's entry before adding the pop-up step
     d.showModal = () => { if (!(history.state && history.state.dlg)) { try { history.scrollRestoration = "manual"; } catch {} history.pushState({ dlg: 1 }, "", location.href); } show(); };
@@ -775,6 +822,7 @@
     });
   });
   window.addEventListener("popstate", () => {
+    if (zm.open && !skipPop) { backClosing = true; zm.close(); backClosing = false; return; }   // Back from full screen: product stays open
     if (skipPop || anyOpen()) { backNav = true; setTimeout(() => { backNav = false; }, 50); }   // only when Back is closing a pop-up, not for a new #product link
     setTimeout(() => { try { if (!(history.state && history.state.dlg)) history.scrollRestoration = "auto"; } catch {} }, 0);   // normal restore for real page visits
     if (skipPop) { skipPop = false; if (keepY != null) { holdY(keepY); keepY = null; } return; }

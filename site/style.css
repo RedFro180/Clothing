@@ -1811,3 +1811,30 @@ html.has-reviews .hero-head h1.hero-brand { position: absolute; width: 1px; heig
 .rev-rate label { display: flex; align-items: center; gap: 4px; min-height: 36px; }
 .rev-row2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
 @media (max-width: 420px) { .rev-row2 { grid-template-columns: 1fr; } .revs-sum { grid-template-columns: 1fr; } }
+
+/* ===== FULL-SCREEN PICTURE (tap the product picture) ===== */
+/* controls are absolute inside the fixed dialog (not fixed): with a pop-up open the phone layout can be wider than the screen */
+.pd-img { cursor: zoom-in; }
+.pd-img .g-nav { cursor: pointer; }
+.g-full { position: absolute; top: 10px; left: 10px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  display: grid; place-items: center; background: rgba(21,21,21,.62); color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+.g-full svg { width: 20px; height: 20px; }
+.g-full:hover { background: rgba(21,21,21,.85); }
+.g-full:focus-visible { outline: 3px solid #b3121b; outline-offset: 2px; }
+@media (pointer: coarse) { .g-full::after { content: ""; position: absolute; inset: -4px; } }   /* 48px tap area */
+dialog.zoom { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: 0; border-radius: 0; box-shadow: none; background: #e8e2d6; overflow: hidden; color: #1a1714; }
+dialog.zoom[open] { display: block; }
+dialog.zoom::backdrop { background: #e8e2d6; }
+.zoom #zoomImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none;
+  padding: max(56px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(44px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  box-sizing: border-box; touch-action: pinch-zoom; transition: transform .25s ease; }
+@media (hover: hover) and (pointer: fine) { .zoom #zoomImg { cursor: zoom-in; } .zoom #zoomImg.zin { cursor: zoom-out; transform: scale(2.2); } }
+.zoom .x { position: absolute; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 3; width: 48px; height: 48px;
+  background: rgba(21,21,21,.78); color: #fff; font-size: 30px; }
+.zoom .x:focus-visible, .zoom .g-nav:focus-visible { outline: 3px solid #b3121b; outline-offset: 2px; }
+.zoom .g-nav { position: absolute; z-index: 3; width: 52px; height: 52px; }
+.zoom .g-prev { left: max(12px, env(safe-area-inset-left)); } .zoom .g-next { right: max(12px, env(safe-area-inset-right)); }
+.zoom .g-count { position: absolute; z-index: 3; bottom: max(14px, env(safe-area-inset-bottom)); right: auto; left: 50%; transform: translateX(-50%); font-size: 13px; }
+.zoom-hint { position: absolute; z-index: 3; top: max(22px, env(safe-area-inset-top)); left: 16px; font-size: 13px; color: #4a4239; }
+@media (prefers-reduced-motion: reduce) { .zoom #zoomImg { transition: none; } }

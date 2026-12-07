@@ -340,6 +340,7 @@
     <div class="pd-gallery">
       <div class="pd-img" id="pdImgWrap">
         <img id="pdImg" alt="">
+        <button type="button" class="g-full" id="gFull" aria-label="Show picture full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="g-nav g-prev" id="gPrev" aria-label="Previous picture">&#8249;</button>
         <button type="button" class="g-nav g-next" id="gNext" aria-label="Next picture">&#8250;</button>
         <span class="g-count" id="gCount" aria-live="polite"></span>
@@ -391,6 +392,16 @@
       <button class="link" id="pdShare" type="button">Copy link to this item</button></div>
     </div>
   </div>
+</dialog>
+
+<!-- full-screen product picture (opened from the product pop-up) -->
+<dialog id="zoom" class="zoom" aria-label="Full-screen picture" data-nohist>
+  <button class="x" data-close type="button" aria-label="Close full screen">&times;</button>
+  <img id="zoomImg" alt="" draggable="false">
+  <button type="button" class="g-nav g-prev" id="zPrev" aria-label="Previous picture">&#8249;</button>
+  <button type="button" class="g-nav g-next" id="zNext" aria-label="Next picture">&#8250;</button>
+  <span class="g-count" id="zCount" aria-live="polite"></span>
+  <span class="zoom-hint" id="zHint" aria-hidden="true"></span>
 </dialog>
 
 <!-- recently viewed -->
