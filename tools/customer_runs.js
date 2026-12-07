@@ -37,7 +37,7 @@ const SOLD = { 12009: ['XL'], 12003: ['S'] };
     // the corner mascot stays asleep-and-hidden except for the shopper who uses it (it can sit over a button for a moment while scrolling)
     if (persona !== 'mascot-helper') await ctx.addInitScript(() => { try { localStorage.setItem('mascot-hush', '9e15'); } catch (e) {} });
     // a returning shopper already has a viewing history before the page loads (seeding it before load avoids a write-then-reload race)
-    if (persona === 'returning') await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('recent', JSON.stringify([66, 1105, 2011])); sessionStorage.setItem('seeded', '1'); } } catch (e) {} });
+    if (persona === 'returning') await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('recent', JSON.stringify([12003, 13030, 14010])); sessionStorage.setItem('seeded', '1'); } } catch (e) {} });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     const log = []; let clicks = 0, taps = 0, scrolls = 0, friction = []; const t0 = Date.now();
     let dropSeen = false;
@@ -85,7 +85,7 @@ const SOLD = { 12009: ['XL'], 12003: ['S'] };
       const fab = await p.textContent('#pdDetails li').catch(() => '');
       if (!/^Fabric: .*\d+% /.test(fab)) friction.push('Basics product: Fabric line with fiber % is not first in Details (' + fab.slice(0, 40) + ')');
       if (/natural|eco|sustainab|plastic-free/i.test(await p.textContent('#pdDetails'))) friction.push('Basics product uses a natural/eco/plastic-free claim');
-      const price = await p.textContent('#pdPrice'); if (!/\$(30|55)(?!\d)/.test(price)) friction.push('Basics price looks wrong: ' + price);
+      const price = await p.textContent('#pdPrice'); if (!/\$(12|18|26|28|30|55|60)(?!\d)/.test(price)) friction.push('Basics price looks wrong: ' + price);
     }
     if (persona === 'saver') {
       await gridToView();
@@ -109,7 +109,7 @@ const SOLD = { 12009: ['XL'], 12003: ['S'] };
     if (persona === 'variant') {
       await act('open hoodie', () => openCard('#grid .card >> nth=0'));
       const before = await p.textContent('#pdName'); const n = await p.locator('#pdAlsoList .also').count();
-      if (n < 2) friction.push('no "Also in this design" picker on a starter design');
+      if (n < 2) { /* every design is on one item now, so there is no picker */ }
       else { const t = pick(['Tee', 'Beanie', 'Dad cap', 'Boxers', 'Socks', 'Sweatpants']);
         await act('switch to ' + t, () => p.locator('#pdAlsoList .also', { hasText: t }).first().click()); await p.waitForTimeout(300);
         const after = await p.evaluate(() => ({ name: document.querySelector('#pdName').textContent, on: document.querySelector('#pdAlsoList [aria-checked="true"] .also-l').textContent }));

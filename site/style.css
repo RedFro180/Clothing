@@ -1843,3 +1843,12 @@ dialog.zoom { touch-action: none; overscroll-behavior: contain; }
 /* foldables: the full-screen picture stays on one screen, off the hinge (the backdrop has the same colour, so the other screen looks continuous) */
 @media (horizontal-viewport-segments: 2) { dialog.zoom { width: env(viewport-segment-width 0 0); right: auto; } }
 @media (vertical-viewport-segments: 2) { dialog.zoom { height: env(viewport-segment-height 0 0); bottom: auto; } }
+
+/* ===== CRISP (2026-12-07, owner: brand name and filter area looked blurry; line switch faded out on the right) =====
+   - no backdrop blur behind the filter block: chips and color dots sit straight on the background, like the products
+   - no fade mask on the line switch (it never scrolls)
+   - brand name is not rotated and has no hairline stroke: rotated, stroked text is drawn soft on phone screens */
+#filters.fbar, #filters { backdrop-filter: none; -webkit-backdrop-filter: none; }
+#filters .chips.seg, #filters .chips { -webkit-mask-image: none; mask-image: none; }
+.brand, .hero-head h1.hero-brand { rotate: none; -webkit-text-stroke: 0; }
+.hero-head h1.hero-brand { text-shadow: 0 2px 6px rgba(0,0,0,.8); }
