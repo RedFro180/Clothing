@@ -61,7 +61,7 @@ const SOLD = { 12009: ['XL'], 12003: ['S'] };
     }
     if (persona === 'theme') { await gridToView(); const t = pick(['rot', 'anatomy', 'decay', 'organs']); await act('search theme "' + t + '"', () => p.fill('#fSearch', t)); await p.waitForTimeout(300);
       if (!(await p.locator('#grid .card').count())) friction.push(`theme search "${t}" found nothing`); await act('open a result', () => openCard('#grid .card >> nth=' + Math.floor(rnd() * 4))); }
-    if (persona === 'color') { await gridToView(); const c = pick(['Dusty rose', 'Oxblood', 'Indigo']);
+    if (persona === 'color') { await gridToView(); const c = pick(['Rose', 'Oxblood', 'Indigo']);
       const chip = p.locator('[data-for="fColor"] .chip', { hasText: c }); const inView = await chip.evaluate(e => { const r = e.getBoundingClientRect(); return r.right <= innerWidth && r.left >= 0; });
       if (!inView) friction.push(`color "${c}" chip off-screen; had to swipe the row`);
       await act('color chip ' + c, () => chip.click()); await act('open a result', () => openCard('#grid .card >> nth=0')); }

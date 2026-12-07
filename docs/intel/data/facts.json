@@ -43,30 +43,37 @@
  },
  {
   "group": "Pricing & margin",
-  "fact": "Basics hoodie (80/20, plastisol)",
-  "value": "$55; cost ~$20-22 -> ~60% margin",
-  "note": "US blank IND4000-class + US print $21.75; custom Pakistan $20 (est.)",
+  "fact": "Common hoodie (80/20, full-color print)",
+  "value": "$70; cost ~$30.72 -> 53% on your site",
+  "note": "IND4000 blank $21.77 + full-color DTF ~$7 + label/packaging, 48 pcs (est., Dec 2026)",
   "link": "https://www.bluecotton.com/blog/garment/ss4500-vs-ind4000/"
  },
  {
   "group": "Pricing & margin",
-  "fact": "Basics hoodie on TikTok Shop with creator",
-  "value": "~21% (est.)",
-  "note": "$55 - 8% - 15% - $9 ship = $33.35 left; minus $21.75 cost",
+  "fact": "Common hoodie on TikTok Shop with creator",
+  "value": "~19% (est.)",
+  "note": "$70 - 8% - 15% - $9.95 label = $43.95 left; minus $30.72 cost",
   "link": "https://www.weareuncapped.com/blog/tiktok-shop-fees"
  },
  {
   "group": "Pricing & margin",
-  "fact": "Basics tee / coach jacket",
-  "value": "$30 (~64%) / $70 (~55%)",
-  "note": "Tee US blank+print $10.80; jacket Augusta 3100 + nylon print $31.60 (est.)",
+  "fact": "Common tee / sweatpants / beanie / dad cap",
+  "value": "$35 (48%) / $60 (48%) / $30 (54%) / $30 (36%)",
+  "note": "On your site; costs $17 / $29.06 / $12.75 / $18.04 at 48 pcs (est.)",
   "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/value-line-manufacturing.md"
  },
  {
   "group": "Pricing & margin",
-  "fact": "Natural other items (price, margin w/ paid US maker)",
-  "value": "Tee $60 31%; sweats $140 47%; socks $24 58%; beanie $40 47%; cap $40 56%; boxers $38 ~40%",
-  "note": "Only socks and caps clear 50% US-made; overseas full package hits 50%+ (est.)",
+  "fact": "Common boxer briefs / crew socks",
+  "value": "$20 (6%) / $15 (14%) on your site; lose money on TikTok Shop",
+  "note": "Costs $17.95 / $12.12 (est.); a $7.69 label you pay on TikTok is more than the profit",
+  "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/value-line-manufacturing.md"
+ },
+ {
+  "group": "Pricing & margin",
+  "fact": "Natural other items (price, kept on your site)",
+  "value": "Tee $60 28%; sweats $140 44%; socks $24 54%; beanie $60 62%; cap $60 67%; boxers $38 36%",
+  "note": "Paid US maker costs (est.); hats raised from $40 to $60 on 2026-12-07",
   "link": "https://github.com/RedFro180/Clothing/blob/claude/dark-humor-apparel-brand-mbgd2e/docs/other-products.md"
  },
  {

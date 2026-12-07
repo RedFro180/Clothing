@@ -1,0 +1,128 @@
+[
+ {
+  "id": "n-hoodie",
+  "line": "Natural",
+  "item": "Hoodie",
+  "price": 150,
+  "cost": 72,
+  "cost_basis": "US sewer, paid US maker incl. dye/print, own time, packaging (docs/other-products.md, est.)",
+  "ship_cost": 9.95
+ },
+ {
+  "id": "n-tee",
+  "line": "Natural",
+  "item": "Tee",
+  "price": 60,
+  "cost": 41,
+  "cost_basis": "paid US maker incl. dye/print, own time, packaging (docs/other-products.md, est.)",
+  "ship_cost": 7.69
+ },
+ {
+  "id": "n-sweatpants",
+  "line": "Natural",
+  "item": "Sweatpants",
+  "price": 140,
+  "cost": 74,
+  "cost_basis": "paid US maker incl. dye/print, own time, packaging (docs/other-products.md, est.)",
+  "ship_cost": 9.95
+ },
+ {
+  "id": "n-boxers",
+  "line": "Natural",
+  "item": "Boxers",
+  "price": 38,
+  "cost": 23,
+  "cost_basis": "paid US maker incl. dye/print, own time, packaging (docs/other-products.md, est.)",
+  "ship_cost": 7.69
+ },
+ {
+  "id": "n-socks",
+  "line": "Natural",
+  "item": "Crew socks",
+  "price": 24,
+  "cost": 10,
+  "cost_basis": "paid US maker incl. dye/print, own time, packaging (docs/other-products.md, est.); factory knit, MOQ ~144",
+  "ship_cost": 7.69
+ },
+ {
+  "id": "n-beanie",
+  "line": "Natural",
+  "item": "Beanie",
+  "price": 60,
+  "cost": 21,
+  "cost_basis": "paid US maker incl. dye/print, own time, packaging (docs/other-products.md, est.)",
+  "ship_cost": 7.69
+ },
+ {
+  "id": "n-cap",
+  "line": "Natural",
+  "item": "Dad cap",
+  "price": 60,
+  "cost": 18,
+  "cost_basis": "paid US maker incl. dye/print, own time, packaging (docs/other-products.md, est.)",
+  "ship_cost": 7.69
+ },
+ {
+  "id": "c-hoodie",
+  "line": "Common",
+  "item": "Hoodie",
+  "price": 70,
+  "cost": 30.72,
+  "cost_basis": "IND4000 blank $21.77 + full-color DTF print and press ~$7 + label/packaging $1.95, 48 pcs (seen blank price; print est., Dec 2026)",
+  "ship_cost": 9.95
+ },
+ {
+  "id": "c-tee",
+  "line": "Common",
+  "item": "Tee",
+  "price": 35,
+  "cost": 17,
+  "cost_basis": "Comfort Colors 1717 blank ~$8 + full-color DTF ~$7 + label/packaging $1.95, 48 pcs (est.)",
+  "ship_cost": 7.69
+ },
+ {
+  "id": "c-sweatpants",
+  "line": "Common",
+  "item": "Sweatpants",
+  "price": 60,
+  "cost": 29.06,
+  "cost_basis": "IND20PNT blank $21.36 + 1-color print ~$5.75 + label/packaging $1.95, 48 pcs (seen blank price; print est.)",
+  "ship_cost": 9.95
+ },
+ {
+  "id": "c-boxers",
+  "line": "Common",
+  "item": "Boxer briefs / boyshorts",
+  "price": 20,
+  "cost": 17.95,
+  "cost_basis": "US blank ~$12 + small DTF print ~$4 + label/packaging $1.95 (est.; no US wholesale 95/5 blank found; print-on-demand is ~$21–25)",
+  "ship_cost": 7.69
+ },
+ {
+  "id": "c-socks",
+  "line": "Common",
+  "item": "Crew socks",
+  "price": 15,
+  "cost": 12.12,
+  "cost_basis": "Custom knit, US-made, 120 pairs $11.42 + packaging $0.70 (Sock Club price seen Dec 2026; 30–59 pairs is $18.99)",
+  "ship_cost": 7.69
+ },
+ {
+  "id": "c-beanie",
+  "line": "Common",
+  "item": "Beanie",
+  "price": 30,
+  "cost": 12.75,
+  "cost_basis": "Acrylic blank ~$4.50 + cuff embroidery ~$5.50 + digitizing $0.80 + label/packaging $1.95, 48 pcs (embroidery est.)",
+  "ship_cost": 7.69
+ },
+ {
+  "id": "c-cap",
+  "line": "Common",
+  "item": "Dad cap",
+  "price": 30,
+  "cost": 18.04,
+  "cost_basis": "Yupoong 6245CM blank $8.29 + front embroidery ~$7 + digitizing $0.80 + label/packaging $1.95, 48 pcs (embroidery est.)",
+  "ship_cost": 7.69
+ }
+]

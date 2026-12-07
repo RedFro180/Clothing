@@ -232,3 +232,21 @@ With preorders, most of the run is paid by customers before you order. Your cash
 - Brand tiers: [Glossy – Off-White diffusion](https://www.glossy.co/fashion/the-off-white-guide-to-the-new-diffusion-line/), [BoF – diffusion lines](https://www.businessoffashion.com/articles/news-analysis/diffusion-lines-still-make-sense/), [Kellogg outlet study](https://insight.kellogg.northwestern.edu/article/does-opening-an-outlet-store-hurt-existing-sales), [HubSpot brand dilution](https://blog.hubspot.com/marketing/brand-dilution)
 - Legal: [FTC wedding gown labels guide](https://webarchive.library.unt.edu/web/20130214034925/http://business.ftc.gov/documents/bus39-wedding-gown-labels-unveiling-requirements), [FTC 2014 textile rule changes](https://search.ftc.gov/news-events/news/press-releases/2014/03/ftc-issues-changes-textile-labeling-rules), [Green Guides 16 CFR 260](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260), [FTC Green Guides summary](https://www.ftc.gov/system/files/documents/plain-language/Environmental%20Claims%20Summary%20of%20the%20Green%20Guides.pdf)
 - Labels: [Apliiq woven labels](https://www.apliiq.com/customize/subscriptions/woven-labels/Flat-Woven-Label-2-X-1-), [Alibaba woven labels](https://www.alibaba.com/product-introduction/Low-Moq-Custom-High-Density-Logo_1600442522643.html), [Custom Hat woven labels](https://customhat.us.com/patches/woven-labels)
+
+## 9. Common line: cost per item at the 2026-12-07 prices
+
+Research date 2026-12-07. Per unit at 48 pieces (socks at 120 pairs). "Seen" = price read on the seller's page; "est." = estimate. Label $1.25 and packaging $0.70 are added to each (socks: packaging only). Own time is not included. These feed `docs/intel/data/products.json` and the dashboard's "What you keep" table.
+
+| Item | Price | Cost (mid) | Low–high | What it is made of |
+|---|---|---|---|---|
+| Hoodie | $70 | $30.72 | $27.61–35.80 | IND4000 blank $21.77 (seen, ShirtSpace) + full-color DTF transfer and pressing ~$7 (transfer $4.60–6.66 seen; press fee est.) |
+| Tee | $35 | $17.00 | — | Comfort Colors 1717 ~$8 + full-color DTF ~$7 (est.) |
+| Sweatpants | $60 | $29.06 | $16.18–31.30 | IND20PNT blank $21.36 (seen) + 1-color print ~$5.75 (est.). Low uses Gildan 18200, which is 50/50, not 80/20 |
+| Boxer briefs / boyshorts | $20 | $17.95 | $13.60–23.30 | Blank ~$12 + small DTF ~$4 (both est.). No US wholesale 95/5 blank was found; Los Angeles Apparel 44015 brief is $15.53 (seen). Print-on-demand all-over boxer briefs are $20.76 (Printful, seen) to $25.45 and are polyester |
+| Crew socks | $15 | $12.12 | $11.48–19.79 | Custom knit, Sock Club (seen): $11.42 US-made at 120 pairs, $14.24 at 60–119, $18.99 at 30–59 |
+| Beanie | $30 | $12.75 | $9.73–16.10 | Acrylic blank $3.61–5.26 (seen) + cuff embroidery ~$5.50 (est.) + digitizing $25–50 once |
+| Dad cap | $30 | $18.04 | $14.37–23.68 | Yupoong 6245CM $7.25–10.84 + front embroidery ~$7 (est.; one shop lists 8,000 stitches at $9.50 for 12–23 pcs, caps +$2) + digitizing |
+
+Not verified: contract pressing fees for supplied transfers, contract embroidery prices at 48 pieces, and any wholesale price behind a login (S&S Activewear).
+
+Fees used on the dashboard: Shopify 2.9% + 30¢; TikTok Shop 8% budgeted (published apparel rate 6%; no TikTok document found for 8%) plus 15% creator commission; Square in person 2.6% + 15¢ (third-party page, Jul 2026); Etsy 6.5% + 3% + 25¢ + 20¢ listing (Offsite Ads 15% extra when a sale comes from one). USPS Ground Advantage commercial, zone 5, July 2026 base: up to 15.99 oz $7.69, 1 lb $8.74, 2 lb $9.95 (holiday pricing to Jan 17, 2027 is about 55¢ higher).

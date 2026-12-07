@@ -1,0 +1,52 @@
+[
+ {
+  "id": "site",
+  "channel": "Your site (Shopify)",
+  "short": "Your site",
+  "pct": 2.9,
+  "fixed": 0.3,
+  "commission": 0,
+  "seller_ships": "no",
+  "note": "Shopify Payments 2.9% + 30¢ per order. The buyer pays shipping."
+ },
+ {
+  "id": "tiktok",
+  "channel": "TikTok Shop",
+  "short": "TikTok Shop",
+  "pct": 8,
+  "fixed": 0,
+  "commission": 0,
+  "seller_ships": "yes",
+  "note": "8% referral fee budgeted (TikTok's published apparel rate is 6%; sellers report 8% since Aug 2026: check your first settlement). Counted with free shipping paid by you, which is common on TikTok Shop but not required."
+ },
+ {
+  "id": "tiktok_creator",
+  "channel": "TikTok Shop + creator",
+  "short": "TikTok + creator",
+  "pct": 8,
+  "fixed": 0,
+  "commission": 15,
+  "seller_ships": "yes",
+  "note": "Same as TikTok Shop plus a 15% creator commission (typical range 10–20%)."
+ },
+ {
+  "id": "inperson",
+  "channel": "In person (card reader)",
+  "short": "In person",
+  "pct": 2.6,
+  "fixed": 0.15,
+  "commission": 0,
+  "seller_ships": "no",
+  "note": "Square card-present rate 2.6% + 15¢ (third-party page, Jul 2026). No shipping. Booth fees and travel are not included."
+ },
+ {
+  "id": "etsy",
+  "channel": "Etsy",
+  "short": "Etsy",
+  "pct": 9.5,
+  "fixed": 0.45,
+  "commission": 0,
+  "seller_ships": "no",
+  "note": "6.5% transaction fee + 3% + 25¢ payment fee + 20¢ listing. The buyer pays shipping, and Etsy also charges its fees on the shipping amount (not counted here). A sale that comes from an Etsy Offsite Ad costs 15% more."
+ }
+]
