@@ -85,7 +85,7 @@ const SOLD = { 12009: ['XL'], 12003: ['S'] };
       const fab = await p.textContent('#pdDetails li').catch(() => '');
       if (!/^Fabric: .*\d+% /.test(fab)) friction.push('Basics product: Fabric line with fiber % is not first in Details (' + fab.slice(0, 40) + ')');
       if (/natural|eco|sustainab|plastic-free/i.test(await p.textContent('#pdDetails'))) friction.push('Basics product uses a natural/eco/plastic-free claim');
-      const price = await p.textContent('#pdPrice'); if (!/\$(12|18|26|28|30|55|60)(?!\d)/.test(price)) friction.push('Basics price looks wrong: ' + price);
+      const price = await p.textContent('#pdPrice'); if (!/\$(15|20|30|35|60|70)(?!\d)/.test(price)) friction.push('Basics price looks wrong: ' + price);
     }
     if (persona === 'saver') {
       await gridToView();
