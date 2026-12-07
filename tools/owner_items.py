@@ -95,11 +95,39 @@ OWNER_ITEMS = [
      "a rib cage diagram with a sad ghost curled up inside", "rib cage ribs ghost anatomy diagram sad", "M", "tees-b", 3, U, (.1, .1, .9, .95)),
     (33, "tee", "everything-i-bottled-up-is-carbonated", "Everything I bottled up is carbonated.", "Dusty rose", "grief",
      "a cartoon skeleton opening a bottle as little ghosts fizz out", "skeleton bottle soda fizz ghosts bottled up feelings", "M", "tees-b", 4, U, (.1, .1, .95, .98)),
+    # ---- more boxers (2026-12-07, 3 more sheets)
+    (34, "underwear", "the-family-jewels-have-security", "The family jewels have security.", "Charcoal", "anatomy",
+     "two skeleton guards in sunglasses beside a safe with two diamonds", "skeleton guards safe diamonds family jewels security", "M", "boxers-d", 1, U, (.15, .1, .85, .8)),
+    (35, "underwear", "room-for-growth", "Room for growth.", "Cream", "grief",
+     "a seedling in a clay pot", "plant seedling pot growth", "L", "boxers-d", 2, U, (.25, .15, .75, .8)),
+    (36, "underwear", "the-crack-is-structural", "The crack is structural.", "Indigo", "anatomy",
+     "a skeleton building inspector studying a cracked brick wall, printed on the back", "skeleton inspector hard hat brick wall crack back print", "M", "boxers-d", 3, U, (.1, .1, .9, .9)),
+    (37, "underwear", "two-nuts-zero-strategy", "Two nuts. Zero strategy.", "Brown", "grief",
+     "two confused acorns over a chess board", "acorns nuts chess confused", "L", "boxers-d", 4, U, (.1, .1, .9, .9)),
+    (38, "underwear", "my-hormones-have-a-group-chat", "My hormones have a group chat.", "Black", "grief",
+     "angry little characters shouting around a phone full of messages", "hormones group chat phone mood period", "L", "boxers-e", 1, U, (.1, .1, .9, .9)),
+    (39, "underwear", "my-cramps-are-doing-parkour", "My cramps are doing parkour.", "Plum", "anatomy",
+     "lightning bolt characters vaulting over a pelvis bone", "cramps period parkour lightning pelvis bone", "M", "boxers-e", 2, U, (.1, .1, .9, .9)),
+    (40, "underwear", "this-peach-is-off-duty", "This peach is off duty.", "Rust", "grief",
+     "a peach in sunglasses on a deck chair, printed on the back", "peach sunglasses deck chair off duty back print", "L", "boxers-e", 3, U, (.1, .1, .9, .9)),
+    (41, "underwear", "the-cotton-coven", "The cotton coven.", "Sage", "grief",
+     "sleeping cotton bolls in witch hats with moons and stars, all over", "cotton witch hat coven moon stars all-over pattern", "L", "boxers-e", 4, U, (.1, .05, .8, .7)),
+    (42, "underwear", "potential-souls-wiped-on-these", "Potential souls wiped on these.", "Black", "grief",
+     "three tired ghosts with tissues walking away from a cotton plant, printed on the back", "ghosts tissues cotton plant adult humor back print", "H", "boxers-f", 1, U, (.05, .05, .95, .9)),
+    (43, "underwear", "many-bones-have-been-here", "Many bones have been here.", "Oxblood", "anatomy",
+     "skeleton archaeologists digging up bones in a marked grid, printed on the back", "skeleton archaeologist dig bones adult humor back print", "H", "boxers-f", 2, U, (.05, .05, .95, .9)),
+    (44, "underwear", "someone-was-just-here", "Someone was just here.", "Charcoal", "grief",
+     "a ghost in a top hat slipping out past a do-not-disturb sign, printed on the back", "ghost top hat door do not disturb adult humor back print", "H", "boxers-f", 3, U, (.05, .05, .95, .9)),
+    (45, "underwear", "how-they-cum-and-go", "How they cum and go.", "Olive", "anatomy",
+     "two dressed-up skeletons passing through a revolving door, printed on the back", "skeleton skeletons revolving door adult humor back print", "H", "boxers-f", 4, U, (.05, .05, .95, .9)),
 ]
+BACK_PRINT = {7, 21, 36, 40, 42, 43, 44, 45}      # the picture shows the back of the item
+BOYSHORTS = {38, 39, 40, 41}                      # cut like boyshorts in the owner's picture
 BACKS = {5: ("boxers-b", 2, N)}      # item number -> (sheet, cell, model) for a real back view
 ONE_ROW = {"boxers-b"}               # sheets that are 1 x 2 instead of 2 x 2
 COLOR_HEX = {"Black": "#1b1a19", "Charcoal": "#3b3937", "Indigo": "#3d4c6c", "Olive": "#555a3b", "Oxblood": "#6f2c2b",
-             "Cream": "#e6d9c2", "Taupe": "#a39078", "Brown": "#6a4a33", "Dusty rose": "#cfa39b"}
+             "Cream": "#e6d9c2", "Taupe": "#a39078", "Brown": "#6a4a33", "Dusty rose": "#cfa39b",
+             "Plum": "#4b2f40", "Rust": "#a8543f", "Sage": "#8d9b79"}
 
 def name(n, slug): return f"{n:02d}-{slug}"
 
@@ -148,7 +176,7 @@ def site_files(out):
     for row in OWNER_ITEMS:
         n, kind, slug, color, alt = row[0], row[1], row[2], row[4], row[6]
         nm = name(n, slug); what = f"{color} {WORD[kind]}"
-        view = "back" if n == 7 or n == 21 else "front"
+        view = "back" if n in BACK_PRINT else "front"
         pics = [("", f"{what}, {view}: {alt}")]
         if n in BACKS: pics.append(("-b", f"{what}, back"))
         pics.append(("-c", "Design close-up"))

@@ -187,7 +187,7 @@ COLOR_TAGS = {"Raw hemp": "beige tan natural undyed hemp", "Unbleached cotton": 
               "Dusty rose": "pink rose", "Undyed oatmeal": "cream white beige natural off-white", "Sand": "beige tan khaki",
               "Heather grey": "gray grey", "Charcoal": "gray grey dark", "Indigo": "blue navy", "Oxblood": "red maroon burgundy wine",
               "Olive": "green army", "Plum": "purple", "Black": "black",
-              "Cream": "cream off-white ivory beige", "Taupe": "taupe grey gray beige tan", "Brown": "brown tan chocolate"}
+              "Cream": "cream off-white ivory beige", "Taupe": "taupe grey gray beige tan", "Brown": "brown tan chocolate", "Rust": "rust orange terracotta red", "Sage": "sage green light green"}
 
 TYPE_TAGS = {"tee": "tee tees t-shirt tshirt shirt hemp cotton jersey", "hats-beanie": "hat hats beanie toque knit cotton merino wool",
              "hats-cap": "hat hats cap dad cap baseball cotton twill", "underwear": "underwear boxers boxer shorts cotton woven",
@@ -366,10 +366,12 @@ def main():
     nat = {row[0]: row for row in ITEMS}
     for n, kind, slug, cap, color, theme, alt, tags, risk, *_ in OI.OWNER_ITEMS:
         fab = OI.COLOR_HEX[color]
-        place = "Print on the back" if n in (7, 21) else OWNER_PLACE[kind]
+        place = "Print on the back" if n in OI.BACK_PRINT else OWNER_PLACE[kind]
         base = {"name": cap, "sub": "", "theme": theme, "color": color, "colorNote": color, "hex": fab, "light": lum(fab) > 450,
                 "placement": place, "img": ipics[n][0]["src"]}
         clabel, cprice, csizes, cchart, cfab, cdet, cnotes, cwords = COMMON_ITEMS[kind]
+        if n in OI.BOYSHORTS:
+            clabel, cdet, cwords = "Boyshorts", ["Fitted knit boyshorts"] + cdet[1:], cwords + " boyshorts boy shorts women"
         _, typ, nlabel, nsizes, _, ndet, nnotes, *rest = nat[kind]
         word = lambda label: SINGULAR[typ] if typ != "hats" else label.lower()
         products.append({**base, "id": 13000 + n, "design": 1200 + n, "slug": slug, "type": typ, "typeLabel": clabel, "word": word(clabel),

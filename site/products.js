@@ -5004,6 +5004,1302 @@ window.CATALOG = {
     "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
     "All sales final: check the size guide"
    ]
+  },
+  {
+   "name": "The family jewels have security.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-34-the-family-jewels-have-security.webp",
+   "id": 13034,
+   "design": 1234,
+   "slug": "the-family-jewels-have-security",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton guards safe diamonds family jewels security anatomy body organs blood gray grey dark underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-34-the-family-jewels-have-security.webp",
+     "alt": "Charcoal boxers, front: two skeleton guards in sunglasses beside a safe with two diamonds"
+    },
+    {
+     "src": "img/items-34-the-family-jewels-have-security-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Charcoal",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The family jewels have security.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-34-the-family-jewels-have-security.webp",
+   "id": 14034,
+   "design": 1334,
+   "slug": "the-family-jewels-have-security-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton guards safe diamonds family jewels security anatomy body organs blood gray grey dark underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-34-the-family-jewels-have-security.webp",
+     "alt": "Charcoal boxers, front: two skeleton guards in sunglasses beside a safe with two diamonds"
+    },
+    {
+     "src": "img/items-34-the-family-jewels-have-security-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Charcoal",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Room for growth.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Print on the front",
+   "img": "img/items-35-room-for-growth.webp",
+   "id": 13035,
+   "design": 1235,
+   "slug": "room-for-growth",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "plant seedling pot growth grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-35-room-for-growth.webp",
+     "alt": "Cream boxers, front: a seedling in a clay pot"
+    },
+    {
+     "src": "img/items-35-room-for-growth-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Cream",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Room for growth.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Print on the front",
+   "img": "img/items-35-room-for-growth.webp",
+   "id": 14035,
+   "design": 1335,
+   "slug": "room-for-growth-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "plant seedling pot growth grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-35-room-for-growth.webp",
+     "alt": "Cream boxers, front: a seedling in a clay pot"
+    },
+    {
+     "src": "img/items-35-room-for-growth-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Cream",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The crack is structural.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-36-the-crack-is-structural.webp",
+   "id": 13036,
+   "design": 1236,
+   "slug": "the-crack-is-structural",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton inspector hard hat brick wall crack back print anatomy body organs blood blue navy underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-36-the-crack-is-structural.webp",
+     "alt": "Indigo boxers, back: a skeleton building inspector studying a cracked brick wall, printed on the back"
+    },
+    {
+     "src": "img/items-36-the-crack-is-structural-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Indigo",
+    "Print on the back",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The crack is structural.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-36-the-crack-is-structural.webp",
+   "id": 14036,
+   "design": 1336,
+   "slug": "the-crack-is-structural-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton inspector hard hat brick wall crack back print anatomy body organs blood blue navy underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-36-the-crack-is-structural.webp",
+     "alt": "Indigo boxers, back: a skeleton building inspector studying a cracked brick wall, printed on the back"
+    },
+    {
+     "src": "img/items-36-the-crack-is-structural-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Indigo",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the back, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Two nuts. Zero strategy.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Brown",
+   "colorNote": "Brown",
+   "hex": "#6a4a33",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-37-two-nuts-zero-strategy.webp",
+   "id": 13037,
+   "design": 1237,
+   "slug": "two-nuts-zero-strategy",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "acorns nuts chess confused grief sad depression mental health anxiety loss lonely tired brown tan chocolate underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-37-two-nuts-zero-strategy.webp",
+     "alt": "Brown boxers, front: two confused acorns over a chess board"
+    },
+    {
+     "src": "img/items-37-two-nuts-zero-strategy-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Brown",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Two nuts. Zero strategy.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Brown",
+   "colorNote": "Brown",
+   "hex": "#6a4a33",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-37-two-nuts-zero-strategy.webp",
+   "id": 14037,
+   "design": 1337,
+   "slug": "two-nuts-zero-strategy-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "acorns nuts chess confused grief sad depression mental health anxiety loss lonely tired brown tan chocolate underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-37-two-nuts-zero-strategy.webp",
+     "alt": "Brown boxers, front: two confused acorns over a chess board"
+    },
+    {
+     "src": "img/items-37-two-nuts-zero-strategy-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Brown",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "My hormones have a group chat.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-38-my-hormones-have-a-group-chat.webp",
+   "id": 13038,
+   "design": 1238,
+   "slug": "my-hormones-have-a-group-chat",
+   "type": "underwear",
+   "typeLabel": "Boyshorts",
+   "word": "pair of boxers",
+   "tags": "hormones group chat phone mood period grief sad depression mental health anxiety loss lonely tired black underwear boxers boxer briefs trunks cotton stretch boyshorts boy shorts women basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-38-my-hormones-have-a-group-chat.webp",
+     "alt": "Black boxers, front: angry little characters shouting around a phone full of messages"
+    },
+    {
+     "src": "img/items-38-my-hormones-have-a-group-chat-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Black",
+    "Print on the front",
+    "Fitted knit boyshorts",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "My hormones have a group chat.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-38-my-hormones-have-a-group-chat.webp",
+   "id": 14038,
+   "design": 1338,
+   "slug": "my-hormones-have-a-group-chat-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "hormones group chat phone mood period grief sad depression mental health anxiety loss lonely tired black underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-38-my-hormones-have-a-group-chat.webp",
+     "alt": "Black boxers, front: angry little characters shouting around a phone full of messages"
+    },
+    {
+     "src": "img/items-38-my-hormones-have-a-group-chat-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Black",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "My cramps are doing parkour.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Plum",
+   "colorNote": "Plum",
+   "hex": "#4b2f40",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-39-my-cramps-are-doing-parkour.webp",
+   "id": 13039,
+   "design": 1239,
+   "slug": "my-cramps-are-doing-parkour",
+   "type": "underwear",
+   "typeLabel": "Boyshorts",
+   "word": "pair of boxers",
+   "tags": "cramps period parkour lightning pelvis bone anatomy body organs blood purple underwear boxers boxer briefs trunks cotton stretch boyshorts boy shorts women basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-39-my-cramps-are-doing-parkour.webp",
+     "alt": "Plum boxers, front: lightning bolt characters vaulting over a pelvis bone"
+    },
+    {
+     "src": "img/items-39-my-cramps-are-doing-parkour-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Plum",
+    "Print on the front",
+    "Fitted knit boyshorts",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "My cramps are doing parkour.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Plum",
+   "colorNote": "Plum",
+   "hex": "#4b2f40",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-39-my-cramps-are-doing-parkour.webp",
+   "id": 14039,
+   "design": 1339,
+   "slug": "my-cramps-are-doing-parkour-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "cramps period parkour lightning pelvis bone anatomy body organs blood purple underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-39-my-cramps-are-doing-parkour.webp",
+     "alt": "Plum boxers, front: lightning bolt characters vaulting over a pelvis bone"
+    },
+    {
+     "src": "img/items-39-my-cramps-are-doing-parkour-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Plum",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "This peach is off duty.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Rust",
+   "colorNote": "Rust",
+   "hex": "#a8543f",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-40-this-peach-is-off-duty.webp",
+   "id": 13040,
+   "design": 1240,
+   "slug": "this-peach-is-off-duty",
+   "type": "underwear",
+   "typeLabel": "Boyshorts",
+   "word": "pair of boxers",
+   "tags": "peach sunglasses deck chair off duty back print grief sad depression mental health anxiety loss lonely tired rust orange terracotta red underwear boxers boxer briefs trunks cotton stretch boyshorts boy shorts women basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-40-this-peach-is-off-duty.webp",
+     "alt": "Rust boxers, back: a peach in sunglasses on a deck chair, printed on the back"
+    },
+    {
+     "src": "img/items-40-this-peach-is-off-duty-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Rust",
+    "Print on the back",
+    "Fitted knit boyshorts",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "This peach is off duty.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Rust",
+   "colorNote": "Rust",
+   "hex": "#a8543f",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-40-this-peach-is-off-duty.webp",
+   "id": 14040,
+   "design": 1340,
+   "slug": "this-peach-is-off-duty-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "peach sunglasses deck chair off duty back print grief sad depression mental health anxiety loss lonely tired rust orange terracotta red underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-40-this-peach-is-off-duty.webp",
+     "alt": "Rust boxers, back: a peach in sunglasses on a deck chair, printed on the back"
+    },
+    {
+     "src": "img/items-40-this-peach-is-off-duty-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Rust",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the back, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The cotton coven.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Sage",
+   "colorNote": "Sage",
+   "hex": "#8d9b79",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-41-the-cotton-coven.webp",
+   "id": 13041,
+   "design": 1241,
+   "slug": "the-cotton-coven",
+   "type": "underwear",
+   "typeLabel": "Boyshorts",
+   "word": "pair of boxers",
+   "tags": "cotton witch hat coven moon stars all-over pattern grief sad depression mental health anxiety loss lonely tired sage green light green underwear boxers boxer briefs trunks cotton stretch boyshorts boy shorts women basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-41-the-cotton-coven.webp",
+     "alt": "Sage boxers, front: sleeping cotton bolls in witch hats with moons and stars, all over"
+    },
+    {
+     "src": "img/items-41-the-cotton-coven-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Sage",
+    "Print on the front",
+    "Fitted knit boyshorts",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The cotton coven.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Sage",
+   "colorNote": "Sage",
+   "hex": "#8d9b79",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-41-the-cotton-coven.webp",
+   "id": 14041,
+   "design": 1341,
+   "slug": "the-cotton-coven-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "cotton witch hat coven moon stars all-over pattern grief sad depression mental health anxiety loss lonely tired sage green light green underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-41-the-cotton-coven.webp",
+     "alt": "Sage boxers, front: sleeping cotton bolls in witch hats with moons and stars, all over"
+    },
+    {
+     "src": "img/items-41-the-cotton-coven-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Sage",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Potential souls wiped on these.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-42-potential-souls-wiped-on-these.webp",
+   "id": 13042,
+   "design": 1242,
+   "slug": "potential-souls-wiped-on-these",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "ghosts tissues cotton plant adult humor back print grief sad depression mental health anxiety loss lonely tired black underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-42-potential-souls-wiped-on-these.webp",
+     "alt": "Black boxers, back: three tired ghosts with tissues walking away from a cotton plant, printed on the back"
+    },
+    {
+     "src": "img/items-42-potential-souls-wiped-on-these-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Black",
+    "Print on the back",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Potential souls wiped on these.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-42-potential-souls-wiped-on-these.webp",
+   "id": 14042,
+   "design": 1342,
+   "slug": "potential-souls-wiped-on-these-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "ghosts tissues cotton plant adult humor back print grief sad depression mental health anxiety loss lonely tired black underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-42-potential-souls-wiped-on-these.webp",
+     "alt": "Black boxers, back: three tired ghosts with tissues walking away from a cotton plant, printed on the back"
+    },
+    {
+     "src": "img/items-42-potential-souls-wiped-on-these-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Black",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the back, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Many bones have been here.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-43-many-bones-have-been-here.webp",
+   "id": 13043,
+   "design": 1243,
+   "slug": "many-bones-have-been-here",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton archaeologist dig bones adult humor back print anatomy body organs blood red maroon burgundy wine underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-43-many-bones-have-been-here.webp",
+     "alt": "Oxblood boxers, back: skeleton archaeologists digging up bones in a marked grid, printed on the back"
+    },
+    {
+     "src": "img/items-43-many-bones-have-been-here-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Oxblood",
+    "Print on the back",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Many bones have been here.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-43-many-bones-have-been-here.webp",
+   "id": 14043,
+   "design": 1343,
+   "slug": "many-bones-have-been-here-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton archaeologist dig bones adult humor back print anatomy body organs blood red maroon burgundy wine underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-43-many-bones-have-been-here.webp",
+     "alt": "Oxblood boxers, back: skeleton archaeologists digging up bones in a marked grid, printed on the back"
+    },
+    {
+     "src": "img/items-43-many-bones-have-been-here-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Oxblood",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the back, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Someone was just here.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-44-someone-was-just-here.webp",
+   "id": 13044,
+   "design": 1244,
+   "slug": "someone-was-just-here",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "ghost top hat door do not disturb adult humor back print grief sad depression mental health anxiety loss lonely tired gray grey dark underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-44-someone-was-just-here.webp",
+     "alt": "Charcoal boxers, back: a ghost in a top hat slipping out past a do-not-disturb sign, printed on the back"
+    },
+    {
+     "src": "img/items-44-someone-was-just-here-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Charcoal",
+    "Print on the back",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Someone was just here.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-44-someone-was-just-here.webp",
+   "id": 14044,
+   "design": 1344,
+   "slug": "someone-was-just-here-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "ghost top hat door do not disturb adult humor back print grief sad depression mental health anxiety loss lonely tired gray grey dark underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-44-someone-was-just-here.webp",
+     "alt": "Charcoal boxers, back: a ghost in a top hat slipping out past a do-not-disturb sign, printed on the back"
+    },
+    {
+     "src": "img/items-44-someone-was-just-here-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Charcoal",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the back, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "How they cum and go.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-45-how-they-cum-and-go.webp",
+   "id": 13045,
+   "design": 1245,
+   "slug": "how-they-cum-and-go",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton skeletons revolving door adult humor back print anatomy body organs blood green army underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-45-how-they-cum-and-go.webp",
+     "alt": "Olive boxers, back: two dressed-up skeletons passing through a revolving door, printed on the back"
+    },
+    {
+     "src": "img/items-45-how-they-cum-and-go-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Olive",
+    "Print on the back",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "How they cum and go.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-45-how-they-cum-and-go.webp",
+   "id": 14045,
+   "design": 1345,
+   "slug": "how-they-cum-and-go-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton skeletons revolving door adult humor back print anatomy body organs blood green army underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-45-how-they-cum-and-go.webp",
+     "alt": "Olive boxers, back: two dressed-up skeletons passing through a revolving door, printed on the back"
+    },
+    {
+     "src": "img/items-45-how-they-cum-and-go-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Olive",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the back, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
   }
  ],
  "themes": {
