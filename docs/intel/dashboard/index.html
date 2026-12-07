@@ -91,6 +91,33 @@
 .b-keep .p{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums;display:block}
 .b-keep .d{font-size:11px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
 .b-keep tr.grp td{font-weight:var(--cds-font-weight-medium);background:var(--color-bg);text-align:left}
+
+.b-jump{display:flex;gap:6px;overflow-x:auto;padding:6px 0;margin:0 0 var(--cds-gap-sm);position:sticky;top:0;background:var(--color-bg);z-index:3}
+.b-jump a,.b-chip{flex:0 0 auto;font:inherit;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:999px;padding:5px 12px;background:var(--color-panel);color:var(--color-fg);text-decoration:none;cursor:pointer;white-space:nowrap}
+.b-chip[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.b-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.b-supbar{display:flex;gap:var(--cds-gap-sm);flex-wrap:wrap;align-items:center;margin-bottom:var(--cds-gap-sm)}
+.b-supbar input{font:inherit;padding:6px 10px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-bg);color:var(--color-fg);min-width:0;flex:1 1 160px}
+.b-sups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--cds-gap-sm)}
+.b-sup{display:flex;flex-direction:column;gap:4px;padding:var(--cds-pad-md)}
+.b-sup h3{margin:0;font-size:var(--cds-font-size-body)}
+.b-sup .w{font-size:var(--cds-font-size-caption)}
+.b-sup .k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.b-sup .k b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.b-sup .c{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.b-sup .c a{font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);border-radius:999px;padding:3px 10px;text-decoration:none}
+.b-dyes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--cds-gap-sm)}
+.b-dye .sw{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--color-border-line);vertical-align:-2px;margin-right:6px}
+.b-dye h3{margin:0 0 4px;font-size:var(--cds-font-size-body)}
+.b-dye .cost{font-family:var(--font-anthropic-serif);font-size:1.3rem}
+.b-steps{counter-reset:s;list-style:none;margin:var(--cds-gap-sm) 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.b-steps li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:var(--cds-font-size-caption)}
+.b-steps li::before{content:counter(s);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--color-fg);color:var(--color-bg);font-size:12px}
+.b-steps b{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.b-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--cds-gap-sm)}
+.b-links a{display:block;text-decoration:none;padding:var(--cds-pad-md)}
+.b-links a b{display:block;font-weight:var(--cds-font-weight-medium)}
+.b-links a span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .b-keep-top{display:flex;gap:var(--cds-gap-md);align-items:center;flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
 </style>
 
@@ -99,6 +126,7 @@
     <h1 id="title">Bury Me Softly · this week</h1>
     <select class="dash-select" id="bWeek" data-draw="week" aria-label="Week" data-source="items"></select>
   </div>
+  <nav class="b-jump" aria-label="Sections"><a href="#hMine">Numbers</a><a href="#hLaunch">Launch</a><a href="#hDo">This week</a><a href="#hMemes">Trends</a><a href="#hCalc">Money</a><a href="#hSup">Suppliers</a><a href="#hDye">Dye and print</a><a href="#hLinks">Links</a><a href="#hMore">More</a></nav>
   <p class="b-verdict" id="verdict" data-draw="verdict" data-source="topics memes calendar">—</p>
 
   <h2 id="hMine">My numbers <small data-draw="mineNote" data-source="mynums">—</small></h2>
@@ -186,6 +214,22 @@
     <div class="b-scroll"><table class="b-table b-keep" data-source="keep" data-row-key="product,channel"><thead data-draw="keepHead" data-source="channels"></thead><tbody data-draw="keep" data-source="keep"></tbody></table></div>
     <details class="b-log"><summary>How each selling place is counted</summary><ul class="b-list" data-draw="chanNotes" data-source="channels"></ul></details>
   </div>
+
+  <h2 id="hSup">Suppliers <small>who to buy from and how to reach them · prices are what was seen on the date shown</small></h2>
+  <div class="b-chips" data-draw="supGroups" data-source="suppliers"></div>
+  <div class="b-supbar">
+    <select class="dash-select" id="sProd" aria-label="Product" data-draw="supProds" data-source="suppliers"></select>
+    <input id="sQ" type="search" placeholder="Search suppliers" aria-label="Search suppliers">
+    <span class="b-m" data-draw="supCount">—</span>
+  </div>
+  <div class="b-sups" data-draw="sup" data-source="suppliers"></div>
+
+  <h2 id="hDye">Dye and print to order <small>cost of dye per piece and the steps for one order</small></h2>
+  <div class="b-dyes" data-draw="dyes" data-source="dyes"></div>
+  <details class="b-log" id="dyeSteps" open><summary>Steps for one order</summary><ol class="b-steps" data-draw="steps" data-source="steps"></ol></details>
+
+  <h2 id="hLinks">Your links <small>everything made for the business so far</small></h2>
+  <div class="b-links" data-draw="links" data-source="links"></div>
 
   <h2 id="hMore">Go deeper</h2>
   <div class="b-more">
@@ -592,6 +636,56 @@ dash.draw('plan', (el) => {
     el.append(c);
   }
 });
+/* ---- Suppliers, dye recipes, order steps, links ---- */
+B.sup = { group: '', product: '', q: '' };
+B.http = (u) => /^https?:\/\//.test(String(u || '')) ? String(u) : '';
+B.link = (text, href) => { const a = document.createElement('a'); a.textContent = text; a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
+dash.draw('supGroups', (el) => {
+  const groups = Array.from(new Set(B.rows('suppliers').map((r) => r.group))); el.replaceChildren();
+  [''].concat(groups).forEach((g) => { const b = B.el('button', 'b-chip', g || 'All'); b.type = 'button'; b.setAttribute('aria-pressed', String(B.sup.group === g)); b.addEventListener('click', () => { B.sup.group = g; dash.draw('supGroups'); dash.draw('sup'); }); el.append(b); });
+});
+dash.draw('supProds', (sel) => {
+  const ps = Array.from(new Set(B.rows('suppliers').map((r) => r.product).filter((x) => x && x !== 'All'))).sort();
+  sel.replaceChildren(new Option('Every product', ''), ...ps.map((x) => new Option(x, x))); sel.value = B.sup.product;
+  if (!sel.dataset.on) { sel.dataset.on = '1'; sel.addEventListener('change', () => { B.sup.product = sel.value; dash.draw('sup'); }); }
+});
+dash.draw('sup', (el) => {
+  if (!B.ok('suppliers')) return B.dash(el);
+  const q = B.sup.q.trim().toLowerCase();
+  const rows = B.rows('suppliers').filter((r) => (!B.sup.group || r.group === B.sup.group) && (!B.sup.product || r.product === B.sup.product || r.product === 'All') && (!q || [r.company, r.what, r.product, r.fiber, r.note, r.location].join(' ').toLowerCase().includes(q)));
+  el.replaceChildren();
+  rows.forEach((r) => {
+    const c = B.el('div', 'b-card b-sup'), h = B.el('h3', '', r.company, 'suppliers', 'company', B.enc({ id: r.id }));
+    const tag = B.el('div', 'k'); tag.append(B.el('span', 'b-tag', r.group), document.createTextNode(' '), B.el('span', 'b-tag', r.product));
+    c.append(h, tag, B.el('div', 'w', r.what));
+    [['Fiber', r.fiber], ['Price', r.price], ['Minimum', r.min_order], ['Account', r.account], ['Where', r.location]].forEach(([k, v]) => { if (v) { const d = B.el('div', 'k'); d.append(B.el('b', '', k + ': '), document.createTextNode(v)); c.append(d); } });
+    if (r.note) c.append(B.el('div', 'k', r.note));
+    const cs = B.el('div', 'c'), u = B.http(r.url), cu = B.http(r.contact_url);
+    if (u) cs.append(B.link('Website', u));
+    if (r.phone) cs.append(B.link(r.phone, 'tel:' + String(r.phone).replace(/[^0-9+]/g, '')));
+    if (r.email) cs.append(B.link(r.email, 'mailto:' + r.email));
+    if (cu) cs.append(B.link('Contact form', cu));
+    c.append(cs); el.append(c);
+  });
+  if (!rows.length) el.append(B.el('p', 'b-m', 'No supplier matches.'));
+  const n = document.querySelector('[data-draw="supCount"]'); if (n) n.textContent = rows.length + ' of ' + B.rows('suppliers').length;
+});
+dash.draw('supCount', () => {});
+dash.draw('dyes', (el) => {
+  if (!B.ok('dyes')) return B.dash(el); el.replaceChildren();
+  B.rows('dyes').forEach((r) => { const c = B.el('div', 'b-card b-dye'), h = B.el('h3'), sw = B.el('span', 'sw'); if (/^#[0-9a-f]{6}$/i.test(r.hex || '')) sw.style.background = r.hex; h.append(sw, document.createTextNode(r.colour));
+    c.append(h, B.el('div', 'cost', r.cost_hoodie, 'dyes', 'cost_hoodie', B.enc({ colour: r.colour })), B.el('div', 'b-m', 'dye and mordant for one 2-lb hoodie' + (r.cost_tee ? ' · tee ' + r.cost_tee : '')), B.el('div', 'b-m', r.recipe));
+    if (r.caution) c.append(B.el('div', 'b-risk watch', r.caution)); el.append(c); });
+});
+dash.draw('steps', (el) => {
+  if (!B.ok('steps')) return B.dash(el); el.replaceChildren();
+  B.rows('steps').slice().sort((a, b) => Number(a.order) - Number(b.order)).forEach((r) => { const li = B.el('li'), d = B.el('div'); d.append(B.el('b', '', r.step, 'steps', 'step', B.enc({ order: r.order })), B.el('div', 'b-m', r.detail + (r.time ? ' · ' + r.time : ''))); li.append(d); el.append(li); });
+});
+dash.draw('links', (el) => {
+  if (!B.ok('links')) return B.dash(el); el.replaceChildren();
+  B.rows('links').forEach((r) => { const u = B.http(r.url); if (!u) return; const a = B.link('', u); a.className = 'b-card'; a.append(B.el('b', '', r.title, 'links', 'title', B.enc({ title: r.title })), B.el('span', '', r.what)); el.append(a); });
+});
+document.querySelectorAll('#sQ').forEach((e) => e.addEventListener('input', () => { B.sup.q = e.value; dash.draw('sup'); }));
 document.querySelectorAll('#cPrice, #cCost, #cChan').forEach((e) => e.addEventListener('input', () => dash.draw('cOut')));
 document.querySelectorAll('#cChan').forEach((e) => e.addEventListener('change', () => { dash.draw('cOut'); dash.draw('cNote'); }));
 document.querySelectorAll('#kLine').forEach((e) => e.addEventListener('change', () => dash.draw('keep')));
