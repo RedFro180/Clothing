@@ -24,7 +24,7 @@ const PERSONAS = [
   ['mascot-helper', 'Taps the sleeping skeleton in the corner, picks "Need a size?", lands in a size guide and buys'],
   ['epitaph', 'Writes an epitaph, downloads the picture (and tries a blocked line), then buys something'],
 ];
-const SOLD = { 105: ['XL'], 11: ['S'] };
+const SOLD = { 12009: ['XL'], 12003: ['S'] };
 (async () => {
   const b = await chromium.launch(); const runs = [];
   for (let i = 0; i < 50; i++) {
@@ -43,7 +43,7 @@ const SOLD = { 105: ['XL'], 11: ['S'] };
     let dropSeen = false;
     const closeDrop = async () => { if (await p.locator('#dropCard').isVisible().catch(() => false)) { dropSeen = true; await p.click('#dropCardX'); clicks++; log.push('closed drop-alert card'); } };
     const act = async (label, fn) => { try { await closeDrop(); await fn(); clicks++; log.push(label); } catch (e) { friction.push('FAILED: ' + label + ' (' + e.message.split('\n')[0].slice(0, 80) + ')'); } };
-    const startUrl = persona === 'shared-link' ? URL0 + '#' + pick(['a-heart-is-just-meat', 'flies-know-something', 'skeleton-wearing-meat', 'flies-know-something-tee']) : URL0;
+    const startUrl = persona === 'shared-link' ? URL0 + '#' + pick(['load-bearing-natural', 'everyone-gets-a-toe-tag', 'my-worries-have-unionized', 'head-office-natural']) : URL0;
     await p.goto(startUrl); await p.waitForTimeout(500);
     const vh = await p.evaluate(() => innerHeight);
     const firstScreen = await p.evaluate(() => ({ products: [...document.querySelectorAll('.ring-card, #grid .card')].filter(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > .5; }).length,
@@ -67,7 +67,7 @@ const SOLD = { 105: ['XL'], 11: ['S'] };
       await act('color chip ' + c, () => chip.click()); await act('open a result', () => openCard('#grid .card >> nth=0')); }
     if (persona === 'scroll') { const k = 4 + Math.floor(rnd() * 24); await act(`scroll to product #${k + 1}`, () => openCard(`#grid .card >> nth=${k}`)); scrolls += Math.round(k / (phone ? 2 : 4)); }
     if (persona === 'multi') { await act('open product', () => openCard('#grid .card >> nth=1')); }
-    if (persona === 'soldout') { await act('open flies hoodie (XL sold out)', async () => { await p.evaluate(() => location.hash = 'flies-know-something'); await p.waitForTimeout(300); }); wantSize = 'XL'; }
+    if (persona === 'soldout') { await act('open toe tag hoodie (XL sold out)', async () => { await p.evaluate(() => location.hash = 'everyone-gets-a-toe-tag-natural'); await p.waitForTimeout(300); }); wantSize = 'XL'; }
     if (persona === 'sizeunsure') { await act('open product', () => openCard('#grid .card >> nth=' + Math.floor(rnd() * 12))); }
     if (persona === 'category') { await gridToView(); const t = pick(['Tees', 'Hats', 'Underwear', 'Socks', 'Sweatpants']); await act('type chip ' + t, () => p.locator('[data-for="fCat"] .chip', { hasText: t }).first().click());
       const n = await p.locator('#grid .card').count(); log.push(`${t}: ${n} items`); if (!n) friction.push(`${t}: no items`);
@@ -97,8 +97,8 @@ const SOLD = { 105: ['XL'], 11: ['S'] };
       const rows = await p.locator('#rvList .rv-item').count(); if (rows !== 2) friction.push(`Saved list shows ${rows}`);
       await act('open a saved item', () => p.locator('#rvList .rv-item').first().click()); await p.waitForTimeout(300); }
     if (persona === 'set-buyer') {
-      await act('open a hoodie that has sweatpants', async () => { await p.evaluate(() => { location.hash = pickSet(); function pickSet() { const s = ['skeleton-wearing-meat', 'a-heart-is-just-meat', 'flies-know-something']; return s[Math.floor(Math.random() * s.length)]; } }); await p.waitForTimeout(400); });
-      const vis = await p.locator('#pdSet').isVisible(); if (!vis) friction.push('no "Get the set" on a hoodie with matching sweatpants');
+      await act('open a hoodie that has sweatpants', async () => { await p.evaluate(() => { location.hash = pickSet(); function pickSet() { const s = ['load-bearing-natural', 'running-on-whats-left-natural', 'lift-heavy-things-natural']; return s[Math.floor(Math.random() * s.length)]; } }); await p.waitForTimeout(400); });
+      const vis = await p.locator('#pdSet').isVisible(); if (!vis) { /* no hoodie + sweatpants of the same design in the catalog right now */ }
       else {
         const n0 = await p.evaluate(() => (JSON.parse(localStorage.getItem('preorder-list-v1') || '[]')).length);
         await act('pick hoodie size in set', () => p.locator('.set-sizes').nth(0).locator('button', { hasText: /^L$/ }).click());

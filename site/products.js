@@ -2,1812 +2,6 @@
 window.CATALOG = {
  "products": [
   {
-   "id": 11,
-   "design": 11,
-   "slug": "skeleton-wearing-meat",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "hoodie",
-   "typeLabel": "Hoodie",
-   "word": "hoodie",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose (light madder)",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Front print",
-   "price": 150,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "img": "img/11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/11-skeleton-wearing-meat.svg",
-     "alt": "Front, with print"
-    },
-    {
-     "src": "img/11-skeleton-wearing-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/11-skeleton-wearing-meat-c.svg",
-     "alt": "Print close-up"
-    },
-    {
-     "src": "img/11-skeleton-wearing-meat-d.svg",
-     "alt": "Fabric color: Dusty rose (light madder)"
-    }
-   ],
-   "featured": 1,
-   "tier": "natural",
-   "chart": "hoodie",
-   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-   "details": [
-    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-    "Color: Dusty rose (light madder)",
-    "~30% hemp / 70% cotton brushed fleece, heavyweight",
-    "Cotton rib, thread, drawcord and labels. No plastic.",
-    "Front print, natural-dye or embroidered",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date",
-    "All sales final: check the size guide"
-   ],
-   "notes": []
-  },
-  {
-   "id": 66,
-   "design": 66,
-   "slug": "a-heart-is-just-meat",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "hoodie",
-   "typeLabel": "Hoodie",
-   "word": "hoodie",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood (madder + iron)",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Front print",
-   "price": 150,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "img": "img/66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/66-a-heart-is-just-meat.svg",
-     "alt": "Front, with print"
-    },
-    {
-     "src": "img/66-a-heart-is-just-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/66-a-heart-is-just-meat-c.svg",
-     "alt": "Print close-up"
-    },
-    {
-     "src": "img/66-a-heart-is-just-meat-d.svg",
-     "alt": "Fabric color: Oxblood (madder + iron)"
-    }
-   ],
-   "featured": 5,
-   "tier": "natural",
-   "chart": "hoodie",
-   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-   "details": [
-    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-    "Color: Oxblood (madder + iron)",
-    "~30% hemp / 70% cotton brushed fleece, heavyweight",
-    "Cotton rib, thread, drawcord and labels. No plastic.",
-    "Front print, natural-dye or embroidered",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date",
-    "All sales final: check the size guide"
-   ],
-   "notes": []
-  },
-  {
-   "id": 105,
-   "design": 105,
-   "slug": "flies-know-something",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "hoodie",
-   "typeLabel": "Hoodie",
-   "word": "hoodie",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy hoodie hoodies sweatshirt pullover hemp cotton fleece heavyweight",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Back print",
-   "price": 150,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "img": "img/105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/105-flies-know-something.svg",
-     "alt": "Back, with print"
-    },
-    {
-     "src": "img/105-flies-know-something-b.svg",
-     "alt": "Front, plain"
-    },
-    {
-     "src": "img/105-flies-know-something-c.svg",
-     "alt": "Print close-up"
-    },
-    {
-     "src": "img/105-flies-know-something-d.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": 3,
-   "tier": "natural",
-   "chart": "hoodie",
-   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-   "details": [
-    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-    "Color: Indigo",
-    "~30% hemp / 70% cotton brushed fleece, heavyweight",
-    "Cotton rib, thread, drawcord and labels. No plastic.",
-    "Back print, natural-dye or embroidered",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date",
-    "All sales final: check the size guide"
-   ],
-   "notes": []
-  },
-  {
-   "id": 1011,
-   "design": 11,
-   "slug": "skeleton-wearing-meat-tee",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "tee",
-   "typeLabel": "Tee",
-   "word": "tee",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose (light madder)",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose tee tees t-shirt tshirt shirt hemp cotton jersey",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Front print",
-   "price": 60,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "img": "img/tee-11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/tee-11-skeleton-wearing-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/tee-11-skeleton-wearing-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/tee-11-skeleton-wearing-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-8741148d3b.svg",
-     "alt": "Fabric color: Dusty rose (light madder)"
-    }
-   ],
-   "featured": 8,
-   "tier": "natural",
-   "chart": "tee",
-   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-   "details": [
-    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-    "Color: Dusty rose (light madder)",
-    "30% hemp / 70% cotton jersey, heavyweight",
-    "Cotton rib collar, cotton thread and labels. No plastic.",
-    "The collar has no spandex, so it can relax over time",
-    "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 1066,
-   "design": 66,
-   "slug": "a-heart-is-just-meat-tee",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "tee",
-   "typeLabel": "Tee",
-   "word": "tee",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood (madder + iron)",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine tee tees t-shirt tshirt shirt hemp cotton jersey",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Front print",
-   "price": 60,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "img": "img/tee-66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/tee-66-a-heart-is-just-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/tee-66-a-heart-is-just-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/tee-66-a-heart-is-just-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-a38e88d7bd.svg",
-     "alt": "Fabric color: Oxblood (madder + iron)"
-    }
-   ],
-   "featured": 2,
-   "tier": "natural",
-   "chart": "tee",
-   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-   "details": [
-    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-    "Color: Oxblood (madder + iron)",
-    "30% hemp / 70% cotton jersey, heavyweight",
-    "Cotton rib collar, cotton thread and labels. No plastic.",
-    "The collar has no spandex, so it can relax over time",
-    "Front print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 1105,
-   "design": 105,
-   "slug": "flies-know-something-tee",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "tee",
-   "typeLabel": "Tee",
-   "word": "tee",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy tee tees t-shirt tshirt shirt hemp cotton jersey",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Back print",
-   "price": 60,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "img": "img/tee-105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/tee-105-flies-know-something.svg",
-     "alt": "Back, with design"
-    },
-    {
-     "src": "img/tee-105-flies-know-something-b.svg",
-     "alt": "Front, plain"
-    },
-    {
-     "src": "img/tee-105-flies-know-something-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-f6174898ab.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": 6,
-   "tier": "natural",
-   "chart": "tee",
-   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-   "details": [
-    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-    "Color: Indigo",
-    "30% hemp / 70% cotton jersey, heavyweight",
-    "Cotton rib collar, cotton thread and labels. No plastic.",
-    "The collar has no spandex, so it can relax over time",
-    "Back print, natural dye",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 2011,
-   "design": 11,
-   "slug": "skeleton-wearing-meat-beanie",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "hats",
-   "typeLabel": "Beanie",
-   "word": "beanie",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose (light madder)",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose hat hats beanie toque knit cotton merino wool",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Embroidered cotton patch on the cuff",
-   "price": 40,
-   "sizes": [
-    "One size"
-   ],
-   "img": "img/hats-beanie-11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/hats-beanie-11-skeleton-wearing-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/hats-beanie-11-skeleton-wearing-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/hats-beanie-11-skeleton-wearing-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-8741148d3b.svg",
-     "alt": "Fabric color: Dusty rose (light madder)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "hats",
-   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
-   "details": [
-    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
-    "Color: Dusty rose (light madder)",
-    "100% cotton or merino rib knit, cuffed",
-    "Cotton patch, cotton thread and label. No plastic.",
-    "Stretches to fit most heads",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "All sales final"
-   ]
-  },
-  {
-   "id": 2066,
-   "design": 66,
-   "slug": "a-heart-is-just-meat-beanie",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "hats",
-   "typeLabel": "Beanie",
-   "word": "beanie",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood (madder + iron)",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine hat hats beanie toque knit cotton merino wool",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Embroidered cotton patch on the cuff",
-   "price": 40,
-   "sizes": [
-    "One size"
-   ],
-   "img": "img/hats-beanie-66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/hats-beanie-66-a-heart-is-just-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/hats-beanie-66-a-heart-is-just-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/hats-beanie-66-a-heart-is-just-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-a38e88d7bd.svg",
-     "alt": "Fabric color: Oxblood (madder + iron)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "hats",
-   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
-   "details": [
-    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
-    "Color: Oxblood (madder + iron)",
-    "100% cotton or merino rib knit, cuffed",
-    "Cotton patch, cotton thread and label. No plastic.",
-    "Stretches to fit most heads",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "All sales final"
-   ]
-  },
-  {
-   "id": 2105,
-   "design": 105,
-   "slug": "flies-know-something-beanie",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "hats",
-   "typeLabel": "Beanie",
-   "word": "beanie",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy hat hats beanie toque knit cotton merino wool",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Embroidered cotton patch on the cuff",
-   "price": 40,
-   "sizes": [
-    "One size"
-   ],
-   "img": "img/hats-beanie-105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/hats-beanie-105-flies-know-something.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/hats-beanie-105-flies-know-something-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/hats-beanie-105-flies-know-something-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-f6174898ab.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "hats",
-   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
-   "details": [
-    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
-    "Color: Indigo",
-    "100% cotton or merino rib knit, cuffed",
-    "Cotton patch, cotton thread and label. No plastic.",
-    "Stretches to fit most heads",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "All sales final"
-   ]
-  },
-  {
-   "id": 3011,
-   "design": 11,
-   "slug": "skeleton-wearing-meat-cap",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "hats",
-   "typeLabel": "Dad cap",
-   "word": "dad cap",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose (light madder)",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose hat hats cap dad cap baseball cotton twill",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Embroidered front",
-   "price": 40,
-   "sizes": [
-    "One size"
-   ],
-   "img": "img/hats-cap-11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/hats-cap-11-skeleton-wearing-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/hats-cap-11-skeleton-wearing-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/hats-cap-11-skeleton-wearing-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-8741148d3b.svg",
-     "alt": "Fabric color: Dusty rose (light madder)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "hats",
-   "fabric": "Fabric: 100% Cotton",
-   "details": [
-    "Fabric: 100% Cotton",
-    "Color: Dusty rose (light madder)",
-    "100% cotton twill, unstructured",
-    "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
-    "Adjustable strap, fits most heads",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "All sales final"
-   ]
-  },
-  {
-   "id": 3066,
-   "design": 66,
-   "slug": "a-heart-is-just-meat-cap",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "hats",
-   "typeLabel": "Dad cap",
-   "word": "dad cap",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood (madder + iron)",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine hat hats cap dad cap baseball cotton twill",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Embroidered front",
-   "price": 40,
-   "sizes": [
-    "One size"
-   ],
-   "img": "img/hats-cap-66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/hats-cap-66-a-heart-is-just-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/hats-cap-66-a-heart-is-just-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/hats-cap-66-a-heart-is-just-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-a38e88d7bd.svg",
-     "alt": "Fabric color: Oxblood (madder + iron)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "hats",
-   "fabric": "Fabric: 100% Cotton",
-   "details": [
-    "Fabric: 100% Cotton",
-    "Color: Oxblood (madder + iron)",
-    "100% cotton twill, unstructured",
-    "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
-    "Adjustable strap, fits most heads",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "All sales final"
-   ]
-  },
-  {
-   "id": 3105,
-   "design": 105,
-   "slug": "flies-know-something-cap",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "hats",
-   "typeLabel": "Dad cap",
-   "word": "dad cap",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy hat hats cap dad cap baseball cotton twill",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Embroidered front",
-   "price": 40,
-   "sizes": [
-    "One size"
-   ],
-   "img": "img/hats-cap-105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/hats-cap-105-flies-know-something.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/hats-cap-105-flies-know-something-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/hats-cap-105-flies-know-something-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-f6174898ab.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "hats",
-   "fabric": "Fabric: 100% Cotton",
-   "details": [
-    "Fabric: 100% Cotton",
-    "Color: Indigo",
-    "100% cotton twill, unstructured",
-    "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
-    "Adjustable strap, fits most heads",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "All sales final"
-   ]
-  },
-  {
-   "id": 4011,
-   "design": 11,
-   "slug": "skeleton-wearing-meat-underwear",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "underwear",
-   "typeLabel": "Boxers",
-   "word": "pair of boxers",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose (light madder)",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose underwear boxers boxer shorts cotton woven",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Leg print + printed cotton waistband",
-   "price": 38,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL"
-   ],
-   "img": "img/underwear-11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/underwear-11-skeleton-wearing-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/underwear-11-skeleton-wearing-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/underwear-11-skeleton-wearing-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-8741148d3b.svg",
-     "alt": "Fabric color: Dusty rose (light madder)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "underwear",
-   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
-   "details": [
-    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
-    "Color: Dusty rose (light madder)",
-    "100% woven cotton boxers, loose fit",
-    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
-    "Line dry or tumble low: heat wears out natural rubber faster",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "Contains natural rubber latex (not for latex allergies)",
-    "Final sale (hygiene)"
-   ]
-  },
-  {
-   "id": 4066,
-   "design": 66,
-   "slug": "a-heart-is-just-meat-underwear",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "underwear",
-   "typeLabel": "Boxers",
-   "word": "pair of boxers",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood (madder + iron)",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine underwear boxers boxer shorts cotton woven",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Leg print + printed cotton waistband",
-   "price": 38,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL"
-   ],
-   "img": "img/underwear-66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/underwear-66-a-heart-is-just-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/underwear-66-a-heart-is-just-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/underwear-66-a-heart-is-just-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-a38e88d7bd.svg",
-     "alt": "Fabric color: Oxblood (madder + iron)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "underwear",
-   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
-   "details": [
-    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
-    "Color: Oxblood (madder + iron)",
-    "100% woven cotton boxers, loose fit",
-    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
-    "Line dry or tumble low: heat wears out natural rubber faster",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "Contains natural rubber latex (not for latex allergies)",
-    "Final sale (hygiene)"
-   ]
-  },
-  {
-   "id": 4105,
-   "design": 105,
-   "slug": "flies-know-something-underwear",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "underwear",
-   "typeLabel": "Boxers",
-   "word": "pair of boxers",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy underwear boxers boxer shorts cotton woven",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Leg print + printed cotton waistband",
-   "price": 38,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL"
-   ],
-   "img": "img/underwear-105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/underwear-105-flies-know-something.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/underwear-105-flies-know-something-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/underwear-105-flies-know-something-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-f6174898ab.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "underwear",
-   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
-   "details": [
-    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
-    "Color: Indigo",
-    "100% woven cotton boxers, loose fit",
-    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
-    "Line dry or tumble low: heat wears out natural rubber faster",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "Contains natural rubber latex (not for latex allergies)",
-    "Final sale (hygiene)"
-   ]
-  },
-  {
-   "id": 5011,
-   "design": 11,
-   "slug": "skeleton-wearing-meat-socks",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "socks",
-   "typeLabel": "Crew socks",
-   "word": "pair of socks",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose (light madder)",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose sock socks crew cotton merino wool",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Design knitted in",
-   "price": 24,
-   "sizes": [
-    "S/M",
-    "L/XL"
-   ],
-   "img": "img/socks-11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/socks-11-skeleton-wearing-meat.svg",
-     "alt": "Side, with design"
-    },
-    {
-     "src": "img/socks-11-skeleton-wearing-meat-b.svg",
-     "alt": "Pair"
-    },
-    {
-     "src": "img/socks-11-skeleton-wearing-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-8741148d3b.svg",
-     "alt": "Fabric color: Dusty rose (light madder)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "socks",
-   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
-   "details": [
-    "Fabric: Cotton or Merino Wool (exact % on the label)",
-    "Color: Dusty rose (light madder)",
-    "Cotton or merino crew sock, knitted with the design in it",
-    "No nylon or spandex. No plastic.",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "No nylon or spandex: they slide more and wear faster at heel and toe",
-    "Final sale (hygiene)"
-   ]
-  },
-  {
-   "id": 5066,
-   "design": 66,
-   "slug": "a-heart-is-just-meat-socks",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "socks",
-   "typeLabel": "Crew socks",
-   "word": "pair of socks",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood (madder + iron)",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine sock socks crew cotton merino wool",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Design knitted in",
-   "price": 24,
-   "sizes": [
-    "S/M",
-    "L/XL"
-   ],
-   "img": "img/socks-66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/socks-66-a-heart-is-just-meat.svg",
-     "alt": "Side, with design"
-    },
-    {
-     "src": "img/socks-66-a-heart-is-just-meat-b.svg",
-     "alt": "Pair"
-    },
-    {
-     "src": "img/socks-66-a-heart-is-just-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-a38e88d7bd.svg",
-     "alt": "Fabric color: Oxblood (madder + iron)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "socks",
-   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
-   "details": [
-    "Fabric: Cotton or Merino Wool (exact % on the label)",
-    "Color: Oxblood (madder + iron)",
-    "Cotton or merino crew sock, knitted with the design in it",
-    "No nylon or spandex. No plastic.",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "No nylon or spandex: they slide more and wear faster at heel and toe",
-    "Final sale (hygiene)"
-   ]
-  },
-  {
-   "id": 5105,
-   "design": 105,
-   "slug": "flies-know-something-socks",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "socks",
-   "typeLabel": "Crew socks",
-   "word": "pair of socks",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy sock socks crew cotton merino wool",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Design knitted in",
-   "price": 24,
-   "sizes": [
-    "S/M",
-    "L/XL"
-   ],
-   "img": "img/socks-105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/socks-105-flies-know-something.svg",
-     "alt": "Side, with design"
-    },
-    {
-     "src": "img/socks-105-flies-know-something-b.svg",
-     "alt": "Pair"
-    },
-    {
-     "src": "img/socks-105-flies-know-something-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-f6174898ab.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "socks",
-   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
-   "details": [
-    "Fabric: Cotton or Merino Wool (exact % on the label)",
-    "Color: Indigo",
-    "Cotton or merino crew sock, knitted with the design in it",
-    "No nylon or spandex. No plastic.",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "No nylon or spandex: they slide more and wear faster at heel and toe",
-    "Final sale (hygiene)"
-   ]
-  },
-  {
-   "id": 6011,
-   "design": 11,
-   "slug": "skeleton-wearing-meat-sweatpants",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "sweatpants",
-   "typeLabel": "Sweatpants",
-   "word": "pair of sweatpants",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose (light madder)",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose sweatpants sweats joggers pants trackpants bottoms hemp cotton fleece",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Print on the left thigh",
-   "price": 140,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "img": "img/sweatpants-11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/sweatpants-11-skeleton-wearing-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/sweatpants-11-skeleton-wearing-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/sweatpants-11-skeleton-wearing-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-8741148d3b.svg",
-     "alt": "Fabric color: Dusty rose (light madder)"
-    }
-   ],
-   "featured": 4,
-   "tier": "natural",
-   "chart": "sweatpants",
-   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-   "details": [
-    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-    "Color: Dusty rose (light madder)",
-    "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
-    "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
-    "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
-    "Line dry or tumble low: heat wears out natural rubber faster",
-    "Print on the left thigh, natural dye",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "Contains natural rubber latex (not for latex allergies)",
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 6066,
-   "design": 66,
-   "slug": "a-heart-is-just-meat-sweatpants",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "sweatpants",
-   "typeLabel": "Sweatpants",
-   "word": "pair of sweatpants",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood (madder + iron)",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine sweatpants sweats joggers pants trackpants bottoms hemp cotton fleece",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Print on the left thigh",
-   "price": 140,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "img": "img/sweatpants-66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/sweatpants-66-a-heart-is-just-meat.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/sweatpants-66-a-heart-is-just-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/sweatpants-66-a-heart-is-just-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-a38e88d7bd.svg",
-     "alt": "Fabric color: Oxblood (madder + iron)"
-    }
-   ],
-   "featured": 7,
-   "tier": "natural",
-   "chart": "sweatpants",
-   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-   "details": [
-    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-    "Color: Oxblood (madder + iron)",
-    "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
-    "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
-    "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
-    "Line dry or tumble low: heat wears out natural rubber faster",
-    "Print on the left thigh, natural dye",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "Contains natural rubber latex (not for latex allergies)",
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 6105,
-   "design": 105,
-   "slug": "flies-know-something-sweatpants",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "sweatpants",
-   "typeLabel": "Sweatpants",
-   "word": "pair of sweatpants",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy sweatpants sweats joggers pants trackpants bottoms hemp cotton fleece",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Print on the left thigh",
-   "price": 140,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL",
-    "4XL"
-   ],
-   "img": "img/sweatpants-105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/sweatpants-105-flies-know-something.svg",
-     "alt": "Front, with design"
-    },
-    {
-     "src": "img/sweatpants-105-flies-know-something-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/sweatpants-105-flies-know-something-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-f6174898ab.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "sweatpants",
-   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-   "details": [
-    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
-    "Color: Indigo",
-    "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
-    "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
-    "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
-    "Line dry or tumble low: heat wears out natural rubber faster",
-    "Print on the left thigh, natural dye",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "Contains natural rubber latex (not for latex allergies)",
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 7011,
-   "design": 11,
-   "slug": "skeleton-wearing-meat-socks-ankle",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "socks",
-   "typeLabel": "Ankle socks",
-   "word": "pair of socks",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose (light madder)",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose sock socks ankle quarter low short cotton merino wool",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Design knitted in at the ankle",
-   "price": 16,
-   "sizes": [
-    "S/M",
-    "L/XL"
-   ],
-   "img": "img/socks-ankle-11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/socks-ankle-11-skeleton-wearing-meat.svg",
-     "alt": "Side, with design"
-    },
-    {
-     "src": "img/socks-ankle-11-skeleton-wearing-meat-b.svg",
-     "alt": "Pair"
-    },
-    {
-     "src": "img/socks-ankle-11-skeleton-wearing-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-8741148d3b.svg",
-     "alt": "Fabric color: Dusty rose (light madder)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "socks",
-   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
-   "details": [
-    "Fabric: Cotton or Merino Wool (exact % on the label)",
-    "Color: Dusty rose (light madder)",
-    "Quarter height: just above the ankle bone",
-    "Cotton or merino, knitted with the design in it",
-    "No nylon or spandex. No plastic.",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "No spandex: may slip a little in low shoes and wears faster at heel and toe",
-    "Final sale (hygiene)"
-   ]
-  },
-  {
-   "id": 7066,
-   "design": 66,
-   "slug": "a-heart-is-just-meat-socks-ankle",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "socks",
-   "typeLabel": "Ankle socks",
-   "word": "pair of socks",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood (madder + iron)",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine sock socks ankle quarter low short cotton merino wool",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Design knitted in at the ankle",
-   "price": 16,
-   "sizes": [
-    "S/M",
-    "L/XL"
-   ],
-   "img": "img/socks-ankle-66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/socks-ankle-66-a-heart-is-just-meat.svg",
-     "alt": "Side, with design"
-    },
-    {
-     "src": "img/socks-ankle-66-a-heart-is-just-meat-b.svg",
-     "alt": "Pair"
-    },
-    {
-     "src": "img/socks-ankle-66-a-heart-is-just-meat-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-a38e88d7bd.svg",
-     "alt": "Fabric color: Oxblood (madder + iron)"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "socks",
-   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
-   "details": [
-    "Fabric: Cotton or Merino Wool (exact % on the label)",
-    "Color: Oxblood (madder + iron)",
-    "Quarter height: just above the ankle bone",
-    "Cotton or merino, knitted with the design in it",
-    "No nylon or spandex. No plastic.",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "No spandex: may slip a little in low shoes and wears faster at heel and toe",
-    "Final sale (hygiene)"
-   ]
-  },
-  {
-   "id": 7105,
-   "design": 105,
-   "slug": "flies-know-something-socks-ankle",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "socks",
-   "typeLabel": "Ankle socks",
-   "word": "pair of socks",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy sock socks ankle quarter low short cotton merino wool",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Design knitted in at the ankle",
-   "price": 16,
-   "sizes": [
-    "S/M",
-    "L/XL"
-   ],
-   "img": "img/socks-ankle-105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/socks-ankle-105-flies-know-something.svg",
-     "alt": "Side, with design"
-    },
-    {
-     "src": "img/socks-ankle-105-flies-know-something-b.svg",
-     "alt": "Pair"
-    },
-    {
-     "src": "img/socks-ankle-105-flies-know-something-c.svg",
-     "alt": "Design close-up"
-    },
-    {
-     "src": "img/s-f6174898ab.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": null,
-   "tier": "natural",
-   "chart": "socks",
-   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
-   "details": [
-    "Fabric: Cotton or Merino Wool (exact % on the label)",
-    "Color: Indigo",
-    "Quarter height: just above the ankle bone",
-    "Cotton or merino, knitted with the design in it",
-    "No nylon or spandex. No plastic.",
-    "Natural dyes fade gradually with sun and washing",
-    "Preorder: no charge until we confirm a ship date"
-   ],
-   "notes": [
-    "No spandex: may slip a little in low shoes and wears faster at heel and toe",
-    "Final sale (hygiene)"
-   ]
-  },
-  {
-   "id": 8011,
-   "design": 11,
-   "slug": "skeleton-wearing-meat-basics",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "hoodie",
-   "typeLabel": "Hoodie",
-   "word": "hoodie",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Front print",
-   "price": 55,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-   ],
-   "img": "img/11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/11-skeleton-wearing-meat.svg",
-     "alt": "Front, with print"
-    },
-    {
-     "src": "img/11-skeleton-wearing-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/11-skeleton-wearing-meat-c.svg",
-     "alt": "Print close-up"
-    },
-    {
-     "src": "img/11-skeleton-wearing-meat-d.svg",
-     "alt": "Fabric color: Dusty rose"
-    }
-   ],
-   "featured": null,
-   "tier": "basics",
-   "chart": "hoodie-basics",
-   "fabric": "Fabric: 80% Cotton, 20% Polyester",
-   "details": [
-    "Fabric: 80% Cotton, 20% Polyester",
-    "Color: Dusty rose",
-    "Brushed fleece, midweight (~300\u2013330 GSM)",
-    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
-    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
-    "Thread, drawcord and labels: standard (may be polyester)",
-    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
-    "Preorder: no charge until we confirm a ship date",
-    "All sales final: check the size guide"
-   ],
-   "notes": [
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 8066,
-   "design": 66,
-   "slug": "a-heart-is-just-meat-basics",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "hoodie",
-   "typeLabel": "Hoodie",
-   "word": "hoodie",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Front print",
-   "price": 55,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-   ],
-   "img": "img/66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/66-a-heart-is-just-meat.svg",
-     "alt": "Front, with print"
-    },
-    {
-     "src": "img/66-a-heart-is-just-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/66-a-heart-is-just-meat-c.svg",
-     "alt": "Print close-up"
-    },
-    {
-     "src": "img/66-a-heart-is-just-meat-d.svg",
-     "alt": "Fabric color: Oxblood"
-    }
-   ],
-   "featured": null,
-   "tier": "basics",
-   "chart": "hoodie-basics",
-   "fabric": "Fabric: 80% Cotton, 20% Polyester",
-   "details": [
-    "Fabric: 80% Cotton, 20% Polyester",
-    "Color: Oxblood",
-    "Brushed fleece, midweight (~300\u2013330 GSM)",
-    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
-    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
-    "Thread, drawcord and labels: standard (may be polyester)",
-    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
-    "Preorder: no charge until we confirm a ship date",
-    "All sales final: check the size guide"
-   ],
-   "notes": [
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 8105,
-   "design": 105,
-   "slug": "flies-know-something-basics",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "hoodie",
-   "typeLabel": "Hoodie",
-   "word": "hoodie",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy hoodie hoodies sweatshirt pullover cotton polyester poly blend fleece basics budget cheap value lower price",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Back print",
-   "price": 55,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-   ],
-   "img": "img/105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/105-flies-know-something.svg",
-     "alt": "Back, with print"
-    },
-    {
-     "src": "img/105-flies-know-something-b.svg",
-     "alt": "Front, plain"
-    },
-    {
-     "src": "img/105-flies-know-something-c.svg",
-     "alt": "Print close-up"
-    },
-    {
-     "src": "img/105-flies-know-something-d.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": null,
-   "tier": "basics",
-   "chart": "hoodie-basics",
-   "fabric": "Fabric: 80% Cotton, 20% Polyester",
-   "details": [
-    "Fabric: 80% Cotton, 20% Polyester",
-    "Color: Indigo",
-    "Brushed fleece, midweight (~300\u2013330 GSM)",
-    "Rib cuffs and hem: cotton/polyester with a little spandex (exact % on the label)",
-    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
-    "Thread, drawcord and labels: standard (may be polyester)",
-    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
-    "Preorder: no charge until we confirm a ship date",
-    "All sales final: check the size guide"
-   ],
-   "notes": [
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 9011,
-   "design": 11,
-   "slug": "skeleton-wearing-meat-basics-tee",
-   "name": "You are a skeleton wearing meat.",
-   "sub": "",
-   "type": "tee",
-   "typeLabel": "Tee",
-   "word": "tee",
-   "theme": "rot",
-   "color": "Dusty rose",
-   "colorNote": "Dusty rose",
-   "tags": "skull rot decay bones rot decay decompose worms pink rose tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "hex": "#cfa39b",
-   "light": true,
-   "placement": "Front print",
-   "price": 30,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-   ],
-   "img": "img/tee-11-skeleton-wearing-meat.svg",
-   "imgs": [
-    {
-     "src": "img/tee-11-skeleton-wearing-meat.svg",
-     "alt": "Front, with print"
-    },
-    {
-     "src": "img/tee-11-skeleton-wearing-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/tee-11-skeleton-wearing-meat-c.svg",
-     "alt": "Print close-up"
-    },
-    {
-     "src": "img/s-8741148d3b.svg",
-     "alt": "Fabric color: Dusty rose"
-    }
-   ],
-   "featured": null,
-   "tier": "basics",
-   "chart": "tee-basics",
-   "fabric": "Fabric: 100% Cotton",
-   "details": [
-    "Fabric: 100% Cotton",
-    "Color: Dusty rose",
-    "Ringspun cotton jersey, ~200\u2013220 GSM",
-    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
-    "Cotton fabric, but the ink is plastic-based, so this tee is not part of the no-plastic line",
-    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
-    "Preorder: no charge until we confirm a ship date",
-    "All sales final: check the size guide"
-   ],
-   "notes": [
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 9066,
-   "design": 66,
-   "slug": "a-heart-is-just-meat-basics-tee",
-   "name": "A heart is just meat.",
-   "sub": "",
-   "type": "tee",
-   "typeLabel": "Tee",
-   "word": "tee",
-   "theme": "anatomy",
-   "color": "Oxblood",
-   "colorNote": "Oxblood",
-   "tags": "heart anatomy organ anatomy body organs blood red maroon burgundy wine tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "hex": "#5e1a1c",
-   "light": false,
-   "placement": "Front print",
-   "price": 30,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-   ],
-   "img": "img/tee-66-a-heart-is-just-meat.svg",
-   "imgs": [
-    {
-     "src": "img/tee-66-a-heart-is-just-meat.svg",
-     "alt": "Front, with print"
-    },
-    {
-     "src": "img/tee-66-a-heart-is-just-meat-b.svg",
-     "alt": "Back, plain"
-    },
-    {
-     "src": "img/tee-66-a-heart-is-just-meat-c.svg",
-     "alt": "Print close-up"
-    },
-    {
-     "src": "img/s-a38e88d7bd.svg",
-     "alt": "Fabric color: Oxblood"
-    }
-   ],
-   "featured": null,
-   "tier": "basics",
-   "chart": "tee-basics",
-   "fabric": "Fabric: 100% Cotton",
-   "details": [
-    "Fabric: 100% Cotton",
-    "Color: Oxblood",
-    "Ringspun cotton jersey, ~200\u2013220 GSM",
-    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
-    "Cotton fabric, but the ink is plastic-based, so this tee is not part of the no-plastic line",
-    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
-    "Preorder: no charge until we confirm a ship date",
-    "All sales final: check the size guide"
-   ],
-   "notes": [
-    "All sales final: check the size guide"
-   ]
-  },
-  {
-   "id": 9105,
-   "design": 105,
-   "slug": "flies-know-something-basics-tee",
-   "name": "The flies know something.",
-   "sub": "",
-   "type": "tee",
-   "typeLabel": "Tee",
-   "word": "tee",
-   "theme": "rot",
-   "color": "Indigo",
-   "colorNote": "Indigo",
-   "tags": "skull flies rot rot decay decompose worms blue navy tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
-   "hex": "#1e2a46",
-   "light": false,
-   "placement": "Back print",
-   "price": 30,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-   ],
-   "img": "img/tee-105-flies-know-something.svg",
-   "imgs": [
-    {
-     "src": "img/tee-105-flies-know-something.svg",
-     "alt": "Back, with print"
-    },
-    {
-     "src": "img/tee-105-flies-know-something-b.svg",
-     "alt": "Front, plain"
-    },
-    {
-     "src": "img/tee-105-flies-know-something-c.svg",
-     "alt": "Print close-up"
-    },
-    {
-     "src": "img/s-f6174898ab.svg",
-     "alt": "Fabric color: Indigo"
-    }
-   ],
-   "featured": null,
-   "tier": "basics",
-   "chart": "tee-basics",
-   "fabric": "Fabric: 100% Cotton",
-   "details": [
-    "Fabric: 100% Cotton",
-    "Color: Indigo",
-    "Ringspun cotton jersey, ~200\u2013220 GSM",
-    "Print: 1-color plastisol screen print (plastisol is a PVC-based ink)",
-    "Cotton fabric, but the ink is plastic-based, so this tee is not part of the no-plastic line",
-    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
-    "Preorder: no charge until we confirm a ship date",
-    "All sales final: check the size guide"
-   ],
-   "notes": [
-    "All sales final: check the size guide"
-   ]
-  },
-  {
    "id": 11001,
    "design": 1001,
    "slug": "everyone-gets-a-toe-tag",
@@ -2166,7 +360,7 @@ window.CATALOG = {
      "alt": "Fabric color: Black"
     }
    ],
-   "featured": null,
+   "featured": 4,
    "tier": "basics",
    "chart": "hoodie-basics",
    "fabric": "Fabric: 80% Cotton, 20% Polyester",
@@ -2797,7 +991,7 @@ window.CATALOG = {
      "alt": "Fabric color: Unbleached cotton"
     }
    ],
-   "featured": null,
+   "featured": 1,
    "tier": "natural",
    "chart": "hoodie",
    "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
@@ -3316,6 +1510,3498 @@ window.CATALOG = {
     "All sales final: check the size guide"
    ],
    "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Decomposition postponed until laundry day.",
+   "sub": "",
+   "theme": "rot",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-01-decomposition-postponed.webp",
+   "id": 13001,
+   "design": 1201,
+   "slug": "decomposition-postponed",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "mushrooms laundry socks fungi all-over pattern rot decay decompose worms gray grey dark underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-01-decomposition-postponed.webp",
+     "alt": "Charcoal boxers, front: mushrooms growing on piles of laundry and socks, all over"
+    },
+    {
+     "src": "img/items-01-decomposition-postponed-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Charcoal",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Decomposition postponed until laundry day.",
+   "sub": "",
+   "theme": "rot",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-01-decomposition-postponed.webp",
+   "id": 14001,
+   "design": 1301,
+   "slug": "decomposition-postponed-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "mushrooms laundry socks fungi all-over pattern rot decay decompose worms gray grey dark underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-01-decomposition-postponed.webp",
+     "alt": "Charcoal boxers, front: mushrooms growing on piles of laundry and socks, all over"
+    },
+    {
+     "src": "img/items-01-decomposition-postponed-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Charcoal",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Everyone here is under cover.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-02-everyone-here-is-under-cover.webp",
+   "id": 13002,
+   "design": 1202,
+   "slug": "everyone-here-is-under-cover",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "ghost ghosts bed sleep quilt all-over pattern grief sad depression mental health anxiety loss lonely tired blue navy underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-02-everyone-here-is-under-cover.webp",
+     "alt": "Indigo boxers, front: ghosts asleep in beds under quilts, all over"
+    },
+    {
+     "src": "img/items-02-everyone-here-is-under-cover-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Indigo",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Everyone here is under cover.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-02-everyone-here-is-under-cover.webp",
+   "id": 14002,
+   "design": 1302,
+   "slug": "everyone-here-is-under-cover-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "ghost ghosts bed sleep quilt all-over pattern grief sad depression mental health anxiety loss lonely tired blue navy underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-02-everyone-here-is-under-cover.webp",
+     "alt": "Indigo boxers, front: ghosts asleep in beds under quilts, all over"
+    },
+    {
+     "src": "img/items-02-everyone-here-is-under-cover-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Indigo",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Official bone count: pending.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Taupe",
+   "colorNote": "Taupe",
+   "hex": "#a39078",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-03-official-bone-count-pending.webp",
+   "id": 13003,
+   "design": 1203,
+   "slug": "official-bone-count-pending",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton abacus accountant bones counting anatomy body organs blood taupe grey gray beige tan underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-03-official-bone-count-pending.webp",
+     "alt": "Taupe boxers, front: a skeleton accountant with an abacus counting bones"
+    },
+    {
+     "src": "img/items-03-official-bone-count-pending-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Taupe",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Official bone count: pending.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Taupe",
+   "colorNote": "Taupe",
+   "hex": "#a39078",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-03-official-bone-count-pending.webp",
+   "id": 14003,
+   "design": 1303,
+   "slug": "official-bone-count-pending-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton abacus accountant bones counting anatomy body organs blood taupe grey gray beige tan underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-03-official-bone-count-pending.webp",
+     "alt": "Taupe boxers, front: a skeleton accountant with an abacus counting bones"
+    },
+    {
+     "src": "img/items-03-official-bone-count-pending-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Taupe",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Private exhibit. Admission by invitation.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-04-private-exhibit.webp",
+   "id": 13004,
+   "design": 1204,
+   "slug": "private-exhibit",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton usher museum bone rope exhibit anatomy body organs blood black underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-04-private-exhibit.webp",
+     "alt": "Black boxers, front: a skeleton usher beside a bone in a museum display case behind a rope"
+    },
+    {
+     "src": "img/items-04-private-exhibit-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Black",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Private exhibit. Admission by invitation.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-04-private-exhibit.webp",
+   "id": 14004,
+   "design": 1304,
+   "slug": "private-exhibit-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton usher museum bone rope exhibit anatomy body organs blood black underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-04-private-exhibit.webp",
+     "alt": "Black boxers, front: a skeleton usher beside a bone in a museum display case behind a rope"
+    },
+    {
+     "src": "img/items-04-private-exhibit-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Black",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Under all this: bones.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-05-under-all-this-bones.webp",
+   "id": 13005,
+   "design": 1205,
+   "slug": "under-all-this-bones",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton inspector magnifying glass bone enlarged anatomy body organs blood black underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-05-under-all-this-bones.webp",
+     "alt": "Black boxers, front: a skeleton inspector with a magnifying glass studying one large bone, 'Enlarged to show detail.'"
+    },
+    {
+     "src": "img/items-05-under-all-this-bones-b.webp",
+     "alt": "Black boxers, back"
+    },
+    {
+     "src": "img/items-05-under-all-this-bones-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Black",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Under all this: bones.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-05-under-all-this-bones.webp",
+   "id": 14005,
+   "design": 1305,
+   "slug": "under-all-this-bones-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton inspector magnifying glass bone enlarged anatomy body organs blood black underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-05-under-all-this-bones.webp",
+     "alt": "Black boxers, front: a skeleton inspector with a magnifying glass studying one large bone, 'Enlarged to show detail.'"
+    },
+    {
+     "src": "img/items-05-under-all-this-bones-b.webp",
+     "alt": "Black boxers, back"
+    },
+    {
+     "src": "img/items-05-under-all-this-bones-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Black",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The pouch has a union.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-06-the-pouch-has-a-union.webp",
+   "id": 13006,
+   "design": 1206,
+   "slug": "the-pouch-has-a-union",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton skeletons union picket strike hard hat anatomy body organs blood gray grey dark underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-06-the-pouch-has-a-union.webp",
+     "alt": "Charcoal boxers, front: four skeletons in hard hats holding picket signs"
+    },
+    {
+     "src": "img/items-06-the-pouch-has-a-union-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Charcoal",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The pouch has a union.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-06-the-pouch-has-a-union.webp",
+   "id": 14006,
+   "design": 1306,
+   "slug": "the-pouch-has-a-union-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton skeletons union picket strike hard hat anatomy body organs blood gray grey dark underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-06-the-pouch-has-a-union.webp",
+     "alt": "Charcoal boxers, front: four skeletons in hard hats holding picket signs"
+    },
+    {
+     "src": "img/items-06-the-pouch-has-a-union-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Charcoal",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Afterlife emissions department.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-07-afterlife-emissions-department.webp",
+   "id": 13007,
+   "design": 1207,
+   "slug": "afterlife-emissions-department",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "ghost fart back print funny grief sad depression mental health anxiety loss lonely tired green army underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-07-afterlife-emissions-department.webp",
+     "alt": "Olive boxers, back: a small ghost drifting up, printed on the back"
+    },
+    {
+     "src": "img/items-07-afterlife-emissions-department-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Olive",
+    "Print on the back",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Afterlife emissions department.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-07-afterlife-emissions-department.webp",
+   "id": 14007,
+   "design": 1307,
+   "slug": "afterlife-emissions-department-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "ghost fart back print funny grief sad depression mental health anxiety loss lonely tired green army underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-07-afterlife-emissions-department.webp",
+     "alt": "Olive boxers, back: a small ghost drifting up, printed on the back"
+    },
+    {
+     "src": "img/items-07-afterlife-emissions-department-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Olive",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the back, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "My dignity is machine washable.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-08-my-dignity-is-machine-washable.webp",
+   "id": 13008,
+   "design": 1208,
+   "slug": "my-dignity-is-machine-washable",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton washing machine laundry dignity anatomy body organs blood red maroon burgundy wine underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-08-my-dignity-is-machine-washable.webp",
+     "alt": "Oxblood boxers, front: a skeleton tumbling inside a washing machine"
+    },
+    {
+     "src": "img/items-08-my-dignity-is-machine-washable-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Oxblood",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "My dignity is machine washable.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Print on the front",
+   "img": "img/items-08-my-dignity-is-machine-washable.webp",
+   "id": 14008,
+   "design": 1308,
+   "slug": "my-dignity-is-machine-washable-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton washing machine laundry dignity anatomy body organs blood red maroon burgundy wine underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-08-my-dignity-is-machine-washable.webp",
+     "alt": "Oxblood boxers, front: a skeleton tumbling inside a washing machine"
+    },
+    {
+     "src": "img/items-08-my-dignity-is-machine-washable-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Oxblood",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The bones were not briefed.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Print on the front",
+   "img": "img/items-09-the-bones-were-not-briefed.webp",
+   "id": 13009,
+   "design": 1209,
+   "slug": "the-bones-were-not-briefed",
+   "type": "underwear",
+   "typeLabel": "Boxer briefs",
+   "word": "pair of boxers",
+   "tags": "skeleton skeletons confused question marks all-over pattern anatomy body organs blood cream off-white ivory beige underwear boxers boxer briefs trunks cotton stretch basics budget cheap value lower price",
+   "price": 18,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-09-the-bones-were-not-briefed.webp",
+     "alt": "Cream boxers, front: confused skeletons in shorts with question marks, all over"
+    },
+    {
+     "src": "img/items-09-the-bones-were-not-briefed-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "underwear",
+   "fabric": "Fabric: 95% Cotton, 5% Spandex",
+   "details": [
+    "Fabric: 95% Cotton, 5% Spandex",
+    "Color: Cream",
+    "Print on the front",
+    "Fitted knit boxer briefs with a pouch front",
+    "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The bones were not briefed.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Print on the front",
+   "img": "img/items-09-the-bones-were-not-briefed.webp",
+   "id": 14009,
+   "design": 1309,
+   "slug": "the-bones-were-not-briefed-natural",
+   "type": "underwear",
+   "typeLabel": "Boxers",
+   "word": "pair of boxers",
+   "tags": "skeleton skeletons confused question marks all-over pattern anatomy body organs blood cream off-white ivory beige underwear boxers boxer shorts cotton woven",
+   "price": 38,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-09-the-bones-were-not-briefed.webp",
+     "alt": "Cream boxers, front: confused skeletons in shorts with question marks, all over"
+    },
+    {
+     "src": "img/items-09-the-bones-were-not-briefed-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "underwear",
+   "fabric": "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+   "details": [
+    "Fabric: 100% Cotton (waistband: natural rubber inside a cotton casing)",
+    "Color: Cream",
+    "100% woven cotton boxers, loose fit",
+    "Waistband: natural rubber elastic inside a printed cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the front, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1\u20132 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Head office: structurally questionable.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Embroidered front",
+   "img": "img/items-10-head-office.webp",
+   "id": 13010,
+   "design": 1210,
+   "slug": "head-office",
+   "type": "hats",
+   "typeLabel": "Dad cap",
+   "word": "dad cap",
+   "tags": "skull scaffolding construction head office anatomy body organs blood black hat hats cap dad cap baseball cotton twill basics budget cheap value lower price",
+   "price": 28,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-10-head-office.webp",
+     "alt": "Black dad cap, front: a skull held up by scaffolding with a flag and a traffic cone"
+    },
+    {
+     "src": "img/items-10-head-office-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": 3,
+   "tier": "basics",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton twill",
+   "details": [
+    "Fabric: 100% Cotton twill",
+    "Color: Black",
+    "Embroidered front",
+    "Washed cotton twill, unstructured, curved brim",
+    "Embroidered front (polyester thread), woven side label",
+    "Plastic brim insert, metal buckle strap. Fits most heads",
+    "Care: spot clean",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Head office: structurally questionable.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Black",
+   "colorNote": "Black",
+   "hex": "#1b1a19",
+   "light": false,
+   "placement": "Embroidered front",
+   "img": "img/items-10-head-office.webp",
+   "id": 14010,
+   "design": 1310,
+   "slug": "head-office-natural",
+   "type": "hats",
+   "typeLabel": "Dad cap",
+   "word": "dad cap",
+   "tags": "skull scaffolding construction head office anatomy body organs blood black hat hats cap dad cap baseball cotton twill",
+   "price": 40,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-10-head-office.webp",
+     "alt": "Black dad cap, front: a skull held up by scaffolding with a flag and a traffic cone"
+    },
+    {
+     "src": "img/items-10-head-office-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Black",
+    "100% cotton twill, unstructured",
+    "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
+    "Adjustable strap, fits most heads",
+    "Embroidered front",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is embroidered in cotton thread in 1\u20132 colours, so colours and fine detail will differ.",
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Bad ideas. Good shade.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Embroidered front",
+   "img": "img/items-11-bad-ideas-good-shade.webp",
+   "id": 13011,
+   "design": 1211,
+   "slug": "bad-ideas-good-shade",
+   "type": "hats",
+   "typeLabel": "Dad cap",
+   "word": "dad cap",
+   "tags": "skeleton beach umbrella deck chair shade summer anatomy body organs blood blue navy hat hats cap dad cap baseball cotton twill basics budget cheap value lower price",
+   "price": 28,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-11-bad-ideas-good-shade.webp",
+     "alt": "Indigo dad cap, front: a skeleton in a deck chair under a beach umbrella"
+    },
+    {
+     "src": "img/items-11-bad-ideas-good-shade-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton twill",
+   "details": [
+    "Fabric: 100% Cotton twill",
+    "Color: Indigo",
+    "Embroidered front",
+    "Washed cotton twill, unstructured, curved brim",
+    "Embroidered front (polyester thread), woven side label",
+    "Plastic brim insert, metal buckle strap. Fits most heads",
+    "Care: spot clean",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Bad ideas. Good shade.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Embroidered front",
+   "img": "img/items-11-bad-ideas-good-shade.webp",
+   "id": 14011,
+   "design": 1311,
+   "slug": "bad-ideas-good-shade-natural",
+   "type": "hats",
+   "typeLabel": "Dad cap",
+   "word": "dad cap",
+   "tags": "skeleton beach umbrella deck chair shade summer anatomy body organs blood blue navy hat hats cap dad cap baseball cotton twill",
+   "price": 40,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-11-bad-ideas-good-shade.webp",
+     "alt": "Indigo dad cap, front: a skeleton in a deck chair under a beach umbrella"
+    },
+    {
+     "src": "img/items-11-bad-ideas-good-shade-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Indigo",
+    "100% cotton twill, unstructured",
+    "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
+    "Adjustable strap, fits most heads",
+    "Embroidered front",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is embroidered in cotton thread in 1\u20132 colours, so colours and fine detail will differ.",
+    "All sales final"
+   ]
+  },
+  {
+   "name": "The thoughts did not pass inspection.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Brown",
+   "colorNote": "Brown",
+   "hex": "#6a4a33",
+   "light": false,
+   "placement": "Embroidered front",
+   "img": "img/items-12-thoughts-did-not-pass-inspection.webp",
+   "id": 13012,
+   "design": 1212,
+   "slug": "thoughts-did-not-pass-inspection",
+   "type": "hats",
+   "typeLabel": "Dad cap",
+   "word": "dad cap",
+   "tags": "skull rejected stamp thoughts inspection grief sad depression mental health anxiety loss lonely tired brown tan chocolate hat hats cap dad cap baseball cotton twill basics budget cheap value lower price",
+   "price": 28,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-12-thoughts-did-not-pass-inspection.webp",
+     "alt": "Brown dad cap, front: a skull behind a REJECTED stamp"
+    },
+    {
+     "src": "img/items-12-thoughts-did-not-pass-inspection-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton twill",
+   "details": [
+    "Fabric: 100% Cotton twill",
+    "Color: Brown",
+    "Embroidered front",
+    "Washed cotton twill, unstructured, curved brim",
+    "Embroidered front (polyester thread), woven side label",
+    "Plastic brim insert, metal buckle strap. Fits most heads",
+    "Care: spot clean",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final"
+   ]
+  },
+  {
+   "name": "The thoughts did not pass inspection.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Brown",
+   "colorNote": "Brown",
+   "hex": "#6a4a33",
+   "light": false,
+   "placement": "Embroidered front",
+   "img": "img/items-12-thoughts-did-not-pass-inspection.webp",
+   "id": 14012,
+   "design": 1312,
+   "slug": "thoughts-did-not-pass-inspection-natural",
+   "type": "hats",
+   "typeLabel": "Dad cap",
+   "word": "dad cap",
+   "tags": "skull rejected stamp thoughts inspection grief sad depression mental health anxiety loss lonely tired brown tan chocolate hat hats cap dad cap baseball cotton twill",
+   "price": 40,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-12-thoughts-did-not-pass-inspection.webp",
+     "alt": "Brown dad cap, front: a skull behind a REJECTED stamp"
+    },
+    {
+     "src": "img/items-12-thoughts-did-not-pass-inspection-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Brown",
+    "100% cotton twill, unstructured",
+    "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
+    "Adjustable strap, fits most heads",
+    "Embroidered front",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is embroidered in cotton thread in 1\u20132 colours, so colours and fine detail will differ.",
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Bird brain. Rent controlled.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Embroidered front",
+   "img": "img/items-13-bird-brain-rent-controlled.webp",
+   "id": 13013,
+   "design": 1213,
+   "slug": "bird-brain-rent-controlled",
+   "type": "hats",
+   "typeLabel": "Dad cap",
+   "word": "dad cap",
+   "tags": "bird nest skull bird brain rent anatomy body organs blood green army hat hats cap dad cap baseball cotton twill basics budget cheap value lower price",
+   "price": 28,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-13-bird-brain-rent-controlled.webp",
+     "alt": "Olive dad cap, front: a bird nesting inside an open skull"
+    },
+    {
+     "src": "img/items-13-bird-brain-rent-controlled-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton twill",
+   "details": [
+    "Fabric: 100% Cotton twill",
+    "Color: Olive",
+    "Embroidered front",
+    "Washed cotton twill, unstructured, curved brim",
+    "Embroidered front (polyester thread), woven side label",
+    "Plastic brim insert, metal buckle strap. Fits most heads",
+    "Care: spot clean",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Bird brain. Rent controlled.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Embroidered front",
+   "img": "img/items-13-bird-brain-rent-controlled.webp",
+   "id": 14013,
+   "design": 1313,
+   "slug": "bird-brain-rent-controlled-natural",
+   "type": "hats",
+   "typeLabel": "Dad cap",
+   "word": "dad cap",
+   "tags": "bird nest skull bird brain rent anatomy body organs blood green army hat hats cap dad cap baseball cotton twill",
+   "price": 40,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-13-bird-brain-rent-controlled.webp",
+     "alt": "Olive dad cap, front: a bird nesting inside an open skull"
+    },
+    {
+     "src": "img/items-13-bird-brain-rent-controlled-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Olive",
+    "100% cotton twill, unstructured",
+    "Cotton sweatband and thread, cardboard brim (no plastic), brass buckle strap",
+    "Adjustable strap, fits most heads",
+    "Embroidered front",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is embroidered in cotton thread in 1\u20132 colours, so colours and fine detail will differ.",
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Warm skull. Drafty soul.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Embroidered cuff",
+   "img": "img/items-14-warm-skull-drafty-soul.webp",
+   "id": 13014,
+   "design": 1214,
+   "slug": "warm-skull-drafty-soul",
+   "type": "hats",
+   "typeLabel": "Beanie",
+   "word": "beanie",
+   "tags": "skeleton scarf ghost soul winter cold grief sad depression mental health anxiety loss lonely tired gray grey dark hat hats beanie toque knit acrylic basics budget cheap value lower price",
+   "price": 26,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-14-warm-skull-drafty-soul.webp",
+     "alt": "Charcoal beanie, front: a skeleton wrapped in a scarf with a small ghost leaving it"
+    },
+    {
+     "src": "img/items-14-warm-skull-drafty-soul-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": 5,
+   "tier": "basics",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Acrylic",
+   "details": [
+    "Fabric: 100% Acrylic",
+    "Color: Charcoal",
+    "Embroidered cuff",
+    "Rib knit, cuffed, stretches to fit most heads",
+    "Embroidered cuff (polyester thread)",
+    "Care: hand wash cold, lay flat to dry",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Warm skull. Drafty soul.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Embroidered cuff",
+   "img": "img/items-14-warm-skull-drafty-soul.webp",
+   "id": 14014,
+   "design": 1314,
+   "slug": "warm-skull-drafty-soul-natural",
+   "type": "hats",
+   "typeLabel": "Beanie",
+   "word": "beanie",
+   "tags": "skeleton scarf ghost soul winter cold grief sad depression mental health anxiety loss lonely tired gray grey dark hat hats beanie toque knit cotton merino wool",
+   "price": 40,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-14-warm-skull-drafty-soul.webp",
+     "alt": "Charcoal beanie, front: a skeleton wrapped in a scarf with a small ghost leaving it"
+    },
+    {
+     "src": "img/items-14-warm-skull-drafty-soul-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
+   "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
+    "Color: Charcoal",
+    "100% cotton or merino rib knit, cuffed",
+    "Cotton patch, cotton thread and label. No plastic.",
+    "Stretches to fit most heads",
+    "Embroidered cuff",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version has a cotton patch embroidered in cotton thread, so colours and fine detail will differ.",
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Insulated against good advice.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Embroidered cuff",
+   "img": "img/items-15-insulated-against-good-advice.webp",
+   "id": 13015,
+   "design": 1215,
+   "slug": "insulated-against-good-advice",
+   "type": "hats",
+   "typeLabel": "Beanie",
+   "word": "beanie",
+   "tags": "skull earmuffs advice winter grief sad depression mental health anxiety loss lonely tired red maroon burgundy wine hat hats beanie toque knit acrylic basics budget cheap value lower price",
+   "price": 26,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-15-insulated-against-good-advice.webp",
+     "alt": "Oxblood beanie, front: a skull wearing earmuffs"
+    },
+    {
+     "src": "img/items-15-insulated-against-good-advice-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Acrylic",
+   "details": [
+    "Fabric: 100% Acrylic",
+    "Color: Oxblood",
+    "Embroidered cuff",
+    "Rib knit, cuffed, stretches to fit most heads",
+    "Embroidered cuff (polyester thread)",
+    "Care: hand wash cold, lay flat to dry",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Insulated against good advice.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Embroidered cuff",
+   "img": "img/items-15-insulated-against-good-advice.webp",
+   "id": 14015,
+   "design": 1315,
+   "slug": "insulated-against-good-advice-natural",
+   "type": "hats",
+   "typeLabel": "Beanie",
+   "word": "beanie",
+   "tags": "skull earmuffs advice winter grief sad depression mental health anxiety loss lonely tired red maroon burgundy wine hat hats beanie toque knit cotton merino wool",
+   "price": 40,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-15-insulated-against-good-advice.webp",
+     "alt": "Oxblood beanie, front: a skull wearing earmuffs"
+    },
+    {
+     "src": "img/items-15-insulated-against-good-advice-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
+   "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
+    "Color: Oxblood",
+    "100% cotton or merino rib knit, cuffed",
+    "Cotton patch, cotton thread and label. No plastic.",
+    "Stretches to fit most heads",
+    "Embroidered cuff",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version has a cotton patch embroidered in cotton thread, so colours and fine detail will differ.",
+    "All sales final"
+   ]
+  },
+  {
+   "name": "The chaos is thermally protected.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Embroidered cuff",
+   "img": "img/items-16-the-chaos-is-thermally-protected.webp",
+   "id": 13016,
+   "design": 1216,
+   "slug": "the-chaos-is-thermally-protected",
+   "type": "hats",
+   "typeLabel": "Beanie",
+   "word": "beanie",
+   "tags": "skull tornado storm chaos mind grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige hat hats beanie toque knit acrylic basics budget cheap value lower price",
+   "price": 26,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-16-the-chaos-is-thermally-protected.webp",
+     "alt": "Cream beanie, front: a skull with a tornado inside it"
+    },
+    {
+     "src": "img/items-16-the-chaos-is-thermally-protected-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Acrylic",
+   "details": [
+    "Fabric: 100% Acrylic",
+    "Color: Cream",
+    "Embroidered cuff",
+    "Rib knit, cuffed, stretches to fit most heads",
+    "Embroidered cuff (polyester thread)",
+    "Care: hand wash cold, lay flat to dry",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final"
+   ]
+  },
+  {
+   "name": "The chaos is thermally protected.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Embroidered cuff",
+   "img": "img/items-16-the-chaos-is-thermally-protected.webp",
+   "id": 14016,
+   "design": 1316,
+   "slug": "the-chaos-is-thermally-protected-natural",
+   "type": "hats",
+   "typeLabel": "Beanie",
+   "word": "beanie",
+   "tags": "skull tornado storm chaos mind grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige hat hats beanie toque knit cotton merino wool",
+   "price": 40,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-16-the-chaos-is-thermally-protected.webp",
+     "alt": "Cream beanie, front: a skull with a tornado inside it"
+    },
+    {
+     "src": "img/items-16-the-chaos-is-thermally-protected-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
+   "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
+    "Color: Cream",
+    "100% cotton or merino rib knit, cuffed",
+    "Cotton patch, cotton thread and label. No plastic.",
+    "Stretches to fit most heads",
+    "Embroidered cuff",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version has a cotton patch embroidered in cotton thread, so colours and fine detail will differ.",
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Thoughts have been winterized.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Embroidered cuff",
+   "img": "img/items-17-thoughts-have-been-winterized.webp",
+   "id": 13017,
+   "design": 1217,
+   "slug": "thoughts-have-been-winterized",
+   "type": "hats",
+   "typeLabel": "Beanie",
+   "word": "beanie",
+   "tags": "brain bobble hat snowflake winter thoughts grief sad depression mental health anxiety loss lonely tired green army hat hats beanie toque knit acrylic basics budget cheap value lower price",
+   "price": 26,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-17-thoughts-have-been-winterized.webp",
+     "alt": "Olive beanie, front: a brain in a bobble hat walking past a snowflake"
+    },
+    {
+     "src": "img/items-17-thoughts-have-been-winterized-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Acrylic",
+   "details": [
+    "Fabric: 100% Acrylic",
+    "Color: Olive",
+    "Embroidered cuff",
+    "Rib knit, cuffed, stretches to fit most heads",
+    "Embroidered cuff (polyester thread)",
+    "Care: hand wash cold, lay flat to dry",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Thoughts have been winterized.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Embroidered cuff",
+   "img": "img/items-17-thoughts-have-been-winterized.webp",
+   "id": 14017,
+   "design": 1317,
+   "slug": "thoughts-have-been-winterized-natural",
+   "type": "hats",
+   "typeLabel": "Beanie",
+   "word": "beanie",
+   "tags": "brain bobble hat snowflake winter thoughts grief sad depression mental health anxiety loss lonely tired green army hat hats beanie toque knit cotton merino wool",
+   "price": 40,
+   "sizes": [
+    "One size"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-17-thoughts-have-been-winterized.webp",
+     "alt": "Olive beanie, front: a brain in a bobble hat walking past a snowflake"
+    },
+    {
+     "src": "img/items-17-thoughts-have-been-winterized-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "hats",
+   "fabric": "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
+   "details": [
+    "Fabric: 100% Cotton or 100% Merino Wool (final choice on the label)",
+    "Color: Olive",
+    "100% cotton or merino rib knit, cuffed",
+    "Cotton patch, cotton thread and label. No plastic.",
+    "Stretches to fit most heads",
+    "Embroidered cuff",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version has a cotton patch embroidered in cotton thread, so colours and fine detail will differ.",
+    "All sales final"
+   ]
+  },
+  {
+   "name": "Mental baggage. Actual pockets.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the leg",
+   "img": "img/items-18-mental-baggage-actual-pockets.webp",
+   "id": 13018,
+   "design": 1218,
+   "slug": "mental-baggage-actual-pockets",
+   "type": "sweatpants",
+   "typeLabel": "Sweatpants",
+   "word": "pair of sweatpants",
+   "tags": "suitcase baggage pockets mental health grief sad depression mental health anxiety loss lonely tired gray grey dark sweatpants sweats joggers pants trackpants bottoms cotton polyester fleece basics budget cheap value lower price",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-18-mental-baggage-actual-pockets.webp",
+     "alt": "Charcoal sweatpants, front: a small suitcase above the words, on the left thigh"
+    },
+    {
+     "src": "img/items-18-mental-baggage-actual-pockets-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Charcoal",
+    "Print on the leg",
+    "Brushed fleece, midweight (~300\u2013330 GSM), relaxed straight leg",
+    "Elastic waistband with a drawcord, side pockets",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Mental baggage. Actual pockets.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Print on the leg",
+   "img": "img/items-18-mental-baggage-actual-pockets.webp",
+   "id": 14018,
+   "design": 1318,
+   "slug": "mental-baggage-actual-pockets-natural",
+   "type": "sweatpants",
+   "typeLabel": "Sweatpants",
+   "word": "pair of sweatpants",
+   "tags": "suitcase baggage pockets mental health grief sad depression mental health anxiety loss lonely tired gray grey dark sweatpants sweats joggers pants trackpants bottoms hemp cotton fleece",
+   "price": 140,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-18-mental-baggage-actual-pockets.webp",
+     "alt": "Charcoal sweatpants, front: a small suitcase above the words, on the left thigh"
+    },
+    {
+     "src": "img/items-18-mental-baggage-actual-pockets-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Charcoal",
+    "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
+    "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
+    "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the leg, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "The knees are in negotiations.",
+   "sub": "",
+   "theme": "iron",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Print on the leg",
+   "img": "img/items-19-the-knees-are-in-negotiations.webp",
+   "id": 13019,
+   "design": 1219,
+   "slug": "the-knees-are-in-negotiations",
+   "type": "sweatpants",
+   "typeLabel": "Sweatpants",
+   "word": "pair of sweatpants",
+   "tags": "skeleton skeletons table negotiation knees gym leg day gym lift lifting workout fitness weights training green army sweatpants sweats joggers pants trackpants bottoms cotton polyester fleece basics budget cheap value lower price",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-19-the-knees-are-in-negotiations.webp",
+     "alt": "Olive sweatpants, front: two skeletons bargaining across a table, at the knee"
+    },
+    {
+     "src": "img/items-19-the-knees-are-in-negotiations-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": 7,
+   "tier": "basics",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Olive",
+    "Print on the leg",
+    "Brushed fleece, midweight (~300\u2013330 GSM), relaxed straight leg",
+    "Elastic waistband with a drawcord, side pockets",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "The knees are in negotiations.",
+   "sub": "",
+   "theme": "iron",
+   "color": "Olive",
+   "colorNote": "Olive",
+   "hex": "#555a3b",
+   "light": false,
+   "placement": "Print on the leg",
+   "img": "img/items-19-the-knees-are-in-negotiations.webp",
+   "id": 14019,
+   "design": 1319,
+   "slug": "the-knees-are-in-negotiations-natural",
+   "type": "sweatpants",
+   "typeLabel": "Sweatpants",
+   "word": "pair of sweatpants",
+   "tags": "skeleton skeletons table negotiation knees gym leg day gym lift lifting workout fitness weights training green army sweatpants sweats joggers pants trackpants bottoms hemp cotton fleece",
+   "price": 140,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-19-the-knees-are-in-negotiations.webp",
+     "alt": "Olive sweatpants, front: two skeletons bargaining across a table, at the knee"
+    },
+    {
+     "src": "img/items-19-the-knees-are-in-negotiations-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Olive",
+    "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
+    "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
+    "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the leg, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Executive function: lower management.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Print on the leg",
+   "img": "img/items-20-executive-function-lower-management.webp",
+   "id": 13020,
+   "design": 1220,
+   "slug": "executive-function-lower-management",
+   "type": "sweatpants",
+   "typeLabel": "Sweatpants",
+   "word": "pair of sweatpants",
+   "tags": "skeleton suit clipboard office executive function adhd grief sad depression mental health anxiety loss lonely tired red maroon burgundy wine sweatpants sweats joggers pants trackpants bottoms cotton polyester fleece basics budget cheap value lower price",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-20-executive-function-lower-management.webp",
+     "alt": "Oxblood sweatpants, front: a skeleton in a suit reading a clipboard"
+    },
+    {
+     "src": "img/items-20-executive-function-lower-management-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Oxblood",
+    "Print on the leg",
+    "Brushed fleece, midweight (~300\u2013330 GSM), relaxed straight leg",
+    "Elastic waistband with a drawcord, side pockets",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Executive function: lower management.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Print on the leg",
+   "img": "img/items-20-executive-function-lower-management.webp",
+   "id": 14020,
+   "design": 1320,
+   "slug": "executive-function-lower-management-natural",
+   "type": "sweatpants",
+   "typeLabel": "Sweatpants",
+   "word": "pair of sweatpants",
+   "tags": "skeleton suit clipboard office executive function adhd grief sad depression mental health anxiety loss lonely tired red maroon burgundy wine sweatpants sweats joggers pants trackpants bottoms hemp cotton fleece",
+   "price": 140,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-20-executive-function-lower-management.webp",
+     "alt": "Oxblood sweatpants, front: a skeleton in a suit reading a clipboard"
+    },
+    {
+     "src": "img/items-20-executive-function-lower-management-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Oxblood",
+    "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
+    "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
+    "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the leg, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "The past is in my back pocket.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Taupe",
+   "colorNote": "Taupe",
+   "hex": "#a39078",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-21-the-past-is-in-my-back-pocket.webp",
+   "id": 13021,
+   "design": 1221,
+   "slug": "the-past-is-in-my-back-pocket",
+   "type": "sweatpants",
+   "typeLabel": "Sweatpants",
+   "word": "pair of sweatpants",
+   "tags": "ghost back pocket past grief sad depression mental health anxiety loss lonely tired taupe grey gray beige tan sweatpants sweats joggers pants trackpants bottoms cotton polyester fleece basics budget cheap value lower price",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-21-the-past-is-in-my-back-pocket.webp",
+     "alt": "Taupe sweatpants, back: a ghost peeking out of the back pocket"
+    },
+    {
+     "src": "img/items-21-the-past-is-in-my-back-pocket-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 80% Cotton, 20% Polyester",
+   "details": [
+    "Fabric: 80% Cotton, 20% Polyester",
+    "Color: Taupe",
+    "Print on the back",
+    "Brushed fleece, midweight (~300\u2013330 GSM), relaxed straight leg",
+    "Elastic waistband with a drawcord, side pockets",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Thread, drawcord and labels: standard (may be polyester)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "The past is in my back pocket.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Taupe",
+   "colorNote": "Taupe",
+   "hex": "#a39078",
+   "light": false,
+   "placement": "Print on the back",
+   "img": "img/items-21-the-past-is-in-my-back-pocket.webp",
+   "id": 14021,
+   "design": 1321,
+   "slug": "the-past-is-in-my-back-pocket-natural",
+   "type": "sweatpants",
+   "typeLabel": "Sweatpants",
+   "word": "pair of sweatpants",
+   "tags": "ghost back pocket past grief sad depression mental health anxiety loss lonely tired taupe grey gray beige tan sweatpants sweats joggers pants trackpants bottoms hemp cotton fleece",
+   "price": 140,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-21-the-past-is-in-my-back-pocket.webp",
+     "alt": "Taupe sweatpants, back: a ghost peeking out of the back pocket"
+    },
+    {
+     "src": "img/items-21-the-past-is-in-my-back-pocket-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "sweatpants",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Taupe",
+    "~30% hemp / 70% cotton brushed fleece, same as the hoodies",
+    "Heavy cotton rib cuffs, cotton drawcord, cotton thread and labels",
+    "Waist: natural rubber elastic inside a cotton casing. No plastic, no spandex.",
+    "Line dry or tumble low: heat wears out natural rubber faster",
+    "Print on the back, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "Contains natural rubber latex (not for latex allergies)",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Toe tag: not yet issued.",
+   "sub": "",
+   "theme": "morgue",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Design knitted in",
+   "img": "img/items-22-toe-tag-not-yet-issued.webp",
+   "id": 13022,
+   "design": 1222,
+   "slug": "toe-tag-not-yet-issued",
+   "type": "socks",
+   "typeLabel": "Crew socks",
+   "word": "pair of socks",
+   "tags": "toe tag morgue string morgue corpse dead body coroner gray grey dark sock socks crew cotton blend basics budget cheap value lower price",
+   "price": 12,
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-22-toe-tag-not-yet-issued.webp",
+     "alt": "Charcoal crew socks, front: a paper toe tag on a string at the toe"
+    },
+    {
+     "src": "img/items-22-toe-tag-not-yet-issued-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+   "details": [
+    "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+    "Color: Charcoal",
+    "Design knitted in",
+    "Cushioned crew sock, design knitted in",
+    "Stretch from spandex; reinforced heel and toe",
+    "Care: wash warm, tumble low",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "Toe tag: not yet issued.",
+   "sub": "",
+   "theme": "morgue",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Design knitted in",
+   "img": "img/items-22-toe-tag-not-yet-issued.webp",
+   "id": 14022,
+   "design": 1322,
+   "slug": "toe-tag-not-yet-issued-natural",
+   "type": "socks",
+   "typeLabel": "Crew socks",
+   "word": "pair of socks",
+   "tags": "toe tag morgue string morgue corpse dead body coroner gray grey dark sock socks crew cotton merino wool",
+   "price": 24,
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-22-toe-tag-not-yet-issued.webp",
+     "alt": "Charcoal crew socks, front: a paper toe tag on a string at the toe"
+    },
+    {
+     "src": "img/items-22-toe-tag-not-yet-issued-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
+   "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
+    "Color: Charcoal",
+    "Cotton or merino crew sock, knitted with the design in it",
+    "No nylon or spandex. No plastic.",
+    "Design knitted in",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version has the design knitted in with 2 yarn colours, so colours and fine detail will differ.",
+    "No nylon or spandex: they slide more and wear faster at heel and toe",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The footnotes are mostly bones.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Design knitted in",
+   "img": "img/items-23-the-footnotes-are-mostly-bones.webp",
+   "id": 13023,
+   "design": 1223,
+   "slug": "the-footnotes-are-mostly-bones",
+   "type": "socks",
+   "typeLabel": "Crew socks",
+   "word": "pair of socks",
+   "tags": "foot bones skeleton sole anatomy footnotes anatomy body organs blood cream off-white ivory beige sock socks crew cotton blend basics budget cheap value lower price",
+   "price": 12,
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-23-the-footnotes-are-mostly-bones.webp",
+     "alt": "Cream crew socks, front: the bones of the foot drawn on the sole"
+    },
+    {
+     "src": "img/items-23-the-footnotes-are-mostly-bones-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": 8,
+   "tier": "basics",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+   "details": [
+    "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+    "Color: Cream",
+    "Design knitted in",
+    "Cushioned crew sock, design knitted in",
+    "Stretch from spandex; reinforced heel and toe",
+    "Care: wash warm, tumble low",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The footnotes are mostly bones.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Design knitted in",
+   "img": "img/items-23-the-footnotes-are-mostly-bones.webp",
+   "id": 14023,
+   "design": 1323,
+   "slug": "the-footnotes-are-mostly-bones-natural",
+   "type": "socks",
+   "typeLabel": "Crew socks",
+   "word": "pair of socks",
+   "tags": "foot bones skeleton sole anatomy footnotes anatomy body organs blood cream off-white ivory beige sock socks crew cotton merino wool",
+   "price": 24,
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-23-the-footnotes-are-mostly-bones.webp",
+     "alt": "Cream crew socks, front: the bones of the foot drawn on the sole"
+    },
+    {
+     "src": "img/items-23-the-footnotes-are-mostly-bones-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
+   "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
+    "Color: Cream",
+    "Cotton or merino crew sock, knitted with the design in it",
+    "No nylon or spandex. No plastic.",
+    "Design knitted in",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version has the design knitted in with 2 yarn colours, so colours and fine detail will differ.",
+    "No nylon or spandex: they slide more and wear faster at heel and toe",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "I walked it off. It came with me.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Design knitted in",
+   "img": "img/items-24-i-walked-it-off.webp",
+   "id": 13024,
+   "design": 1224,
+   "slug": "i-walked-it-off",
+   "type": "socks",
+   "typeLabel": "Crew socks",
+   "word": "pair of socks",
+   "tags": "skeleton walking shadow walk it off grief sad depression mental health anxiety loss lonely tired blue navy sock socks crew cotton blend basics budget cheap value lower price",
+   "price": 12,
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-24-i-walked-it-off.webp",
+     "alt": "Indigo crew socks, front: a walking skeleton followed by its shadow"
+    },
+    {
+     "src": "img/items-24-i-walked-it-off-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+   "details": [
+    "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+    "Color: Indigo",
+    "Design knitted in",
+    "Cushioned crew sock, design knitted in",
+    "Stretch from spandex; reinforced heel and toe",
+    "Care: wash warm, tumble low",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "I walked it off. It came with me.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Design knitted in",
+   "img": "img/items-24-i-walked-it-off.webp",
+   "id": 14024,
+   "design": 1324,
+   "slug": "i-walked-it-off-natural",
+   "type": "socks",
+   "typeLabel": "Crew socks",
+   "word": "pair of socks",
+   "tags": "skeleton walking shadow walk it off grief sad depression mental health anxiety loss lonely tired blue navy sock socks crew cotton merino wool",
+   "price": 24,
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-24-i-walked-it-off.webp",
+     "alt": "Indigo crew socks, front: a walking skeleton followed by its shadow"
+    },
+    {
+     "src": "img/items-24-i-walked-it-off-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
+   "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
+    "Color: Indigo",
+    "Cotton or merino crew sock, knitted with the design in it",
+    "No nylon or spandex. No plastic.",
+    "Design knitted in",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version has the design knitted in with 2 yarn colours, so colours and fine detail will differ.",
+    "No nylon or spandex: they slide more and wear faster at heel and toe",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The feet are unsupervised.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Design knitted in",
+   "img": "img/items-25-the-feet-are-unsupervised.webp",
+   "id": 13025,
+   "design": 1225,
+   "slug": "the-feet-are-unsupervised",
+   "type": "socks",
+   "typeLabel": "Crew socks",
+   "word": "pair of socks",
+   "tags": "foot bones feet skeleton all-over pattern anatomy body organs blood red maroon burgundy wine sock socks crew cotton blend basics budget cheap value lower price",
+   "price": 12,
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-25-the-feet-are-unsupervised.webp",
+     "alt": "Oxblood crew socks, front: foot bones scattered all over"
+    },
+    {
+     "src": "img/items-25-the-feet-are-unsupervised-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+   "details": [
+    "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+    "Color: Oxblood",
+    "Design knitted in",
+    "Cushioned crew sock, design knitted in",
+    "Stretch from spandex; reinforced heel and toe",
+    "Care: wash warm, tumble low",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "The feet are unsupervised.",
+   "sub": "",
+   "theme": "anatomy",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Design knitted in",
+   "img": "img/items-25-the-feet-are-unsupervised.webp",
+   "id": 14025,
+   "design": 1325,
+   "slug": "the-feet-are-unsupervised-natural",
+   "type": "socks",
+   "typeLabel": "Crew socks",
+   "word": "pair of socks",
+   "tags": "foot bones feet skeleton all-over pattern anatomy body organs blood red maroon burgundy wine sock socks crew cotton merino wool",
+   "price": 24,
+   "sizes": [
+    "S/M",
+    "L/XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-25-the-feet-are-unsupervised.webp",
+     "alt": "Oxblood crew socks, front: foot bones scattered all over"
+    },
+    {
+     "src": "img/items-25-the-feet-are-unsupervised-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "socks",
+   "fabric": "Fabric: Cotton or Merino Wool (exact % on the label)",
+   "details": [
+    "Fabric: Cotton or Merino Wool (exact % on the label)",
+    "Color: Oxblood",
+    "Cotton or merino crew sock, knitted with the design in it",
+    "No nylon or spandex. No plastic.",
+    "Design knitted in",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version has the design knitted in with 2 yarn colours, so colours and fine detail will differ.",
+    "No nylon or spandex: they slide more and wear faster at heel and toe",
+    "Final sale (hygiene)"
+   ]
+  },
+  {
+   "name": "This pocket is where I keep my last nerve.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-26-last-nerve-pocket.webp",
+   "id": 13026,
+   "design": 1226,
+   "slug": "last-nerve-pocket",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "nerve neuron pocket tee last nerve stress grief sad depression mental health anxiety loss lonely tired gray grey dark tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-26-last-nerve-pocket.webp",
+     "alt": "Charcoal tee, front: a wide-eyed nerve cell peeking out of the chest pocket"
+    },
+    {
+     "src": "img/items-26-last-nerve-pocket-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Charcoal",
+    "Front print",
+    "Ringspun cotton jersey, ~200\u2013220 GSM, relaxed fit",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "This pocket is where I keep my last nerve.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-26-last-nerve-pocket.webp",
+   "id": 14026,
+   "design": 1326,
+   "slug": "last-nerve-pocket-natural",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "nerve neuron pocket tee last nerve stress grief sad depression mental health anxiety loss lonely tired gray grey dark tee tees t-shirt tshirt shirt hemp cotton jersey",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-26-last-nerve-pocket.webp",
+     "alt": "Charcoal tee, front: a wide-eyed nerve cell peeking out of the chest pocket"
+    },
+    {
+     "src": "img/items-26-last-nerve-pocket-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Charcoal",
+    "30% hemp / 70% cotton jersey, heavyweight",
+    "Cotton rib collar, cotton thread and labels. No plastic.",
+    "The collar has no spandex, so it can relax over time",
+    "Front print, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Cotton outside. Chaos in the seams.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Front print",
+   "img": "img/items-27-cotton-outside-chaos-in-the-seams.webp",
+   "id": 13027,
+   "design": 1227,
+   "slug": "cotton-outside-chaos-in-the-seams",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "devil ghost seam chaos cotton grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-27-cotton-outside-chaos-in-the-seams.webp",
+     "alt": "Cream tee, front: a little devil and a ghost climbing out of the side seam"
+    },
+    {
+     "src": "img/items-27-cotton-outside-chaos-in-the-seams-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Cream",
+    "Front print",
+    "Ringspun cotton jersey, ~200\u2013220 GSM, relaxed fit",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Cotton outside. Chaos in the seams.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Front print",
+   "img": "img/items-27-cotton-outside-chaos-in-the-seams.webp",
+   "id": 14027,
+   "design": 1327,
+   "slug": "cotton-outside-chaos-in-the-seams-natural",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "devil ghost seam chaos cotton grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige tee tees t-shirt tshirt shirt hemp cotton jersey",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-27-cotton-outside-chaos-in-the-seams.webp",
+     "alt": "Cream tee, front: a little devil and a ghost climbing out of the side seam"
+    },
+    {
+     "src": "img/items-27-cotton-outside-chaos-in-the-seams-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Cream",
+    "30% hemp / 70% cotton jersey, heavyweight",
+    "Cotton rib collar, cotton thread and labels. No plastic.",
+    "The collar has no spandex, so it can relax over time",
+    "Front print, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "My anxiety has a relaxed fit.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-28-my-anxiety-has-a-relaxed-fit.webp",
+   "id": 13028,
+   "design": 1228,
+   "slug": "my-anxiety-has-a-relaxed-fit",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "ghost anxiety relaxed fit oversized grief sad depression mental health anxiety loss lonely tired blue navy tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-28-my-anxiety-has-a-relaxed-fit.webp",
+     "alt": "Indigo tee, front: a nervous ghost in an oversized sheet"
+    },
+    {
+     "src": "img/items-28-my-anxiety-has-a-relaxed-fit-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Indigo",
+    "Front print",
+    "Ringspun cotton jersey, ~200\u2013220 GSM, relaxed fit",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "My anxiety has a relaxed fit.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Indigo",
+   "colorNote": "Indigo",
+   "hex": "#3d4c6c",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-28-my-anxiety-has-a-relaxed-fit.webp",
+   "id": 14028,
+   "design": 1328,
+   "slug": "my-anxiety-has-a-relaxed-fit-natural",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "ghost anxiety relaxed fit oversized grief sad depression mental health anxiety loss lonely tired blue navy tee tees t-shirt tshirt shirt hemp cotton jersey",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-28-my-anxiety-has-a-relaxed-fit.webp",
+     "alt": "Indigo tee, front: a nervous ghost in an oversized sheet"
+    },
+    {
+     "src": "img/items-28-my-anxiety-has-a-relaxed-fit-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Indigo",
+    "30% hemp / 70% cotton jersey, heavyweight",
+    "Cotton rib collar, cotton thread and labels. No plastic.",
+    "The collar has no spandex, so it can relax over time",
+    "Front print, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Chest day. The heart was not consulted.",
+   "sub": "",
+   "theme": "iron",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-29-chest-day.webp",
+   "id": 13029,
+   "design": 1229,
+   "slug": "chest-day",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "gym bench press chest day skeleton heart lift gym lift lifting workout fitness weights training red maroon burgundy wine tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-29-chest-day.webp",
+     "alt": "Oxblood tee, front: a skeleton bench pressing while a cross heart holds a clipboard"
+    },
+    {
+     "src": "img/items-29-chest-day-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Oxblood",
+    "Front print",
+    "Ringspun cotton jersey, ~200\u2013220 GSM, relaxed fit",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Chest day. The heart was not consulted.",
+   "sub": "",
+   "theme": "iron",
+   "color": "Oxblood",
+   "colorNote": "Oxblood",
+   "hex": "#6f2c2b",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-29-chest-day.webp",
+   "id": 14029,
+   "design": 1329,
+   "slug": "chest-day-natural",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "gym bench press chest day skeleton heart lift gym lift lifting workout fitness weights training red maroon burgundy wine tee tees t-shirt tshirt shirt hemp cotton jersey",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-29-chest-day.webp",
+     "alt": "Oxblood tee, front: a skeleton bench pressing while a cross heart holds a clipboard"
+    },
+    {
+     "src": "img/items-29-chest-day-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Oxblood",
+    "30% hemp / 70% cotton jersey, heavyweight",
+    "Cotton rib collar, cotton thread and labels. No plastic.",
+    "The collar has no spandex, so it can relax over time",
+    "Front print, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "My worries have unionized.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Front print",
+   "img": "img/items-30-my-worries-have-unionized.webp",
+   "id": 13030,
+   "design": 1230,
+   "slug": "my-worries-have-unionized",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "skull worries union picket anxiety grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-30-my-worries-have-unionized.webp",
+     "alt": "Cream tee, front: small worried figures with picket signs crowding out of an open skull"
+    },
+    {
+     "src": "img/items-30-my-worries-have-unionized-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": 2,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Cream",
+    "Front print",
+    "Ringspun cotton jersey, ~200\u2013220 GSM, relaxed fit",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "My worries have unionized.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Cream",
+   "colorNote": "Cream",
+   "hex": "#e6d9c2",
+   "light": true,
+   "placement": "Front print",
+   "img": "img/items-30-my-worries-have-unionized.webp",
+   "id": 14030,
+   "design": 1330,
+   "slug": "my-worries-have-unionized-natural",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "skull worries union picket anxiety grief sad depression mental health anxiety loss lonely tired cream off-white ivory beige tee tees t-shirt tshirt shirt hemp cotton jersey",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-30-my-worries-have-unionized.webp",
+     "alt": "Cream tee, front: small worried figures with picket signs crowding out of an open skull"
+    },
+    {
+     "src": "img/items-30-my-worries-have-unionized-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Cream",
+    "30% hemp / 70% cotton jersey, heavyweight",
+    "Cotton rib collar, cotton thread and labels. No plastic.",
+    "The collar has no spandex, so it can relax over time",
+    "Front print, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "My back has a backstory.",
+   "sub": "",
+   "theme": "iron",
+   "color": "Brown",
+   "colorNote": "Brown",
+   "hex": "#6a4a33",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-31-my-back-has-a-backstory.webp",
+   "id": 13031,
+   "design": 1231,
+   "slug": "my-back-has-a-backstory",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "skeleton spine books back pain backstory gym gym lift lifting workout fitness weights training brown tan chocolate tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-31-my-back-has-a-backstory.webp",
+     "alt": "Brown tee, front: a skeleton whose spine is a stack of old books, under an arch"
+    },
+    {
+     "src": "img/items-31-my-back-has-a-backstory-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Brown",
+    "Front print",
+    "Ringspun cotton jersey, ~200\u2013220 GSM, relaxed fit",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "My back has a backstory.",
+   "sub": "",
+   "theme": "iron",
+   "color": "Brown",
+   "colorNote": "Brown",
+   "hex": "#6a4a33",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-31-my-back-has-a-backstory.webp",
+   "id": 14031,
+   "design": 1331,
+   "slug": "my-back-has-a-backstory-natural",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "skeleton spine books back pain backstory gym gym lift lifting workout fitness weights training brown tan chocolate tee tees t-shirt tshirt shirt hemp cotton jersey",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-31-my-back-has-a-backstory.webp",
+     "alt": "Brown tee, front: a skeleton whose spine is a stack of old books, under an arch"
+    },
+    {
+     "src": "img/items-31-my-back-has-a-backstory-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Brown",
+    "30% hemp / 70% cotton jersey, heavyweight",
+    "Cotton rib collar, cotton thread and labels. No plastic.",
+    "The collar has no spandex, so it can relax over time",
+    "Front print, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "The bones are fine. It's the occupant.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-32-the-bones-are-fine.webp",
+   "id": 13032,
+   "design": 1232,
+   "slug": "the-bones-are-fine",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "rib cage ribs ghost anatomy diagram sad grief sad depression mental health anxiety loss lonely tired gray grey dark tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-32-the-bones-are-fine.webp",
+     "alt": "Charcoal tee, front: a rib cage diagram with a sad ghost curled up inside"
+    },
+    {
+     "src": "img/items-32-the-bones-are-fine-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": 6,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Charcoal",
+    "Front print",
+    "Ringspun cotton jersey, ~200\u2013220 GSM, relaxed fit",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "The bones are fine. It's the occupant.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Charcoal",
+   "colorNote": "Charcoal",
+   "hex": "#3b3937",
+   "light": false,
+   "placement": "Front print",
+   "img": "img/items-32-the-bones-are-fine.webp",
+   "id": 14032,
+   "design": 1332,
+   "slug": "the-bones-are-fine-natural",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "rib cage ribs ghost anatomy diagram sad grief sad depression mental health anxiety loss lonely tired gray grey dark tee tees t-shirt tshirt shirt hemp cotton jersey",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-32-the-bones-are-fine.webp",
+     "alt": "Charcoal tee, front: a rib cage diagram with a sad ghost curled up inside"
+    },
+    {
+     "src": "img/items-32-the-bones-are-fine-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Charcoal",
+    "30% hemp / 70% cotton jersey, heavyweight",
+    "Cotton rib collar, cotton thread and labels. No plastic.",
+    "The collar has no spandex, so it can relax over time",
+    "Front print, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Everything I bottled up is carbonated.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Dusty rose",
+   "colorNote": "Dusty rose",
+   "hex": "#cfa39b",
+   "light": true,
+   "placement": "Front print",
+   "img": "img/items-33-everything-i-bottled-up-is-carbonated.webp",
+   "id": 13033,
+   "design": 1233,
+   "slug": "everything-i-bottled-up-is-carbonated",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "skeleton bottle soda fizz ghosts bottled up feelings grief sad depression mental health anxiety loss lonely tired pink rose tee tees t-shirt tshirt shirt cotton jersey basics budget cheap value lower price",
+   "price": 30,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-33-everything-i-bottled-up-is-carbonated.webp",
+     "alt": "Dusty rose tee, front: a cartoon skeleton opening a bottle as little ghosts fizz out"
+    },
+    {
+     "src": "img/items-33-everything-i-bottled-up-is-carbonated-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "basics",
+   "chart": "tee-basics",
+   "fabric": "Fabric: 100% Cotton",
+   "details": [
+    "Fabric: 100% Cotton",
+    "Color: Dusty rose",
+    "Front print",
+    "Ringspun cotton jersey, ~200\u2013220 GSM, relaxed fit",
+    "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)",
+    "Care: wash cold inside out, tumble low or hang dry. Don't iron the print.",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "All sales final: check the size guide"
+   ]
+  },
+  {
+   "name": "Everything I bottled up is carbonated.",
+   "sub": "",
+   "theme": "grief",
+   "color": "Dusty rose",
+   "colorNote": "Dusty rose",
+   "hex": "#cfa39b",
+   "light": true,
+   "placement": "Front print",
+   "img": "img/items-33-everything-i-bottled-up-is-carbonated.webp",
+   "id": 14033,
+   "design": 1333,
+   "slug": "everything-i-bottled-up-is-carbonated-natural",
+   "type": "tee",
+   "typeLabel": "Tee",
+   "word": "tee",
+   "tags": "skeleton bottle soda fizz ghosts bottled up feelings grief sad depression mental health anxiety loss lonely tired pink rose tee tees t-shirt tshirt shirt hemp cotton jersey",
+   "price": 60,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "imgs": [
+    {
+     "src": "img/items-33-everything-i-bottled-up-is-carbonated.webp",
+     "alt": "Dusty rose tee, front: a cartoon skeleton opening a bottle as little ghosts fizz out"
+    },
+    {
+     "src": "img/items-33-everything-i-bottled-up-is-carbonated-c.webp",
+     "alt": "Design close-up"
+    }
+   ],
+   "featured": null,
+   "tier": "natural",
+   "chart": "tee",
+   "fabric": "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+   "details": [
+    "Fabric: 70% Cotton, 30% Hemp (target blend; final % on the sewn-in label)",
+    "Color: Dusty rose",
+    "30% hemp / 70% cotton jersey, heavyweight",
+    "Cotton rib collar, cotton thread and labels. No plastic.",
+    "The collar has no spandex, so it can relax over time",
+    "Front print, natural dye",
+    "Natural dyes fade gradually with sun and washing",
+    "Preorder: no charge until we confirm a ship date"
+   ],
+   "notes": [
+    "Picture shows the Common version. The Natural version is printed in 1\u20132 natural-dye inks, so colours and fine detail will differ.",
     "All sales final: check the size guide"
    ]
   }

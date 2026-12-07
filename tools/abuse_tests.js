@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); const R = {}; const errs = [];
   const fresh = async () => { const c = await b.newContext({ viewport: { width: 1280, height: 860 } }); await c.addInitScript(() => { try { localStorage.setItem("drop-prompt", JSON.stringify({ until: 9e15 })); localStorage.setItem("mascot-hush", "9e15"); } catch (e) {} }); const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message));
     await c.addInitScript(() => { window.__mail = []; window.__origOpen = null; });
-    await p.goto('file://' + require('path').join(__dirname, '..', 'site', 'index.html')); await p.waitForTimeout(400); return [c, p]; };
+    await p.goto('file://' + require('path').join(__dirname, '..', 'site', 'index.html') + '?cat=hoodie'); await p.waitForTimeout(400); return [c, p]; };
   const fill = async (p, o = {}) => { await p.click('#bagBtn'); await p.fill('#reqForm input[name=name]', o.name ?? 'Real Person'); await p.fill('#reqForm input[name=email]', o.email ?? 'real@person.com');
     if (o.gotcha) await p.evaluate(v => document.querySelector('[name=_gotcha]').value = v, o.gotcha); if (o.agree !== false) await p.check('#reqForm input[name=agree]'); };
   const add = async (p, idx, size = 'M', qty = 1) => { await p.locator('#grid .card').nth(idx).click(); await p.click(`#pdSizes button[data-s="${size}"]`); if (qty) await p.fill('#pdQty', String(qty)); await p.click('#pdAdd'); const m = await p.textContent('#pdMsg'); await p.keyboard.press('Escape'); return m; };
@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
   await p.keyboard.press('Escape'); await c.close();
   // 4. tampered storage: fake ids, 999 qty, bad size, a fake price field
   // (storage is tampered before the page loads: writing it and reloading at once can lose the write in headless Chromium)
-  [c, p] = await fresh(); await c.addInitScript(() => { if (!sessionStorage.getItem('tampered')) { sessionStorage.setItem('tampered', '1'); localStorage.setItem('preorder-list-v1', JSON.stringify([{ id: 11, size: 'M', qty: 999, price: 1 }, { id: 9999, size: 'M', qty: 1 }, { id: 10, size: 'XXXL', qty: 2 }, '<img src=x onerror=alert(1)>'])); } });
+  [c, p] = await fresh(); await c.addInitScript(() => { if (!sessionStorage.getItem('tampered')) { sessionStorage.setItem('tampered', '1'); localStorage.setItem('preorder-list-v1', JSON.stringify([{ id: 11001, size: 'M', qty: 999, price: 1 }, { id: 9999, size: 'M', qty: 1 }, { id: 11002, size: 'XXXL', qty: 2 }, '<img src=x onerror=alert(1)>'])); } });
   await p.reload(); await p.waitForTimeout(300); R.tamperedCount = await p.textContent('#bagCount');
   await p.click('#bagBtn'); R.tamperedTotal = (await p.textContent('#bagTotal')).replace(/\s+/g, ' ').slice(0, 80); await p.keyboard.press('Escape'); await c.close();
   // 5. bot: honeypot filled

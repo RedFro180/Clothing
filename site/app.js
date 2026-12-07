@@ -53,7 +53,7 @@
   const lineNote = t => {
     const bh = P.find(p => p.tier === "basics" && p.type === "hoodie"), bf = bh && bh.fabric ? bh.fabric.replace(/^Fabric:\s*/, "").replace(/\s*\(.*\)$/, "").replace(", ", " / ").toLowerCase() : "";
     if (t === "natural") return `Hemp/cotton and other natural fibers, natural dye, no plastic anywhere · ${rangeText("natural")}.`;
-    if (t === "basics") return `${bf ? `Hoodies ${bf}, tees 100% cotton` : "Cotton and cotton/polyester"}, printed · lower price, ${rangeText("basics")}.`;
+    if (t === "basics") return `Standard fabrics (cotton, cotton/polyester, acrylic beanies), plastic-based prints · lower price, ${rangeText("basics")}.`;
     return `Two lines: ${TIER.natural || "Natural"} (natural fiber, no plastic) and ${TIER.basics || "Basics"} (lower price).`;
   };
   const rangeText = t => { const r = tierRange(t); return !r ? "" : r[0] === r[1] ? money(r[0]) : `${money(r[0])}–${money(r[1])}`; };
@@ -483,7 +483,7 @@
     const fab = (p.fabric || "").replace(/^Fabric:\s*/, "").replace(/\s*\(.*?\)\s*/g, " ").trim();
     $("#pdLine").hidden = TIERS.length < 2;
     $("#pdLine").replaceChildren(el("span", { class: "tier-badge tier-" + p.tier, text: `${tierName(p)} line` }),
-      el("span", { class: "pd-line-fab", text: fab + (p.tier === "natural" ? " · no plastic" : (p.details || []).some(d => /DTF|DTG/.test(d)) ? " · full-color print" : " · plastisol print") }),
+      el("span", { class: "pd-line-fab", text: fab + (p.tier === "natural" ? " · no plastic" : (p.details || []).some(d => /plastisol.*DTF|^Print: full-color/.test(d)) ? ((p.details || []).some(d => /^Print: full-color/.test(d)) ? " · full-color print" : " · plastic-based print") : (p.details || []).some(d => /plastisol/i.test(d)) ? " · plastisol print" : "") }),
       el("button", { type: "button", class: "link", text: "Compare lines", onclick: () => { pd.close(); setTimeout(() => $("#lines").scrollIntoView(), 60); } }));
     const ft = fitText(p); $("#pdFit").textContent = ft; $("#pdFit").hidden = !ft;
     syncSave();

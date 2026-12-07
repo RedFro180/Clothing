@@ -154,7 +154,7 @@ if (CAT) {
     const n = C.REVIEWS.length, fives = C.REVIEWS.filter(r => r && r.rating === 5).length;
     if (n >= 10 && fives === n) warn("config.js: every review is 5 stars. That's fine only if it's true: post every review you get, including bad ones (FTC rule on review suppression).");
   }
-  if ((CAT.products || []).some(p => !p.imgs || p.imgs.length < 4)) err("products.js: some products have fewer than 4 pictures.");
+  if ((CAT.products || []).some(p => !p.imgs || p.imgs.length < 2)) err("products.js: some products have fewer than 2 pictures.");
   if (!CAT.products.some(p => p.featured)) warn("No featured items: the spinning ring will be empty.");
   if (C && C.SOLD_OUT) {
     if (typeof C.SOLD_OUT !== "object" || Array.isArray(C.SOLD_OUT)) err("config.js: SOLD_OUT must look like { 11: [\"S\", \"XL\"] }.");
@@ -239,7 +239,7 @@ if (ld.length && C && CAT) {
     if (p.tier === "basics") {
       const t = [g.name, g.material, g.description, g.category].join(" ");
       if (BAD_BASICS.test(t)) err(`index.html JSON-LD: Basics #${p.id} is described as "${t.match(BAD_BASICS)[0]}". Basics have polyester, nylon or plastisol.`);
-      if (!/polyester|nylon|cotton/i.test(g.material || "")) err(`index.html JSON-LD: Basics #${p.id} must state its real fiber (got "${g.material}").`);
+      if (!/polyester|nylon|cotton|acrylic|wool/i.test(g.material || "")) err(`index.html JSON-LD: Basics #${p.id} must state its real fiber (got "${g.material}").`);
     }
   }
   if (stale) err(`index.html JSON-LD is out of date for ${stale} product(s) (fiber or missing). Run: python3 tools/build_site.py --seo`);

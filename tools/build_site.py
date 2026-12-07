@@ -17,11 +17,14 @@ IMG = os.path.join(SITE, "img")
 PHOTOS = os.path.join(SITE, "photos")   # drop real photos here as NN-anything.jpg (e.g. 11-front.jpg); they show first
 
 # The shop carries only these designs (owner decision 2026-11-30), each on every item in both lines.
-DESIGNS = [11, 66, 105]       # "You are a skeleton wearing meat." / "A heart is just meat." / "The flies know something."
+DESIGNS = []                  # 2026-12-07: the old generated designs (11, 66, 105) are off the shop; only the owner's own art is sold
 # The spinning ring at the top, in order: (picture kind, design number). A mix of the 3 designs across item types.
 # Swap for real best sellers once orders exist.
-FEATURED = [("hoodie", 11), ("tee", 66), ("hoodie", 105), ("sweatpants", 11), ("hoodie", 66), ("tee", 105), ("sweatpants", 66), ("tee", 11)]
+FEATURED = []                 # (kind, design) pairs for the generated designs (none left)
 def feat(kind, num): return FEATURED.index((kind, num)) + 1 if (kind, num) in FEATURED else None
+# The ring now shows the owner's art, by product slug, in this order (a mix of item types and both lines).
+FEATURED_SLUGS = ["load-bearing-natural", "my-worries-have-unionized", "head-office", "running-on-whats-left",
+                  "warm-skull-drafty-soul", "the-bones-are-fine", "the-knees-are-in-negotiations", "the-footnotes-are-mostly-bones"]
 PRICE = 150          # hoodie price, USD (docs/margin-model.xlsx: ~52% margin at $150, US conventional)
 SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"]
 
@@ -94,6 +97,43 @@ BASICS_TEE_DETAILS = ["Ringspun cotton jersey, ~200–220 GSM", PLASTISOL,
     "Cotton fabric, but the ink is plastic-based, so this tee is not part of the no-plastic line",
     "Care: wash cold inside out, tumble low or hang dry. Don't iron the print."]
 BASICS_TAGS = "basics budget cheap value lower price"
+# The owner's own item mock-ups (tools/owner_items.py), sold in both lines. Common = standard fabrics and prints.
+COMMON_PRINT = "Print: plastisol screen print or full-color DTF/DTG print (plastic-based ink)"
+CARE = "Care: wash cold inside out, tumble low or hang dry. Don't iron the print."
+# kind: (label, price, sizes, chart, fabric line, details, notes, search words)
+COMMON_ITEMS = {
+    "tee": ("Tee", 30, BASICS_SIZES, "tee-basics", "Fabric: 100% Cotton",
+            ["Ringspun cotton jersey, ~200–220 GSM, relaxed fit", COMMON_PRINT, CARE],
+            ["All sales final: check the size guide"], "tee tees t-shirt tshirt shirt cotton jersey"),
+    "underwear": ("Boxer briefs", 18, ["S", "M", "L", "XL", "2XL"], "underwear", "Fabric: 95% Cotton, 5% Spandex",
+            ["Fitted knit boxer briefs with a pouch front", "Elastic waistband with the words woven or printed on it (polyester/spandex elastic)",
+             COMMON_PRINT, "Care: wash cold inside out, tumble low. Don't iron the print."],
+            ["Final sale (hygiene)"], "underwear boxers boxer briefs trunks cotton stretch"),
+    "socks": ("Crew socks", 12, ["S/M", "L/XL"], "socks", "Fabric: Cotton blend with polyester and spandex (exact % on the label)",
+            ["Cushioned crew sock, design knitted in", "Stretch from spandex; reinforced heel and toe", "Care: wash warm, tumble low"],
+            ["Final sale (hygiene)"], "sock socks crew cotton blend"),
+    "hats-cap": ("Dad cap", 28, ["One size"], "hats", "Fabric: 100% Cotton twill",
+            ["Washed cotton twill, unstructured, curved brim", "Embroidered front (polyester thread), woven side label",
+             "Plastic brim insert, metal buckle strap. Fits most heads", "Care: spot clean"],
+            ["All sales final"], "hat hats cap dad cap baseball cotton twill"),
+    "hats-beanie": ("Beanie", 26, ["One size"], "hats", "Fabric: 100% Acrylic",
+            ["Rib knit, cuffed, stretches to fit most heads", "Embroidered cuff (polyester thread)", "Care: hand wash cold, lay flat to dry"],
+            ["All sales final"], "hat hats beanie toque knit acrylic"),
+    "sweatpants": ("Sweatpants", 60, BASICS_SIZES, "sweatpants", "Fabric: 80% Cotton, 20% Polyester",
+            ["Brushed fleece, midweight (~300–330 GSM), relaxed straight leg", "Elastic waistband with a drawcord, side pockets",
+             COMMON_PRINT, "Thread, drawcord and labels: standard (may be polyester)", CARE],
+            ["All sales final: check the size guide"], "sweatpants sweats joggers pants trackpants bottoms cotton polyester fleece"),
+}
+PICTURE_NOTE = {
+    "underwear": "Picture shows the Common version, a fitted boxer brief. The Natural version is a loose woven cotton boxer printed in 1–2 natural-dye inks, so the cut, colours and fine detail will differ.",
+    "socks": "Picture shows the Common version. The Natural version has the design knitted in with 2 yarn colours, so colours and fine detail will differ.",
+    "hats-cap": "Picture shows the Common version. The Natural version is embroidered in cotton thread in 1–2 colours, so colours and fine detail will differ.",
+    "hats-beanie": "Picture shows the Common version. The Natural version has a cotton patch embroidered in cotton thread, so colours and fine detail will differ.",
+    "tee": "Picture shows the Common version. The Natural version is printed in 1–2 natural-dye inks, so colours and fine detail will differ.",
+    "sweatpants": "Picture shows the Common version. The Natural version is printed in 1–2 natural-dye inks, so colours and fine detail will differ.",
+}
+OWNER_PLACE = {"underwear": "Print on the front", "socks": "Design knitted in", "hats-cap": "Embroidered front", "hats-beanie": "Embroidered cuff",
+               "tee": "Front print", "sweatpants": "Print on the leg"}
 
 THEMES = {
     "morgue": "Morgue & autopsy", "rot": "Rot & decay", "anatomy": "Anatomy",
@@ -146,7 +186,8 @@ COLOR_TAGS = {"Raw hemp": "beige tan natural undyed hemp", "Unbleached cotton": 
               "Warm flax": "beige cream tan natural undyed flax", "Madder rose": "pink rose dusty madder",
               "Dusty rose": "pink rose", "Undyed oatmeal": "cream white beige natural off-white", "Sand": "beige tan khaki",
               "Heather grey": "gray grey", "Charcoal": "gray grey dark", "Indigo": "blue navy", "Oxblood": "red maroon burgundy wine",
-              "Olive": "green army", "Plum": "purple", "Black": "black"}
+              "Olive": "green army", "Plum": "purple", "Black": "black",
+              "Cream": "cream off-white ivory beige", "Taupe": "taupe grey gray beige tan", "Brown": "brown tan chocolate"}
 
 TYPE_TAGS = {"tee": "tee tees t-shirt tshirt shirt hemp cotton jersey", "hats-beanie": "hat hats beanie toque knit cotton merino wool",
              "hats-cap": "hat hats cap dad cap baseball cotton twill", "underwear": "underwear boxers boxer shorts cotton woven",
@@ -319,6 +360,32 @@ def main():
                           NATURAL_DYE, PREORDER, "All sales final: check the size guide"],
             "notes": ["All sales final: check the size guide"],
         })
+    # The owner's own item mock-ups: boxers, caps, beanies, sweatpants, socks, tees. Each design in both lines.
+    import owner_items as OI
+    ipics = OI.site_files(IMG)
+    nat = {row[0]: row for row in ITEMS}
+    for n, kind, slug, cap, color, theme, alt, tags, risk, *_ in OI.OWNER_ITEMS:
+        fab = OI.COLOR_HEX[color]
+        place = "Print on the back" if n in (7, 21) else OWNER_PLACE[kind]
+        base = {"name": cap, "sub": "", "theme": theme, "color": color, "colorNote": color, "hex": fab, "light": lum(fab) > 450,
+                "placement": place, "img": ipics[n][0]["src"]}
+        clabel, cprice, csizes, cchart, cfab, cdet, cnotes, cwords = COMMON_ITEMS[kind]
+        _, typ, nlabel, nsizes, _, ndet, nnotes, *rest = nat[kind]
+        word = lambda label: SINGULAR[typ] if typ != "hats" else label.lower()
+        products.append({**base, "id": 13000 + n, "design": 1200 + n, "slug": slug, "type": typ, "typeLabel": clabel, "word": word(clabel),
+            "tags": " ".join([tags, THEME_TAGS.get(theme, ""), COLOR_TAGS.get(color, ""), cwords, BASICS_TAGS]),
+            "price": cprice, "sizes": csizes, "imgs": [dict(im) for im in ipics[n]], "featured": None, "tier": "basics", "chart": cchart, "fabric": cfab,
+            "details": [cfab, f"Color: {color}", place] + cdet + [PREORDER], "notes": cnotes})
+        products.append({**base, "id": 14000 + n, "design": 1300 + n, "slug": slug + "-natural", "type": typ, "typeLabel": nlabel, "word": word(nlabel),
+            "tags": " ".join([tags, THEME_TAGS.get(theme, ""), COLOR_TAGS.get(color, ""), TYPE_TAGS[kind]]),
+            "price": rest[0] if rest else TPRICE[typ], "sizes": nsizes, "imgs": [dict(im) for im in ipics[n]], "featured": None, "tier": "natural",
+            "chart": typ, "fabric": FABRIC[kind],
+            "details": [FABRIC[kind], f"Color: {color}"] + ndet + [place + (", natural dye" if kind in ("tee", "sweatpants", "underwear") else ""), NATURAL_DYE, PREORDER],
+            "notes": [PICTURE_NOTE[kind]] + nnotes})
+    for p in products:
+        if p["slug"] in FEATURED_SLUGS:
+            p["featured"] = FEATURED_SLUGS.index(p["slug"]) + 1
+    assert len({p["slug"] for p in products}) == len(products), "duplicate slugs"
     dedupe(products)
     fonts = os.path.join(SITE, "fonts")
     os.makedirs(fonts, exist_ok=True)

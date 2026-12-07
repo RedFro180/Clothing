@@ -73,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp:
         ok(x["size"] in p["sizes"] and x["brand"] == C["BRAND"], f"feed {x['id']}: size/brand wrong")
         if p["tier"] == "basics":
             ok(not BAD_BASICS.search(x["title"] + x["description"] + x["material"]), f"feed {x['id']}: Basics row says natural/eco/plastic-free")
-            ok(re.search(r"polyester|nylon|cotton", x["material"], re.I), f"feed {x['id']}: Basics material missing real fiber")
+            ok(re.search(r"polyester|nylon|cotton|acrylic|wool", x["material"], re.I), f"feed {x['id']}: Basics material missing real fiber")
         else:
             ok(x["material"] == re.sub(r"\s+", " ", seo.fabric(p))[:200], f"feed {x['id']}: material differs from the product's Fabric line: {x['material']}")
         if "target blend" in p["fabric"]:
