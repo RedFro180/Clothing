@@ -55,3 +55,13 @@ Contact email, business name and address, ship window, origin, size charts, form
 - Answer first, short, plain words, at most one table. No pickers, clutter, decoration or long hazard lists.
 - Mark guesses as guesses. Say plainly when an idea will not work and give the nearest one that will. Own mistakes in one line.
 - End with one clear next step or question.
+
+## Design standard for every project (owner's rule)
+Goal: cheapest, fastest, best quality, fewest parts. Research the facts that decide the answer, not everything.
+Work in this order (the five-step method Elon Musk describes for SpaceX and Tesla):
+1. **Question every requirement,** including the owner's and Claude's own. Keep it only if a law, physics or a paying customer needs it.
+2. **Delete parts and steps.** If nothing ever has to be added back, not enough was deleted.
+3. **Simplify what is left.** One part doing two jobs, stock sizes, one of each fastener, motor and container.
+4. **Speed it up,** only at the slowest step.
+5. **Automate last,** after the hand version works and sells.
+For each design report: part count, cost, seconds per unit, cleaning minutes, what was deleted since the last version, and the one step that sets the pace. A new version must beat the old one on these numbers. Never cut what food law needs or what stops a serious injury.
