@@ -65,3 +65,9 @@ Work in this order (the five-step method Elon Musk describes for SpaceX and Tesl
 4. **Speed it up,** only at the slowest step.
 5. **Automate last,** after the hand version works and sells.
 For each design report: part count, cost, seconds per unit, cleaning minutes, what was deleted since the last version, and the one step that sets the pace. A new version must beat the old one on these numbers. Never cut what food law needs or what stops a serious injury.
+
+## Keep projects separate (owner's rule)
+- Stay inside this project. Do not bring in facts, files, designs or suggestions from another project or chat unless the owner asks for that specific thing.
+- If asked, bring over only that item and say where it came from.
+- If a request seems to belong to another project, say so in one line and ask whether to handle it here. Save work only in the project it belongs to.
+- The design standard and working style above apply to most projects; project facts do not carry over.
