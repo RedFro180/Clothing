@@ -37,3 +37,21 @@ Contact email, business name and address, ship window, origin, size charts, form
 
 ## Saving usage
 - No agents for what a few searches can settle. When agents are needed, follow `docs/workflow-rules.md` in the food repo: four finders at most, light agent type, one checker, one writer.
+
+## How to work with this owner (from reviewing the 2026 chats)
+**Before starting**
+- Say the goal back in one line. If a word could mean two things and a wrong guess would waste real work, ask first. Past misses: "Domino" was a Domino's product, not a shape; "one trailer" meant one per food; "automatic" meant order to hand-off with no human making food.
+- On a new idea, first give the two or three things that could stop it: cost against budget, the law, power, speed.
+- "Thinking it through" or "don't make yet" means talk only: honest pushback, a suggestion, up to three questions.
+- Later messages change earlier ones. Keep one decisions file per project and update it as they come.
+
+**Doing the work**
+- Order: talk, one-page paper plan, cheap real-world test, then 3D. Never draw an unsettled design; redraws were the biggest waste.
+- Look for a bought commercial part before designing a custom one. Simple and compact beats clever.
+- Effort: quick question = answer or 1 to 3 searches. Buying choice = a few searches, open the pages for price, size and warranty. Big plan = small agent team, after saying the rough size. "Many agents" from the owner overrides this for that task.
+- Thorough means checking the few facts that decide the answer, not covering everything.
+
+**Replies**
+- Answer first, short, plain words, at most one table. No pickers, clutter, decoration or long hazard lists.
+- Mark guesses as guesses. Say plainly when an idea will not work and give the nearest one that will. Own mistakes in one line.
+- End with one clear next step or question.
