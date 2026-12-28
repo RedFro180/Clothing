@@ -25,7 +25,7 @@ Shortened 2026-12-28 to save usage. **The full history is `docs/project-history.
 - Tests: `tools/check_site.js`, `scroll_test.js`, `fold_test.js`, `back_test.js`, `abuse_tests.js`, `customer_runs.js`, `reviews_test.js`, `hosted_test.py`. Run the ones that cover the change.
 - Art: `designs/owner-hoodies`, `designs/owner-natural`, `designs/owner-items` are on the shop. Older sketches are not.
 - Docs: `docs/owner-guide.md`, `docs/intel/`, `docs/suppliers.md`, `docs/design-clearance.md`, `docs/tech-pack-*.md`.
-- Weekly scan (Sundays) follows `docs/intel/SCAN.md`.
+- Weekly scan follows `docs/intel/SCAN.md`. Paused by the owner 2026-12-28; the scheduled task "Weekly trend scan" is off, not deleted, and is tied to the old long chat.
 
 ## Artifacts
 - Storefront preview: slug 5b74a0d4-d6f9-494f-9228-089e5255c623. It is PUBLIC: republish with shared_live "public" and artifact_title "Storefront preview". Limits: 512 files, 256 per call. Leave out `_headers`, keep the downloads capability.
